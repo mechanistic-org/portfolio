@@ -326,7 +326,7 @@ const competencyGroups = [
 		.resume-document {
 			box-shadow: none;
 			margin: 0;
-			padding: 8px 10px;
+			padding: 8px 10px 0;
 			max-width: none;
 			font-size: 10.5pt;
 			line-height: 1.42;
@@ -353,6 +353,10 @@ const competencyGroups = [
 		}
 		.position {
 			margin-bottom: 8px;
+		}
+		.experience .position:last-child,
+		.experience .position:last-child > :last-child {
+			margin-bottom: 0;
 		}
 		.resume-document h3 {
 			font-size: 12pt;
