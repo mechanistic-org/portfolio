@@ -14,7 +14,7 @@ jobs:
       - name: Install Node Ecosystem
         uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version-file: .node-version
 
       - name: Pin npm to match the committed lockfile
         run: npm i -g npm@11.17.0
