@@ -1,3 +1,4 @@
+import guardGeneratedWorker from "./scripts/guard-generated-worker.mjs";
 import { defineConfig } from "astro/config";
 import { localAssetBridge } from "./scripts/local-asset-bridge.mjs";
 import { authoringPreview } from "./scripts/authoring/preview.mjs";
@@ -54,7 +55,7 @@ const isProduction = process.env.CF_PAGES === "1";
 
 // Static output everywhere. "server" mode bundles the whole site into one
 // _worker.js and hits Cloudflare's 10,000-module limit, so production MUST stay
-// static — and dev now matches it (Keystatic, the old reason for SSR in dev, is gone).
+// static â€” and dev now matches it (Keystatic, the old reason for SSR in dev, is gone).
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -82,6 +83,7 @@ export default defineConfig({
 	},
 
 	integrations: [
+		guardGeneratedWorker(),
 		authoringPreview(),
 		localAssetBridge(),
 		AutoImport({
