@@ -43,7 +43,7 @@ This project follows the **"Law of Asset Sovereignty"**:
 
 ```bash
 # 1. Install dependencies
-npm install
+npm ci
 
 # 2. Start the dev server
 npm run dev
