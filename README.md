@@ -216,3 +216,9 @@ Author a `synopsis` in the project canon frontmatter (contract in canon `SCHEMA.
 Set `roleId` to a career chronology identity before selecting paragraphs for `outputs.resume` or `outputs.linkedinExperience`. `outputs.linkedinProjects` selects one or more narrative section anchors for each project draft. Employer/contract details come from that role, and section text is extracted from the same project account with source links. Missing or overlapping sections fail instead of exporting stale copy.
 
 After editing canon, run `project_pipeline.py <slug> --write-live` and `npm run project:synopses` with the same `CANON_ROOT`. `npm run check:synopses` checks canonical byte parity when that root is supplied, or generated site/index parity in CI. Then `npm run export:linkedin` creates a local draft and receipt, including Experience and Projects. It never posts to LinkedIn. Résumé HTML, JSON and PDF preparation use the selected synopsis paragraphs; replacing a published PDF is separate from preparing it. Source receipts include the shared module and generated index.
+
+## Local Worker deployment check
+
+Run `npm run build:worker` to prepare a deployable build. Both `npm run deploy:worker` and `npm run deploy:production` verify the publication inputs against the Git index and check the prepared output before invoking Wrangler. Use `npm run check:deploy` to run the same check without uploading.
+
+If the check lists a local-only route or public asset, move the draft outside the publication inputs or add the intended file to Git, then rebuild. A missing build record or changed output also requires a new Worker build. The repository Wrangler configs apply the same check to direct deploys. Local preview stays available.
