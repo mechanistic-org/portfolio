@@ -1,0 +1,38 @@
+---
+title: "The PDF that passed the wrong check"
+slug: "the-pdf-that-passed-the-wrong-check"
+pubDate: "2026-12-06"
+entryType: "build-log"
+wave: "539"
+storyId: "A-02"
+summary: "Two versions of my résumé were exactly 211,717 bytes long. One was the new PDF. The other was the stale copy still available from my website."
+order: 0
+---
+
+Two versions of my résumé were exactly 211,717 bytes long. One was the new PDF. The other was the stale copy still available from my website.
+
+That coincidence exposed a delivery bug. The upload tool compared file sizes to decide what needed replacing. Because the sizes matched, it skipped the new résumé. A check that compared the local file's size with the public file's Content-Length would also have passed.
+
+The pipeline could therefore generate a changed document, report no upload errors, and leave visitors downloading the old one.
+
+I caught this during a June 12 run of a revised deployment script. Its output made the sequence unusually clear: the new PDF had been generated, the sync reported zero errors and zero uploads, and the object in storage had a different content hash from the staged file. The two files agreed on size while disagreeing on content.
+
+This was a useful failure because it identified the assumption precisely. File length had become a substitute for file identity. It was an inexpensive way to avoid unnecessary uploads, but it could not establish that a particular revision had been delivered.
+
+The repair separated three questions that the old process had blurred together.
+
+First, had generation actually produced a fresh PDF? The script checked that the file had been rewritten during the run, had a plausible size, and started with the PDF file signature. It also checked for the dated local archive. These were basic artifact checks, necessary because a successful-looking command did not by itself establish that the expected file existed.
+
+Second, did the object in storage match the staged file? The script calculated the local PDF's MD5 digest and compared it with the storage object's digest. In the failing run, this was the check that caught the stale copy. The script then uploaded that one résumé object and checked it again. It avoided forcing a replacement of the entire asset collection to repair one file.
+
+Third, what did the public URL serve? The final check used the actual PDF address, checking the response status, length, and comparable ETag. That run returned the expected digest. A later check repeated the result.
+
+There is a useful limit to state here. The public check compares the ETag with the local digest when the ETag has the expected form. Its fallback accepts status and length when the ETag is not comparable. The recorded run had a comparable, matching ETag; the fallback offers weaker evidence. If that delivery path stops exposing a usable digest, fetching and hashing the response body would be the stronger check.
+
+The same investigation found a separate problem with the archive. Dated résumé copies lived under a staging directory that was synced publicly. Keeping an old version for recovery had also made it available at an old public address. I moved those archives to local storage, verified the preserved copies, and removed the obsolete public objects. The current résumé remained the intended public file.
+
+The change gave me a much more specific completion condition. I could trace a generated file through storage to the address a visitor used, and identify which step had failed.
+
+A résumé is a small document, but its delivery crosses several systems. A green result from the generator tells me about generation. A clean sync report tells me about the sync tool's work. Neither is a complete answer to the visitor's question: am I looking at the current document?
+
+In this case, two different PDFs happened to occupy the same number of bytes. Checking their contents was what finally made the difference visible.

@@ -1,0 +1,38 @@
+---
+title: "When a citation list became a directory listing"
+slug: "when-citations-became-an-inventory"
+pubDate: "2026-12-06"
+entryType: "build-log"
+wave: "539"
+storyId: "B-01"
+summary: "One attempt to improve the provenance of my portfolio made a citation field much larger and much less useful."
+order: 0
+---
+
+One attempt to improve the provenance of my portfolio made a citation field much larger and much less useful.
+
+The proposal sounded straightforward. Each project already had an archive of source material. Instead of maintaining a list of citations by hand, the generator could enumerate the project's archive and put those files into the project's `sources` field. A build check could then require that field to be populated.
+
+That would remove a manual step, make the records look more consistent, and give the checker something concrete to inspect. It also collapsed two different questions into one.
+
+The first question was whether a project record could be traced to its underlying collection. The second was which particular documents supported the claims on the page. An inventory could answer the first. It could not make the selections needed for the second.
+
+The distinction became obvious on C|24. That record had 16 curated source entries. The derivation experiment produced 564 entries and replaced the selected list. The result said far more about the contents of the archive and far less about the reasoning behind the page.
+
+The surrounding investigation had already exposed another misleading assumption. An earlier audit had treated empty source fields on the other records as damaged provenance. Checking their histories showed that those fields had never been populated. The records shared the same underlying route from my assets and notes through source extraction into the authored record. The inconsistency was in transcription into a field, not evidence that the other projects had been created without sources.
+
+C|24 did have a real deletion: an extraction bug had erased its selected entries. That had been repaired separately. Combining the never-populated fields and the actual deletion under a single label of missing provenance made the proposed remedy appear more obvious than it was.
+
+I had asked whether the field was worth keeping at all. That remains a useful question for any piece of metadata. A field does not become valuable simply because it is easy to populate or because a validator can require it to be nonempty. Its value depends on the decision it helps a person or a program make.
+
+In this case, the archive inventory was useful. It belonged in a different part of the contract.
+
+The final model separated a project's source collection from its curated citations. A `vault` value identified the collection behind the project. The `sources` list identified exact evidence selected for the page. The publication gate could require the project-level provenance container, while the citation list remained an editorial responsibility.
+
+That decision was narrower than a universal proof that every public claim had been automatically checked. The issue's final ruling said so explicitly. A valid collection reference establishes a route back to material. A citation identifies what a claim rests on. Neither can substitute for understanding what the cited document actually says.
+
+The failed derivation was reverted, and the distinction was recorded in the source contract so a later agent would not encounter the empty fields and repeat the same apparently helpful repair.
+
+This was a small change in the schema, but a substantial change in what the system was allowed to imply. Filling in more metadata would have made a dashboard look better. Preserving a selected list made the record easier to question and defend.
+
+That is the standard I want for the portfolio. When a reader follows a citation, it should take them toward the evidence for the statement they just read. It should not hand them the entire archive and call the job complete.

@@ -147,6 +147,12 @@ export default defineConfig({
 						"/colophon/work-survives-a-session",
 						"/colophon/missing-evidence",
 						"/colophon/shipped-means-reachable",
+						"/colophon/looking-for-an-old-website",
+						"/colophon/the-pdf-that-passed-the-wrong-check",
+						"/colophon/when-citations-became-an-inventory",
+						"/colophon/testing-what-memory-could-find",
+						"/colophon/retiring-telemetry",
+						"/colophon/closing-the-miner-keeping-the-colophon",
 					].includes(pathname)
 				)
 					return false;

@@ -1,0 +1,40 @@
+---
+title: "Retiring telemetry"
+slug: "retiring-telemetry"
+pubDate: "2026-12-06"
+entryType: "build-log"
+wave: "539"
+storyId: "C-01"
+summary: "In September, I retired the Langfuse and OpenTelemetry installation in my local agent stack. After its resources were removed and Docker's virtual disk was compacted, the disk's physical allocation was 322.29 GiB smaller."
+order: 0
+---
+
+In September, I retired the Langfuse and OpenTelemetry installation in my local agent stack. After its resources were removed and Docker's virtual disk was compacted, the disk's physical allocation was 322.29 GiB smaller.
+
+The storage recovery was measurable. The more important decision was to stop maintaining a system whose integration work had not justified its practical value.
+
+I had built the installation to collect useful evidence about agent activity: what ran, which model handled it, and how the work behaved. It had dashboards, a collector, background jobs, and checks intended to prove that the telemetry itself was working. Keeping those pieces connected had become another ongoing responsibility.
+
+Before removing it, I checked what depended on the information it collected. The bounded review found dashboards, diagnostics, and lifecycle delivery checks. It did not find an operational consumer using the large trace history to enforce spending budgets or choose models. Some accounting was incomplete as well. Records reaching the database did not automatically become useful cost information.
+
+That distinction mattered to the decision. A working collection path could demonstrate that events were arriving. It could not, by itself, establish that the installation was helping me make decisions or complete work.
+
+I chose to remove it without commissioning a smaller replacement. The retirement contract explicitly allowed the replacement to be nothing. There would be no new dashboard, token ledger, proxy, or monitoring service at the end of the job.
+
+The removal still needed care because the machine held other useful systems.
+
+Langfuse had its own PostgreSQL container. A separate PostgreSQL installation held the session, lifecycle, and delivery records I wanted to retain. Excalidraw also used Docker. The router and local model service had work to do after the tracing stack was gone. Treating Docker as a disposable whole would have crossed those boundaries.
+
+I stopped the telemetry producers and removed their scheduled jobs and workflow obligations. Then I removed the seven identified containers and their verified exclusive storage, network, and images. Shared resources stayed in place. Small configuration and recovery notes were retained; obsolete production trace history was deliberately disposed of.
+
+Before the coordinated downtime, the independent PostgreSQL databases were backed up outside Docker's virtual disk. Those backups were restored into a temporary isolated container to check recoverability. After the restart, the retained database rows matched their recorded hashes. The router's health, search, and document reads worked with the telemetry installation absent.
+
+Freeing space inside a virtual disk and returning that space to the host are separate operations. The cleanup therefore included trimming the verified Docker filesystem, stopping Docker, and compacting the existing disk while it was offline. Its physical allocation fell from about 346 GiB to 24 GiB.
+
+The host's total free-space increase was larger, but other activity occurred during the interval. The 322.29 GiB figure is the measured reduction in that specific disk, which gives the result a clear boundary.
+
+Retirement also meant changing the instructions agents would read next. Leaving old tracing requirements in the session workflow would have turned a successful removal into a recurring repair request. The active instructions were updated to use the existing PostgreSQL lifecycle records and exact readback. Historical receipts stayed in history.
+
+The result was a smaller running stack with the retained records and services checked after restart. I no longer had to maintain that collection and dashboard system to close ordinary work.
+
+This changed the question I ask of supporting infrastructure. I want to know which decision or useful action depends on it, and whether it supplies dependable evidence for that purpose. In this case, removing the installation was the completed piece of engineering.
