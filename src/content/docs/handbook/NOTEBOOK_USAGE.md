@@ -15,6 +15,11 @@ sidebar:
 > reviewed claims enter `portfolio-canon`, local supporting material enters
 > `portfolio-evidence`, and site MDX is generated rather than hand-edited.
 
+Current executable tools are documented in `docs/private-notebook-research.md`.
+Compiled cartridges now live in retained `var/private/prompts/`; research output
+stays private. The public paths and sidecar steps below record the old workflow
+and must not be reactivated. Existing differing prompts are preserved for review.
+
 **Role:** Operator manual for schema-first NotebookLM mining.
 **Tool:** Google NotebookLM.
 

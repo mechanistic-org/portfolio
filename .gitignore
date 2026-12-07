@@ -54,3 +54,6 @@ src/pages/spike/
 # Python bytecode cache
 __pycache__/
 *.pyc
+
+# Private prompts and research never enter the site or Git.
+/var/private/

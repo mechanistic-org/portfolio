@@ -35,12 +35,14 @@ from typing import Any
 
 # --- Path resolution -------------------------------------------------------
 # This file lives at <portfolio>/scripts/career_kb/career_kb_common.py
-PORTFOLIO_ROOT = Path(__file__).resolve().parents[2]
-GITHUB_ROOT = PORTFOLIO_ROOT.parent
+# Support both direct script execution and package imports.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from private_research_paths import (PORTFOLIO_ROOT, GITHUB_ROOT, PROMPTS_DIR,
+                                    RESEARCH_DIR, private_destination)
 GLOBAL_AGENT_ROOT = GITHUB_ROOT / "global_agent"
 
+# Historical raw captures remain readable; new runs use RESEARCH_DIR.
 RAW_NLM_DIR = PORTFOLIO_ROOT / "src" / "content" / "_raw_nlm"
-PROMPTS_DIR = PORTFOLIO_ROOT / "public" / "assets" / "prompts"
 PROJECTS_DIR = PORTFOLIO_ROOT / "src" / "content" / "projects"
 REGISTRY_NLM_DIR = GLOBAL_AGENT_ROOT / "registry" / "notebooklm"
 NOTEBOOKLM_SYNC = GLOBAL_AGENT_ROOT / "scripts" / "notebooklm_sync.py"
@@ -58,7 +60,7 @@ CANON_CENSUS = CANON_ROOT / "census"
 @dataclass(frozen=True)
 class Cartridge:
     name: str            # logical cartridge id
-    prompt_file: str     # compiled prompt in public/assets/prompts/
+    prompt_file: str     # compiled prompt in retained var/private/prompts/
     output_suffix: str   # appended to slug -> raw output filename
     kind: str            # "query" (text/JSON answer) or "audio"
 
@@ -171,6 +173,8 @@ def runtime_report() -> dict[str, Any]:
         "candidate_runtimes": [str(p) for p in candidate_python_runtimes()],
         "portfolio_root": str(PORTFOLIO_ROOT),
         "global_agent_root": str(GLOBAL_AGENT_ROOT),
+        "prompts_dir": str(PROMPTS_DIR),
+        "research_dir": str(RESEARCH_DIR),
         "prompts_dir_exists": PROMPTS_DIR.exists(),
         "raw_nlm_dir_exists": RAW_NLM_DIR.exists(),
         "notebooklm_sync_exists": NOTEBOOKLM_SYNC.exists(),

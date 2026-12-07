@@ -1,84 +1,73 @@
-import os
+"""Compile the retained prompt templates into private local custody.
+
+Existing differing prompts are never replaced. Compile into a fresh private
+directory to review a new candidate; the separately held master is not generated.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
 import re
 
-# Configuration
-SOURCE_DIR = "src/content/prompts"
-PROTOCOL_PATH = "src/content/docs/meta/AUDIO_PROTOCOL.md"
-OUTPUT_DIR = "public/assets/prompts"
+from private_research_paths import PORTFOLIO_ROOT, PROMPTS_DIR, private_destination
+from career_kb.career_kb_common import CARTRIDGES
 
-# Ensure output directory exists
-os.makedirs(OUTPUT_DIR, exist_ok=True)
 
-def read_file(path):
-    with open(path, "r", encoding="utf-8") as f:
-        return f.read()
+def strip_frontmatter(content: str) -> str:
+    return re.sub(r"\A\ufeff?---\r?\n.*?\r?\n---(?:\r?\n|$)", "", content,
+                  count=1, flags=re.DOTALL).strip()
 
-def strip_frontmatter(content):
-    """Removes YAML frontmatter (between --- and ---)."""
-    return re.sub(r"^---\n.*?\n---\n", "", content, flags=re.DOTALL).strip()
 
-def get_audio_protocol():
-    """Reads and strips frontmatter from AUDIO_PROTOCOL."""
-    raw = read_file(PROTOCOL_PATH)
-    return strip_frontmatter(raw)
+def compile_pack(source_root: Path = PORTFOLIO_ROOT,
+                 output_dir: Path = PROMPTS_DIR, *, check: bool = False) -> list[dict]:
+    output_dir = private_destination(output_dir)
+    # Resolve every source and conflict before creating any output.
+    candidates = []
+    for cart in CARTRIDGES:
+        source = source_root / "src/content/prompts" / f"notebook-{cart.name}" / "index.mdx"
+        prompt = strip_frontmatter(source.read_text(encoding="utf-8"))
+        if not prompt:
+            raise ValueError(f"Empty required prompt: {source}")
+        if cart.kind == "audio":
+            protocol = strip_frontmatter((source_root / "src/content/docs/meta/AUDIO_PROTOCOL.md")
+                                        .read_text(encoding="utf-8"))
+            if not protocol:
+                raise ValueError("Empty required audio protocol")
+            prompt = protocol + "\n\n\n\n" + prompt  # preserve historical compilation
+        target = output_dir / cart.prompt_file
+        if target.is_symlink():
+            raise ValueError(f"Refusing linked prompt output: {target}")
+        private_destination(target)
+        exists = target.exists()
+        if exists and target.read_text(encoding="utf-8") != prompt:
+            raise FileExistsError(f"Preserved differing prompt: {target}; use a fresh private --output-dir")
+        candidates.append((cart.name, target, prompt, exists))
+    if check and any(not exists for _, _, _, exists in candidates):
+        raise FileNotFoundError("Compiled prompts are missing; run compilation first")
+    if not check:
+        output_dir.mkdir(parents=True, exist_ok=True)
+        for _, target, prompt, exists in candidates:
+            if not exists:
+                with target.open("x", encoding="utf-8", newline="\n") as handle:
+                    handle.write(prompt)
+    return [{"cartridge": name, "output": str(target),
+             "status": "unchanged" if exists else "created"}
+            for name, target, _, exists in candidates]
 
-def compile_prompt(prompt_dir_name, output_filename, inject_protocol=True):
-    """Butters the bread: Merges Protocol + Prompt into one file."""
-    prompt_path = os.path.join(SOURCE_DIR, prompt_dir_name, "index.mdx")
-    
-    if not os.path.exists(prompt_path):
-        print(f"Skipping {prompt_dir_name}: File not found.")
-        return
 
-    print(f"Compiling {prompt_dir_name}...")
-    
-    # 1. Read Prompt & Strip Frontmatter
-    raw_prompt = read_file(prompt_path)
-    clean_prompt = strip_frontmatter(raw_prompt)
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", type=Path, default=PROMPTS_DIR)
+    parser.add_argument("--check", action="store_true", help="Check parity without writing")
+    args = parser.parse_args()
+    try:
+        rows = compile_pack(output_dir=args.output_dir, check=args.check)
+    except (OSError, ValueError) as error:
+        parser.exit(1, f"Compilation failed: {error}\n")
+    print(json.dumps({"mode": "check" if args.check else "compile", "prompts": rows}, indent=2))
+    return 0
 
-    # 2. Prepare content stack
-    final_content = []
-    
-    if inject_protocol:
-        # Just inject the protocol directly. No borders.
-        final_content.append(get_audio_protocol())
-        final_content.append("\n\n")
-
-    final_content.append(clean_prompt)
-
-    # 3. Write to Dist
-    output_path = os.path.join(OUTPUT_DIR, output_filename)
-    with open(output_path, "w", encoding="utf-8") as f:
-        f.write("\n".join(final_content))
-    
-    print(f" -> Generated: {output_path}")
-
-def main():
-    print("--- Starting Hack Pack Compilation (Decoupled Mode) ---")
-    
-    # Compile Podcast (NEEDS Protocol for Phonetics)
-    compile_prompt("notebook-podcast", "PODCAST_NLM-INPUT.txt", inject_protocol=True)
-    
-    # Compile Resume (Text Only - NO Protocol)
-    # Rationale: Resume generation is text-based; phonetic rules are noise that cause leakage.
-    compile_prompt("notebook-resume", "RESUME_NLM-INPUT.txt", inject_protocol=False)
-    
-    # Compile Bolus (JSON Only - NO Protocol)
-    compile_prompt("notebook-bolus", "BOLUS_NLM-INPUT.txt", inject_protocol=False)
-
-    # Compile Metrics (JSON Only - NO Protocol)
-    compile_prompt("notebook-metrics", "METRICS_NLM-INPUT.txt", inject_protocol=False)
-
-    # Compile Report (Markdown Report - NO Protocol)
-    compile_prompt("notebook-report", "REPORT_NLM-INPUT.txt", inject_protocol=False)
-
-    # Compile Sidecar Components (JSON & MD - NO Protocol)
-    compile_prompt("notebook-team", "TEAM_NLM-INPUT.txt", inject_protocol=False)
-    compile_prompt("notebook-bom", "BOM_NLM-INPUT.txt", inject_protocol=False)
-    compile_prompt("notebook-timeline", "TIMELINE_NLM-INPUT.txt", inject_protocol=False)
-    compile_prompt("notebook-vignettes", "VIGNETTES_NLM-INPUT.txt", inject_protocol=False)
-
-    print("--- Compilation Complete. Files ready in public/assets/prompts ---")
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

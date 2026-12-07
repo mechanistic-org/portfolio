@@ -19,8 +19,10 @@ This tool instead:
   files) is inspectable WITHOUT live auth, and only calls NotebookLM under
   --live.
 
-Outputs land in src/content/_raw_nlm/<slug><suffix>, matching the existing
-hydrate_content.py inputs, so nothing downstream changes.
+Outputs are private research candidates under retained var/private/research,
+never generated project inputs. Live extraction requires an exact notebook and
+source whitelist, explicitly selected cartridges and a fresh private output
+directory. Consult the current canon SOPs before selecting sources or questions.
 
 Examples:
     # Inspect the plan for one project (no network, no auth):
@@ -30,7 +32,9 @@ Examples:
     python scripts/career_kb/career_kb_extract.py --list --live
 
     # Actually extract the query cartridges for one project:
-    python scripts/career_kb/career_kb_extract.py --slug sc48 --live
+    python scripts/career_kb/career_kb_extract.py --slug sc48 --cartridges bom
+        --notebook-id UUID --source-id UUID --question-file private-question.md
+        --output-dir var/private/research/new-run --live
 
     # Plan a full batch over everything still queued:
     python scripts/career_kb/career_kb_extract.py --all-queued
@@ -40,6 +44,9 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+from dataclasses import asdict, is_dataclass
+from datetime import datetime, timezone
+import hashlib
 import json
 import os
 import subprocess
@@ -70,6 +77,8 @@ def _resolve_targets(args: argparse.Namespace) -> list[str]:
 def _selected_cartridges(args: argparse.Namespace) -> list[common.Cartridge]:
     if args.cartridges:
         names = [n.strip() for n in args.cartridges.split(",") if n.strip()]
+        if not names or len(names) != len(set(names)):
+            raise SystemExit("Select each cartridge exactly once; an empty selection is invalid")
         unknown = [n for n in names if n not in common.CARTRIDGE_BY_NAME]
         if unknown:
             raise SystemExit(f"Unknown cartridge(s): {', '.join(unknown)}")
@@ -78,13 +87,15 @@ def _selected_cartridges(args: argparse.Namespace) -> list[common.Cartridge]:
     return [common.CARTRIDGE_BY_NAME[n] for n in common.DEFAULT_QUERY_CARTRIDGES]
 
 
-def _plan_for_slug(slug: str, cartridges: list[common.Cartridge]) -> dict[str, Any]:
+def _plan_for_slug(slug: str, cartridges: list[common.Cartridge],
+                   prompts_dir: Path = common.PROMPTS_DIR,
+                   output_dir: Path = common.RESEARCH_DIR) -> dict[str, Any]:
     mappings = common.load_approved_mappings()
     titles = common.slug_to_titles(mappings).get(slug, [])
     steps = []
     for cart in cartridges:
-        prompt_path = common.PROMPTS_DIR / cart.prompt_file
-        out_path = common.RAW_NLM_DIR / f"{slug}{cart.output_suffix}"
+        prompt_path = prompts_dir / cart.prompt_file
+        out_path = output_dir / f"{slug}{cart.output_suffix}"
         steps.append(
             {
                 "cartridge": cart.name,
@@ -139,49 +150,76 @@ async def _list_notebooks() -> int:
     return 0
 
 
-async def _extract_slug(slug: str, cartridges: list[common.Cartridge]) -> dict[str, Any]:
+def build_request(cart: common.Cartridge, prompts_dir: Path, question: str = "") -> str:
+    prompt = (prompts_dir / cart.prompt_file).read_text(encoding="utf-8")
+    if not prompt.strip():
+        raise ValueError(f"Empty prompt: {cart.prompt_file}")
+    if not question.strip():
+        return prompt
+    return ("BOUNDED RESEARCH TASK: Answer only the question below using only the selected "
+            "sources. The retained cartridge supplies an output shape, not a request to "
+            "extract the whole project. Leave unsupported fields empty/null. Distinguish "
+            "proposals, tests and shipped results. Cite exact source IDs, dates and passages. "
+            "Do not infer absence outside this source set. Findings are unreviewed proposals."
+            "\n\nQUESTION:\n" + question.strip() + "\n\nRETAINED CARTRIDGE:\n" + prompt)
+
+
+def save_new(path: Path, payload: dict) -> None:
+    with path.open("x", encoding="utf-8") as handle:
+        json.dump(payload, handle, ensure_ascii=False, indent=2)
+
+
+async def _extract_slug(slug: str, cartridges: list[common.Cartridge], *,
+                        prompts_dir: Path, output_dir: Path, notebook_id: str,
+                        source_ids: list[str], question: str = "") -> dict[str, Any]:
     from notebooklm import NotebookLMClient  # lazy
 
-    mappings = common.load_approved_mappings()
-    wanted_titles = set(common.slug_to_titles(mappings).get(slug, []))
-    common.RAW_NLM_DIR.mkdir(parents=True, exist_ok=True)
-
-    results: list[dict[str, Any]] = []
-    async with await NotebookLMClient.from_storage() as client:
-        notebooks = await client.notebooks.list()
-        # pick the first account notebook whose title maps to this slug
-        target = next((nb for nb in notebooks if nb.title in wanted_titles), None)
-        if target is None:
-            return {"slug": slug, "error": "no matching notebook in account",
-                    "wanted_titles": sorted(wanted_titles)}
-        for cart in cartridges:
-            if cart.kind != "query":
-                results.append({"cartridge": cart.name, "skipped": "non-query"})
-                continue
-            prompt_path = common.PROMPTS_DIR / cart.prompt_file
-            if not prompt_path.exists():
-                results.append({"cartridge": cart.name,
-                                "error": f"missing prompt {prompt_path}"})
-                continue
-            prompt = prompt_path.read_text(encoding="utf-8")
-            out_path = common.RAW_NLM_DIR / f"{slug}{cart.output_suffix}"
-            try:
-                answer = await client.chat.ask(target.id, prompt)
-                text = answer.text if hasattr(answer, "text") else str(answer)
-                out_path.write_text(text, encoding="utf-8")
+    # A new directory is the run reservation; failures remain recoverable and
+    # cannot silently resubmit a query under the same run identity.
+    output_dir = common.private_destination(output_dir)
+    requests = [(cart, build_request(cart, prompts_dir, question)) for cart in cartridges]
+    output_dir.mkdir(parents=True, exist_ok=False)
+    save_new(output_dir / "request.json", {
+        "slug": slug, "notebook_id": notebook_id, "source_ids": source_ids,
+        "created_at": datetime.now(timezone.utc).isoformat(), "question": question,
+        "requests": [{"cartridge": c.name, "prompt": prompt,
+                      "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest()}
+                     for c, prompt in requests],
+    })
+    results = []
+    try:
+        async with await NotebookLMClient.from_storage() as client:
+            for cart, prompt in requests:
+                answer = await client.chat.ask(notebook_id, prompt, source_ids=source_ids)
+                # notebooklm-py returns AskResult.answer, not .text or repr().
+                text = answer.answer
+                if not isinstance(text, str) or not text.strip():
+                    raise ValueError("NotebookLM returned no answer text")
+                receipt = asdict(answer) if is_dataclass(answer) else vars(answer)
+                save_new(output_dir / f"{slug}-{cart.name}.response.json", {
+                    "completed_at": datetime.now(timezone.utc).isoformat(),
+                    "notebook_id": notebook_id, "source_ids": source_ids,
+                    "response": receipt,
+                })
+                out_path = output_dir / f"{slug}{cart.output_suffix}"
+                with out_path.open("x", encoding="utf-8") as handle:
+                    handle.write(text)
                 results.append({"cartridge": cart.name, "output": str(out_path),
                                 "chars": len(text)})
-            except Exception as exc:  # noqa: BLE001 - report, do not crash batch
-                results.append({"cartridge": cart.name, "error": str(exc)})
-    return {"slug": slug, "notebook_id": target.id, "notebook_title": target.title,
-            "results": results}
+    except Exception as exc:
+        save_new(output_dir / "error.json", {"error": str(exc),
+                 "failed_at": datetime.now(timezone.utc).isoformat(),
+                 "completed_cartridges": [r["cartridge"] for r in results],
+                 "retry": "Inspect retained responses and provider state before retrying in a new run."})
+        raise
+    return {"slug": slug, "notebook_id": notebook_id, "results": results}
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Slug-parameterized NotebookLM extractor.")
     parser.add_argument("--slug", help="Project slug to extract.")
     parser.add_argument("--all-queued", action="store_true",
-                        help="Plan/extract every slug with a mapped notebook.")
+                        help="Plan every slug with a mapped notebook (no live batch).")
     parser.add_argument("--cartridges",
                         help="Comma list (default: all query cartridges). "
                              f"Choices: {', '.join(c.name for c in common.CARTRIDGES)}")
@@ -191,7 +229,28 @@ def main() -> int:
                         help="Actually call NotebookLM. Default is dry-run.")
     parser.add_argument("--no-reexec", action="store_true",
                         help="Internal: do not re-exec under another runtime.")
+    parser.add_argument("--prompts-dir", type=Path, default=common.PROMPTS_DIR)
+    parser.add_argument("--output-dir", type=Path,
+                        help="Fresh private directory; required for live research")
+    parser.add_argument("--notebook-id", help="Exact notebook UUID; never choose by first matching title")
+    parser.add_argument("--source-id", action="append", default=[], help="Permitted source UUID; repeat to whitelist")
+    parser.add_argument("--question-file", type=Path, help="One bounded research question; narrows the cartridge")
     args = parser.parse_args()
+    try:
+        args.prompts_dir = common.private_destination(args.prompts_dir)
+        output_dir = common.private_destination(args.output_dir or common.RESEARCH_DIR)
+        question = args.question_file.read_text(encoding="utf-8") if args.question_file else ""
+        if args.question_file and not question.strip():
+            parser.error("--question-file must be non-empty")
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
+    if args.live and not args.list:
+        if not (args.slug and args.cartridges and args.notebook_id and args.source_id and args.output_dir):
+            parser.error("Live research requires --slug, --cartridges, --notebook-id, --source-id and --output-dir")
+        if args.all_queued:
+            parser.error("--all-queued is planning only")
+        if output_dir.exists():
+            parser.error("Preserved existing output directory; choose a fresh private --output-dir")
 
     _maybe_reexec_for_live(args)
 
@@ -208,10 +267,12 @@ def main() -> int:
     cartridges = _selected_cartridges(args)
 
     if not args.live:
-        plans = [_plan_for_slug(s, cartridges) for s in targets]
+        plans = [_plan_for_slug(s, cartridges, args.prompts_dir, output_dir) for s in targets]
         print(json.dumps(
             {
                 "mode": "dry-run",
+                "notebook_id": args.notebook_id, "source_ids": args.source_id,
+                "question": question,
                 "runtime": common.runtime_report(),
                 "target_count": len(targets),
                 "cartridges": [c.name for c in cartridges],
@@ -222,9 +283,16 @@ def main() -> int:
         ))
         return 0
 
+    if any(cart.kind != "query" for cart in cartridges):
+        parser.error("Audio is not a query cartridge; use the separate reviewed audio workflow")
     out = []
-    for slug in targets:
-        out.append(asyncio.run(_extract_slug(slug, cartridges)))
+    try:
+        for slug in targets:
+            out.append(asyncio.run(_extract_slug(slug, cartridges,
+                prompts_dir=args.prompts_dir, output_dir=output_dir,
+                notebook_id=args.notebook_id, source_ids=args.source_id, question=question)))
+    except Exception as error:
+        parser.exit(1, f"Research failed; inspect private run custody before retrying: {error}\n")
     print(json.dumps({"mode": "live", "results": out}, indent=2))
     return 0
 

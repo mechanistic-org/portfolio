@@ -28,6 +28,9 @@ jobs:
         with:
           python-version: "3.x"
 
+      - name: Validate private prompt custody
+        run: python -B -m unittest discover -s tests -p test_private_prompts.py
+
       - name: Install Dependencies
         run: npm ci
 
