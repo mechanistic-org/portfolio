@@ -1,0 +1,40 @@
+---
+title: "I tested whether the memory could find what I knew was there"
+slug: "testing-what-memory-could-find"
+pubDate: "2026-12-06"
+entryType: "build-log"
+wave: "539"
+storyId: "B-02"
+summary: "I had been describing my local knowledge system as memory. It stored notes from my work, indexed them, and gave agents a way to search across sessions. That description skipped a fairly important question: could it find the record containing the fact I needed?"
+order: 0
+---
+
+I had been describing my local knowledge system as memory. It stored notes from my work, indexed them, and gave agents a way to search across sessions. That description skipped a fairly important question: could it find the record containing the fact I needed?
+
+In June, I tested ten facts whose locations were already known. Three were near the beginnings of documents. Seven were well into the text. All ten target documents were confirmed present in the search index before the test, so a missing result could not be explained away as a file that had never been added.
+
+The semantic search put the expected document in its first three results for five of the ten queries. A keyword search found all ten.
+
+That was a small, deliberately constructed test. It measured whether these searches found these known records. It was not a general accuracy score for either search method. Keyword search also had a cost: a broad term could return as many as 65 files, leaving more work to identify the right one.
+
+The semantic misses were more troubling than an empty result. They returned plausible neighbors. A query about one configuration returned other documents about the same tool, but missed the document that contained the answer. To an agent that did not already know the source, that could look like successful retrieval.
+
+The inspection found several different problems behind the single word “memory.”
+
+The embedding model read only a limited amount of text from each document. Forty-one percent of the indexed documents exceeded its effective 256-token window. The rest of a long document could exist safely on disk without contributing to the vector used to find it. Whole-document storage had been mistaken for whole-document representation.
+
+Separately, the audit identified 256 Markdown files with no embedding at all. Files created or changed outside the designated write path could escape the index. Those files were not the ten benchmark targets, but they exposed another reason a complete-looking archive could be incomplete to a search tool.
+
+Even finding a document did not finish the job. Some live responses were capped by character count and cut off mid-sentence. There were at least three things to verify: whether the file was indexed, whether the search found it, and whether the returned text included the relevant passage.
+
+The response was to reduce the default router surface and make any return of semantic search conditional on a measured result. The tool set went from thirteen to five. I did not treat usage counts as a clean popularity vote: some recorded calls came from the audit itself, and the logging history had gaps. The decision concerned what an agent should carry by default and what had earned its place there.
+
+In July, a later trial tested a different retrieval path through the running router. It combined chunked semantic search with keyword search in PostgreSQL and found the expected record for nine of the ten probes, clearing the recorded eight-of-ten bar.
+
+That trial considered five results per query; June's semantic test had considered three. The backend and indexing had changed too. The two scores describe their respective tests. They do not isolate how much improvement came from any one change.
+
+The remaining miss still returned related material ahead of the expected document. Ordinary keyword search remained the primary way to locate records. The hybrid route was retained for scripts that needed it, without adding another tool to every agent session's default interface.
+
+This changed what I was willing to call memory. Keeping a file is a storage claim. Finding it is a retrieval claim. Returning enough of it to support an answer is another claim. Each can succeed while the next fails.
+
+I still want help finding connections across my work. But a plausible answer about the right topic is not enough. When I know a fact is in the archive, the useful test is whether the system takes me back to the record that actually contains it.

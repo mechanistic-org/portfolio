@@ -1,0 +1,38 @@
+---
+title: "I went looking for an old website and found a worktree problem"
+slug: "looking-for-an-old-website"
+pubDate: "2026-12-06"
+entryType: "build-log"
+wave: "539"
+storyId: "A-01"
+summary: "I was looking for a website Hans built for me in the late 1990s. Windows Explorer returned roughly 160 matching folders."
+order: 0
+---
+
+I was looking for a website Hans built for me in the late 1990s. Windows Explorer returned roughly 160 matching folders.
+
+At first, that looked like a very strange archive. The explanation was more ordinary, and more useful: the development system had been copying the old site along with the rest of the repository, then failing to retire many of those working copies.
+
+The audit reconciled the search results to 140 physical matching folders and another 20 results reached through junctions. Those last 20 were alternate paths to existing material. The distinction mattered because a search result was not necessarily another physical copy, and a physical copy was not necessarily another version worth keeping.
+
+Most of the repetition came from the way I had organized agent work. Separate tasks used separate Git worktrees. That isolation was useful: one task could change files without disturbing another task's checkout. Each tree also contained the website's public assets, including the old site I was trying to find. Review preparation copied those assets again. Builds made further copies, and restore tests left expanded clones behind.
+
+Creation was working. Disposal was incomplete.
+
+One concrete defect was in the proof required before a finished worktree could be removed. The cleanup helper looked for the worker's exact commit in the history of the main branch. But much of the work had reached main through cherry-picking, which applies a change while creating a different commit identity.
+
+In the content-source repository, 32 of the 44 worker HEADs checked by the audit had been integrated that way. The work could be present on main while the cleanup test still refused to recognize it. A conservative protection had become a mechanism for indefinite retention.
+
+Other copies survived for less precise reasons: provenance, a pending review, or a successful restore test. Those are reasons to preserve something, but they do not all require a complete, expanded checkout. A live preview needs its serving files and dependencies. A historical change needs recoverable history. Private files need separate custody. Treating all three as a reason to keep every working directory made the search results increasingly misleading.
+
+The repair kept those distinctions explicit. Ordinary non-ancestral commits could qualify through an exact patch match, with checks for unmatched changes, merge resolutions, and reversals. That established historical integration; it did not prove that a task had been accepted or that a preview was inactive. Those questions still needed their own evidence.
+
+Before removal, the cleanup checked local changes, ignored files, processes, links, and preview dependencies. Private material went into verified recovery archives. Branch references remained. The original site archive and its local archival copy were checked against their pre-cleanup manifests.
+
+The first Moreplay pass removed 45 worktrees and 33 obsolete review, build, and restore-test directories. It retained six worktrees with specific unfinished-work or preview responsibilities, along with two restore clones containing local modifications. The original site copies remained byte-identical, and the active previews still responded.
+
+The wider inspection found the same accumulation pattern in other repositories. It also found intentional application caches. A spare checkout that an application actually reuses has a different purpose from a finished manual worktree that no process needs. Folder age alone could not settle that distinction.
+
+What changed for me was the definition of a finished task. Getting accepted work onto main is one part. Accounting for the environment that produced it is another. Every retained checkout should have an owner, a reason to remain, and a condition that will release it. Every removed checkout should leave the necessary history and private evidence recoverable.
+
+I still want isolated workspaces. I also want them to have an end. Looking for one old website made the missing half of that arrangement visible.

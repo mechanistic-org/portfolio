@@ -1,0 +1,32 @@
+---
+title: "Closing the miner, keeping the colophon"
+slug: "closing-the-miner-keeping-the-colophon"
+pubDate: "2026-12-06"
+entryType: "build-log"
+wave: "539"
+storyId: "C-02"
+summary: "I wanted a colophon that grew out of building and maintaining my stack. Interesting failures, useful discoveries, decisions worth explaining. The work was already happening, and the conversations and source files already contained much of the material. Automatic mining seemed like a reasonable way to turn that material into things to write about."
+order: 0
+---
+
+I wanted a colophon that grew out of building and maintaining my stack. Interesting failures, useful discoveries, decisions worth explaining. The work was already happening, and the conversations and source files already contained much of the material. Automatic mining seemed like a reasonable way to turn that material into things to write about.
+
+My expectation was that I could set it up and mostly leave it alone. In practice, keeping it running and keeping track of what it produced became a substantial part of the work. I had plenty of extracted material and very little finished writing to show for the machinery around it.
+
+The recent investigations into duplicated working folders and the harness configuration brought that mismatch back into view. I could keep repairing the miner and hope the editorial result followed, or finish a bounded review of what it had already collected and turn it off. I chose the second option.
+
+One item in the review was particularly telling. In a June conversation about the portfolio, I questioned the value of AI descriptions of my work. I said the value I needed to add was in curation, editorial work, and design. The extraction recorded that concern, then put it in the discard channel because it was outside the system's technical scope.
+
+That classification tells me something specific about the system I had built. It could recognize a statement about what made the material useful and still treat it as irrelevant to its job. This was one record, and it does not establish how every preference was handled. But it is a concrete example of the gap between the extraction task and the reason I wanted a colophon in the first place.
+
+The closing review covered 10,667 distinct records after exact duplicate handling and reconstruction of split material. Those are records, not 10,667 stories. The corpus included operational history, reference material, possible story evidence, and material that needed to remain private or lacked adequate support. Reading every record established what was there. It did not verify every extracted claim, and it did not make the collection suitable for publication.
+
+I had previously written a short colophon entry about a reversible editorial queue. That system could move material into a traceable archive and reduce the active pile while leaving the editorial decision to me. Reversibility was useful. It meant the material could be recovered and reconsidered. It also left the central question open: was the process producing writing worth publishing? A smaller queue could not answer that.
+
+The automatic mining and curation schedules are now disabled. The ordinary mining entrypoints are retired, including the separate callback that ran extraction after audio transcription. Native transcripts and PostgreSQL session capture continue. Keeping a record of work still serves a purpose; continuously turning those records into more editorial candidates was the part I chose to stop.
+
+The existing material has been preserved with manifests and checked archive copies. The old publisher workspace was removed after its history and recovery material were secured. A mining log had grown to roughly 6 GB in its expanded form. That copy was removed after verifying that the earlier archive and retained tail could reconstruct the exact bytes. The cleanup leaves a recoverable history without keeping every working copy active.
+
+The closing review produced a finite set of six article drafts. Each has to stand individually: a clear event, enough source evidence to support the account, and a reason someone else might want to read it. Selection does not make a piece ready to publish. The rest of the corpus remains preserved without becoming another recurring queue I am obliged to empty.
+
+I still want the colophon. Building a stack produces useful material, including discoveries that expose where my own assumptions were wrong. This episode belongs in it for that reason. I had expected automatic collection to reduce the work between building and writing. Finishing the useful pieces and retiring the collector is a more honest response to what the system actually delivered.
