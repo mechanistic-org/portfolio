@@ -38,7 +38,7 @@
       "source_ids": [
         "EV-13c509b605b4"
       ],
-      "anchor": "finding-room-for-the-parts",
+      "anchor": "the-space-between-the-drives",
       "link_label": "Layout"
     },
     {
@@ -54,7 +54,7 @@
       "source_ids": [
         "EV-77c28468d530"
       ],
-      "anchor": "finding-room-for-the-parts",
+      "anchor": "the-space-between-the-drives",
       "link_label": "Layout"
     },
     {
@@ -70,7 +70,7 @@
       "source_ids": [
         "EV-768140086a78"
       ],
-      "anchor": "designing-the-complete-mechanical-product",
+      "anchor": "the-aluminum-block",
       "link_label": "Industrial design"
     },
     {
@@ -86,7 +86,7 @@
       "source_ids": [
         "EV-c9b1ab20ca84"
       ],
-      "anchor": "finding-room-for-the-parts",
+      "anchor": "the-space-between-the-drives",
       "link_label": "Layout"
     },
     {
@@ -119,8 +119,25 @@
       "source_ids": [
         "EV-f7311cc69565"
       ],
-      "anchor": "building-the-enclosure-from-the-inside-out",
+      "anchor": "the-aluminum-block",
       "link_label": "Enclosure construction"
+    },
+    {
+      "id": "construction-process-studies",
+      "date": "2012-07-25",
+      "end_date": "2012-08-16",
+      "date_label": "July-August 2012",
+      "date_basis": "Die-casting review is undated within July25 exchange; extrusion Rev2 is dated August16, but red supplier annotations are not independently dated. Display as a month range.",
+      "title": "Construction alternatives meet manufacturing constraints",
+      "summary": "A die-casting review called for four mold slides and warned about draft and flow traces; an extrusion study asked about screw-boss tolerances and adjustable internal uprights. These were alternatives under review.",
+      "phase": "2012",
+      "category": "development",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-8a92447c89b9"
+      ],
+      "anchor": "media-cinema-construction-study",
+      "link_label": "Construction study"
     },
     {
       "id": "whipsaw-id-details",
@@ -135,7 +152,7 @@
       "source_ids": [
         "EV-d615dd2b3c15"
       ],
-      "anchor": "carrying-changes-through-the-parts",
+      "anchor": "behind-the-buttons",
       "link_label": "Front details"
     },
     {
@@ -156,6 +173,22 @@
       "link_label": "Cover assembly"
     },
     {
+      "id": "front-interface-drawings",
+      "date": "2012-10-24",
+      "date_label": "October 24, 2012",
+      "date_basis": "Printed revision rows in lens Rev2, frame Rev3 and faceplate Rev3; drawings do not establish production implementation.",
+      "title": "Front attachment and locating features revised",
+      "summary": "Lens, frame and faceplate drawings changed the flange, pins, heat-stake features, IR pocket and felt locations as a connected front assembly.",
+      "phase": "2012",
+      "category": "development",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-8a92447c89b9"
+      ],
+      "anchor": "a-white-face-that-lights-up",
+      "link_label": "Front interfaces"
+    },
+    {
       "id": "foil-optical-tradeoff",
       "date": "2012-10-29",
       "date_label": "October 29, 2012",
@@ -168,7 +201,7 @@
       "source_ids": [
         "EV-a5edd9db0ce5"
       ],
-      "anchor": "building-the-dead-front-bezel",
+      "anchor": "a-white-face-that-lights-up",
       "link_label": "Dead-front bezel"
     },
     {
@@ -184,7 +217,7 @@
       "source_ids": [
         "EV-0d1da984d78d"
       ],
-      "anchor": "building-the-dead-front-bezel",
+      "anchor": "a-white-face-that-lights-up",
       "link_label": "Dead-front bezel"
     },
     {
@@ -217,7 +250,7 @@
       "source_ids": [
         "EV-117e69a532ef"
       ],
-      "anchor": "building-the-dead-front-bezel",
+      "anchor": "a-white-face-that-lights-up",
       "link_label": "Dead-front bezel"
     },
     {
@@ -250,7 +283,7 @@
       "source_ids": [
         "EV-d0a0252b9754"
       ],
-      "anchor": "building-the-dead-front-bezel",
+      "anchor": "a-white-face-that-lights-up",
       "link_label": "Dead-front bezel"
     },
     {
@@ -268,7 +301,7 @@
         "EV-36c00bc881e7",
         "EV-35cee3a360cf"
       ],
-      "anchor": "carrying-changes-through-the-parts",
+      "anchor": "behind-the-buttons",
       "link_label": "Button development"
     },
     {
@@ -284,8 +317,24 @@
       "source_ids": [
         "LK-0f61ade9"
       ],
-      "anchor": "making-the-front-fit",
+      "anchor": "half-a-millimeter-around-the-front",
       "link_label": "Front-fit analysis"
+    },
+    {
+      "id": "gasket-alternatives",
+      "date": "2013-03-17",
+      "date_label": "March 17, 2013",
+      "date_basis": "Printed revision histories of separate and combined gasket drawings; quotation/design state, not first physical adoption.",
+      "title": "Separate and combined light-gasket alternatives",
+      "summary": "The prototype-quotation package included separate button and jewel gaskets alongside a combined alternative. The July assembly instructions later recorded the change to one gasket.",
+      "phase": "2013",
+      "category": "development",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-f7e0b7fe4fa8"
+      ],
+      "anchor": "the-light-isolation-solution",
+      "link_label": "Light isolation"
     },
     {
       "id": "personal-pilot",
@@ -336,7 +385,7 @@
         "LK-02d7d7d5",
         "LK-b3d05959"
       ],
-      "anchor": "making-the-front-fit",
+      "anchor": "half-a-millimeter-around-the-front",
       "link_label": "Front fit",
       "end_date": "2013-05-02"
     },
@@ -369,7 +418,7 @@
       "source_ids": [
         "LK-c180c650"
       ],
-      "anchor": "carrying-changes-through-the-parts",
+      "anchor": "behind-the-buttons",
       "link_label": "Small-part development"
     },
     {
@@ -385,7 +434,7 @@
       "source_ids": [
         "EV-74fcb4aa4834"
       ],
-      "anchor": "making-the-front-fit",
+      "anchor": "half-a-millimeter-around-the-front",
       "link_label": "Front fit"
     },
     {
@@ -403,7 +452,7 @@
         "EV-20f58955e9a1",
         "EV-a1ee9a6d1cb1"
       ],
-      "anchor": "building-the-dead-front-bezel",
+      "anchor": "a-white-face-that-lights-up",
       "link_label": "Dead-front bezel"
     },
     {
@@ -436,7 +485,7 @@
       "source_ids": [
         "EV-d249d068c281"
       ],
-      "anchor": "carrying-changes-through-the-parts",
+      "anchor": "behind-the-buttons",
       "link_label": "Part refinement"
     },
     {
@@ -474,6 +523,23 @@
       "link_label": "Photographs"
     },
     {
+      "id": "disc-catch-review",
+      "date": "2014-03-17",
+      "date_label": "March 17, 2014",
+      "date_basis": "Dated project correspondence and quoted responses on the same day.",
+      "title": "A disc catches at the slot",
+      "summary": "Richard Lane could catch a tilted disc. I proposed changing the frame opening or the way the felt guided the disc.",
+      "category": "development",
+      "phase": "2014",
+      "prominence": "detail",
+      "source_ids": [
+        "EV-12e1100cd169",
+        "EV-3430b9345227"
+      ],
+      "anchor": "where-a-disc-could-catch",
+      "link_label": "Slot section"
+    },
+    {
       "id": "red-dot-announcement",
       "date": "2014-03-25",
       "date_label": "March 25, 2014",
@@ -502,7 +568,7 @@
       "source_ids": [
         "EV-9e81ea75689d"
       ],
-      "anchor": "making-the-front-fit",
+      "anchor": "where-a-disc-could-catch",
       "link_label": "Disc-slot development"
     },
     {
@@ -518,7 +584,7 @@
       "source_ids": [
         "EV-569b6db7203e"
       ],
-      "anchor": "building-the-enclosure-from-the-inside-out",
+      "anchor": "the-aluminum-block",
       "link_label": "Enclosure construction"
     },
     {
@@ -535,7 +601,7 @@
         "EV-a51fb299f03f",
         "LK-9b3723bf"
       ],
-      "anchor": "making-the-front-fit",
+      "anchor": "half-a-millimeter-around-the-front",
       "link_label": "Assembly method"
     },
     {
@@ -551,7 +617,7 @@
       "source_ids": [
         "EV-a81236239108"
       ],
-      "anchor": "making-the-front-fit",
+      "anchor": "where-a-disc-could-catch",
       "link_label": "Disc-slot context"
     },
     {
@@ -567,7 +633,7 @@
       "source_ids": [
         "EV-14a2a8991264"
       ],
-      "anchor": "making-the-front-fit",
+      "anchor": "where-a-disc-could-catch",
       "link_label": "Front fit"
     },
     {
@@ -584,7 +650,7 @@
         "EV-385f48eeea19",
         "EV-bd8115a943e0"
       ],
-      "anchor": "building-the-dead-front-bezel",
+      "anchor": "a-white-face-that-lights-up",
       "link_label": "Dead-front bezel"
     },
     {
@@ -620,15 +686,15 @@
         "EV-ddce2ac4bd01",
         "EV-fba2c52de0aa"
       ],
-      "anchor": "developing-the-finish",
+      "anchor": "what-counted-as-an-acceptable-finish",
       "link_label": "Finish development",
       "end_date": "2014-11-14"
     }
   ],
   "clusters": [],
   "verification": {
-    "reviewed_on": "2026-09-24",
-    "state": "working authoring proposal; no new operator acceptance",
+    "reviewed_on": "2026-12-16",
+    "state": "Reviewed for publication on December 16, 2026.",
     "date_scope": "Dated records of architecture, design and support, not employment dates or a claim of complete program coverage.",
     "image_scope": "Links point to the existing five figures or explanatory sections. New private asset candidates are not published.",
     "limitations": [
@@ -642,6 +708,7 @@
       "The 2014 award event dates the announcement, not the 2013 introduction.",
       "Unlabeled cover-load data, inconsistent percentage baselines and cross-project paint/door claims are excluded.",
       "Dead-front test-foil quotations, assembly-document revisions and sampled new-ink inspection remain separate from production spending, implementation and yield claims."
-    ]
+    ],
+    "prominent_event_count": 39
   }
 }

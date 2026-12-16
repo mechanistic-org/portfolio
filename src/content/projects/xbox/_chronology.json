@@ -2,18 +2,18 @@
   "schema_version": "1.0",
   "project": "xbox",
   "title": "Development timeline",
-  "start": "2002-04-12",
-  "end": "2002-06",
+  "start": "2002-04-09",
+  "end": "2002-06-04",
   "phases": [
     {
       "id": "main",
-      "label": "Development sequence",
-      "start": "2002-04-12",
-      "end": "2002-06"
+      "label": "Shielding and airflow",
+      "start": "2002-04-09",
+      "end": "2002-06-04"
     },
     {
       "id": "undated",
-      "label": "Undated records",
+      "label": "What went into production",
       "start": "",
       "end": ""
     }
@@ -21,93 +21,114 @@
   "events": [
     {
       "id": "xbox-interference",
-      "date": "",
+      "date": "2002-04-09",
       "date_label": "April 9-10, 2002",
-      "title": "Assembly interference exchange",
-      "summary": "Faxes identified frame and cover interferences; Erik offered dimensioned vendor markups. Credit: Erik Norris; Microsoft/vendor exchange.",
+      "title": "Where parts collided",
+      "summary": "I marked the interference with the DVD frame and the plastic case and offered to dimension the changes for the supplier.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-f3a935f38786"
+        "EV-f3a935f38786",
+        "EV-1c741b30054c"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "First of two consecutive dated faxes.",
+      "anchor": "where-the-metal-had-to-touch",
+      "link_label": "Liner drawings"
     },
     {
       "id": "xbox-supplier-files",
       "date": "2002-04-12",
       "date_label": "By April 12, 2002",
-      "title": "Modified files sent to supplier",
-      "summary": "By April 12 Erik had sent modified files and reference illustrations to Microsoft's sheet-metal supplier. Credit: Erik Norris.",
+      "title": "Files for the prototype shop",
+      "summary": "I sent the modified files and three pictures of the corner fastening to the sheet-metal supplier. Leslie asked them to remove three unused fingers.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-f3a935f38786"
+        "EV-f3a935f38786",
+        "EV-1c741b30054c"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "Dated correspondence and drawings.",
+      "anchor": "where-the-metal-had-to-touch",
+      "link_label": "Spring fingers"
     },
     {
       "id": "xbox-psu-request",
       "date": "2002-05-22",
       "date_label": "May 22, 2002",
-      "title": "Case and bracket proposal",
-      "summary": "Microsoft requested case ribs and bracket flanges forming a plastic box around the power supply. Credit: Microsoft request; Erik mechanical contribution.",
+      "title": "The insulator around the power supply",
+      "summary": "Microsoft asked if the case and the hard drive bracket could enclose the power supply between them.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-f3a935f38786"
+        "EV-f3a935f38786",
+        "EV-1c741b30054c"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "Dated correspondence and drawings.",
+      "anchor": "under-the-hard-drive",
+      "link_label": "Drive bracket"
     },
     {
       "id": "xbox-review-hold",
-      "date": "2002-06",
-      "date_label": "June 2002",
-      "title": "Provisional views and pause",
-      "summary": "Erik sent provisional views; Microsoft paused for tooling, safety and power-supply review and deferred EMI changes pending plastics signoff. Credit: Erik Norris; Microsoft review decision.",
+      "date": "2002-06-04",
+      "date_label": "June 4, 2002",
+      "title": "Review before tooling",
+      "summary": "I sent views of the proposed parts. Microsoft paused work for tooling, safety and power supply review. The bottom liner would wait for approval of the plastic parts.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-f3a935f38786"
+        "EV-f3a935f38786",
+        "EV-1c741b30054c"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "Dated correspondence and drawings.",
+      "anchor": "under-the-hard-drive",
+      "link_label": "Review"
     },
     {
       "id": "xbox-bracket-production",
       "date": "",
-      "date_label": "Later, date unspecified",
-      "title": "Bracket changes entered production",
-      "summary": "Erik's drive-support modifications improved airflow and removed a thermal dead spot; they subsequently went into production. Credit: Erik design contribution; not ECO owner.",
+      "date_label": "Later",
+      "title": "The bracket in production",
+      "summary": "The changes I made to the drive bracket eliminated a thermal dead spot and went into production. I didn’t manage the engineering change order.",
       "phase": "undated",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-f3a935f38786"
+        "EV-f3a935f38786",
+        "EV-1c741b30054c"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "Recollection. No exact date supplied.",
+      "anchor": "under-the-hard-drive",
+      "link_label": "Airflow"
     },
     {
       "id": "xbox-gpu",
       "date": "",
-      "date_label": "Roughly two months later (relative)",
-      "title": "GPU active cooling reported implemented",
-      "summary": "Erik proposed a GPU-directed fan; Microsoft implemented it and Leslie told Erik roughly two months later. Credit: Erik proposal; Microsoft implementation; Leslie report.",
+      "date_label": "About two months after my proposal",
+      "title": "A fan aimed at the graphics processor",
+      "summary": "I proposed the fan. About two months later Leslie told me Microsoft had implemented it.",
       "phase": "undated",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-f3a935f38786"
+        "EV-f3a935f38786",
+        "EV-1c741b30054c"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "Recollection. No exact date supplied.",
+      "anchor": "a-fan-for-the-graphics-processor",
+      "link_label": "Graphics cooling"
     }
   ],
   "clusters": [],
   "verification": {
-    "method": "229-curation-baseline-v1+timeline-visualization-v1",
+    "method": "Six retained reader events with the opening fax and June correspondence dated directly.",
     "source_chronology": "EV-f3a935f38786",
-    "scope": "Exact producer reader selection; richer material findings and omitted events retained in registered chronology. No new dates or claims inferred by rendering."
+    "scope": "First-person revision, same events. Outcomes remain undated.",
+    "research_chronology_evidence": "EV-1c741b30054c",
+    "reviewed_on": "2026-12-16",
+    "prominent_event_count": 6
   }
 }

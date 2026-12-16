@@ -133,6 +133,11 @@ export async function buildAuthoredProject(entry) {
 			return result;
 		};
 		const items = definition.items.map((item, index) => normalizeMedia(item, `${id}[${index}]`));
+		const assembly = definition.mode === "assembly";
+		if (assembly && (
+			!Number.isInteger(definition.frames) || definition.frames < 2 || definition.frames > 99 ||
+			items.length !== 1 || items[0].kind !== "image" || !/-01\.webp$/.test(items[0].displaySrc)
+		)) fail("An assembly needs one -01.webp display image and 2 to 99 frames");
 		let sequenceVideo;
 		if (definition.sequenceVideo !== undefined) {
 			if (
@@ -158,6 +163,7 @@ export async function buildAuthoredProject(entry) {
 			id,
 			title,
 			mode: definition.mode || "gallery",
+			...(assembly ? { assembly: { frames: definition.frames } } : {}),
 			summary: definition.summary || "",
 			...(definition.kicker ? { kicker: definition.kicker } : {}),
             ...(definition.study ? { study: normalizeSpringStudy(definition.study) } : {}),

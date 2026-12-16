@@ -2,9 +2,11 @@
 import BaseLayout from "@layouts/BaseLayout.astro";
 import SC48Review from "./SC48Review.astro";
 import SC48Traces from "./SC48Traces.astro";
+import CinemaDetail from "./CinemaDetail.astro";
 import NoonStudy from "./NoonStudy.astro";
 import BazookaCapacity from "./BazookaCapacity.astro";
 import MediaGroup from "./MediaGroup.astro";
+import CartridgeSection from "./CartridgeSection.astro";
 import WaldoFit from "./WaldoFit.astro";
 import WaldoRetention from "./WaldoRetention.astro";
 import Workbench from "./Workbench.astro";
@@ -194,7 +196,9 @@ const hasRail = chapters.length > 0 || browseImageCount > 0 || cast.length > 0 |
 				<slot name="lead" />
 				{
 					timeline.pieces.map((piece: any) =>
-						piece.timeline ? null : piece.study === "waldo-snap" ? (
+						piece.timeline ? null : piece.study === "cartridge-section" ? (
+							<CartridgeSection />
+						) : piece.study === "waldo-snap" ? (
 							<WaldoFit />
 						) : piece.study === "waldo-retention" ? (
 							<WaldoRetention />
@@ -219,7 +223,9 @@ const hasRail = chapters.length > 0 || browseImageCount > 0 || cast.length > 0 |
 										<summary>See early versions of the production cover and chassis</summary>
 										<MediaGroup group={piece.group} />
 									</details>
-								) : <MediaGroup group={piece.group} />}
+								) : page.project === "cinema-one" && ["cinema-slot", "cinema-fixture"].includes(piece.group.id) ? (
+                                    <CinemaDetail group={piece.group} />
+                                ) : <MediaGroup group={piece.group} />}
 								{page.project === "sc48" && piece.group.id === "architecture" && <SC48Review demo />}
 								{page.project === "sc48" && piece.group.id === "keepout" && <SC48Review />}
 							</>
@@ -264,7 +270,19 @@ const hasRail = chapters.length > 0 || browseImageCount > 0 || cast.length > 0 |
 </BaseLayout>
 
 <style>
+    @media (width > 58rem) {
+        [data-authoring-project="webtv-cortez"] .opening-visual {
+            left: 52%;
+            right: 0;
+            mask-image: none;
+        }
+    }
 	@media (min-width:58.01rem) {
+		:is([data-authoring-project="kserver-2500"], [data-authoring-project="rack-002"], [data-authoring-project="xbox"]) .opening-visual {
+			left: 51%;
+			right: 0;
+			mask-image: none;
+		}
 		[data-authoring-project="bazooka"] .opening-visual {
 			left: 48%;
 			right: -2%;

@@ -117,6 +117,28 @@
       "sourceSha256": "63130ed37b812ca6f9273376f3cd6bc309e944cbde2790180d1a305be5d2b6c6"
     },
     {
+      "slug": "cinema-one",
+      "title": "Cinema One",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "title": "Cinema One",
+        "subtitle": "Making a plastic enclosure look like machined aluminum",
+        "paragraphs": [
+          {
+            "id": "role",
+            "text": "I was Kaleidescape’s sole mechanical engineer. I designed the layout and every part on the mechanical bill of materials, built the pilot units and took the parts and assembly process into production."
+          },
+          {
+            "id": "product",
+            "text": "Whipsaw did the industrial design. Inside that silver box we had to fit a movie server and a disc player. Across the front, a disc slot, three buttons and a jewel that could light up one facet at a time had to share a curved white bezel."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "4560d316c012d63f323bcfcc0520ebb47199595a5d7f8f665cbaa6019c249cb2"
+    },
+    {
       "slug": "digi-003",
       "title": "Digi 003",
       "roleId": null,
@@ -183,6 +205,27 @@
       },
       "linkedinProjects": [],
       "sourceSha256": "a5d35e4748b460dfa3d8fac3e4eed77d46416e4bcdfaa49e6e47b5cb7314982a"
+    },
+    {
+      "slug": "kserver-2500",
+      "title": "KSERVER-2500",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "subtitle": "A replacement for the disk cartridge enclosure",
+        "paragraphs": [
+          {
+            "id": "brief",
+            "text": "Behind the white door of Kaleidescape’s 5U server stood twelve disk cartridges. A customer could pull out a failed drive and slide in a replacement with the server still running."
+          },
+          {
+            "id": "role",
+            "text": "In July 2008 I started redesigning the enclosure around two small aluminum rails. By September we’d run out of the original extrusions for replacement cartridges. Our supplier had tried a new die and it had failed."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "b9b4c7c6eb09b7e1cd418bc1f066513eea2449538021462f5ce0b9eb1aab7d7e"
     },
     {
       "slug": "minimerc",
@@ -256,6 +299,27 @@
       "sourceSha256": "abee6e8e73e0b30ab902e1317d6287297e1e1b03bd53825b487c82efc72638d2"
     },
     {
+      "slug": "rack-002",
+      "title": "Digi 002 Rack",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "subtitle": "A Pro Tools interface in two rack spaces",
+        "paragraphs": [
+          {
+            "id": "brief",
+            "text": "If you already mixed in Pro Tools with a mouse, you could do without the eight moving faders on the Digi 002. You still needed a way to plug in microphones, set recording levels and hear the mix."
+          },
+          {
+            "id": "role",
+            "text": "I worked on the Digi 002 Rack as a senior mechanical designer at Digidesign in 2003. We called it Harrison. A single FireWire cable carried audio and MIDI between the rack and the computer."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "f37bb95ba19361adde7ca9c2353a43581cd9d31e4596992c9e4987af42cce9f3"
+    },
+    {
       "slug": "room-director",
       "title": "Room Director (Sativa)",
       "roleId": null,
@@ -318,6 +382,49 @@
       },
       "linkedinProjects": [],
       "sourceSha256": "fba913985a2951ebf96234943894bbfa6539f412ce2fc690bd0ab62775889d73"
+    },
+    {
+      "slug": "webtv-cortez",
+      "title": "Cortez",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "title": "Cortez",
+        "subtitle": "A keyboard you could pick up and use as a remote",
+        "paragraphs": [
+          {
+            "id": "role",
+            "text": "WebTV wanted a full-size keyboard you could type on at a table or hold in both hands on the couch. The keys needed a flat rectangle. Your fingers needed somewhere to go underneath it."
+          },
+          {
+            "id": "product",
+            "text": "Through Mechanistic, I worked with industrial designer Jeff Jones on the layout, modeled the grips and back in Pro/ENGINEER and worked out the fit with the keyboard suppliers. We released the CAD files for a working model in six weeks."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "df58ded8dd8ba84fb453f7e8e80ba28c81073f1e8ac719cf4ce518108cda54cd"
+    },
+    {
+      "slug": "xbox",
+      "title": "Xbox",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "subtitle": "Reworking the original Xbox in production",
+        "paragraphs": [
+          {
+            "id": "brief",
+            "text": "Microsoft was building the original Xbox in volume when they brought me in. They wanted to cut the cost and make the console easier to manufacture. Every change had to fit around parts they were already making."
+          },
+          {
+            "id": "role",
+            "text": "At Mechanistic I worked with Microsoft’s Mountain View team in two short stretches a few months apart. I redesigned the sheet-metal shields and later changed the hard drive bracket to get air moving through a dead spot."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "47c1df333d04f7232f1d012f789227dfdbad40a2f659519718568993ec8c92b7"
     }
   ]
 }

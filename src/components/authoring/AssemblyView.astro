@@ -1,13 +1,15 @@
 ---
 import { marked } from "marked";
 import { mediaUrl } from "./media-url";
-const { item, title, frames, compact, cycle } = Astro.props;
+const { item, title, frames, compact, cycle, turn, cover } = Astro.props;
 ---
 
 <figure
 	class:list={["assembly-view", { compact }]}
 	data-assembly-frames={frames}
 	data-cycle={cycle || undefined}
+	data-turn={turn || undefined}
+	data-cover={cover || undefined}
 >
 	<div class="assembly-stage">
 		<img
@@ -15,9 +17,17 @@ const { item, title, frames, compact, cycle } = Astro.props;
 			alt={item.alt}
 			loading="lazy"
 			draggable="false"
-			width={cycle ? 1320 : 1260}
-			height={cycle ? 1320 : 864}
+			width={cover ? 1680 : turn ? 1440 : cycle ? 1320 : 1260}
+			height={cover ? 1152 : turn ? 810 : cycle ? 1320 : 864}
 		/>
+		{cover && (
+			<div class="layout-labels" aria-hidden="true">
+				<span style="left:25%;top:52%">Optical drive</span>
+				<span style="left:53%;top:68%">Main board</span>
+				<span style="left:79%;top:55%">Hard drive</span>
+				<span style="left:80%;top:29%">Fan</span>
+			</div>
+		)}
 		<button type="button" data-assembly-expand hidden aria-label={`Enlarge ${title}`}>
 			<svg
 				width="18"
@@ -37,7 +47,7 @@ const { item, title, frames, compact, cycle } = Astro.props;
 			<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
 				<path d="M3 1.6V14.4L14 8Z" fill="currentColor"></path>
 			</svg>
-			<span>{cycle ? "Run cycle" : "Explode"}</span>
+			<span>{cover ? "Look inside" : turn ? "Turn over" : cycle ? "Run cycle" : "Explode"}</span>
 		</button>
 		<label>
 			<span class="slider-tip">Drag to explore</span>
@@ -48,7 +58,7 @@ const { item, title, frames, compact, cycle } = Astro.props;
 				value="1"
 				step="1"
 				autocomplete="off"
-				aria-label={cycle ? `Move through ${title}` : `Pull apart or reassemble ${title}`}
+				aria-label={cover ? "Lift the cover to see the drives and main board" : turn ? "Rotate the Cortez surface from front to back" : cycle ? `Move through ${title}` : `Pull apart or reassemble ${title}`}
 			/>
 		</label>
 	</div>
@@ -84,6 +94,28 @@ const { item, title, frames, compact, cycle } = Astro.props;
 		height: auto;
 		aspect-ratio: auto;
 		pointer-events: none;
+	}
+	.layout-labels {
+		position: absolute;
+		inset: 0;
+		visibility: hidden;
+		pointer-events: none;
+		container-type: inline-size;
+	}
+	[data-interior] .layout-labels {
+		visibility: visible;
+	}
+	.layout-labels span {
+		position: absolute;
+		transform: translate(-50%, -50%);
+		font: 600 clamp(10px, 2.15cqw, 16px)/1.3 var(--font-body, system-ui);
+		color: #f4f9ff;
+		background: rgb(12 21 29 / 85%);
+		border: 1px solid #e0efff57;
+		border-radius: 4px;
+		box-shadow: 0 2px 5px #0003;
+		white-space: nowrap;
+		padding: .23em .48em;
 	}
 	.assembly-controls[hidden],
 	button[hidden] {
