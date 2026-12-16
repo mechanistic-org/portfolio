@@ -2328,126 +2328,141 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
   },
   "webtv-cortez": {
     "sections": {
-      "envelope": "a-rectangular-mechanism-inside-an-organic-shell",
-      "keys": "choosing-the-keys-while-the-envelope-was-still-moving",
-      "model": "a-working-model-to-check-the-design",
-      "review": "the-first-review-changed-the-surfaces",
-      "outcome": "prototype-release-and-the-later-data-exchange",
-      "people": "people-and-responsibilities",
-      "sources": "source-trail",
-      "curation-7": "proposed-development-timeline"
+      "form": "the-harder-side-to-draw",
+      "keys": "a-full-keyboard-in-a-smaller-space",
+      "model": "putting-keys-in-the-model",
+      "review": "the-first-model-would-not-sit-level",
+      "hours": "where-the-51-hours-went",
+      "finish": "six-weeks-to-prototype"
     },
     "media": {
-      "working-layout": {
+      "cortez-turn-1": {
+        "galleryId": "cortez-turn",
+        "src": "/assets/webtv-cortez/edition-20261216/turn-01.webp"
+      },
+      "keys-1": {
         "galleryId": "keys",
         "src": "/assets/webtv-cortez/full-pass-253/working-layout.webp"
       },
-      "supplier-key-envelope": {
+      "keys-2": {
         "galleryId": "keys",
         "src": "/assets/webtv-cortez/full-pass-253/supplier-key-envelope.webp"
       },
-      "keycap-section": {
+      "keys-3": {
         "galleryId": "keys",
         "src": "/assets/webtv-cortez/full-pass-253/keycap-section.webp"
       },
-      "underside-surface": {
-        "galleryId": "surfaces",
-        "src": "/assets/webtv-cortez/full-pass-253/underside-surface.webp"
-      },
-      "grip-study": {
-        "galleryId": "surfaces",
-        "src": "/assets/webtv-cortez/full-pass-253/grip-study.webp"
-      },
-      "navigation-detail": {
+      "prototype-1": {
         "galleryId": "prototype",
         "src": "/assets/webtv-cortez/full-pass-253/navigation-detail.webp"
+      },
+      "grips-1": {
+        "galleryId": "grips",
+        "src": "/assets/webtv-cortez/edition-20261216/grip-sections.png"
+      },
+      "surfaces-1": {
+        "galleryId": "surfaces",
+        "src": "/assets/webtv-cortez/edition-20261216/underside.webp"
+      },
+      "surfaces-2": {
+        "galleryId": "surfaces",
+        "src": "/assets/webtv-cortez/edition-20261216/grip-return.webp"
       }
     },
     "scenes": [
       {
-        "key": "envelope",
-        "eyebrow": "Surface development",
+        "key": "form",
+        "eyebrow": "From the key face to the underside",
         "left": {
           "kind": "none"
         },
         "media": [
-          "underside-surface",
-          "grip-study"
+          "cortez-turn-1"
         ]
       },
       {
         "key": "keys",
-        "eyebrow": "Supplier interfaces",
+        "eyebrow": "The space the keys needed",
         "left": {
           "kind": "none"
         },
         "media": [
-          "working-layout",
-          "supplier-key-envelope",
-          "keycap-section"
+          "keys-1",
+          "keys-2",
+          "keys-3"
         ]
       },
       {
         "key": "model",
-        "eyebrow": "A working hard model",
+        "eyebrow": "Under the right thumb",
         "left": {
           "kind": "none"
         },
         "media": [
-          "working-layout"
+          "prototype-1"
         ]
       },
       {
         "key": "review",
-        "eyebrow": "Review and revision",
+        "eyebrow": "A section through each grip",
         "left": {
           "kind": "none"
         },
         "media": [
-          "underside-surface"
+          "grips-1"
         ]
       },
       {
-        "key": "outcome",
-        "eyebrow": "Prototype and handoff",
+        "key": "hours",
+        "eyebrow": "The transitions at the ends",
         "left": {
           "kind": "none"
         },
         "media": [
-          "navigation-detail"
+          "surfaces-1",
+          "surfaces-2"
         ]
       },
       {
-        "key": "people",
-        "eyebrow": "Responsibilities",
+        "key": "finish",
+        "eyebrow": "Prototype release",
         "left": {
           "kind": "none"
         },
         "media": []
-      },
-      {
-        "key": "sources",
-        "eyebrow": "Evidence",
-        "left": {
-          "kind": "sources"
-        },
-        "media": []
-      },
-      {
-        "key": "curation-7",
-        "eyebrow": "Cortez",
-        "left": {
-          "kind": "none"
-        },
-        "media": [],
-        "mediaLabel": "Proposed development timeline"
       }
     ],
     "featured": [],
     "breakout": {
-      "eyebrow": "From the layout to the handgrip",
-      "description": "The working drawing, supplier references and surface studies explain the package. The photograph records the interface without asserting a prototype revision."
-    }
+      "eyebrow": "Cortez",
+      "description": "I developed the mechanical layout and the sculpted surfaces of WebTV’s Cortez keyboard and carried the design through hard-model review."
+    },
+    "inlineGalleries": [
+      {
+        "galleryId": "cortez-turn",
+        "before": "keys",
+        "assembly": {
+          "frames": 49
+        }
+      },
+      {
+        "galleryId": "keys",
+        "before": "model"
+      },
+      {
+        "galleryId": "prototype",
+        "before": "review"
+      },
+      {
+        "galleryId": "grips",
+        "before": "hours"
+      },
+      {
+        "galleryId": "surfaces",
+        "before": "finish",
+        "countLabel": "renderings"
+      }
+    ]
   },
   "webtv-elmer": {
     "sections": {
@@ -3187,109 +3202,39 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
   },
   "xbox": {
     "sections": {
-      "summary": "project-summary",
-      "liners": "emi-liners-and-assembly-interference",
-      "bracket": "a-second-sprint-airflow-around-the-drive-support",
-      "gpu": "gpu-active-cooling",
-      "cad": "project-cad",
-      "curation-5": "proposed-development-timeline"
+      "shield": "a-second-job-for-the-shield",
+      "contact": "where-the-metal-had-to-touch",
+      "drive": "under-the-hard-drive",
+      "gpu": "a-fan-for-the-graphics-processor"
     },
-    "media": {
-      "d267-f01": {
-        "galleryId": "xbox-project-cad",
-        "src": "/assets/xbox/project-cad/xbox-render-01-xl.webp"
+    "media": {},
+    "scenes": [],
+    "inlineGalleries": [
+      {
+        "galleryId": "xbox-layers",
+        "before": "contact",
+        "assembly": {
+          "frames": 49
+        }
       },
-      "d267-f02": {
-        "galleryId": "xbox-project-cad",
-        "src": "/assets/xbox/project-cad/xbox-render-02-xl.webp"
+      {
+        "galleryId": "xbox-drawings",
+        "before": "drive",
+        "countLabel": "drawings"
       },
-      "d267-f03": {
-        "galleryId": "xbox-project-cad",
-        "src": "/assets/xbox/project-cad/xbox-render-03-xl.webp"
+      {
+        "galleryId": "xbox-bracket",
+        "before": "gpu",
+        "assembly": {
+          "frames": 49
+        }
       },
-      "d267-f04": {
+      {
         "galleryId": "xbox-project-cad",
-        "src": "/assets/xbox/project-cad/xbox-render-04-xl.webp"
-      },
-      "d267-f05": {
-        "galleryId": "xbox-project-cad",
-        "src": "/assets/xbox/project-cad/xbox-render-05-xl.webp"
+        "before": null,
+        "countLabel": "renderings"
       }
-    },
-    "models": [],
-    "scenes": [
-      {
-        "key": "summary",
-        "parent": "summary",
-        "eyebrow": "Context",
-        "title": "Project summary",
-        "left": {
-          "kind": "context"
-        },
-        "media": []
-      },
-      {
-        "key": "liners",
-        "parent": "liners",
-        "eyebrow": "Shielding",
-        "title": "EMI liners and assembly interference",
-        "left": {
-          "kind": "none"
-        },
-        "media": []
-      },
-      {
-        "key": "bracket",
-        "parent": "bracket",
-        "eyebrow": "Design and review",
-        "title": "A second sprint: airflow around the drive support",
-        "left": {
-          "kind": "none"
-        },
-        "media": []
-      },
-      {
-        "key": "gpu",
-        "parent": "gpu",
-        "eyebrow": "Proposal and implementation",
-        "title": "GPU active cooling",
-        "left": {
-          "kind": "none"
-        },
-        "media": []
-      },
-      {
-        "key": "cad",
-        "parent": "cad",
-        "eyebrow": "Project evidence",
-        "title": "Project CAD",
-        "left": {
-          "kind": "sources"
-        },
-        "media": [
-          "d267-f01",
-          "d267-f02",
-          "d267-f03",
-          "d267-f04",
-          "d267-f05"
-        ],
-        "mediaLabel": "Xbox project CAD"
-      },
-      {
-        "key": "curation-5",
-        "eyebrow": "Xbox",
-        "left": {
-          "kind": "none"
-        },
-        "media": [],
-        "mediaLabel": "Proposed development timeline"
-      }
-    ],
-    "featured": [],
-    "breakout": {
-      "eyebrow": "Project CAD",
-      "description": "Five selected project views, in their reviewed order."
-    }
+    ]
   },
   "motorola-mp3": {
     "sections": {
@@ -3771,6 +3716,33 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
       },
       {
         "galleryId": "minimerc-shop",
+        "before": null
+      }
+    ]
+  },
+  "kserver-2500": {
+    "sections": {
+      "body": "one-extrusion-became-four-parts",
+      "screws": "getting-the-screws-flush"
+    },
+    "media": {},
+    "scenes": [],
+    "inlineStudies": [
+      {
+        "id": "cartridge-section",
+        "before": "screws"
+      }
+    ]
+  },
+  "rack-002": {
+    "sections": {
+      "strip": "what-stayed-within-reach"
+    },
+    "media": {},
+    "scenes": [],
+    "inlineGalleries": [
+      {
+        "galleryId": "rack-controls",
         "before": null
       }
     ]

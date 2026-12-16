@@ -2,7 +2,7 @@
 title: Xbox
 slug: xbox
 tier: deep_dive
-description: 'Post-production Xbox redesign in 2002: improved EMI shielding, drive-support bracket airflow changes, and a GPU active-cooling proposal that Microsoft implemented.'
+description: I redesigned the metal shields inside the original Xbox, changed the hard drive bracket to improve airflow and proposed a fan for the graphics processor.
 draft: false
 employer: mechanistic
 client:
@@ -23,14 +23,62 @@ toolchain:
 - Pro/ENGINEER
 theme: article
 forensic_summary:
-  trigger: Xbox was already in high-volume manufacture. The assignment was to improve an existing product within its production constraints.
-  intervention: Modified the top and bottom EMI liners and, in a later sprint, the drive support bracket to improve shielding and airflow. Also proposed a fan directing airflow onto the GPU.
-  result: Improved shielding integrity and reduced emissions. The bracket changes removed a thermal dead spot and went into production; Erik did not drive the ECO. Microsoft also implemented the GPU active cooler, as Leslie later reported to Erik.
+  trigger: Microsoft wanted to reduce cost and simplify manufacturing on the original Xbox.
+  intervention: I modified the upper and lower shields and the hard drive bracket. I also proposed a fan aimed at the graphics processor.
+  result: My shield changes reduced emissions. The revised bracket eliminated a thermal dead spot and went into production. Microsoft implemented the graphics cooling change.
+heroImage: /assets/xbox/edition-20261216/opening.webp
+synopsis:
+  version: 1
+  subtitle: Reworking the original Xbox in production
+  paragraphs:
+  - id: brief
+    text: Microsoft was building the original Xbox in volume when they brought me in. They wanted to cut the cost and make the console easier to manufacture. Every change had to fit around parts they were already making.
+  - id: role
+    text: At Mechanistic I worked with Microsoft’s Mountain View team in two short stretches a few months apart. I redesigned the sheet-metal shields and later changed the hard drive bracket to get air moving through a dead spot.
 cyberspace:
-  enable: true
-  layout: linear
-  narrative: []
   stickies:
+  - id: xbox-layers
+    type: gallery
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/xbox/edition-20261216/layers-01.webp
+        alt: Xbox cover lifting away from the upper metal shield and the two drives below it.
+        caption: Lift the black cover, then the silver shield. Follow the rows of fingers along its edges. I’ve shown selected parts of the retail assembly and used color to distinguish them.
+    title: The liner under the lid
+    deck: []
+  - id: xbox-drawings
+    type: gallery
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/xbox/edition-20261216/dvd.png
+        alt: Red marks along the edge of the liner show interference with the DVD frame.
+        caption: April 9. I marked in red the places where the DVD frame and the liner tried to occupy the same space.
+      - src: /assets/xbox/edition-20261216/corners.png
+        alt: Two enlarged sections through the front corners of the shield.
+        caption: April 8. At the bottom of the drawing you can see how each finger curls in to press against the other liner.
+      - src: /assets/xbox/edition-20261216/grille.png
+        alt: Handwritten changes to the vent pattern over the system fan.
+        caption: April 8. I took out the top row of openings and the formed detail around the fan grille.
+      - src: /assets/xbox/edition-20261216/ribs.png
+        alt: Section through the plastic top and upper liner, with notes and arrows in red.
+        caption: April 9. The long red line shows where a plastic rib ran into the upper liner.
+    title: Two sets of drawings, a day apart
+    deck: []
+  - id: xbox-bracket
+    type: gallery
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/xbox/edition-20261216/bracket-01.webp
+        alt: Orange hard drive bracket over the blue model of the power supply, with the system fan at the rear.
+        caption: Lift the orange bracket to see how far it reaches down the side of the power supply, shown in blue. I’ve left the drive out of this view. The black fan at the back is the system fan.
+    title: The drive bracket from the side
+    deck: []
   - id: xbox-project-cad
     type: gallery
     data:
@@ -47,48 +95,40 @@ cyberspace:
         src: /assets/xbox/project-cad/xbox-render-04-xl.webp
       - alt: Xbox project CAD, view 5
         src: /assets/xbox/project-cad/xbox-render-05-xl.webp
-    title: Selected views
+    title: Five views from the project
     deck: []
 ---
 
-## Project summary
+## A second job for the shield
 
-Mechanistic joined the Xbox program after the console was already in high-volume manufacture. The assignment focused on cost reduction and manufacturability improvements within the constraints of an existing product. I worked on the program in two sprints, returning for the second several months after the first.
+The plastic case had a second enclosure inside it. Two sheet-metal liners met around the edges to keep the electronics from radiating interference.
 
-## EMI liners and assembly interference
+In March 2002 I asked whether we could dispense with the plastic pan at the bottom and let the metal liner carry the load. Could we support both drives on a bridge across the top? Where would the cables go, and how much room would that leave for air?
 
-Working in the production Pro/ENGINEER database, I developed parallel redesign and optimization alternatives. I modified the top and bottom EMI liners, improving shielding integrity and reducing emissions.
+I worked from copies of the production assembly in Pro/ENGINEER. That let me try different ways of supporting the drives and still work on the liners that fit the existing plastic case.
 
-The April 9 and 10, 2002 faxes identified assembly interferences involving the frame and the top and bottom cover structures. I offered dimensioned markups for the vendor. By April 12, I had sent the modified files and reference illustrations to Microsoft's sheet-metal supplier.
+I weighed the parts and sent Leslie at Microsoft a list in pounds. She wrote back to let me know they worked in grams. She also wanted the weight of the new chassis I’d designed. For that one I used the volume of the CAD model and the density of cold-rolled steel to get a first estimate.
 
-## A second sprint: airflow around the drive support
+## Where the metal had to touch
 
-The later work combined changes to the bottom case and drive support bracket in a proposal to replace a power-supply insulator. Microsoft's May 22 request described a plastic box around the power supply, formed by ribs rising from the bottom case and two flanges extending down from the HDD bracket.
+As the two halves came together, the spring fingers along the edge of the top liner had to press against the lower liner. Cut a finger into the sheet where there was nothing to touch and all you’d done was make a hole in the shield.
 
-I sent provisional views in June, with further engineering dependent on design and tooling review. Microsoft paused the work for tooling, safety and power-supply review, and deferred the EMI liner changes pending plastics signoff.
+On April 8 I faxed Leslie a set of sections through the corners and sides. I’d changed both liners. The next day I sent a second set of drawings, this time with the collisions marked in red. The DVD drive frame was in the way, and both halves of the plastic case needed changes. I offered to dimension the changes for the vendor.
 
-I modified the drive support bracket to improve airflow and remove a thermal dead spot. Those bracket modifications subsequently went into production. I did not drive the ECO: I contributed the design changes but was less integrated into Microsoft's team during that sprint.
+That Friday I sent the modified files to the sheet-metal supplier along with three pictures showing how to fasten the corners. That same day Leslie asked the supplier to take out three fingers on the top cover. None of the three touched metal.
 
-## GPU active cooling
+My changes to the two liners improved the shielding and reduced emissions.
 
-I also proposed a fan directing airflow onto the GPU, based on the system's airflow and thermal performance. Microsoft implemented the active cooler. Leslie told me roughly two months later that it was in. I was not closely integrated into the team for this work.
+## Under the hard drive
 
-## Project CAD
+When Microsoft brought me back, the question was whether we could eliminate a separate insulator around the power supply. The hard drive sat right above it. We could bring ribs up from the bottom of the case and extend two flanges down from the drive bracket. Together they’d form a plastic box around the supply.
 
-## Proposed development timeline
+The bracket also sat in the path of the cooling air. I had a dead spot to deal with in that same space. As I worked out how far the plastic should come down around the supply, I changed the bracket to let air through.
 
-Dates describe the selected records; plans, photographed states, tests and outcomes retain their separate meanings.
+On June 4 I sent shaded views and asked which version of the bottom liner I should change to suit the new plastic parts. Leslie told me to hold off. The tooling, safety and power supply people needed to review the idea first.
 
-- **April 9-10, 2002 - Assembly interference exchange.** Faxes identified frame and cover interferences; Erik offered dimensioned vendor markups. Credit: Erik Norris; Microsoft/vendor exchange.
+My revised bracket went into production and eliminated the dead spot. I didn’t manage the engineering change order.
 
-- **By April 12, 2002 - Modified files sent to supplier.** By April 12 Erik had sent modified files and reference illustrations to Microsoft's sheet-metal supplier. Credit: Erik Norris.
+## A fan for the graphics processor
 
-- **May 22, 2002 - Case and bracket proposal.** Microsoft requested case ribs and bracket flanges forming a plastic box around the power supply. Credit: Microsoft request; Erik mechanical contribution.
-
-- **June 2002 - Provisional views and pause.** Erik sent provisional views; Microsoft paused for tooling, safety and power-supply review and deferred EMI changes pending plastics signoff. Credit: Erik Norris; Microsoft review decision.
-
-### Undated records
-
-- **Later, date unspecified - Bracket changes entered production.** Erik's drive-support modifications improved airflow and removed a thermal dead spot; they subsequently went into production. Credit: Erik design contribution; not ECO owner.
-
-- **Roughly two months later (relative) - GPU active cooling reported implemented.** Erik proposed a GPU-directed fan; Microsoft implemented it and Leslie told Erik roughly two months later. Credit: Erik proposal; Microsoft implementation; Leslie report.
+I also recommended aiming a fan directly at the graphics processor. About two months later Leslie told me Microsoft had put it in.

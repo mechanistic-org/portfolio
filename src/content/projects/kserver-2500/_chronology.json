@@ -1,0 +1,144 @@
+{
+  "schema_version": "1.0",
+  "project": "kserver-2500",
+  "title": "Development timeline",
+  "start": "2008-07-17",
+  "end": "2008-12-10",
+  "phases": [
+    {
+      "id": "rail",
+      "label": "Enclosure",
+      "start": "2008-07-17",
+      "end": "2008-07-31"
+    },
+    {
+      "id": "joint",
+      "label": "Attachment",
+      "start": "2008-09-11",
+      "end": "2008-12-10"
+    }
+  ],
+  "events": [
+    {
+      "id": "kserver-2500-1",
+      "date": "2008-07-17",
+      "date_label": "Jul 17, 2008",
+      "date_basis": "Date of the source drawing or correspondence.",
+      "title": "Another die for the old part",
+      "summary": "I asked the supplier for a quote on a replacement die for the hollow extrusion.",
+      "phase": "rail",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-fdf6edf9d833"
+      ],
+      "anchor": "one-extrusion-became-four-parts",
+      "link_label": "The original"
+    },
+    {
+      "id": "kserver-2500-2",
+      "date": "2008-07-23",
+      "date_label": "Jul 23, 2008",
+      "date_basis": "Date of the source drawing or correspondence.",
+      "title": "A pair of rails",
+      "summary": "My assembly drawing showed two rails, two identical covers and twelve screws.",
+      "phase": "rail",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-fdf6edf9d833"
+      ],
+      "anchor": "one-extrusion-became-four-parts",
+      "link_label": "The section"
+    },
+    {
+      "id": "kserver-2500-3",
+      "date": "2008-07-29",
+      "date_label": "Jul 29, 2008",
+      "date_basis": "Date of the source drawing or correspondence.",
+      "title": "A slot too narrow to extrude",
+      "summary": "I asked about a shallower slot. The supplier still had concerns about the width.",
+      "phase": "rail",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-fdf6edf9d833"
+      ],
+      "anchor": "one-extrusion-became-four-parts",
+      "link_label": "The first rail"
+    },
+    {
+      "id": "kserver-2500-4",
+      "date": "2008-07-30",
+      "date_label": "Jul 30, 2008",
+      "date_basis": "Date of the source drawing or correspondence.",
+      "title": "Revised profile",
+      "summary": "I sent a second profile to the extrusion supplier and updated the prototype files.",
+      "phase": "rail",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-fdf6edf9d833"
+      ],
+      "anchor": "one-extrusion-became-four-parts",
+      "link_label": "The revision"
+    },
+    {
+      "id": "kserver-2500-5",
+      "date": "2008-09-11",
+      "date_label": "Sep 11, 2008",
+      "date_basis": "Date of the source drawing or correspondence.",
+      "title": "Screw heads on the prototype",
+      "summary": "I’d deepened the countersinks. The coating could still affect how the screws sat.",
+      "phase": "joint",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-fdf6edf9d833"
+      ],
+      "anchor": "getting-the-screws-flush",
+      "link_label": "The screws"
+    },
+    {
+      "id": "kserver-2500-6",
+      "date": "2008-09-18",
+      "date_label": "Sep 18, 2008",
+      "date_basis": "Date of the source drawing or correspondence.",
+      "title": "Ready for first articles",
+      "summary": "I confirmed which files to use for tooling. We still needed to check the coated parts.",
+      "phase": "joint",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-fdf6edf9d833"
+      ],
+      "anchor": "getting-the-screws-flush",
+      "link_label": "First articles"
+    },
+    {
+      "id": "kserver-2500-7",
+      "date": "2008-12-10",
+      "date_label": "Dec 10, 2008",
+      "date_basis": "Date of the source drawing or correspondence.",
+      "title": "The wrong length on the parts list",
+      "summary": "The shop asked for a sample. I confirmed that the screw should be 3/16 inch long.",
+      "phase": "joint",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-fdf6edf9d833"
+      ],
+      "anchor": "getting-the-screws-flush",
+      "link_label": "The sample"
+    }
+  ],
+  "clusters": [],
+  "verification": {
+    "status": "Reviewed for publication on December 16, 2026.",
+    "selected_events": 7,
+    "research_chronology_evidence": "EV-fdf6edf9d833",
+    "method": "Dated drawings and original correspondence. Undated results retained in prose.",
+    "reviewed_on": "2026-12-16",
+    "prominent_event_count": 7
+  }
+}

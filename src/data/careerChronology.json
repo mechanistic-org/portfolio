@@ -337,6 +337,11 @@
       "end": "2015-01-07T00:00:00.000Z",
       "basis": "project-record"
     },
+    "kserver-2500": {
+      "start": "2008-03-03T00:00:00.000Z",
+      "end": "2008-12-03T00:00:00.000Z",
+      "basis": "project-record"
+    },
     "kserver-5000": {
       "start": "2008-07-21T00:00:00.000Z",
       "end": "2015-01-07T00:00:00.000Z",
@@ -402,6 +407,11 @@
     "profile": {
       "start": "2005-06-01T00:00:00.000Z",
       "end": null,
+      "basis": "project-record"
+    },
+    "rack-002": {
+      "start": "2003-05-01T00:00:00.000Z",
+      "end": "2003-10-01T00:00:00.000Z",
       "basis": "project-record"
     },
     "room-director": {
@@ -544,11 +554,6 @@
       "end": "2008-12-01T00:00:00.000Z",
       "basis": "published-record"
     },
-    "kserver-2500": {
-      "start": "2008-03-03T00:00:00.000Z",
-      "end": "2008-12-03T00:00:00.000Z",
-      "basis": "published-record"
-    },
     "laptv": {
       "start": "2000-04-01T00:00:00.000Z",
       "end": "2000-06-01T00:00:00.000Z",
@@ -612,11 +617,6 @@
     "pro-control-jr": {
       "start": "2003-06-01T00:00:00.000Z",
       "end": "2004-04-01T00:00:00.000Z",
-      "basis": "published-record"
-    },
-    "rack-002": {
-      "start": "2003-05-01T00:00:00.000Z",
-      "end": "2003-10-01T00:00:00.000Z",
       "basis": "published-record"
     },
     "rack-003": {

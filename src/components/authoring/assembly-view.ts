@@ -1,5 +1,7 @@
 /** A native range also works with the keyboard. Only load the sequence once it is in use. */
 export function initializeAssemblyView(root: HTMLElement) {
+	const cover = root.hasAttribute("data-cover");
+	const turn = root.hasAttribute("data-turn");
 	const cycle = root.hasAttribute("data-cycle");
 	const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 	const range = root.querySelector<HTMLInputElement>("input")!;
@@ -15,6 +17,11 @@ export function initializeAssemblyView(root: HTMLElement) {
 	let resumeTarget: number | undefined;
 	let pointer: { id: number; start: number; frame: number } | undefined;
 	const frames = new Map<number, HTMLImageElement>();
+	if (cover) {
+		image.addEventListener("load", () => {
+			root.toggleAttribute("data-interior", current === end && image.src === frames.get(end)?.src);
+		});
+	}
 	function frame(n: number) {
 		const saved = frames.get(n);
 		if (saved) return saved;
@@ -44,20 +51,23 @@ export function initializeAssemblyView(root: HTMLElement) {
 						? reduce.matches
 							? "Reset"
 							: "Replay"
-						: "Reassemble"
+						: cover ? "Close cover" : turn ? "Turn back" : "Reassemble"
 					: cycle
 						? "Run cycle"
-						: "Explode";
+						: cover ? "Look inside" : turn ? "Turn over" : "Explode";
 		icon.setAttribute("d", animation ? "M3 2H7V14H3ZM9 2H13V14H9Z" : "M3 1.6V14.4L14 8Z");
 	}
 	function show(value: number) {
 		current = Math.min(end, Math.max(1, Math.round(value)));
+		if (cover && current !== end) root.removeAttribute("data-interior");
 		const next = frame(current);
 		if (next.complete && next.naturalWidth) image.src = next.src;
 		const percent = Math.round((100 * (current - 1)) / (end - 1));
 		range.value = String(current);
 		range.style.setProperty("--progress", percent + "%");
-		range.setAttribute("aria-valuetext", percent + (cycle ? "% of cycle" : "% apart"));
+		range.setAttribute("aria-valuetext", cover
+			? (current === 1 ? "Cover on" : current === end ? "Inside view" : percent + "% of reveal")
+			: turn ? (current === 1 ? "Front" : current === end ? "Back" : Math.round(180 * (current - 1) / (end - 1)) + " degrees") : percent + (cycle ? "% of cycle" : "% apart"));
 		root.toggleAttribute("data-moved", current !== 1);
 		controls();
 	}
@@ -119,7 +129,7 @@ export function initializeAssemblyView(root: HTMLElement) {
 	root.querySelector<HTMLButtonElement>("[data-assembly-expand]")!.hidden = false;
 	root.setAttribute("data-ready", "");
 	range.value = "1";
-	range.setAttribute("aria-valuetext", cycle ? "0% of cycle" : "0% apart");
+	range.setAttribute("aria-valuetext", cover ? "Cover on" : turn ? "Front" : cycle ? "0% of cycle" : "0% apart");
 	return () => {
 		stop();
 		return image.currentSrc || image.src;

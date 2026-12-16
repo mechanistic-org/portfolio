@@ -122,3 +122,18 @@ test("explicitly disabled models stay disabled, enabled models retain placement 
 	assert.equal(page.pieces.find((p) => p.model).model.cameraOrbit, "30deg 60deg 100%");
 	assert.equal(page.pieces.filter((p) => p.model).length, 1);
 });
+
+test("a lite enclosure study can sit between sections without a gallery or a phantom image", () => {
+	const result = buildProjectReader(
+		{ id: "kserver-2500", data: { title: "KSERVER-2500", tier: "lite" } },
+		html, headings,
+		{ sections: config.sections, media: {}, scenes: [],
+			inlineStudies: [{ id: "cartridge-section", before: "result" }] },
+	);
+	assert.equal(result.imageCount, 0);
+	assert.deepEqual(result.groups, []);
+	assert.deepEqual(result.pieces.filter(p => p.study).map(p => p.study), ["cartridge-section"]);
+	const split = result.pieces.findIndex(p => p.study);
+	assert.match(result.pieces[split - 1].html, /id="one"/);
+	assert.match(result.pieces[split + 1].html, /id="two"/);
+});

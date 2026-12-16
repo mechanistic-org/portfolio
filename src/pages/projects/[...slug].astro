@@ -171,7 +171,7 @@ const ThemeComponents: Record<string, any> = {
 // #222 / #223 authorize thirteen main-site presentations. Canon/generated themes stay intact.
 const presentation =
 	currentSite === "main" &&
-	(entry?.data.tier === "deep_dive" || (entry?.id === "digi-003" && entry.data.synopsis))
+	(entry?.data.tier === "deep_dive" || (entry?.data.synopsis && ["digi-003", "kserver-2500", "rack-002"].includes(entry.id)))
 		? trialPresentation(entry.id)
 		: undefined;
 const SelectedTheme = presentation ? ProjectArticle : ThemeComponents[theme] || Hyperspace;

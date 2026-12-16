@@ -338,3 +338,23 @@ test("related still images and a video can share a gallery", async () => {
  assert.deepEqual(page.groups.find(g => g.id === "chassis-contact").items.map(item => item.kind), ["image", "video"]);
  assert.equal(page.groups.find(g => g.id === "chassis-contact").items[1].poster, clip.poster);
 });
+
+test("authored assembly reuses a single poster and validates its frame sequence", async () => {
+	const project = entry();
+	const group = project.data.cyberspace.stickies[0].data;
+	group.mode = "assembly";
+	group.frames = 49;
+	const original = group.items[0].displaySrc;
+	await assert.rejects(buildAuthoredProject(project), /assembly needs/);
+	group.items[0].displaySrc = asset("cover-01.webp");
+	const page = await buildAuthoredProject(project);
+	assert.deepEqual(page.groups[0].assembly, { frames: 49 });
+	assert.equal(page.groups[1].assembly, undefined);
+	for (const frames of [1, 2.5, 100, undefined]) {
+		group.frames = frames;
+		await assert.rejects(buildAuthoredProject(project), /assembly needs/);
+	}
+	group.frames = 49;
+	group.items.push({ ...group.items[0], src: original });
+	await assert.rejects(buildAuthoredProject(project), /assembly needs/);
+});
