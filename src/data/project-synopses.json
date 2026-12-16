@@ -93,6 +93,102 @@
         }
       ],
       "sourceSha256": "0551e98aef0327eed802235358e0677682fc2aa0fccd626edae87a9da0e099aa"
+    },
+    {
+      "slug": "digi-003",
+      "title": "Digi 003",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "subtitle": "From the shape of the console to the individual parts",
+        "paragraphs": [
+          {
+            "id": "role",
+            "text": "I did all the surfacing for the Digidesign 003 console and the detailed design of every mechanical part."
+          },
+          {
+            "id": "product",
+            "text": "The 003 put a FireWire audio interface and an eight-fader Pro Tools control surface in one desktop unit. My work ranged from the curve across the front of the housing to the fit of a knob on its shaft."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "8cff0bb244ba7f098fe506f071aa6de5d23f26c93b3d59939df0979596c0bff0"
+    },
+    {
+      "slug": "fissler-bbq",
+      "title": "Fissler BBQ",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "subtitle": "A barbecue that wasn’t supposed to char the meat",
+        "paragraphs": [
+          {
+            "id": "brief",
+            "text": "“Cooking time is Excellent!” That’s the first line of the cooking notes. A few lines later the report describes the char on the meat closest to the glass. Fissler wanted none at all."
+          },
+          {
+            "id": "role",
+            "text": "Around 1996 I was working under contract to Frog on a barbecue for the home. I did the mechanical design, modeled the appliance and the proof of concept in Pro/ENGINEER, built the prototypes and ran the experiments. I wrote the software that controlled the tests and recorded the temperatures."
+          },
+          {
+            "id": "finding",
+            "text": "I analyzed the data, wrote up the results and took them back into design meetings to make the case for changing how we heated the food."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "43fa3c28712c2b5faab6ff2265b71cf4f01a5e286e200f24f7805d4fec6270f8"
+    },
+    {
+      "slug": "motorola-mp3",
+      "title": "Motorola MP3",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "subtitle": "A music player on a tie clip",
+        "paragraphs": [
+          {
+            "id": "product",
+            "text": "In 2000, Motorola wanted an MP3 player you could clip to your shirt. The idea was to put it between your phone and headset, draw power from the phone and play music from a removable card."
+          },
+          {
+            "id": "scope",
+            "text": "Solteras was developing it for Motorola. I worked through Mechanistic. I started with sketches and preliminary surfaces, shaped the case and laid out the parts inside."
+          },
+          {
+            "id": "handoff",
+            "text": "When I handed over the CAD assembly, I sent a set of sections I’d marked up by hand. One shows where I’d made room for a thicker cord. In the margin I asked whether we needed a metal crimp."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "8421fa641fccafec2be80879d92ae504f90a1b2546a0dd9c86209dc99aece6ac"
+    },
+    {
+      "slug": "portion-cup",
+      "title": "Portion Cup",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "subtitle": "One cup at a time",
+        "paragraphs": [
+          {
+            "id": "brief",
+            "text": "The portion cups went into the machine in stacks, with a lid on each cup. I had to get the bottom cup onto Hyphen’s automated food assembly line without letting the rest follow it."
+          },
+          {
+            "id": "role",
+            "text": "I designed a mechanism that caught the next cup by the rim, then worked out how to fit sixteen of those mechanisms into a cabinet."
+          },
+          {
+            "id": "outcome",
+            "text": "In our first tests we could get a single cup all the way into the bowl. We couldn’t count on where it would land."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "abee6e8e73e0b30ab902e1317d6287297e1e1b03bd53825b487c82efc72638d2"
     }
   ]
 }

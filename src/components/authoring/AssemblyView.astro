@@ -1,0 +1,232 @@
+---
+import { marked } from "marked";
+import { mediaUrl } from "./media-url";
+const { item, title, frames, compact, cycle } = Astro.props;
+---
+
+<figure
+	class:list={["assembly-view", { compact }]}
+	data-assembly-frames={frames}
+	data-cycle={cycle || undefined}
+>
+	<div class="assembly-stage">
+		<img
+			src={mediaUrl(item, "display")}
+			alt={item.alt}
+			loading="lazy"
+			draggable="false"
+			width={cycle ? 1320 : 1260}
+			height={cycle ? 1320 : 864}
+		/>
+		<button type="button" data-assembly-expand hidden aria-label={`Enlarge ${title}`}>
+			<svg
+				width="18"
+				height="18"
+				viewBox="0 0 18 18"
+				aria-hidden="true"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="1.5"
+			>
+				<path d="M7 2H2v5m9-5h5v5M2 11v5h5m4 0h5v-5"></path>
+			</svg>
+		</button>
+	</div>
+	<div class="assembly-controls" hidden>
+		<button type="button" data-animate>
+			<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
+				<path d="M3 1.6V14.4L14 8Z" fill="currentColor"></path>
+			</svg>
+			<span>{cycle ? "Run cycle" : "Explode"}</span>
+		</button>
+		<label>
+			<span class="slider-tip">Drag to explore</span>
+			<input
+				type="range"
+				min="1"
+				max={frames}
+				value="1"
+				step="1"
+				autocomplete="off"
+				aria-label={cycle ? `Move through ${title}` : `Pull apart or reassemble ${title}`}
+			/>
+		</label>
+	</div>
+	<figcaption set:html={marked.parseInline(item.caption || item.alt)} />
+</figure>
+
+<style>
+	.assembly-view {
+		--accent: #99ccff;
+		--grip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='23' height='16' viewBox='0 0 23 16' fill='none' stroke='%230f1a28' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 4-4 4 4 4m9-8 4 4-4 4M3 8h17'/%3E%3C/svg%3E");
+		margin: 0 auto;
+		width: 100%;
+		color: #e7eaef;
+	}
+	.assembly-view.compact {
+		max-width: 570px;
+	}
+	.assembly-stage {
+		position: relative;
+		isolation: isolate;
+		background: #101114;
+		border-radius: 5px;
+		overflow: hidden;
+	}
+	.assembly-view[data-ready] .assembly-stage {
+		cursor: ew-resize;
+		touch-action: pan-y pinch-zoom;
+		user-select: none;
+	}
+	.assembly-stage img {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: auto;
+		pointer-events: none;
+	}
+	.assembly-controls[hidden],
+	button[hidden] {
+		display: none;
+	}
+	button {
+		font: inherit;
+		color: inherit;
+		cursor: pointer;
+		display: inline-flex;
+		justify-content: center;
+		align-items: center;
+	}
+	[data-assembly-expand] {
+		position: absolute;
+		top: 12px;
+		right: 12px;
+		background: #101217cc;
+		border: 1px solid #ffffff47;
+		border-radius: 50%;
+		width: 40px;
+		height: 40px;
+		padding: 0;
+	}
+	.assembly-controls {
+		display: flex;
+		gap: 20px;
+		align-items: center;
+		padding: 14px 0 12px;
+	}
+	[data-animate] {
+		border: 1px solid #526376;
+		border-radius: 6px;
+		background: #17202a;
+		color: #cfe6ff;
+		padding: 0 10px;
+		height: 44px;
+		gap: 7px;
+		min-width: 126px;
+		font-weight: 600;
+		font-size: 16px;
+	}
+	button:hover {
+		color: #fff;
+		background: #294662;
+	}
+	button:focus-visible,
+	input:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 3px;
+	}
+	label {
+		position: relative;
+		flex: 1;
+		display: block;
+		margin: 0;
+		min-width: 0;
+	}
+	.slider-tip {
+		display: block;
+		pointer-events: none;
+		text-align: right;
+		font-size: 14px;
+		color: #c5cfda;
+		position: absolute;
+		top: -2px;
+		right: 1px;
+		line-height: 1.24;
+	}
+	[data-moved] .slider-tip {
+		visibility: hidden;
+	}
+	input {
+		display: block;
+		--progress: 0%;
+		width: 100%;
+		margin: 0;
+		height: 48px;
+		cursor: ew-resize;
+		appearance: none;
+		background: transparent;
+		touch-action: pan-y;
+	}
+	input::-webkit-slider-runnable-track {
+		height: 6px;
+		border-radius: 6px;
+		background: linear-gradient(to right, var(--accent) var(--progress), #647283 var(--progress));
+	}
+	input::-moz-range-track {
+		height: 6px;
+		border-radius: 6px;
+		background: #647283;
+	}
+	input::-moz-range-progress {
+		height: 6px;
+		background: var(--accent);
+	}
+	input::-webkit-slider-thumb {
+		appearance: none;
+		width: 44px;
+		height: 32px;
+		border-radius: 20px;
+		background: var(--accent) var(--grip) center no-repeat;
+		margin-top: -13px;
+		box-shadow: 0 1px 6px #0009;
+		cursor: grab;
+	}
+	input::-moz-range-thumb {
+		width: 44px;
+		height: 32px;
+		border: 0;
+		border-radius: 20px;
+		background: var(--accent) var(--grip) center no-repeat;
+		cursor: grab;
+	}
+	input:active::-webkit-slider-thumb {
+		cursor: grabbing;
+		background-color: #fff;
+	}
+	figcaption {
+		color: #c3c9cf;
+		text-align: left;
+		font-size: 1rem;
+		line-height: 1.48;
+		margin: 0;
+		padding: 0;
+	}
+	@media (max-width: 560px) {
+		.assembly-controls {
+			gap: 12px;
+			padding: 9px 0;
+		}
+		[data-animate] {
+			min-width: 105px;
+			font-size: 14px;
+			gap: 5px;
+			padding: 0 6px;
+		}
+		.slider-tip {
+			font-size: 12px;
+		}
+		figcaption {
+			font-size: 15px;
+		}
+	}
+</style>

@@ -2,7 +2,7 @@
 title: Fissler BBQ
 slug: fissler-bbq
 tier: deep_dive
-description: Product and proof-of-concept 3D, instrumented cooking experiments and prototype testing for Fissler while contracting to Frog.
+description: I designed and tested a folding barbecue for Frog. Fissler wanted grilled meat without char. The cooking trials changed what I recommended.
 draft: false
 heroImage: /assets/fissler-bbq/selected-general/fissler-context-02-xl.webp
 employer: mechanistic
@@ -26,11 +26,18 @@ theme: article
 forensic_summary:
   trigger: The client wanted far-infrared cooking and a butterfly configuration that could open flat for soups and hotpot.
   intervention: Built and tested prototypes, characterized meats and cooking modes, and used experimental results to evaluate practical heating alternatives.
-  result: Working models and test results supported the case for a more practical, manufacturable direction. Later production outcome is unknown.
+  result: I recommended that Frog keep developing the Calrod design. The work was still experimental when my contract ended.
+synopsis:
+  version: 1
+  subtitle: A barbecue that wasn’t supposed to char the meat
+  paragraphs:
+  - id: brief
+    text: “Cooking time is Excellent!” That’s the first line of the cooking notes. A few lines later the report describes the char on the meat closest to the glass. Fissler wanted none at all.
+  - id: role
+    text: Around 1996 I was working under contract to Frog on a barbecue for the home. I did the mechanical design, modeled the appliance and the proof of concept in Pro/ENGINEER, built the prototypes and ran the experiments. I wrote the software that controlled the tests and recorded the temperatures.
+  - id: finding
+    text: I analyzed the data, wrote up the results and took them back into design meetings to make the case for changing how we heated the food.
 cyberspace:
-  enable: true
-  layout: linear
-  narrative: []
   stickies:
   - id: fissler-project-views
     type: gallery
@@ -38,62 +45,96 @@ cyberspace:
       columns: 1
       layout: masonry
       images:
-      - alt: Meat cage exposed, with teeth visible around its rim.
-        src: /assets/fissler-bbq/selected-general/fissler-context-01-xl.webp
-      - alt: Fissler BBQ in its upright configuration.
-        src: /assets/fissler-bbq/selected-general/fissler-context-02-xl.webp
-      - alt: Butterfly housing opened flat, with the meat cage removed.
-        src: /assets/fissler-bbq/selected-general/fissler-context-03-xl.webp
-    title: Selected general views
+      - src: /assets/fissler-bbq/selected-general/fissler-context-01-xl.webp
+        alt: The toothed cage stands upright between two blue handles with one side of the barbecue lowered.
+        caption: Meat cage exposed, with teeth visible around its rim.
+      - src: /assets/fissler-bbq/selected-general/fissler-context-02-xl.webp
+        alt: Upright Fissler prototype with the cage between the two halves of the housing.
+        caption: Fissler BBQ in its upright configuration.
+      - src: /assets/fissler-bbq/selected-general/fissler-context-03-xl.webp
+        alt: Both halves of the barbecue lying flat side by side, with heating elements visible.
+        caption: Butterfly housing opened flat, with the meat cage removed.
+    title: The cage and the folding body
+    deck: []
+  - id: thermal-setup
+    type: gallery
+    data:
+      columns: 1
+      layout: masonry
+      images:
+      - src: /assets/fissler-bbq/edition-20261215/run-2-setup.png
+        alt: Report page with two views of the appliance and callouts at the window, hinge, case and trim. The observations record thermocouple 4 losing contact with the glass.
+        caption: Run 2, page 3 of the test report. The drawing labels the water tray. The test conditions underneath tell you it was out, along with the cage. The thermocouple positions were preliminary.
+    title: The second test setup
+    deck: []
+  - id: thermal-trace
+    type: gallery
+    data:
+      columns: 1
+      layout: masonry
+      images:
+      - src: /assets/fissler-bbq/edition-20261215/run-2-chart.png
+        alt: Run 2 temperature traces. The line marked 4 rises high, falls abruptly and rises again. The axes have numbers without units.
+        caption: Run 2, page 4. Follow trace 4 to the sharp drop. The note on the previous page says the sensor fell off the glass and later made only light contact. The axes have no printed units.
+    title: The fall in trace 4
+    deck: []
+  - id: cooking-tests
+    type: gallery
+    data:
+      columns: 1
+      layout: masonry
+      images:
+      - src: /assets/fissler-bbq/edition-20261215/cage-tests.png
+        alt: Line drawing of the circular cage in place. Colored leaders point to the brace, metal shield, trim and the screw through the plastic case.
+        caption: The drawing for cooking trials 5 through 10. With the cage in place I could also check the cross brace where it touched the window in front of the element. Detail from page 8 of the test report.
+    title: The cage in position
     deck: []
 ---
 
-## The brief and my role
+## How to turn the meat
 
-I contracted to Frog on a home barbecue concept for Fissler. I developed the product and proof-of-concept 3D, built and tested prototypes, and handled experimental planning, data acquisition, controller programming, logging, analysis and reports.
+The barbecue stood upright to grill. You clamped the meat between the two halves of a round cage and lowered it between the heaters. For soup or hotpot, the idea was to lift the cage out and open the two sides flat.
 
-## Making the brief testable
+I wanted to keep the drive out of the space between the meat and the heat. We supported the cage at the sides and drove it from the rim. Each half had teeth all the way around it. A small gear engaged those teeth and turned the whole cage at different speeds.
 
-The client wanted far-infrared cooking and a butterfly configuration that could open flat for soups and hotpot. In our development work, controlling the heating intensity while cooking meat in a practical time became a constraint. I built test rigs with different Calrod heaters to characterize meats and cooking modes, and adapted other appliances for experiments. Induction units also showed promise.
+The first photo shows the row of teeth above the handle. In the last one you can see what was facing the meat when the sides were upright.
 
-## Driving the cage from its edge
+## Finding a heat source
 
-The meat cage clamped together in two halves, with teeth around the outer edges. Supported in the cooking position, it was rotated by a drive pinion at different speeds. Driving the cage from its edge kept the drive out of the space between the food and the heat source.
+Fissler wanted far-infrared elements because they expected to be able to grill without charring. I had trouble controlling the heat at the intensity it took to cook meat in a reasonable time.
 
-## Separating heat, rotation and cooking
+I had several different Calrod heaters made. I built rigs around them so I could try different cuts of meat and ways of cooking them. I also bought appliances and adapted them for tests. The induction units looked promising.
 
-The surviving report separates thermal characterization, unloaded rotation and cooking trials. The first thermal checks omitted the meat cage and water tray. The unloaded runs used the rotating cage without meat, comparing a short temperature-ramp test with a longer component-stability run. The cooking trials added food and water in the tray, with a gap between trim pieces recorded as a prototype condition.
+## The first four runs
 
-The thermal records also tracked thermocouple contact with the window glass. One run attributes a steep rise to a thermocouple shifting onto the glass; another records it falling away. Those sensor-contact notes are part of interpreting the temperature traces.
+One report follows ten runs on the engineering model. It lists the test conditions, but doesn’t say which heater went with which run.
 
-## Results and decisions
+Before I put any food in the barbecue I wanted to know what else I was heating up. The hinge, the plastic housing and even the screw that held the housing to the chassis were close enough to the elements to be worth checking.
 
-The prototypes worked well in many respects, and the surviving cooking report records encouraging results alongside practical limitations: smaller pieces could shift and bind, cooking varied across the cage, and fat spatters or spilled marinades could produce smoke. In a project centered on industrial design, the working models and test results gave us evidence to discuss. I used that evidence to help make and communicate the case for a more practical, manufacturable direction.
+I planned the experiments and used G, the graphical language in LabVIEW, to program the controller and record the readings from the thermocouples. I left the cage and water tray out for the first two runs.
 
-The report also identified a mismatch between the heating window and the cage's containment area. It described charring close to the glass and elements, while portions of meat near the cage's outer diameter could be less cooked.
+On the first run I held the power setting at 50 percent for 50 minutes, then took it up to 75 percent. At the lower settings the wattage could vary by as much as 100 watts. At 75 percent it settled down considerably. That was also a much more realistic setting for cooking.
 
-## Where my involvement ended
+On that first run thermocouple 4 shifted onto the glass and the reading shot up. In the second, it fell off about twelve minutes in. You can see the drop on the chart below. By the time the reading steadied again, the thermocouple was barely touching the glass.
 
-My involvement ended with the contract. I did not follow the program's later development closely enough to claim a production outcome.
+For runs 3 and 4 I put the empty cage in motion and fitted the water tray, still dry. The prototype now had a gap between the trim pieces. I made one short run to see how fast the parts heated up and a longer one to see where their temperatures leveled off.
 
-## Project views
+## Six runs with food
 
-## Proposed development timeline
+For the next six runs I put water in the tray. I started with a New York strip. After twenty minutes I turned the elements off and let the steak keep turning for another five.
 
-Dates describe the selected records; plans, photographed states, tests and outcomes retain their separate meanings.
+I ran three chicken drumsticks at one motor speed and tried three at another. I tried small pieces of beef in American barbecue sauce and in bulgogi sauce, and thick pork cutlets. Handling the food turned out to matter. Small pieces shifted and could bind in the cage. Chicken fat spattered and smoked. Marinade spilled while loading the cage also produced smoke.
 
-### Additional context
+The meat cooked through well. But the window in front of the elements was smaller than the area of the cage that held the food. The meat closest to the glass charred, and I was concerned that pieces at the rim might cook less.
 
-- **Circa 1996 - Frog contract for Fissler.** Erik contracted to Frog on a home barbecue concept for Fissler. Credit: Erik Norris through Mechanistic; Frog client.
+Turning the cage took a piece of meat from the top to the bottom and back again. It couldn’t take it from the rim to the center.
 
-### Undated records
+## What I recommended to Frog
 
-- **Undated within project - Making the heating brief testable.** Erik built Calrod heater rigs and adapted appliances to explore cooking conditions. Credit: Erik Norris; client brief retained.
+At Frog I could bring a working model into a meeting, show how it folded up and how the drive worked, and put the cooking results on the table alongside it. I wasn’t used to seeing that much test data in an industrial design meeting.
 
-- **Undated within project - Driving the cage from its edge.** Two cage halves clamped food while peripheral teeth and a pinion provided rotation outside the heating space. Credit: Erik's accepted development contribution.
+I liked induction. I thought it might help with the hot spots. But Fissler also wanted to sell this thing at a price people could afford. Think of a George Foreman grill for the Korean market.
 
-- **Undated within project - Separate heat, rotation and cooking.** The report distinguishes thermal, unloaded-rotation and cooking trials, with sensor-contact notes needed to interpret traces. Credit: Erik experimental planning, controller programming, logging and analysis.
+I recommended that we keep working with the Calrod heaters. I figured they’d be simpler to design around and easier to source. I was assuming they’d cost less than induction. We still had to find a way to cook the meat evenly, in a reasonable time, without charring it.
 
-- **Undated within project - Cooking limitations documented.** The record includes binding, uneven cooking, smoke and a mismatch between heating window and cage area. Credit: Erik development and evidence-based discussions.
-
-- **Contract end, date unspecified - Involvement ended with contract.** Erik did not follow later development closely enough to claim a production outcome. Credit: Erik Norris.
+I lost track of the project after my contract ended.

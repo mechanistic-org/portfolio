@@ -2,7 +2,7 @@
 title: Motorola MP3
 slug: motorola-mp3
 tier: deep_dive
-description: Internal architecture, master-model development and exterior surfacing for Motorola's compact phone-connected MP3 accessory.
+description: I designed the layout and exterior surfaces of a phone-powered MP3 player for Motorola, from the master model through machined checks and tooling review.
 date: 2000-07-27
 draft: false
 employer: mechanistic
@@ -17,10 +17,20 @@ tags:
 tools: []
 theme: article
 heroImage: /assets/motorola-mp3/hero-alpha-20260909/motorola-mp3-hero-01-xl.webp
+synopsis:
+  version: 1
+  subtitle: A music player on a tie clip
+  paragraphs:
+  - id: product
+    text: In 2000, Motorola wanted an MP3 player you could clip to your shirt. The idea was to put it between your phone and headset, draw power from the phone and play music from a removable card.
+  - id: scope
+    text: Solteras was developing it for Motorola. I worked through Mechanistic. I started with sketches and preliminary surfaces, shaped the case and laid out the parts inside.
+  - id: handoff
+    text: When I handed over the CAD assembly, I sent a set of sections I’d marked up by hand. One shows where I’d made room for a thicker cord. In the margin I asked whether we needed a metal crimp.
 forensic_summary:
-  trigger: A fixed, compact exterior had to accommodate removable memory, controls, audio connections and the phone interface.
-  intervention: Developed the internal architecture, exterior surfaces and master model; broke out custom parts and modeled off-the-shelf components through review cycles.
-  result: Machined check models informed development, followed by the October 2000 Phase 2 CAD delivery with remaining supplier tooling questions explicitly identified.
+  trigger: The memory card, clip and two boards competed for space inside a curved shell.
+  intervention: I built the master model, split it into parts and used sections and machined check models to work out the fit.
+  result: I delivered the revised assembly on October 30, 2000, with the remaining tooling decisions marked on the drawings.
 cyberspace:
   enable: true
   layout: linear
@@ -70,68 +80,117 @@ cyberspace:
         caption: Section through the button assembly in the October 30, 2000 review, with open questions about tooling, microswitch specifications and a possible bridge. This is review geometry, not a test result.
     title: Button section under review
     deck: []
+  - id: motorola-exploded
+    type: gallery
+    data:
+      columns: 1
+      layout: masonry
+      images:
+      - src: /assets/motorola-mp3/edition-20261215/exploded.png
+        alt: Exploded CAD view with the card and connector at left, curved housings in the middle, two green boards at right and the clip above.
+        caption: The card slides in from the left of this view. The boards are shown off to the right so you can see how their outlines follow the housing.
+    title: The parts inside the shell
+    deck: []
+  - id: motorola-sections
+    type: gallery
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/motorola-mp3/edition-20261215/cut-lines.png
+        alt: Plan view with the JACK_X cutting line at the right and BUTTON_MID passing through the row of controls.
+        caption: Find JACK_X at the upper right. The line runs down the length of the jack. BUTTON_MID runs through the controls near the center.
+      - src: /assets/motorola-mp3/edition-20261215/jack-x.png
+        alt: Longitudinal section marked JACK_X–JACK_X, showing the jack at the top and the boards edge-on inside the shell.
+        caption: The same end of the player in section. Follow the outline around the top of the jack to see how little room there is between the connector and the exterior.
+    title: Locating the jack and the controls
+    deck: []
 ---
 
-## A phone accessory built around a fixed envelope
+<span id="a-phone-accessory-built-around-a-fixed-envelope"></span>
 
-Motorola's MP3 accessory put music controls and removable memory between a compatible phone and a headset. The development brief called for a wearable, tie-clip unit powered through the phone connection, with an SD/MMC card and a USB connection for transferring music from a computer. The enclosure had to bring those interfaces together within an unusually small exterior.
+## What takes the load when you pull the plug?
 
-Through Mechanistic, I developed the 3D mechanical layout and internal architecture, along with the exterior surfacing and contouring. I worked from sketches and preliminary surfaces, built the master model, and broke it into individual parts. That included modeling both custom parts and off-the-shelf components through several review and comment cycles. My role also covered industrial-design liaison, machined check-model iterations and manufacturing support for Solteras, which was developing the accessory for Motorola.
+The headphone jack mounted to a circuit board, right where the shell narrowed. Every time you pulled the plug, you pulled on the jack. How could the case keep that force off the board?
 
-## From surfaces to individual parts
+The shape you see here had to accommodate that connection, a cord, the controls and a slot for an SD or MMC card. You'd transfer the music from a computer over USB. Even the logo on the front took up space inside. In October I asked where the LED should sit, how to route the light pipe and how much of the lens should be clear.
 
-The external form was a constraint from the beginning. Curved housing surfaces, contrasting soft-touch areas and the transitions between housing pieces had to coexist with the internal assembly. The mechanical task was to preserve that form while giving the boards, memory card, audio connections and controls enough space to fit and operate.
+<span id="from-surfaces-to-individual-parts"></span>
 
-The master model connected the exterior surfaces to the internal layout before the geometry was broken into individual parts. Developing the custom components alongside models of the off-the-shelf parts made their interfaces part of the same design process. The project retrospective records localized wall thinning where components needed clearance, followed by several machined check models and design reviews. Those physical checks were part of developing the assembly before the detailed CAD was delivered overseas.
+## Working from both sides of the shell
 
-An archived model checklist also records regeneration failures in the two housings, clip and cap, together with uneven parting-line margins near the headphone jack. It captures an intermediate model-review state; the note does not establish when those issues were closed.
+On the outside, I had to carry the curves across the joints between housing pieces and the transitions into the soft-touch areas. On the inside, the clip attachment and the memory card connector needed some of the same space.
 
-## Making the interfaces explicit
+I worked with the industrial designers, built a master model in Pro/ENGINEER and broke it out into individual parts. I modeled the off-the-shelf components alongside the parts I was designing. I could cut a section through the assembly and see how much plastic was left between a connector and the outside of the shell.
 
-The review exchanges show how much of the work sat between components. The clip attachment and memory-card connection competed for room. The board-to-board connector, switch housing and second PCB required defined clearances. Around the audio jack, the housing needed to support the connector while preserving the surrounding wall and assembly geometry. These were specific packaging questions to work through with the electrical and manufacturing contributors.
+## Where the space went
 
-The October 19 review asked for Pro/ENGINEER sections showing the minijack's position relative to the housing and clarifying its support. It also asked for explanations of proposed rib, switch and local geometry changes. Section views made the questions concrete: where a part sat, what supported it, and which clearance or tooling condition still needed a decision.
+In the exploded view, start with the card and its connector on the left. Then look at the two green boards on the right. All of that had to fit between the curved shells, along with the buttons and the hardware for the clip.
 
-My October 30 package continued that discussion with sections through the cord, buttons, clip and logo lens. The button sections asked for the desired spring-finger design and microswitch specifications; another view asked for the clearance between the switch housing and PCB2. The logo-lens review separated the visible lens from questions about the light-pipe path, LED position and transparent area. These annotations recorded the interfaces still requiring agreement, alongside the developed geometry.
+We went through several rounds of machined check models. I thinned the housing locally to clear components. There was a limit to what I could get back that way. The manufacturer still needed enough material for the housing to hold its shape.
 
-## Leaving room for manufacturing decisions
+<span id="making-the-interfaces-explicit"></span>
 
-Clearance and manufacturability had to be considered together. Local wall thinning could recover internal space, while the manufacturer could still need more material or a different tooling condition elsewhere. A supplier comment relayed on October 31 raised a temperature-shock deformation concern and requested as much thickness as possible. It records a concern and a requested change; the available correspondence does not establish a completed thermal qualification.
+## A section through the headphone jack
 
-The cord section provides a more specific example of the design's state. My October 30 annotation records that the cord area had grown to accommodate an increased cord diameter, while asking for confirmation of strain-relief wall thickness, use of a metal crimp, and rib diameter and spacing. A reported geometry change and open supplier decisions appear on the same sheet.
+The October 19 review asked for a section showing where the jack sat and how the housing supported it. The September parts list for the main board, labeled Typan, names an EXCO jack.
 
-## Delivering the model and its remaining questions
+EXCO warned that inserting or removing the plug could put force directly on the copper traces on the board. The company recommended supporting the body of the jack with the case or a frame.
 
-On October 30, 2000, I delivered the revised assembly and recorded completion of Phase 2. My cover note to Julie Ma described the remaining issues as local tuning associated with tooling, and proposed that Shinwoo assume ownership of the assembly for further manufacturing refinement. I emphasized that the model could accommodate changes to the elastomer wall thickness and other tooling details.
+Follow the line marked **JACK_X** down the right side of the drawing. Select **Compare two** to see the map and the section together. At the top of the section you can see the jack in profile and the shell curving around it. I don't know whether the final design used either support.
 
-That was a defined CAD deliverable, with an explicit account of what still needed attention. A November 3 fax from Motorola's Venki Sampath to Julie and me carried further concerns and suggestions. The handoff and subsequent review belong to the same development history; delivery of the model did not mean every supplier decision or test was complete.
+<span id="leaving-room-for-manufacturing-decisions"></span>
 
-The dated record places this mechanical work in 2000: a July 27 assembly drawing, September main- and switch-PCB documents using the Typan name, and the October delivery and review exchanges. My contribution was the architecture and geometry that connected the product's external form to its internal parts, developed through check models and the detailed work of communicating with the people who would manufacture it.
+## The cord got bigger
 
-In January 2002, I asked Julie Ma whether the accessory had reached production. Her reply anticipated shipment acceptance soon and production the following month. The exchange records a forecast; the eventual shipment date remains unverified.
+By October 30, I’d enlarged the cord entry to accommodate a thicker cable. On the drawing I marked the change at the bottom and put my questions next to the parts they concerned.
 
-## Proposed development timeline
+**A** marks the wall of the strain relief. How thick should it be? **B** is where I asked whether we needed a metal crimp. **C** and **D** mark the diameter and spacing of the ribs. Those dimensions were still open when I handed over the model.
 
-Dates describe the selected records; plans, photographed states, tests and outcomes retain their separate meanings.
+## Under the buttons
 
-### Additional context
+The line marked **BUTTON_MID** on the [section map](#media-motorola-sections) cuts through the controls. In my marked-up section, the arrow at **A** points into the gap between buttons. I wanted to know how we'd tool that detail and whether to bridge the gap.
 
-- **March 13, 2000 - Phone-powered accessory brief.** Motorola's concept sheet described a small phone-powered MP3 accessory with removable memory and USB transfer. Its ship and production dates were targets. Credit: Chris Swambar / Motorola concept sheet.
+I also needed the microswitch specifications and the spring-finger design. Another section asked how much clearance to leave between the switch housing and the second circuit board.
 
-- **July 27, 2000 - Dated assembly record.** A July 27 drawing places the mechanical record in 2000. Credit: Project drawing; no new author attribution.
+<span id="delivering-the-model-and-its-remaining-questions"></span>
 
-- **September 2000 - PCB records use Typan name.** September main- and switch-PCB documents use the Typan name. Credit: Electrical context; not Erik EE ownership.
+## What I handed over
 
-- **October 19, 2000 - Support and clearance sections requested.** The review requested minijack sections and explanations of rib, switch and local geometry changes. Credit: Review exchange; sender not newly assigned.
+On October 30, 2000, I sent Julie Ma the revised assembly and marked Phase 2 complete. I proposed that Shinwoo take over the model for tooling. I'd left room to adjust the elastomer wall thickness as those details came in.
 
-- **October 30, 2000 - CAD delivery with open interfaces.** Erik delivered the revised assembly, recorded Phase 2 completion and proposed Shinwoo ownership for manufacturing refinement. Cord and button sections still carried specification and tooling questions. Credit: Erik Norris; Julie Ma recipient; Shinwoo proposed manufacturing owner.
+The next day a supplier’s request came through. They wanted as much wall thickness as possible because a sudden temperature change could distort the housing. I had been taking material out to make the parts fit. Here was a reason to keep it.
 
-- **October 31, 2000 - Wall-thickness concern relayed.** A supplier comment raised a temperature-shock deformation concern and requested as much thickness as possible. Credit: Supplier concern relayed through project.
+Motorola's Venki Sampath sent Julie and me further concerns and suggestions on November 3. When I asked Julie in January 2002 whether the player had gone into production, she expected shipment acceptance soon and production the following month. I haven't found confirmation of a shipment.
 
-- **November 3, 2000 - Motorola review continues.** Venki Sampath sent Julie Ma and Erik further concerns after CAD delivery. Credit: Venki Sampath, Julie Ma, Erik Norris.
+[See the development timeline](#development-timeline)
 
-- **January 2002 - Production inquiry receives forecast.** Julie Ma anticipated shipment acceptance soon and production the following month. Credit: Erik inquiry; Julie Ma forecast.
+## Development timeline
 
-### Undated records
+<span id="proposed-development-timeline"></span>
 
-- **Undated model-review note - Housing and part-model review.** An archived checklist records regeneration failures in the two housings, clip and cap, plus uneven parting-line margins near the headphone jack; closure is undocumented. Credit: Checklist author unassigned.
+<span id="chronology-heading"></span>
+
+- **March 13, 2000 - Music powered by the phone.** Chris Swambar's Motorola concept sheet called for a phone-powered player with removable memory and USB transfer. The dates for production and shipment were targets. [Read about the player](#what-takes-the-load-when-you-pull-the-plug).
+
+### Mechanical development
+
+- **July 27, 2000 - The mechanical layout.** A July drawing shows the assembly two months before the September board records. [Explore the assembly](#working-from-both-sides-of-the-shell).
+
+- **September 2000 - Two boards, one project name.** The main and switch circuit board documents both carry the name Typan. The main board parts list includes the EXCO jack. [See the parts](#where-the-space-went).
+
+- **October 19, 2000 - Supporting the jack.** The review called for a section through the jack and an explanation of proposed changes to the ribs and switches. [Follow the section line](#a-section-through-the-headphone-jack).
+
+- **October 30, 2000 - I delivered the Phase 2 assembly.** I sent Julie Ma the revised CAD assembly and proposed that Shinwoo take it through tooling. My cord and button sections marked the details that still needed decisions. [Read the markup](#the-cord-got-bigger).
+
+- **October 31, 2000 - A request for more material.** A supplier’s request for more wall thickness came through, citing the risk of distortion under thermal shock. [Read the handoff](#what-i-handed-over).
+
+- **November 3, 2000 - Motorola followed up.** Venki Sampath at Motorola sent Julie Ma and me further concerns and suggestions. [Read the handoff](#what-i-handed-over).
+
+### Production inquiry
+
+- **January 2002 - A production forecast.** I asked Julie Ma about production. She expected shipment acceptance soon and production the following month. I have no confirmed shipping date. [Read the follow-up](#what-i-handed-over).
+
+### Without a date
+
+- **Undated model-review note - A model check near the jack.** A checklist notes uneven parting-line margins by the jack and regeneration failures in both housings, the clip and the cap. I don't know whether those issues were resolved. [See the section](#a-section-through-the-headphone-jack).

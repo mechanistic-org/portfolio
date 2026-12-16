@@ -33,7 +33,13 @@ export interface SceneSpec {
 }
 export interface ProjectPresentation {
 	/** Place existing curated galleries within the article, before a section key. */
-	inlineGalleries?: { galleryId: string; before: string }[];
+	inlineGalleries?: {
+		galleryId: string;
+		/** null deliberately places a gallery after the final paragraph. */
+		before: string | null;
+		/** A single -01.webp image can introduce a local sequence of rendered views. */
+		assembly?: { frames: number; compact?: boolean; cycle?: boolean };
+	}[];
 	sections: Record<string, string>;
 	media: Record<string, { galleryId: string; src: string }>;
 	/** Reuse reviewed gallery-card copy where the older record has no caption. */

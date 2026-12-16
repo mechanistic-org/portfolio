@@ -2,6 +2,41 @@ import type { ProjectPresentation } from "../utils/projectPresentation";
 
 /** Reviewed campaign #229 presentations; prose remains canon-owned. */
 export const projectCurationPresentations: Record<string, ProjectPresentation> = {
+  "digi-003": {
+    "sections": {
+      "corner": "around-the-front-corner",
+      "console": "across-the-console",
+      "knob": "a-knob-in-three-pieces",
+      "example": "keeping-the-light-in-its-own-channel"
+    },
+    "media": {},
+    "scenes": [],
+    "inlineGalleries": [
+      {
+        "galleryId": "housing-parts",
+        "before": "console",
+        "assembly": {
+          "frames": 49
+        }
+      },
+      {
+        "galleryId": "console-layout",
+        "before": "knob"
+      },
+      {
+        "galleryId": "shroud-note",
+        "before": "example"
+      },
+      {
+        "galleryId": "encoder-parts",
+        "before": null,
+        "assembly": {
+          "frames": 49,
+          "compact": true
+        }
+      }
+    ]
+  },
   "c24": {
     "sections": {
       "summary": "i-project-summary",
@@ -2118,132 +2153,50 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
   },
   "portion-cup": {
     "sections": {
-      "denesting": "separate-the-nested-cups",
-      "interfaces": "fit-the-interfaces-around-the-stack",
-      "development": "move-from-parts-planning-to-assembly",
-      "outcome": "the-roadmap-decision",
-      "curation-4": "proposed-development-timeline",
-      "curation-5": "undated-records"
+      "denesting": "catching-the-next-rim",
+      "drive": "keeping-the-three-screws-together",
+      "interfaces": "four-stacks-in-a-row",
+      "development": "from-one-row-to-a-cabinet",
+      "outcome": "where-we-stopped"
     },
-    "media": {
-      "D266-F01": {
-        "galleryId": "full_pass_266_d266-f01",
-        "src": "/assets/portion-cup/full-pass-266/four-channel-row.jpg"
-      },
-      "D266-F02": {
-        "galleryId": "full_pass_266_d266-f02",
-        "src": "/assets/portion-cup/full-pass-266/cup-rim-section.jpg"
-      },
-      "D266-F03": {
-        "galleryId": "full_pass_266_d266-f03",
-        "src": "/assets/portion-cup/full-pass-266/ring-gear-drive.jpg"
-      },
-      "D266-F04": {
-        "galleryId": "full_pass_266_d266-f04",
-        "src": "/assets/portion-cup/full-pass-266/board-packaging-study.jpg"
-      },
-      "D266-F05": {
-        "galleryId": "full_pass_266_d266-f05",
-        "src": "/assets/portion-cup/full-pass-266/cabinet-layout.jpg"
-      },
-      "D266-F06": {
-        "galleryId": "full_pass_266_d266-f06",
-        "src": "/assets/portion-cup/full-pass-266/drive-assembly.jpg"
-      }
-    },
+    "media": {},
+    "scenes": [],
     "models": [],
-    "scenes": [
+    "inlineGalleries": [
       {
-        "key": "denesting",
-        "parent": "denesting",
-        "eyebrow": "Cup-denesting development",
-        "title": "Separate the nested cups",
-        "left": {
-          "kind": "none"
-        },
-        "media": [
-          "D266-F02",
-          "D266-F03"
-        ],
-        "mediaLabel": "Separate the nested cups"
+        "galleryId": "cup-cycle",
+        "before": "drive",
+        "assembly": {
+          "frames": 49,
+          "compact": true,
+          "cycle": true
+        }
       },
       {
-        "key": "interfaces",
-        "parent": "interfaces",
-        "eyebrow": "Cup-denesting development",
-        "title": "Fit the interfaces around the stack",
-        "left": {
-          "kind": "none"
-        },
-        "media": [
-          "D266-F04",
-          "D266-F05"
-        ],
-        "mediaLabel": "Fit the interfaces around the stack"
+        "galleryId": "full_pass_266_d266-f02",
+        "before": "drive"
       },
       {
-        "key": "development",
-        "parent": "development",
-        "eyebrow": "Cup-denesting development",
-        "title": "Move from parts planning to assembly",
-        "left": {
-          "kind": "none"
-        },
-        "media": [
-          "D266-F06"
-        ],
-        "mediaLabel": "Move from parts planning to assembly"
+        "galleryId": "full_pass_266_d266-f03",
+        "before": "interfaces"
       },
       {
-        "key": "outcome",
-        "parent": "outcome",
-        "eyebrow": "Cup-denesting development",
-        "title": "The roadmap decision",
-        "left": {
-          "kind": "none"
-        },
-        "media": [],
-        "mediaLabel": ""
+        "galleryId": "full_pass_266_d266-f06",
+        "before": "interfaces"
       },
       {
-        "key": "curation-4",
-        "eyebrow": "Portion Cup",
-        "left": {
-          "kind": "none"
-        },
-        "media": [],
-        "mediaLabel": "Proposed development timeline"
+        "galleryId": "full_pass_266_d266-f01",
+        "before": "development"
       },
       {
-        "key": "curation-5",
-        "eyebrow": "Portion Cup",
-        "left": {
-          "kind": "none"
-        },
-        "media": [],
-        "mediaLabel": "Undated records"
+        "galleryId": "full_pass_266_d266-f04",
+        "before": "development"
+      },
+      {
+        "galleryId": "full_pass_266_d266-f05",
+        "before": "outcome"
       }
-    ],
-    "featured": [
-      {
-        "media": "D266-F04",
-        "section": "interfaces",
-        "label": "Packaging tradeoffs",
-        "detail": "Boards, connectors and wire space around the cup stacks.",
-        "layout": "intervention"
-      },
-      {
-        "media": "D266-F06",
-        "section": "development",
-        "label": "Physical assembly",
-        "detail": "Machined enclosure, bearings and pinions.",
-        "layout": "record"
-      }
-    ],
-    "breakout": {
-      "eyebrow": "Cup rims, drive and packaging",
-      "description": "CAD sections, an annotated board study and physical assembly show how the denesting mechanism and its interfaces fit together."
-    }
+    ]
   },
   "webtv-galaxy": {
     "sections": {
@@ -3218,140 +3171,33 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
   },
   "fissler-bbq": {
     "sections": {
-      "brief": "the-brief-and-my-role",
-      "experiments": "making-the-brief-testable",
-      "mechanism": "driving-the-cage-from-its-edge",
-      "tests": "separating-heat-rotation-and-cooking",
-      "results": "results-and-decisions",
-      "ending": "where-my-involvement-ended",
-      "gallery": "project-views",
-      "curation-7": "proposed-development-timeline",
-      "curation-8": "undated-records"
+      "mechanism": "how-to-turn-the-meat",
+      "experiments": "finding-a-heat-source",
+      "tests": "the-first-four-runs",
+      "results": "six-runs-with-food",
+      "ending": "what-i-recommended-to-frog"
     },
-    "media": {
-      "d268-f01": {
-        "galleryId": "fissler-project-views",
-        "src": "/assets/fissler-bbq/selected-general/fissler-context-01-xl.webp"
-      },
-      "d268-f02": {
-        "galleryId": "fissler-project-views",
-        "src": "/assets/fissler-bbq/selected-general/fissler-context-02-xl.webp"
-      },
-      "d268-f03": {
-        "galleryId": "fissler-project-views",
-        "src": "/assets/fissler-bbq/selected-general/fissler-context-03-xl.webp"
-      }
-    },
+    "media": {},
+    "scenes": [],
     "models": [],
-    "scenes": [
+    "inlineGalleries": [
       {
-        "key": "brief",
-        "parent": "brief",
-        "eyebrow": "Context",
-        "title": "The brief and my role",
-        "left": {
-          "kind": "context"
-        },
-        "media": [
-          "d268-f02"
-        ],
-        "mediaLabel": "Upright project view"
+        "galleryId": "fissler-project-views",
+        "before": "experiments"
       },
       {
-        "key": "experiments",
-        "parent": "experiments",
-        "eyebrow": "Experiments",
-        "title": "Making the brief testable",
-        "left": {
-          "kind": "none"
-        },
-        "media": [
-          "d268-f03"
-        ],
-        "mediaLabel": "Opened-flat configuration"
+        "galleryId": "thermal-setup",
+        "before": "results"
       },
       {
-        "key": "mechanism",
-        "parent": "mechanism",
-        "eyebrow": "Mechanism",
-        "title": "Driving the cage from its edge",
-        "left": {
-          "kind": "none"
-        },
-        "media": [
-          "d268-f01"
-        ],
-        "mediaLabel": "Exposed meat cage"
+        "galleryId": "thermal-trace",
+        "before": "results"
       },
       {
-        "key": "tests",
-        "parent": "tests",
-        "eyebrow": "Test conditions",
-        "title": "Separating heat, rotation and cooking",
-        "left": {
-          "kind": "none"
-        },
-        "media": []
-      },
-      {
-        "key": "results",
-        "parent": "results",
-        "eyebrow": "Findings",
-        "title": "Results and decisions",
-        "left": {
-          "kind": "none"
-        },
-        "media": []
-      },
-      {
-        "key": "ending",
-        "parent": "ending",
-        "eyebrow": "Scope",
-        "title": "Where my involvement ended",
-        "left": {
-          "kind": "none"
-        },
-        "media": []
-      },
-      {
-        "key": "gallery",
-        "parent": "gallery",
-        "eyebrow": "Visual evidence",
-        "title": "Project views",
-        "left": {
-          "kind": "sources"
-        },
-        "media": [
-          "d268-f01",
-          "d268-f02",
-          "d268-f03"
-        ],
-        "mediaLabel": "Selected project views"
-      },
-      {
-        "key": "curation-7",
-        "eyebrow": "Fissler BBQ",
-        "left": {
-          "kind": "none"
-        },
-        "media": [],
-        "mediaLabel": "Proposed development timeline"
-      },
-      {
-        "key": "curation-8",
-        "eyebrow": "Fissler BBQ",
-        "left": {
-          "kind": "none"
-        },
-        "media": [],
-        "mediaLabel": "Undated records"
+        "galleryId": "cooking-tests",
+        "before": "ending"
       }
-    ],
-    "featured": [],
-    "breakout": {
-      "eyebrow": "Project views",
-      "description": "Three selected views of the Fissler BBQ concept."
-    }
+    ]
   },
   "xbox": {
     "sections": {
@@ -3461,12 +3307,13 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
   },
   "motorola-mp3": {
     "sections": {
-      "envelope": "a-phone-accessory-built-around-a-fixed-envelope",
-      "surfaces": "from-surfaces-to-individual-parts",
-      "interfaces": "making-the-interfaces-explicit",
-      "manufacturing": "leaving-room-for-manufacturing-decisions",
-      "handoff": "delivering-the-model-and-its-remaining-questions",
-      "curation-5": "proposed-development-timeline"
+      "envelope": "what-takes-the-load-when-you-pull-the-plug",
+      "surfaces": "working-from-both-sides-of-the-shell",
+      "contents": "where-the-space-went",
+      "interfaces": "a-section-through-the-headphone-jack",
+      "manufacturing": "the-cord-got-bigger",
+      "buttons": "under-the-buttons",
+      "handoff": "what-i-handed-over"
     },
     "media": {
       "figure1": {
@@ -3484,6 +3331,18 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
       "figure4": {
         "galleryId": "motorola-i4-buttons",
         "src": "/assets/motorola-mp3/engineering-20260909/motorola-mp3-cutaway-04-xl.webp"
+      },
+      "figure5": {
+        "galleryId": "motorola-exploded",
+        "src": "/assets/motorola-mp3/edition-20261215/exploded.png"
+      },
+      "figure6": {
+        "galleryId": "motorola-sections",
+        "src": "/assets/motorola-mp3/edition-20261215/cut-lines.png"
+      },
+      "figure7": {
+        "galleryId": "motorola-sections",
+        "src": "/assets/motorola-mp3/edition-20261215/jack-x.png"
       }
     },
     "scenes": [
@@ -3508,13 +3367,24 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
         ]
       },
       {
+        "key": "contents",
+        "eyebrow": "Motorola MP3",
+        "left": {
+          "kind": "none"
+        },
+        "media": [
+          "figure5"
+        ]
+      },
+      {
         "key": "interfaces",
         "eyebrow": "Motorola MP3",
         "left": {
           "kind": "none"
         },
         "media": [
-          "figure4"
+          "figure6",
+          "figure7"
         ]
       },
       {
@@ -3528,31 +3398,55 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
         ]
       },
       {
-        "key": "handoff",
+        "key": "buttons",
         "eyebrow": "Motorola MP3",
         "left": {
           "kind": "none"
         },
         "media": [
-          "figure2",
-          "figure3"
+          "figure4"
         ]
       },
       {
-        "key": "curation-5",
+        "key": "handoff",
         "eyebrow": "Motorola MP3",
         "left": {
           "kind": "none"
         },
-        "media": [],
-        "mediaLabel": "Proposed development timeline"
+        "media": []
       }
     ],
     "featured": [],
     "breakout": {
       "eyebrow": "Project views",
-      "description": "Product photograph, assembly geometry and annotated interface reviews."
-    }
+      "description": "The player, its internal layout and the sections used to review the jack, cord and buttons."
+    },
+    "inlineGalleries": [
+      {
+        "galleryId": "motorola-i1",
+        "before": "surfaces"
+      },
+      {
+        "galleryId": "motorola-i2",
+        "before": "contents"
+      },
+      {
+        "galleryId": "motorola-exploded",
+        "before": "interfaces"
+      },
+      {
+        "galleryId": "motorola-sections",
+        "before": "manufacturing"
+      },
+      {
+        "galleryId": "motorola-i4-cord",
+        "before": "buttons"
+      },
+      {
+        "galleryId": "motorola-i4-buttons",
+        "before": "handoff"
+      }
+    ]
   },
   "sc48": {
     "sections": {

@@ -131,10 +131,10 @@ const resolved =
 		: undefined;
 const activeRailScenes = resolved?.scenes ?? [];
 const inlineGalleries =
-	presentation?.inlineGalleries?.map((placement) => ({
-		galleryId: placement.galleryId,
-		beforeId: presentation.sections[placement.before],
-	})) ?? [];
+	// The shared project reader handles trailing galleries. This layout only inserts at headings.
+	presentation?.inlineGalleries?.flatMap(({ galleryId, before }) =>
+		before === null ? [] : [{ galleryId, beforeId: presentation.sections[before] }],
+	) ?? [];
 const useInlineMedia = inlineGalleries.length > 0 && !lite;
 const useContinuityRails = !!resolved && !useInlineMedia;
 const inlineModels = resolved?.models.filter((model) => model.beforeId) ?? [];
