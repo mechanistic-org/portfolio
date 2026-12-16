@@ -3,6 +3,7 @@ import { marked } from "marked";
 import { mediaUrl } from "./media-url";
 import VideoPlayer from "./VideoPlayer.astro";
 import SpringStudy from "./SpringStudy.astro";
+import AssemblyView from "./AssemblyView.astro";
 const { group } = Astro.props;
 const { items, id, title, summary, sequenceVideo } = group;
 const GalleryContainer = sequenceVideo ? "details" : "div";
@@ -21,6 +22,7 @@ const data = items.map((item: any) => ({
 <section
 	class:list={["media-group", { "single-figure": single }]}
 	id={`media-${id}`}
+	data-assembly-size={group.assembly ? (group.assembly.compact ? "compact" : "wide") : undefined}
 	data-gallery={items.length ? id : undefined}
 	data-items={JSON.stringify(data)}
 	data-title={title || "Photograph"}
@@ -38,7 +40,7 @@ const data = items.map((item: any) => ({
 						<span class="group-kicker">
 							{group.kicker
 								? group.kicker
-								: isVideo
+								: group.assembly ? "Interactive view" : isVideo
 									? "In motion"
 									: group.mode === "sequence"
 										? "Assembly sequence"
@@ -51,7 +53,7 @@ const data = items.map((item: any) => ({
 				</div>
 				{!single && (
 					<span class="group-total">
-						{items.length} {mixed ? "views" : isVideo ? "clips" : "photographs"}
+						{items.length} {mixed ? "views" : isVideo ? "clips" : id === "motorola-sections" ? "drawings" : id === "shroud-note" ? "images" : "photographs"}
 					</span>
 				)}
 			</header>
@@ -68,7 +70,9 @@ const data = items.map((item: any) => ({
 	}
 	{group.study && <SpringStudy study={group.study} id={id} depth={(group.headingDepth || 3) + 1} />}
 	{
-		items.length > 0 && (
+		group.assembly ? (
+			<AssemblyView item={firstImage} title={title} {...group.assembly} />
+		) : items.length > 0 && (
 			<GalleryContainer
 				class:list={["gallery-content", { "sequence-photographs": !!sequenceVideo }]}
 			>
@@ -188,3 +192,15 @@ const data = items.map((item: any) => ({
 		)
 	}
 </section>
+
+<style>
+    /* Keep the moving parts and their controls in view together on short screens. */
+    .media-group[data-assembly-size] {
+        width: 100%;
+        max-width: clamp(550px, 145svh - 410px, 925px);
+        margin-inline: auto;
+    }
+    .media-group[data-assembly-size="compact"] {
+        max-width: 570px;
+    }
+</style>

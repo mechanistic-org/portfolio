@@ -23,91 +23,118 @@
       "id": "fissler-bbq-context",
       "date": "1996",
       "date_label": "Circa 1996",
-      "title": "Frog contract for Fissler",
-      "summary": "Erik contracted to Frog on a home barbecue concept for Fissler. Credit: Erik Norris through Mechanistic; Frog client.",
+      "title": "Frog’s brief for Fissler",
+      "summary": "Fissler wanted to grill with far-infrared heat without charring the food. I modeled the folding barbecue and the proof of concept for Frog.",
       "phase": "context",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-cbef64ad5518"
+        "EV-cbef64ad5518",
+        "EV-e3ba5c960448",
+        "EV-3e1140e38a6e",
+        "EV-041dbd1eab55"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "Operator account, approximate year only.",
+      "anchor": "how-to-turn-the-meat",
+      "link_label": "How the barbecue folded"
     },
     {
       "id": "fissler-bbq-experiments",
       "date": "",
-      "date_label": "Undated within project",
-      "title": "Making the heating brief testable",
-      "summary": "Erik built Calrod heater rigs and adapted appliances to explore cooking conditions. Credit: Erik Norris; client brief retained.",
+      "date_label": "Undated",
+      "title": "Trying different heat sources",
+      "summary": "I built test rigs with Calrod heaters and adapted other appliances. Induction also showed promise.",
       "phase": "undated",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-cbef64ad5518"
+        "EV-cbef64ad5518",
+        "EV-e3ba5c960448",
+        "EV-3e1140e38a6e"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "Recollection of work during the contract. The order of the heater experiments is unknown.",
+      "anchor": "finding-a-heat-source",
+      "link_label": "Heater experiments"
     },
     {
       "id": "fissler-bbq-cage",
       "date": "",
-      "date_label": "Undated within project",
-      "title": "Driving the cage from its edge",
-      "summary": "Two cage halves clamped food while peripheral teeth and a pinion provided rotation outside the heating space. Credit: Erik's accepted development contribution.",
+      "date_label": "Undated",
+      "title": "Turning the cage",
+      "summary": "A pinion engaged teeth at the rim, leaving the space in front of the heaters clear.",
       "phase": "undated",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-cbef64ad5518"
+        "EV-cbef64ad5518",
+        "EV-e3ba5c960448",
+        "EV-3e1140e38a6e"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "Mechanism described in my project account. No dated revision.",
+      "anchor": "how-to-turn-the-meat",
+      "link_label": "Driving the cage"
     },
     {
       "id": "fissler-bbq-test-record",
       "date": "",
-      "date_label": "Undated within project",
-      "title": "Separate heat, rotation and cooking",
-      "summary": "The report distinguishes thermal, unloaded-rotation and cooking trials, with sensor-contact notes needed to interpret traces. Credit: Erik experimental planning, controller programming, logging and analysis.",
+      "date_label": "Undated",
+      "title": "Checking for hot spots",
+      "summary": "I programmed the controller and logged the temperatures in LabVIEW. I tested the appliance by itself and then with the empty cage turning.",
       "phase": "undated",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-cbef64ad5518"
+        "EV-cbef64ad5518",
+        "EV-e3ba5c960448",
+        "EV-3e1140e38a6e"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "Test purposes and sequence in the report. No calendar date.",
+      "anchor": "the-first-four-runs",
+      "link_label": "The first four runs"
     },
     {
       "id": "fissler-bbq-limitations",
       "date": "",
-      "date_label": "Undated within project",
-      "title": "Cooking limitations documented",
-      "summary": "The record includes binding, uneven cooking, smoke and a mismatch between heating window and cage area. Credit: Erik development and evidence-based discussions.",
+      "date_label": "Undated",
+      "title": "Cooking six test loads",
+      "summary": "Cooking times looked good. Meat near the glass charred and pieces at the rim could cook less. Smaller pieces could shift and bind.",
       "phase": "undated",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-cbef64ad5518"
+        "EV-cbef64ad5518",
+        "EV-e3ba5c960448",
+        "EV-3e1140e38a6e"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "Cooking observations across multiple trials. No individual trial date.",
+      "anchor": "six-runs-with-food",
+      "link_label": "Cooking trials"
     },
     {
       "id": "fissler-bbq-contract-end",
       "date": "",
-      "date_label": "Contract end, date unspecified",
-      "title": "Involvement ended with contract",
-      "summary": "Erik did not follow later development closely enough to claim a production outcome. Credit: Erik Norris.",
+      "date_label": "After the experiments",
+      "title": "Recommending further work with Calrod",
+      "summary": "I thought induction might reduce hot spots. Given the price target, I recommended we keep going with Calrod. I expected the heaters to be easier to source and less expensive.",
       "phase": "undated",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-cbef64ad5518"
+        "EV-cbef64ad5518",
+        "EV-e3ba5c960448",
+        "EV-3e1140e38a6e",
+        "EV-041dbd1eab55",
+        "EV-e60b210fe6e8"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "I remember the recommendation. The date is unknown.",
+      "anchor": "what-i-recommended-to-frog",
+      "link_label": "My recommendation"
     }
   ],
   "clusters": [],
   "verification": {
     "method": "229-curation-baseline-v1+timeline-visualization-v1",
     "source_chronology": "EV-cbef64ad5518",
-    "scope": "Exact producer reader selection; richer material findings and omitted events retained in registered chronology. No new dates or claims inferred by rendering."
+    "scope": "The same six events, phase order, date limits and selected scope. Reader language and links updated in private review. Undated work may overlap."
   }
 }

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "project": "motorola-mp3",
-  "title": "Development timeline",
+  "title": "Motorola MP3",
   "start": "2000-03-13",
   "end": "2002-01",
   "phases": [
@@ -29,133 +29,152 @@
       "id": "motorola-mp3-concept-brief",
       "date": "2000-03-13",
       "date_label": "March 13, 2000",
-      "title": "Phone-powered accessory brief",
-      "summary": "Motorola's concept sheet described a small phone-powered MP3 accessory with removable memory and USB transfer. Its ship and production dates were targets. Credit: Chris Swambar / Motorola concept sheet.",
+      "title": "Music powered by the phone",
+      "summary": "Chris Swambar's Motorola concept sheet called for a phone-powered player with removable memory and USB transfer. The dates for production and shipment were targets.",
       "phase": "context",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-593b311be887"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "Concept sheet date. Production dates were goals.",
+      "anchor": "what-takes-the-load-when-you-pull-the-plug",
+      "link_label": "Read about the player"
     },
     {
       "id": "motorola-mp3-assembly-drawing",
       "date": "2000-07-27",
       "date_label": "July 27, 2000",
-      "title": "Dated assembly record",
-      "summary": "A July 27 drawing places the mechanical record in 2000. Credit: Project drawing; no new author attribution.",
+      "title": "The mechanical layout",
+      "summary": "A July drawing shows the assembly two months before the September board records.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-593b311be887"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "Date on the drawing.",
+      "anchor": "working-from-both-sides-of-the-shell",
+      "link_label": "Explore the assembly"
     },
     {
       "id": "motorola-mp3-pcb-records",
       "date": "2000-09",
       "date_label": "September 2000",
-      "title": "PCB records use Typan name",
-      "summary": "September main- and switch-PCB documents use the Typan name. Credit: Electrical context; not Erik EE ownership.",
+      "title": "Two boards, one project name",
+      "summary": "The main and switch circuit board documents both carry the name Typan. The main board parts list includes the EXCO jack.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-593b311be887"
+        "EV-593b311be887",
+        "EV-a39503f02bfe"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "Month of the board records.",
+      "anchor": "where-the-space-went",
+      "link_label": "See the parts"
     },
     {
       "id": "motorola-mp3-sections-requested",
       "date": "2000-10-19",
       "date_label": "October 19, 2000",
-      "title": "Support and clearance sections requested",
-      "summary": "The review requested minijack sections and explanations of rib, switch and local geometry changes. Credit: Review exchange; sender not newly assigned.",
+      "title": "Supporting the jack",
+      "summary": "The review called for a section through the jack and an explanation of proposed changes to the ribs and switches.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-593b311be887"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "Date of the section request.",
+      "anchor": "a-section-through-the-headphone-jack",
+      "link_label": "Follow the section line"
     },
     {
       "id": "motorola-mp3-phase-two",
       "date": "2000-10-30",
       "date_label": "October 30, 2000",
-      "title": "CAD delivery with open interfaces",
-      "summary": "Erik delivered the revised assembly, recorded Phase 2 completion and proposed Shinwoo ownership for manufacturing refinement. Cord and button sections still carried specification and tooling questions. Credit: Erik Norris; Julie Ma recipient; Shinwoo proposed manufacturing owner.",
+      "title": "I delivered the Phase 2 assembly",
+      "summary": "I sent Julie Ma the revised CAD assembly and proposed that Shinwoo take it through tooling. My cord and button sections marked the details that still needed decisions.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-593b311be887"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "CAD delivery date.",
+      "anchor": "the-cord-got-bigger",
+      "link_label": "Read the markup"
     },
     {
       "id": "motorola-mp3-supplier-concern",
       "date": "2000-10-31",
       "date_label": "October 31, 2000",
-      "title": "Wall-thickness concern relayed",
-      "summary": "A supplier comment raised a temperature-shock deformation concern and requested as much thickness as possible. Credit: Supplier concern relayed through project.",
+      "title": "A request for more material",
+      "summary": "A supplier’s request for more wall thickness came through, citing the risk of distortion under thermal shock.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-593b311be887"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "Date the supplier comment was relayed.",
+      "anchor": "what-i-handed-over",
+      "link_label": "Read the handoff"
     },
     {
       "id": "motorola-mp3-further-review",
       "date": "2000-11-03",
       "date_label": "November 3, 2000",
-      "title": "Motorola review continues",
-      "summary": "Venki Sampath sent Julie Ma and Erik further concerns after CAD delivery. Credit: Venki Sampath, Julie Ma, Erik Norris.",
+      "title": "Motorola followed up",
+      "summary": "Venki Sampath at Motorola sent Julie Ma and me further concerns and suggestions.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-593b311be887"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "Date of the Motorola follow-up.",
+      "anchor": "what-i-handed-over",
+      "link_label": "Read the handoff"
     },
     {
       "id": "motorola-mp3-forecast",
       "date": "2002-01",
       "date_label": "January 2002",
-      "title": "Production inquiry receives forecast",
-      "summary": "Julie Ma anticipated shipment acceptance soon and production the following month. Credit: Erik inquiry; Julie Ma forecast.",
+      "title": "A production forecast",
+      "summary": "I asked Julie Ma about production. She expected shipment acceptance soon and production the following month. I have no confirmed shipping date.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-593b311be887"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "Month of correspondence. Production was a forecast.",
+      "anchor": "what-i-handed-over",
+      "link_label": "Read the follow-up"
     },
     {
       "id": "motorola-mp3-model-review",
       "date": "",
       "date_label": "Undated model-review note",
-      "title": "Housing and part-model review",
-      "summary": "An archived checklist records regeneration failures in the two housings, clip and cap, plus uneven parting-line margins near the headphone jack; closure is undocumented. Credit: Checklist author unassigned.",
+      "title": "A model check near the jack",
+      "summary": "A checklist notes uneven parting-line margins by the jack and regeneration failures in both housings, the clip and the cap. I don't know whether those issues were resolved.",
       "phase": "undated",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-593b311be887"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "Checklist with no confirmed date.",
+      "anchor": "a-section-through-the-headphone-jack",
+      "link_label": "See the section"
     }
   ],
   "clusters": [],
   "verification": {
     "method": "229-curation-baseline-v1+timeline-visualization-v1",
     "source_chronology": "EV-593b311be887",
-    "scope": "Exact producer reader selection; richer material findings and omitted events retained in registered chronology. No new dates or claims inferred by rendering."
+    "scope": "Nine existing events with their original date precision. Editorial revision links the events to the reader account. The September parts list adds component context."
   }
 }

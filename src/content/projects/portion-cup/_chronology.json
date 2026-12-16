@@ -23,85 +23,107 @@
       "id": "portion-cup-planning-start",
       "date": "2021-03-31",
       "date_label": "March 31, 2021",
-      "title": "Planning start entry",
-      "summary": "The Bender workbook records this start date for Ono; it does not establish employment or completed work. Credit: Project planning record.",
+      "title": "The Bender parts list",
+      "summary": "The planning workbook for Ono calls this project Bender. It lists March 31 as the start date.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-31dc02b5f5c8"
+        "EV-31dc02b5f5c8",
+        "EV-1f6b0fa0b724"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "Start entry in the planning workbook.",
+      "anchor": "from-one-row-to-a-cabinet",
+      "link_label": "The cabinet plan"
     },
     {
       "id": "portion-cup-delivery-target",
       "date": "2021-04-19",
       "date_label": "April 19, 2021",
-      "title": "Delivery target",
-      "summary": "The workbook carries a delivery target while component drawings remain in mixed states. Actual delivery is unestablished. Credit: Project planning record.",
+      "title": "A delivery target",
+      "summary": "The plan called for delivery on April 19. Some drawings were out, and the revision adding a radius to the helix was still waiting for release.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-31dc02b5f5c8"
+        "EV-31dc02b5f5c8",
+        "EV-1f6b0fa0b724"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "Planning target. Actual delivery date unknown.",
+      "anchor": "from-one-row-to-a-cabinet",
+      "link_label": "Two different parts lists"
     },
     {
       "id": "portion-cup-assembly",
       "date": "2021-06-04",
       "date_label": "June 4, 2021",
-      "title": "Mechanical assembly photographed",
-      "summary": "Gears, bearings, shafts and a machined multi-opening enclosure appear in assembly photographs. They do not establish a completed cabinet or qualification. Credit: Hyphen project photographs; builder unassigned.",
+      "title": "Assembling the drive",
+      "summary": "The June 4 photographs show the machined housing, bearings and pinions going together.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-31dc02b5f5c8"
+        "EV-31dc02b5f5c8",
+        "EV-1f6b0fa0b724"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "Photograph date. The hands in the picture are unidentified.",
+      "anchor": "keeping-the-three-screws-together",
+      "link_label": "The shop photograph"
     },
     {
       "id": "portion-cup-scope",
       "date": "",
       "date_label": "Undated",
-      "title": "Concept through cabinet design",
-      "summary": "Erik developed the denesting system through cabinet-level design, including the repeating rows and geared helix mechanism. Credit: Erik Norris; direct scope testimony.",
+      "title": "Designing for sixteen stacks",
+      "summary": "I developed the cup separator from the first concepts through the full cabinet design, including the four-channel rows and their mechanical interfaces.",
       "phase": "undated",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-31dc02b5f5c8"
+        "EV-31dc02b5f5c8",
+        "EV-1f6b0fa0b724"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "My account of the scope of the work. Individual steps are undated.",
+      "anchor": "four-stacks-in-a-row",
+      "link_label": "The four-channel row"
     },
     {
       "id": "portion-cup-validation",
       "date": "",
       "date_label": "Undated",
-      "title": "Initial validation and next generation",
-      "summary": "Erik carried out initial validation and began the next generation. Measured rate, endurance and qualification results remain unestablished. Credit: Erik Norris; direct activity testimony.",
+      "title": "Getting one cup into the bowl",
+      "summary": "In initial validation we could separate one cup, transport it and drop it into the bowl from the tilt ramp. Where it landed varied.",
       "phase": "undated",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-31dc02b5f5c8"
+        "EV-31dc02b5f5c8",
+        "EV-1f6b0fa0b724",
+        "EV-abee7f4f826d",
+        "EV-a49c77f41430"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "My recollection. Test dates and measured results are unknown.",
+      "anchor": "where-we-stopped",
+      "link_label": "What worked in the first tests"
     },
     {
       "id": "portion-cup-roadmap",
       "date": "",
       "date_label": "Undated",
-      "title": "Removed from the roadmap",
-      "summary": "The system was judged too complex and clients chose manual cup filling. The decision date is unknown. Credit: Erik Norris’s account of the product decision.",
+      "title": "Where the cup landed",
+      "summary": "We wanted to control how the food looked in the bowl. The unpredictable landing was one reason we shelved Portion Cup. The system was complex and clients chose to keep filling cups by hand. I’d started on the next generation by then.",
       "phase": "undated",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-31dc02b5f5c8"
+        "EV-31dc02b5f5c8",
+        "EV-1f6b0fa0b724",
+        "EV-abee7f4f826d",
+        "EV-a49c77f41430"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "My recollection. The date of the decision is unknown.",
+      "anchor": "where-we-stopped",
+      "link_label": "Why we shelved Portion Cup"
     }
   ],
   "clusters": [],

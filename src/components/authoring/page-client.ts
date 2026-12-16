@@ -1,3 +1,4 @@
+import { initializeAssemblyView } from "./assembly-view";
 import { initializeDeferredVideos } from "./deferred-video";
 import { initializeReaderNavigation } from "./reader-navigation";
 import { mediaUrl, type AuthoringMediaItem } from "./media-url";
@@ -122,6 +123,17 @@ export function initializeAuthoringPage() {
 			index: 0,
 		};
 		groups.push(group);
+		const assembly = element.querySelector<HTMLElement>("[data-assembly-frames]");
+		if (assembly) {
+			const view = initializeAssemblyView(assembly);
+			const expand = assembly.querySelector<HTMLButtonElement>("[data-assembly-expand]")!;
+			expand.addEventListener("click", () => {
+				const src = view();
+				const current = { ...group.items[0], src, zoomSrc: src, originalSrc: src };
+				open({ ...group, items: [current] }, 0, expand);
+			});
+			return;
+		}
 		if (group.items.every((item) => item.kind === "video")) return;
 		const grid = element.querySelector<HTMLElement>(".gallery-grid")!;
 		const stage = element.querySelector<HTMLElement>(".gallery-stage")!;

@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.0",
+  "project": "digi-003",
+  "title": "Development timeline",
+  "start": "2005-06-09",
+  "end": "2006-12-13",
+  "phases": [
+    {
+      "id": "prototype",
+      "label": "Panel graphics and prototype knobs",
+      "start": "2005-06-09",
+      "end": "2005-12-02"
+    },
+    {
+      "id": "iteration",
+      "label": "Molded parts and finish",
+      "start": "2006-09-01",
+      "end": "2006-12-13"
+    }
+  ],
+  "events": [
+    {
+      "id": "D003-01",
+      "date": "2005-06-09",
+      "date_label": "Jun 9, 2005",
+      "date_basis": "Date of the original email and artwork",
+      "title": "New Deal sends the panel graphics",
+      "summary": "Josh Morenstein of New Deal Design sent the revised panel artwork. Neal Breitbarth forwarded it to me in July.",
+      "phase": "prototype",
+      "category": "external design handoff",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-bc3c6fbf5eed"
+      ],
+      "anchor": "across-the-console",
+      "link_label": "The console layout"
+    },
+    {
+      "id": "D003-04",
+      "date": "2005-11-29",
+      "date_label": "Nov 29 - Dec 2, 2005",
+      "date_basis": "Prototype request through file resubmission",
+      "title": "Three prototype knobs",
+      "summary": "I sent Solid Concepts the three-piece encoder knob and requested three assemblies. When the files went missing, I uploaded them again.",
+      "phase": "prototype",
+      "category": "prototype request/data handoff",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-bc3c6fbf5eed"
+      ],
+      "end_date": "2005-12-02",
+      "anchor": "a-knob-in-three-pieces",
+      "link_label": "The prototype knob"
+    },
+    {
+      "id": "D003-17",
+      "date": "2006-09-13",
+      "date_label": "Sep 13, 2006",
+      "date_basis": "Approval date on both drawings",
+      "phase": "iteration",
+      "category": "drawing revision",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-931193463961"
+      ],
+      "title": "Isolation ribs on both drawings",
+      "summary": "I approved revision 2 of the lightpipe and shroud drawings. Both called for a change to the outline and the addition of isolation ribs.",
+      "anchor": "keeping-the-light-in-its-own-channel",
+      "link_label": "The light bleed and the fix"
+    },
+    {
+      "id": "D003-12",
+      "date": "2006-11-28",
+      "date_label": "Nov 28, 2006",
+      "date_basis": "Date I reported the test",
+      "title": "Light between neighboring controls",
+      "summary": "I reported the leak Rene Pulido found in assembly and asked Jetcrown to change the shroud. The date is my email date. I don’t know which revision Rene tested.",
+      "phase": "iteration",
+      "category": "test failure reported; corrective change requested",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-bc3c6fbf5eed"
+      ],
+      "anchor": "keeping-the-light-in-its-own-channel",
+      "link_label": "The light bleed and the fix"
+    },
+    {
+      "id": "D003-13",
+      "date": "2006-11-29",
+      "date_label": "Nov 29 - Dec 7, 2006",
+      "date_basis": "Dates of quote, approval, orders and revision handoff. The outcome comes from my recollection.",
+      "title": "A change to the mold",
+      "summary": "Neal Breitbarth approved the tooling change. Terri Merrell recorded the orders. On December 7 I confirmed that Jetcrown had revision 3. The lip later stopped the leak.",
+      "phase": "iteration",
+      "category": "tooling approval and revision handoff",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-bc3c6fbf5eed",
+        "EV-549280523860"
+      ],
+      "end_date": "2006-12-07",
+      "anchor": "keeping-the-light-in-its-own-channel",
+      "link_label": "The light bleed and the fix"
+    },
+    {
+      "id": "D003-14",
+      "date": "2006-12-13",
+      "date_label": "Dec 13, 2006",
+      "date_basis": "Date of the email and renderings",
+      "title": "A graphite finish for the console",
+      "summary": "Neal Breitbarth circulated his renderings of the 003 and the separate 003 Rack. His console drawing showed the new color on the encoder knobs and other controls.",
+      "phase": "iteration",
+      "category": "rendered direction; explicit product identity",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-bc3c6fbf5eed"
+      ],
+      "anchor": "across-the-console",
+      "link_label": "The console layout"
+    }
+  ],
+  "clusters": [],
+  "verification": {
+    "status": "private proposal; exact chronology and page acceptance pending",
+    "research_chronology_evidence": "EV-bc3c6fbf5eed",
+    "selected_events": 6,
+    "research_events": 17,
+    "note": "R2. Erik confirmed the outcome directly. Preserve the separate undated outcome, six selected events, original seventeen-event research and distinct roles. No dated retest inferred."
+  }
+}

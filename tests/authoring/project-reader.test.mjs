@@ -46,6 +46,24 @@ test("the shared reader conserves exact prose, anchors, assets, captions and unm
 	assert.equal(page.groups[0].items[0].zoomSrc, "/assets/a.webp");
 });
 
+test("an assembly can follow the article without changing the image browser or other galleries", () => {
+	const build = (src, frames, before = null) => {
+		const data = structuredClone(entry);
+		data.data.cyberspace.stickies[1].data.images[0].src = src;
+		return buildProjectReader(data, html, headings, { ...config, inlineGalleries: [
+			{ galleryId: "a", before: "result" },
+			{ galleryId: "b", before, assembly: { frames, compact: true } },
+		] });
+	};
+	const page = build("/assets/part-01.webp", 49);
+	assert.deepEqual(page.pieces.at(-1).group.assembly, { frames: 49, compact: true });
+	assert.equal(page.groups[0].assembly, undefined);
+	assert.equal(page.imageCount, 2);
+	assert.throws(() => build("/assets/part.webp", 49), /poster/);
+	assert.throws(() => build("/assets/part-01.webp", 1), /frames/);
+	assert.throws(() => build("/assets/part-01.webp", 49, "unknown"), /Missing inline/);
+});
+
 test("explicit gallery placements prevail and drift fails closed", () => {
 	const explicit = {
 		...config,

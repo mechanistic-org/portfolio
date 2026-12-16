@@ -2,7 +2,7 @@
 title: Portion Cup
 slug: portion-cup
 tier: deep_dive
-description: A geared cup-denesting subsystem for Hyphen, developed from early concepts through cabinet design and initial validation before the product left the roadmap.
+description: I designed a mechanism to release one lidded portion cup at a time for Hyphen, then worked out how to fit sixteen stacks and their drives into a cabinet.
 category: module_subsystem
 client: []
 draft: false
@@ -14,14 +14,21 @@ tags:
 - prototyping
 - packaging
 theme: article
-heroImage: /assets/portion-cup/full-pass-266/four-channel-row.jpg
+heroImage: /assets/portion-cup/edition-20261215/bank.webp
+synopsis:
+  version: 1
+  subtitle: One cup at a time
+  paragraphs:
+  - id: brief
+    text: The portion cups went into the machine in stacks, with a lid on each cup. I had to get the bottom cup onto Hyphen’s automated food assembly line without letting the rest follow it.
+  - id: role
+    text: I designed a mechanism that caught the next cup by the rim, then worked out how to fit sixteen of those mechanisms into a cabinet.
+  - id: outcome
+    text: In our first tests we could get a single cup all the way into the bowl. We couldn’t count on where it would land.
 cyberspace:
-  enable: true
-  layout: linear
   stickies:
   - id: full_pass_266_d266-f01
     type: gallery
-    title: Four cup channels
     data:
       columns: 1
       layout: grid
@@ -30,24 +37,34 @@ cyberspace:
         alt: CAD view of four cup-denesting channels with orange guides, white helices, motors and closely packed circuit boards.
         caption: A four-channel Portion Cup row in CAD. Each stack position has its own helix mechanism and motor, with board and sensor interfaces packed along the front.
         aspectRatio: 2.0689655172413794
-    featuredIndices: []
+    title: Four cup channels
+    deck: []
+  - id: cup-cycle
+    type: gallery
+    data:
+      columns: 1
+      layout: masonry
+      images:
+      - src: /assets/portion-cup/edition-20261215/cup-01.webp
+        alt: Three blue-green helices surround a stack of three lidded cups. The orange cup at the bottom drops while the other two stay on the screws.
+        caption: I’ve left the guides and drive out of this view so you can see what holds up the stack. The colors, spacing and timing are illustrative.
+        aspectRatio: 1.0
+    title: Releasing one cup
     deck: []
   - id: full_pass_266_d266-f02
     type: gallery
-    title: Separate the nested cups
     data:
       columns: 1
       layout: grid
       images:
       - src: /assets/portion-cup/full-pass-266/cup-rim-section.jpg
-        alt: Section view of nested cup rims supported beside helical separators above the drive enclosure.
+        alt: Section through four stacked cups with lids, a guide and a screw alongside the lower cups.
         caption: 'The section makes the denesting geometry visible: the helices meet the cup rims while the guides constrain the stack.'
         aspectRatio: 0.8366666666666667
-    featuredIndices: []
+    title: Where the screws meet the rim
     deck: []
   - id: full_pass_266_d266-f03
     type: gallery
-    title: Synchronize the helices
     data:
       columns: 1
       layout: grid
@@ -56,11 +73,10 @@ cyberspace:
         alt: CAD cutaway showing an internal ring gear, motor-side gearing and three pinion locations around the cup opening.
         caption: An internal ring gear connects the three helix-drive pinions around one cup opening, leaving the center clear for cup passage.
         aspectRatio: 1.3333333333333333
-    featuredIndices: []
+    title: Synchronize the helices
     deck: []
   - id: full_pass_266_d266-f04
     type: gallery
-    title: Fit the boards and wiring
     data:
       columns: 1
       layout: grid
@@ -69,11 +85,10 @@ cyberspace:
         alt: Annotated CAD sheet explores board placement on a four-channel row and asks about connector orientation, wire specification and service-loop space.
         caption: A packaging study explores keeping the sensors inside the enclosure. Its notes flag the tighter inner board positions and request connector and cable details before resolving the fit.
         aspectRatio: 1.776461880088823
-    featuredIndices: []
+    title: Fit the boards and wiring
     deck: []
   - id: full_pass_266_d266-f05
     type: gallery
-    title: Package the rows
     data:
       columns: 1
       layout: grid
@@ -82,11 +97,10 @@ cyberspace:
         alt: Transparent cabinet CAD view containing four rows of four cup sleeves above a separate lower transfer region.
         caption: The cabinet CAD layout arranges four rows of cup channels above the lower transfer area.
         aspectRatio: 0.7966666666666666
-    featuredIndices: []
+    title: Package the rows
     deck: []
   - id: full_pass_266_d266-f06
     type: gallery
-    title: Build the drive enclosure
     data:
       columns: 1
       layout: grid
@@ -95,56 +109,44 @@ cyberspace:
         alt: A hand tool works beside bearings and pinions in a machined enclosure with multiple circular cup openings.
         caption: Bearings and pinions are visible as a machined drive enclosure with multiple cup openings is assembled.
         aspectRatio: 0.75
-    featuredIndices: []
+    title: Build the drive enclosure
     deck: []
 ---
 
-Portion Cup was a cup-denesting module for Hyphen’s automated food-assembly line. Its task was to separate nested portion cups and send them into the receiving path below. The design brought cup guides, helices, drive trains and sensing interfaces together in repeating four-channel rows.
+## Catching the next rim
 
-I took the system from early denesting concepts through full cabinet-level subsystem design. My work included initial validation and the start of next-generation development. The surviving layouts and assembly photographs show the mechanical scope, from a single cup interface to the cabinet layout around the rows.
+I used the rim of the cup. Three screws, or helices, surrounded each stack. As the screws turned together, the spirals carried the cups down.
 
-## Separate the nested cups
+Watch the orange cup. Just before it drops, look at the rim of the white cup above it. The next turn of each spiral is already underneath that rim.
 
-The cup rim was the working interface. In section, the helices sit around the stack and meet successive rims at different heights. Their screw-shaped surfaces were intended to move a cup downward while supporting the cups above it.
+## Keeping the three screws together
 
-Each cup position uses three helices linked through an internal ring gear and smaller pinions. The drive sits around the opening, leaving the middle clear for the cup. The bill of materials specifies acetal helices and ring gears, stainless shafts and pinions, and machined aluminum drive housings.
+The three points supporting a rim had to move down together. I also needed a clear opening large enough for the whole cup to fall through.
 
-## Fit the interfaces around the stack
+Look at the teeth on the inside of the large ring. They mesh with three small gears, one on each helix shaft. The motor drives the ring, and the ring turns all three shafts. Everything that drives the cup sits outside the hole it drops through.
 
-Packaging the electronics meant working around the same stack geometry. An annotated layout study explores keeping the sensors inside the enclosure. It describes the outer board positions as potentially workable and the inner pair as more constrained, then asks for connector orientation, plugs and wire specifications so bend radius and service-loop space can be assessed.
+The parts list called for acetal helices and ring gears, stainless steel helix shafts and their pinions, and a machined aluminum housing. In the June 4, 2021 shop photo you can see the bearing pockets and the small gears around the openings. Compare the three bearing locations around a single opening with the three small gears in the drawing.
 
-The parts list separates a cup-drop sensor from a low-cup sensor, each with its own mounting parts. Their intended roles were to detect a cup passing through the outlet and a stack running low. Fitting these interfaces into the row was part of the packaging problem.
+## Four stacks in a row
 
-At cabinet scale, the CAD arrangement places four rows of cup sleeves over the lower transfer area. That layout connects storage and denesting to the receiving path. The ramp appears as a separate assembly in the planning record, with its own motors and structural parts.
+Each stack needed its own motor. I also had to make room for two different kinds of sensors. One would tell us when the stack was running low. The other would tell us whether a cup had actually dropped.
 
-## Move from parts planning to assembly
+Put four of those mechanisms side by side and the two middle positions get crowded. In the layout study, the boards at the ends looked as though they might fit inside the enclosure. The middle pair had much less room.
 
-The Bender planning workbook identifies Ono as the client and carries a March 31, 2021 start entry and an April 19 delivery target. Its individual parts have mixed states: some drawings are released, sensor mounts have not started, and the helix has a radius change still awaiting release. The record captures several stages of development within the same assembly.
+A board outline only tells you part of what you need to know. Which way does the connector face? How far does the plug stick out? Can the wires make the turn and still leave enough slack to service the board?
 
-The manufacturing plan combines machined shafts and housings, purchased-component selections for motors and bearings, and proposed casting for enclosure and alignment parts. It also records alternatives, including another rotary seal and a casting quotation for the helix. These choices show how the design was being translated into parts and processes.
+My June 26, 2021 drawing for a motor board gives you the mechanical side of that problem. It shows a 96 by 34 mm board and locates the three mounting holes. It tells you nothing about how much room to leave for a cable once it’s plugged in.
 
-Photographs taken on June 4, 2021 take the record beyond CAD: gears, bearings and shafts are laid out on a bench, and a machined multi-opening enclosure is being assembled. The bearing seats, retainers and small pinions make the assembly work visible.
+## From one row to a cabinet
 
-## The roadmap decision
+My cabinet design put four rows above the path that would take the cups away. That gave us sixteen stacks, sixteen motors just for separating cups, and forty-eight helices. The ramp underneath had its own motors.
 
-I carried out initial validation and began next-generation development. The reviewed material does not supply the measured test results needed to attach a cycle rate, an endurance figure or a completed qualification to that work.
+The difference between designing the cabinet and building a prototype shows up in two parts lists. The Bender parts list for Ono called for four rows. The prototype buy list covered two. Both show one detail still in progress. We’d added a radius to the helix in CAD. That revision was still waiting for release.
 
-The product was then removed from the roadmap because it was too complex. Clients decided to keep filling portion cups manually. The work reached cabinet-level subsystem design and initial validation, but that route to automating portion cups was not taken forward.
+## Where we stopped
 
-## Proposed development timeline
+I did the initial validation. We could separate one cup from the stack, transport it to the tilt ramp and drop it into the bowl. All of that worked.
 
-Dates describe the selected records; plans, photographed states, tests and outcomes retain their separate meanings.
+We were paying a lot of attention to how the food looked in the bowl. Once the cup slid off the ramp, we had very little control over where it landed. The last thing we wanted was a portion cup sitting in the sour cream or the guacamole.
 
-- **March 31, 2021 - Planning start entry.** The Bender workbook records this start date for Ono; it does not establish employment or completed work. Credit: Project planning record.
-
-- **April 19, 2021 - Delivery target.** The workbook carries a delivery target while component drawings remain in mixed states. Actual delivery is unestablished. Credit: Project planning record.
-
-- **June 4, 2021 - Mechanical assembly photographed.** Gears, bearings, shafts and a machined multi-opening enclosure appear in assembly photographs. They do not establish a completed cabinet or qualification. Credit: Hyphen project photographs; builder unassigned.
-
-### Undated records
-
-- **Undated - Concept through cabinet design.** Erik developed the denesting system through cabinet-level design, including the repeating rows and geared helix mechanism. Credit: Erik Norris; direct scope testimony.
-
-- **Undated - Initial validation and next generation.** Erik carried out initial validation and began the next generation. Measured rate, endurance and qualification results remain unestablished. Credit: Erik Norris; direct activity testimony.
-
-- **Undated - Removed from the roadmap.** The system was judged too complex and clients chose manual cup filling. The decision date is unknown. Credit: Erik Norris’s account of the product decision.
+That uncertainty was one of several reasons we shelved Portion Cup. The system was getting complicated, and our clients were willing to keep filling the cups by hand. I’d already started on the next generation when it came off the roadmap.

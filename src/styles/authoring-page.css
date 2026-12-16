@@ -1193,3 +1193,66 @@ body:has(.media-browser[open], .image-viewer[open]) {
 [data-authoring-project="avegant-glyph"] .career-timeline[data-focused-overview] {
 	background: color-mix(in srgb, var(--card, #000) 20%, transparent);
 }
+
+/* The wide revision strip and supplier sheet must stay clear of the zoom control. */
+[data-authoring-project="digi-003"] :is(#media-isolation-ribs, #media-shroud-note) .stage-open img {
+	height: auto;
+	max-height: none;
+}
+[data-authoring-project="digi-003"] :is(#media-isolation-ribs, #media-shroud-note) .stage-open .enlarge-cue {
+	position: static;
+	display: block;
+	width: max-content;
+	margin: 0.55rem 0.7rem 0.55rem auto;
+}
+
+/* Review timeline readability */
+[data-authoring-project="digi-003"] project-timeline dialog .timeline-reference > h2 {
+	display: none;
+}
+[data-authoring-project="digi-003"] project-timeline dialog [data-timeline-reference-event] a {
+	color: var(--authoring-link, #91afff) !important;
+}
+
+/* The full console needs its own space beside the two paragraphs of opening copy. */
+@media (width > 58rem) {
+	[data-authoring-project="digi-003"] .project-opening-with-media .opening-visual {
+		inset: 0 0 0 49%;
+		mask-image: none;
+	}
+}
+
+/* Review timeline readability */
+[data-authoring-project="fissler-bbq"] project-timeline dialog .timeline-reference > h2 {
+	display: none;
+}
+[data-authoring-project="fissler-bbq"] project-timeline dialog [data-timeline-reference-event] a {
+	color: var(--authoring-link, #91afff) !important;
+}
+
+[data-authoring-project="fissler-bbq"] #media-thermal-setup .stage-open img {
+	height: auto;
+	max-height: min(75vh, 46rem);
+}
+
+@media (min-width: 58.001rem) {
+ [data-authoring-project="fissler-bbq"] .project-opening-with-media .opening-visual {
+  inset: 0 0 0 51%;
+  mask-image: none;
+ }
+}
+
+/* Review timeline readability */
+[data-authoring-project="portion-cup"] project-timeline dialog .timeline-reference > h2 {
+	display: none;
+}
+[data-authoring-project="portion-cup"] project-timeline dialog [data-timeline-reference-event] a {
+	color: var(--authoring-link, #91afff) !important;
+}
+
+@media (min-width: 58.001rem) {
+ [data-authoring-project="portion-cup"] .project-opening-with-media .opening-visual {
+  inset: 0 0 0 51%;
+  mask-image: none;
+ }
+}

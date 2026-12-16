@@ -9,8 +9,17 @@ type Heading = { depth: number; slug: string; text: string };
 type Piece = { html?: string; group?: ReturnType<typeof readerGroup>; model?: any };
 
 /** Adapt existing gallery data without choosing new assets or manufacturing derivatives. */
-function readerGroup(gallery: Gallery) {
+function readerGroup(
+	gallery: Gallery,
+	assembly?: NonNullable<ProjectPresentation["inlineGalleries"]>[number]["assembly"],
+) {
+	if (assembly && (
+		!Number.isInteger(assembly.frames) || assembly.frames < 2 || assembly.frames > 99 ||
+		gallery.data.images?.length !== 1 ||
+		!/-01\.webp$/.test(gallery.data.images[0].src)
+	)) throw new Error("An assembly needs one -01.webp poster and 2 to 99 frames");
 	return {
+		...(assembly ? { assembly } : {}),
 		id: gallery.id,
 		title: gallery.title,
 		summary: gallery.caption,
@@ -42,8 +51,10 @@ export function buildProjectReader(
 	const resolved = presentation
 		? resolveProjectPresentation(presentation, { ...d, title: d.title }, headings, galleries)
 		: undefined;
-	const groups = (resolved?.galleries ?? galleries).map(readerGroup);
 	const placements = presentation?.inlineGalleries;
+	const groups = (resolved?.galleries ?? galleries).map((gallery) =>
+		readerGroup(gallery, placements?.find((p) => p.galleryId === gallery.id)?.assembly),
+	);
 	if (
 		placements &&
 		(new Set(placements.map((p) => p.galleryId)).size !== placements.length ||
@@ -56,6 +67,10 @@ export function buildProjectReader(
 	const trailing: Piece[] = [];
 	for (const group of groups) {
 		const explicit = placements?.find((p) => p.galleryId === group.id);
+		if (explicit?.before === null) {
+			trailing.push({ group });
+			continue;
+		}
 		// An existing rail association becomes an inline figure after that section.
 		// Unassociated galleries stay at the end; do not invent a story relationship.
 		const scene = presentation?.scenes.find((s) =>
