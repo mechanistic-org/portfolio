@@ -1,5 +1,5 @@
 ---
-title: Minimerc
+title: MiniMerc
 slug: minimerc
 tier: lite
 category: home_entertainment
@@ -7,35 +7,78 @@ client:
 - microsoft
 - webtv
 date: 2001-11-01 00:00:00+00:00
-description: Mechanical redesign of the 'Mercury Low Cost' (MLC) set-top box for Microsoft/WebTV, compacting the HDD mounting bracket to resolve depth, thermal, and EMI shielding constraints ahead of FCS release.
+description: I repackaged two existing UltimateTV boards in a low aluminum enclosure for an executive demo. The power supply got a box of its own.
 draft: false
-duration: 1 Month
 employer: mechanistic
-endDate: 2001-12-01 00:00:00+00:00
 industry: consumer_electronics
-production: concept
-productionScale: one_off
+production: prototype
 tags:
-- Mechanism
+- mechanical
+- packaging
 theme: article
-teamSize: Core Team of 2
 toolchain:
 - Pro/ENGINEER
+heroImage: /assets/minimerc/edition-20261216/receiver.jpg
+synopsis:
+  version: 1
+  subtitle: Two boxes for one receiver
+  paragraphs:
+  - id: brief
+    text: The gray box on the right is the power supply. Moving it out of the receiver let me make the enclosure smaller and keep the existing circuit boards.
+  - id: role
+    text: In 2001 UltimateTV asked me to build a smaller receiver for an executive demo. New Deal Design did the industrial design. I worked out the mechanical layout around the Mercury LC main board and front panel board, designed the enclosure and worked with the model shop.
 forensic_summary:
-  trigger: Urgent need for a 'Mercury Low Cost' (MLC) unit requiring significant mechanical compaction and thermal/EMI resolution.
-  intervention: Redesigned the HDD mounting bracket to reduce system depth to 265mm and resolved vent/EMI shielding issues in the Pro/ENGINEER database.
-  result: Database released on schedule for final prototype photos, closing the Depth Redux and Hitlist Fixes ECOs in a single 58-hour push.
-forensic_metrics:
-  financial: Hard savings via reduced system depth (to 265mm)
-  process: Rapid incorporation of multiple engineering "hitlists" and bug fixes
-  technical: Redesigned HDD mounting bracket for thermal/EMI resolution
+  trigger: UltimateTV wanted a low aluminum enclosure for a demonstration receiver built around two existing boards.
+  intervention: I moved the power supply outside, designed the drive bracket and worked out how to bring the controls and lights through the new bezel.
+  result: We ran live demos with the electronics installed in the receiver. We also showed the model separately.
+cyberspace:
+  stickies:
+  - id: minimerc-interfaces
+    type: gallery
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/minimerc/edition-20261216/layout.jpg
+        alt: Rear corner of the CAD model showing the vented cover and connector openings.
+        caption: The rear corner of my Pro/ENGINEER model. I sent this view on November 13 with a note about the 3 mm holes in the cover.
+      - src: /assets/minimerc/edition-20261216/rear.jpg
+        alt: Rear view of the prototype enclosure with connector openings and ventilation holes.
+        caption: The separate rear panel on the model. You can see the groups of connector cutouts on either side of the vents. Photo by frog.
+    title: The rear panel, from CAD to the model
+    deck: []
+  - id: minimerc-shop
+    type: gallery
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/minimerc/edition-20261216/machining.jpg
+        alt: A milling cutter above a perforated metal panel.
+        caption: A panel on the mill at frog. The cutter is just to the left of the field of holes.
+      - src: /assets/minimerc/edition-20261216/controls.jpg
+        alt: Close view of the UltimateTV front panel, with its blue recess and four directional buttons.
+        caption: The blue recess carries the navigation buttons, indicator windows and power button. Photo by frog.
+    title: At the model shop
+    deck: []
 ---
 
-Mechanical lead on the Mercury Low Cost (MLC) set-top box compaction for Microsoft/WebTV.
+## Keeping the boards
 
-- Redesigned the HDD mounting bracket to cut system depth to 265 mm, resolving thermal and EMI shielding constraints in the Pro/ENGINEER database.
-- Closed the "Depth Redux" and "Hitlist Fixes" engineering change orders as a single HDD-bracket intervention.
-- Logged 58 hours to bring the database to release-ready state, delivering final prototype photos on schedule.
-- Modeled entirely in Pro/ENGINEER — no additional toolchain required for the compaction redesign.
+We’d worked on the previous generation, so I could start with layouts I already had in Pro/ENGINEER. I designed a bracket to carry the small hard drive above the main board.
 
-{/* Source photos await evidence-store asset migration (asset-grooming pass, #109). */}
+The idea was to make the receiver look as if it had been machined out of a single block of aluminum. We held the panels together with hidden flush fasteners. The rear panel came off separately. If the connector layout changed, I could change that panel and leave the rest of the enclosure alone.
+
+The front was a different problem. The switches and LEDs were already on the board. I designed the button actuators and lightpipes to reach them from the new face of the receiver.
+
+## From the screen to the model shop
+
+On November 8 I sent the rear panel geometry to UltimateTV for the graphics. My list for the afternoon meeting still included the drive position, the vent pattern and even whether the connectors needed washers and nuts.
+
+By Sunday I’d put 58 hours into MiniMerc. I was already over my estimate, and we still had Monday’s design review ahead of us. On Monday evening I sent the drive bracket geometry out for a quote. The plan was for the model shop to make the painted rear panel.
+
+## The live demos and the model
+
+We got the receiver running with the electronics installed and used it for live demos. We also showed the model separately.
+
+I’d handed off my part of the job before I saw the finished model. On November 19, Leslie at UltimateTV passed along word from Tim that the demo had gone well. The next afternoon she forwarded fourteen photographs from frog’s model shop. That was my first look at the two boxes together.

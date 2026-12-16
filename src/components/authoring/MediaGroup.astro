@@ -8,6 +8,7 @@ const { group } = Astro.props;
 const { items, id, title, summary, sequenceVideo } = group;
 const GalleryContainer = sequenceVideo ? "details" : "div";
 const Heading = (group.headingDepth ? `h${group.headingDepth}` : "p") as "h3" | "h4" | "h5" | "p";
+const photoSet = !items.some((item: any) => /^\/assets\/(?:bazooka\/full-pass-249|sc48)\//.test(item.src));
 const single = items.length <= 1;
 const images = items.filter((item: any) => item.kind === "image");
 const mixed = images.length > 0 && images.length < items.length;
@@ -53,7 +54,7 @@ const data = items.map((item: any) => ({
 				</div>
 				{!single && (
 					<span class="group-total">
-						{items.length} {mixed ? "views" : isVideo ? "clips" : id === "motorola-sections" ? "drawings" : id === "shroud-note" ? "images" : "photographs"}
+						{items.length} {group.countLabel ?? (mixed ? "views" : isVideo ? "clips" : id === "motorola-sections" ? "drawings" : id === "pin-short" ? "frames" : id === "special-tests" || id === "shroud-note" || !photoSet ? "images" : "photographs")}
 					</span>
 				)}
 			</header>

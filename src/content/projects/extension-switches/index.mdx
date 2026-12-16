@@ -2,7 +2,7 @@
 title: Extension Switch (Elvis)
 slug: extension-switches
 tier: deep_dive
-description: 'Mechanical development and reliability work for Noon’s Extension Switch: cap retention, controlled gluing, switch feel, molded-part review and test requirements.'
+description: I worked on the molded parts, assembly process and reliability of NOON’s Extension Switch, from the seam around the cap to the click you could feel after thousands of cycles.
 category: consumer_electronics
 date: '2017-03-03'
 endDate: '2017-07-12'
@@ -19,127 +19,165 @@ tags:
 - npi
 - failure-analysis
 theme: article
-heroImage: /assets/extension-switches/full-pass-263/cap-fixture.jpg
+heroImage: /assets/extension-switches/edition-20261216/face.png
 cyberspace:
   enable: true
   layout: linear
   stickies:
-  - id: full_pass_263_e263-f01
+  - id: elvis-layers
     type: gallery
-    title: Front housing in the cap-assembly fixture
+    title: Behind the white cap
     data:
       columns: 1
       layout: grid
       images:
+      - src: /assets/extension-switches/edition-20261216/layers-01.webp
+        alt: Elvis and its narrow dimmer key, shown together.
+        caption: Drag to lift the cap. The key stays behind for a moment so you can see how it fits through the slot. From FIH’s May 10 development model, with the liners omitted. The movement and finishes are illustrative.
+        aspectRatio: 1.458333
+    deck: []
+    featuredIndices: []
+  - id: cap-process
+    type: gallery
+    title: How the factory held the parts
+    data:
+      columns: 1
+      layout: grid
+      images:
+      - src: /assets/extension-switches/edition-20261216/path.png
+        alt: The dispensing fixture with the path marked in blue.
+        caption: The blue line on FIH’s May 10 instructions shows where to dispense the glue on the front housing.
+        aspectRatio: 1.333333
       - src: /assets/extension-switches/full-pass-263/cap-fixture.jpg
-        alt: A white Extension Switch front housing seated in a clear assembly fixture, showing the supporting and locating features.
-        caption: The Extension Switch front housing seated in a clear assembly fixture during the April 2017 cap-bonding work. The fixture holds the housing while the cap is fitted.
-        aspectRatio: 1.3331503841931942
-    featuredIndices: []
-    deck: []
-  - id: full_pass_263_e263-f02
-    type: gallery
-    title: Placing the cap
-    data:
-      columns: 1
-      layout: grid
-      images:
+        alt: A front housing in a clear fixture.
+        caption: The front housing seated in the fixture during the April trials.
+        aspectRatio: 1.33315
       - src: /assets/extension-switches/full-pass-263/cap-placement.jpg
-        alt: Hands placing a white plastic cap onto the front housing in the fixture.
-        caption: Placing the cap onto the front housing in the April 2017 glue-development fixture. The May assembly SOP separately specifies dispensing, cap placement and at least five hours of clamping.
-        aspectRatio: 1.3331503841931942
-    featuredIndices: []
+        alt: An operator aligning the cap over the housing.
+        caption: Placing the cap. Once the two faces touch you can no longer see the bead.
+        aspectRatio: 1.33315
+      - src: /assets/extension-switches/edition-20261216/clamp.png
+        alt: The screw clamp and its top and bottom plates.
+        caption: The screws held the two halves of the fixture together for at least five hours.
+        aspectRatio: 1.333333
     deck: []
-  - id: full_pass_263_e263-f03
+    featuredIndices: []
+  - id: tool-review
     type: gallery
-    title: The switch test rig
+    title: Three cavities from my tooling review
     data:
       columns: 1
       layout: grid
       images:
-      - src: /assets/extension-switches/full-pass-263/switch-test-rig.webp
-        alt: Several white switch assemblies beneath vertical actuators on a test rig.
-        caption: Switch assemblies beneath the actuators of a test rig in the archived April 20, 2017 photo sequence.
-        aspectRatio: 0.7502930832356389
-    featuredIndices: []
+      - src: /assets/extension-switches/edition-20261216/cavity-1.png
+        alt: My markup of the first dimmer key cavity.
+        caption: Cavity 1. I marked the uneven polish as well as the stress marks. Cavities 2, 5, 6 and 7 had the same combination.
+        aspectRatio: 1.775568
+      - src: /assets/extension-switches/edition-20261216/cavity-3.png
+        alt: Dents in the steel on the third cavity.
+        caption: Cavity 3. Both this one and cavity 4 had dents in the steel.
+        aspectRatio: 1.775568
+      - src: /assets/extension-switches/edition-20261216/cavity-8.png
+        alt: The eighth cavity with a single callout.
+        caption: Cavity 8. Stress marks were the only item I flagged here.
+        aspectRatio: 1.775568
+      - src: /assets/extension-switches/edition-20261216/white-chip.png
+        alt: Six rectangular fields with different surface finishes on one chip.
+        caption: My reference drawing for the white PC/ABS. The June revision puts SPI A1 and A2 next to four VDI textures on one chip.
+        aspectRatio: 0.760345
     deck: []
+    featuredIndices: []
+  - id: pivot-study
+    type: gallery
+    title: Travel in the housing and at the switch
+    data:
+      columns: 1
+      layout: grid
+      images:
+      - src: /assets/extension-switches/edition-20261216/pivot.png
+        alt: Cross section of the pivot and the front and rear housings.
+        caption: Colin Davis, Function Engineering. Follow the two housings up to the pivot. The front could tilt within the clearance.
+        aspectRatio: 1.6
+      - src: /assets/extension-switches/edition-20261216/preload.png
+        alt: Section through the shoulder screw and O-ring.
+        caption: Colin’s section through the switch. Compressing the O-ring changes the starting position.
+        aspectRatio: 1.6
+    deck: []
+    featuredIndices: []
+  - id: click-test
+    type: gallery
+    title: Two ways to measure the click
+    data:
+      columns: 1
+      layout: grid
+      images:
+      - src: /assets/extension-switches/edition-20261216/force-curve.png
+        alt: Ben Kunst’s curve rises to peak force F2 and falls to F1 as the switch travels.
+        caption: In March Ben Kunst proposed dividing the drop by the lower force. For the first key that would give 84 divided by 323, or 26.01%. FIH divided the same 84 by the peak of 407 to get 20.64%. Ben also wanted to account for travel.
+        aspectRatio: 1.333333
+      - src: /assets/extension-switches/full-pass-263/switch-test-rig.webp
+        alt: Switches lined up under individual actuators.
+        caption: An April 20 view of the test rig. The July measurements above came from FIH’s key life report.
+        aspectRatio: 0.750293
+    deck: []
+    featuredIndices: []
+synopsis:
+  version: 1
+  title: Extension Switch
+  subtitle: How much click is enough?
+  paragraphs:
+  - id: role
+    text: I worked on mechanical development and reliability for NOON’s Extension Switch. I reviewed the mold tooling, drew the finish reference for the white plastic and worked with the factory on how to hold the parts together. I also proposed a way to judge the click after years of use.
+  - id: product
+    text: We called it Elvis. Click the face to turn the lights on or off. Press and hold the narrow key to dim them. The switch also took its cues from the Room Director over Bluetooth Low Energy.
 ---
 
-Noon's Extension Switch gave each group of lights a familiar physical control while communicating with the Room Director to coordinate the room. A click switched an individual light on or off; the narrow dimmer control adjusted its brightness. The product's simplicity at the wall depended on a more involved mechanism behind the cap.
+## The seam around the cap
 
-My contribution was on the Locoroll mechanical-development and reliability side: reviewing molded parts and tooling, working through test requirements and following manufacturing issues with the suppliers. Colin Davis at Function Engineering authored the Elvis preload and housing-clearance analyses. FIH coordinated assembly processes and testing, while Memtech handled molding and tooling actions.
+In January 2017 you could pull the face off one of our switches just handling it. Dirt collected in the seam. The whole control was supposed to come out of the [base in the wall](/projects/bazooka/). The cap was supposed to stay on the switch.
 
-## A familiar switch with a coupled mechanism
+There were two things to get right. The slot in the cap had to line up with the dimmer key, and the cap had to stay put. The February design moved the locating features closer to the key. Two pins replaced ribs farther away, and the locating holes went from 1.00 to 0.95 mm.
 
-The front cap, dimmer key, front housing and rear housing had to move and assemble together without losing the clean exterior. The assembly record shows the dimmer key and cap joined to the front case, with the circuit board, flex, carrier and spring assemblies behind them. This made cap retention, operating feel and the visible gaps related engineering problems.
+We gave the tape more area and tried a stronger adhesive. The revised joint still failed the March crush test. There was a problem in the plastic, too. The pocket for the adhesive was off by 0.1 mm. You could see the gap change around the edge. We got samples from the corrected tool around April 20.
 
-The early EVT2 change reports show that locating the cap and dimmer was a separate task from retaining the cap. The February report reduces positioning holes from 1.0 to 0.95 mm and moves the cap's alignment features closer to the dimmer, replacing two remote ribs with pins near the moving key. Those recorded changes address relative movement and alignment. They do not establish the cause of the later adhesive-pocket mismatch or demonstrate a final test outcome.
+## Five hours in a fixture
 
-## Holding the cap meant controlling the process
+FIH, our assembly partner, glued caps onto a set of housings. Those samples passed both drop and crush. We still had to hold the parts while the glue set and find a way to check the gap on every switch.
 
-Cap separation appeared in ordinary handling in January 2017. The working issue record describes dirt collecting in the seam and parts separating easily. Increasing the tape area and selecting a stronger pressure-sensitive adhesive were early responses, but the revised tape still failed a March crush test.
+With tape, the work instructions called for a 20-second press at 0.4 MPa. By May 10, FIH had specified a path for dispensing a moisture-reactive polyurethane, a second fixture to locate the cap, and at least five hours in a clamp. That last step tied up a fixture long after the operator had moved on to the next switch.
 
-The investigation also found a geometry mismatch. The adhesive pocket differed by 0.1 mm from the intended geometry, which translated into an uneven visible gap. The working synopsis records a tooling correction and revised samples received around April 20. Bonding material and joint geometry therefore had to be evaluated together.
+## Eight cavities for one key
 
-FIH then tested glued samples. The working synopsis records drop and crush passes while asking how the new fixtures would control and inspect the gap after gluing. The May action review keeps the Elvis cap issue under DVT monitoring and identifies Ellen at FIH with the assembly-process work. Moving from successful samples to a repeatable operation required dispensing, positioning and inspection controls.
+I drew and approved the white plastic reference for Elvis. A supplier could mold six finishes into a single chip and put them side by side under the same light. That made it easier to talk about what we meant by white on a polished surface and on a textured one.
 
-By the May 10 assembly SOP, the cap operation specified FC1682 glue, a dispensing fixture, a separate cap-placement fixture and at least five hours in a clamping jig. The accompanying material data sheet identifies FC-1682 as a moisture-reactive polyurethane. The manufacturing change was more than replacing tape with a stronger bond: it added dispensing, positioning and clamping controls around the joint.
+When the dimmer keys came back, I reviewed the finish of the steel in all eight cavities in Memtech’s tool. My April 26 review called out stress marks on all eight. Five also had uneven polish. Two others had dents. Telling the toolmaker to polish the whole tool would have missed the distinction.
 
-Earlier Elvis instructions describe a different operation: adhesive-sheet placement followed by a 0.4 MPa, 20-second press. The retained May instructions specify dispensing, positioning and prolonged clamping. The page dates document instruction states, not a proved factory rollout date.
+It mattered at incoming inspection, too. In March we had accepted some keys and front housings under a deviation. On the cap, we could live with the cosmetic defect for that build. The factory still had to sort out parts with a bad feature.
 
-## The feel depended on the hidden stack
+## Where the wobble came from
 
-A second problem sat behind the moving face. Colin Davis's tact-switch analysis followed the tolerance loop through the carrier, housings, shoulder screw, O-ring, circuit board and switch. Its conclusion warned that the preload could approach the actuation stroke and called for better understanding of insert control and O-ring compression. A separate analysis examined the clearance that allowed the front housing to tilt inside the rear housing.
+You could get the cap straight and still have the face tilt in the housing. Colin Davis at Function Engineering traced the play through the upper pivot and the snaps. He proposed locating the front housing directly on the rear housing. Going through the carrier gave the parts another place to move.
 
-The supplier action list connects that sensitivity to real assembly variation. Tilted screw nuts caused a key-feel problem; Memtech was tuning its heat-staking support and planning checks of nut alignment. Elsewhere, a main-switch squeak was traced to scratched spring-contact surfaces on units missing dry lubricant. The recorded response combined further life cycling with an instruction to retain the lubricant and add a UV-lamp inspection station.
+Colin also worked out how much of the switch travel we could use up before anybody put a finger on it. The preload in the CAD model came close to the full stroke. But the model included air gaps. How much load actually reached the switch depended on how deep the inserts sat and how much the O-ring compressed.
 
-## Test requirements and test results had different jobs
+At the factory, some of the nuts were going in crooked. You could feel it in the key. Memtech worked on the support under the part during heat staking. A squeak turned out to be a different problem. The spring had scratched the contact surface on units missing dry lubricant. The team proposed checking for lubricant under a UV lamp.
 
-The reliability program was also being revised during development. In the March discussion recorded in the action review, FIH said the initial architecture had not been established around a ten-year life requirement and raised component-guarantee and schedule concerns. My feedback was part of the subsequent test-plan discussion. Turning that requirement into tests was an engineering task of its own.
+There was also a hollow sound when you tapped the cap. That was a separate item on our list. We agreed to move ahead with ribs under the cap and left foam as an option to try later.
 
-The July key-life report retained an overall failure even while recording functional and visual passes. Its cover requires more than 15% tactile ratio after cycling, while the main-button tables carry a greater-than-7% label. The native DVT plans retain the greater-than-15% requirement; later issue notes attribute a proposed 10% initial and greater-than-7% final criterion to me. A later summary records a pass beside that proposed criterion. These records preserve a difference between the original test result and the subsequent disposition discussion; they do not establish one consistently approved criterion or erase the earlier failure.
+## Measuring the click
 
-## Turning findings into inspectable parts
+FIH and I had been going back and forth on what a ten-year life meant for the test plan. One question was easy to answer after cycling. Did the lights still switch? The harder question was whether you could still feel the switch go over.
 
-The exterior finish also needed concrete feedback. In my April 26 review of the dimmer-key steel polish, I documented uneven polish, stress marks and dents by mold cavity. The purpose was to turn a general cosmetic concern into defects a supplier could locate and correct in the tool.
+As you push, the force builds to a peak and then falls away. FIH divided that drop by the peak force to get the tactile ratio. On the first dimmer-up key, it went from **20.64% to 9.17%**. After 54,750 cycles it took more force to push the key, and you got less of a click.
 
-An earlier March polishing record makes the appearance target visible. Its photograph calls out tooling marks on the dimmer's appearance surface, while a separate area note marks the surfaces to polish and calls for a preliminary SPI-B2 starting condition with a comparative gloss target subject to Locoroll approval. The later cavity-by-cavity review builds on that need for an inspectable surface definition; neither record is a certificate of the final tool condition.
+All six switches passed the function and appearance checks. Only one dimmer-up key cleared the 15% threshold after cycling. Only one dimmer-down key did, on a different switch.
 
-The shared Sativa and Elvis materials work also kept alternatives open. A March proposal set out how to compare uncoated resin candidates with the existing coated material, using UV exposure, scratch testing and controlled photographic inspection before choosing a final material. It defined a selection process rather than recording a completed material change.
+## One report and two answers
 
-That work also depended on usable specifications and release information. The March working notes track gaps in cosmetic criteria, gap specifications, appearance callouts and drawing formats, along with requests to the people responsible for them. This documentation work connected design review to the measurements and acceptance decisions needed during a build.
+The July 12 report said **FAIL**. Its cover called for more than 20% to start and more than 15% at the end. The main button tables already carried a different figure, more than 7% after cycling.
 
-The incoming-inspection entries show different ways a build issue could be dispositioned. Key and front-housing entries received deviation waivers; a cap entry combined a cosmetic-only waiver with sorting for a feature defect. Those were recorded acceptance decisions for the inspected material, without proof of a corrected later lot or final surface qualification.
+By July 20 I had proposed 10% to start and more than 7% at the end. Apply that final limit to the July 12 measurements and all six keys clear it in both directions.
 
-The later drawing-delivery checks retained another boundary: readable individual parts still left naming, assembly mapping and revision work in progress. Completing a file transfer did not, by itself, complete the engineering release.
+On July 25, the summary said **PASS** alongside my proposal. In the very same workbook, the dimmer issue was still open and the test plan still had the original numbers. I can’t tell from that whether we ever formally changed the requirement or ran the test again.
 
-## What the work established
-
-The result was a defined cap-bonding operation, targeted tooling feedback and clearer checks for assembly feel and appearance. My contribution connected mechanical review and reliability questions to supplier actions and inspectable requirements, tying the visible behavior of the switch to the joint, part or process that controlled it.
-
-## Proposed development timeline
-
-Plans, document revisions, sample tests and product outcomes retain their separate dates and states.
-
-- **2017-01 - Cap separation during handling.** The working history records dirt at the seam and easy cap separation around mid-January. Stronger tape and a larger bond area become proposed responses. Credit: Shared team history.
-- **2017-02-14 - Cap location changes.** The filename-dated EVT2 report narrows positioning holes and relocates cap alignment features near the dimmer. These changes are distinct from the later adhesive-pocket investigation. Credit: Shared engineering-change report.
-- **2017-03-06 - Polish target and tool marks.** The filename-dated record shows tooling marks; the separate polish-area note defines a preliminary surface target subject to approval. Credit: Unsigned March records.
-- **2017-03-22/2017-03-23 - Incoming parts receive distinct dispositions.** Key and front-housing entries receive waivers; the cap entry combines a cosmetic waiver with sorting for a feature defect. These decisions do not prove a corrected later lot. Credit: Incoming inspection record; Yvonne Lai and IQC.
-- **2017-03-28 - Revised tape fails crush test.** The revised pressure-sensitive adhesive still fails the recorded crush test. Credit: FIH.
-- **Around 2017-04-20 - Tool-correction samples received.** The working synopsis records revised samples around April 20 after a 0.1 mm adhesive-pocket mismatch and tooling correction. Credit: Shared tooling history.
-- **2017-04-26 - Cavity-specific polish feedback.** Erik identifies uneven polish, stress marks and dents by mold cavity so the supplier can locate the tooling problems. Credit: Erik Norris, Locoroll.
-- **2017-05-08 - Glued samples and remaining controls.** The action review keeps the cap issue under DVT monitoring as FIH develops the assembly process. Successful samples do not settle fixture and gap-inspection control. Credit: FIH and Locoroll.
-- **2017-05-10 - Cap bonding operation specified.** The SOP defines FC1682 dispensing, separate placement and clamping fixtures, and a hold of at least five hours. Credit: FIH.
-- **2017-07-12 - Key-life report retains overall FAIL.** Report date, test window July4-11; functional/visual PASS does not erase overall FAIL. Credit: FIH report; Laurence Liu/Sunny Yen.
-
-### Undated records
-
-These records have no established calendar position.
-
-- **Undated - Preload analysis bounds switch feel.** The analysis follows the hidden tolerance loop and warns that preload can approach actuation travel. Insert control and O-ring compression remain important assumptions. Credit: Colin Davis, Function Engineering.
-
-### Optional additional context
-
-These supporting records remain separate from the main development sequence.
-
-- **2017-07-20/2017-07-25 - Later tactile-criterion proposal.** Issue notes attribute a proposed 10% initial and greater-than-7% final tactile criterion to Erik; a later summary records a pass beside it. The records do not establish one consistently approved criterion or erase the earlier overall failure. Credit: Erik proposal; FIH record.
+We [launched Elvis that October](https://www.globenewswire.com/news-release/2017/10/26/1154179/0/en/Noon-Home-Inc-Brings-Professional-Quality-Layered-Lighting-Directly-to-Consumers.html) alongside the [Room Director](/projects/room-director/). Pull either one out of the wall and you can see the same idea at work. The wiring stays with the base. What changes is everything under your finger.

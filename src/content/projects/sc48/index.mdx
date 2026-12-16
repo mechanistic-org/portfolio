@@ -5,19 +5,19 @@ tier: deep_dive
 category: enterprise_hardware
 client: []
 date: 2007-02-28 00:00:00+00:00
-description: Integrating a live-sound console through chassis and airflow trials, electrical clearance, control-surface iteration and fabrication definition.
+description: I led mechanical engineering and industrial design for Digidesign’s SC48, bringing the computer, audio processing and I/O into a single live sound console.
 draft: false
-duration: 2007-2008 documented design
+duration: 2007–2008
 employer: digidesign
 endDate: 2008-04-07 00:00:00+00:00
 forensic_metrics:
-  financial: $561.46 modeled sheet-metal piece-part cost, including $40 contingency; not achieved system COGS.
-  process: 17 thermal configuration labels with changing setups and early-stop estimates; later trials also evaluated acoustic and electromagnetic behavior.
-  governance: Main-left PCB DCD revisions document artwork, connector and mounting-hole changes through April 7, 2008.
+  financial: The sheet metal estimate came to $561.46 including $40 contingency.
+  process: Four fans moved enough air with the sides open. Fitting the filter and side cover changed the result.
+  governance: The main-left board drawing tracks artwork, connector and mounting changes through April 7, 2008.
 forensic_summary:
-  trigger: Host computing, DSP and local I/O had to share a cost-constrained console with the control surface.
-  intervention: Iterated enclosure and airflow options while coordinating board clearances, controls, plastics and fabrication packages.
-  result: The team chose 4U; SC48 passed EMI certification and shipped. I moved on once Arndt and manufacturing had it handled.
+  trigger: The brief called for the host, processing and local I/O in one smaller console.
+  intervention: I led mechanical engineering and industrial design from initial packaging through validation and the handoff to manufacturing.
+  result: We chose 4U, passed EMI certification and shipped SC48.
 heroImage: /assets/sc48/hero/sc48-hero-01-xl.webp
 industry: pro_audio
 production: production
@@ -30,87 +30,97 @@ tools:
 - pro_engineer
 scars:
 - label: Thermal and EM tradeoff
-  value: Several acceptance conditions
-  description: A thermally and acoustically acceptable 4U trial still had significant EM noise. Later work returned to 3U and hybrid arrangements.
+  value: Cooling, fan noise and interference
+  description: One 4U arrangement passed our initial heat and fan noise checks. We still had electrical interference near the converters.
   severity: major
   phase: design
-  anchor: the-enclosure-was-also-part-of-the-experiment
+  anchor: put-the-side-cover-back-on
   trigger: The late-November 4U rake trial retained EM noise with the power supply under ADCs.
-  intervention: Continue 3U front-to-back and hybrid trials; evaluate filters and side covers as part of the airflow arrangement.
-  result: After later 3U and hybrid trials, the team ultimately chose 4U. Erik recalls that SC48 passed EMI certification and shipped; exact final fan/filter and acoustic details remain unclaimed.
+  intervention: We tried moving air across the console and from front to back. We also built a hybrid chassis.
+  result: We chose 4U and passed EMI certification.
 cyberspace:
   enable: true
   layout: linear
   stickies:
   - id: architecture
     type: gallery
-    title: The early high-reuse plan
-    caption: June 21, 2007 planning diagram. Existing processing and I/O blocks share a package with a Mini-ITX host, PCI extender, control-surface electronics and power distribution. The diagram precedes the final configuration.
+    title: What had to fit under the controls
     data:
-      columns: 1
+      columns: 2
       layout: masonry
       images:
+      - src: /assets/sc48/curation-20260930-r2/archive-dsc03749-988147048da4.jpg
+        alt: Open SC48 with stacked boards, ribbon cables, a computer and metal dividers under the sloping surface.
+        caption: Inside a 4U development unit. Follow the ribbon cables from the boards at the back across the metalwork to the computer.
       - src: /assets/sc48/full-pass-246/high-reuse-plan.webp
         alt: Early SC48 block diagram connecting a Mini-ITX host and PCI extender with mix-engine, Hub48, audio I/O and control-surface blocks.
         aspectRatio: 1.5454545454545454
-    featuredIndices: []
-    deck: []
-  - id: airflow
-    type: gallery
-    title: Formed airflow guidance
-    caption: Folded duct render. The BOM identifies this family as 9420-58856-00; the historical image filename and preliminary quotation drawing use 9440-58856-00. The BOM and drawing records describe formed LDPE ducting, but no approved part-number crosswalk or final production configuration is established. The render shows geometry, not measured airflow.
-    data:
-      columns: 1
-      layout: masonry
-      images:
-      - src: /assets/sc48/03-meltdown-mitigation/9440-58856-00.jpg
-        alt: Folded duct with flanges, mounting holes and shaped edge cutouts.
-        aspectRatio: 1.2941176470588236
+        caption: The June 2007 plan. The PCI expander supplied the mix engines. The motherboard had its own ATX power connection. The external backup supply was an option.
     featuredIndices: []
     deck: []
   - id: keepout
     type: gallery
-    title: Clearance beneath the control surface
-    caption: January 2008 keepout overlay. The marked region explicitly excludes through-hole components. It is a design constraint on the illustrated layout, not evidence of an assembled collision.
+    title: The two sides of a control layout
     data:
-      columns: 1
+      columns: 2
       layout: masonry
       images:
       - src: /assets/sc48/full-pass-246/control-surface-keepout.webp
         alt: Control-surface artwork with a red shaded region and a no-through-hole-components callout.
         aspectRatio: 1.2941176470588236
-    featuredIndices: []
-    deck: []
-  - id: dcd
-    type: gallery
-    title: Main-left board interface
-    caption: Plan-view crop from DCD-9150-58331-00 Rev 6, main-left Lux PCB. The source drawing is prepared and checked EN; its revision history runs through April 7, 2008. The view locates control and mounting interfaces; it is not a circuit schematic.
-    data:
-      columns: 1
-      layout: masonry
-      images:
+        caption: January 2008. The red area under the panel had to stay clear of through-hole components.
       - src: /assets/sc48/full-pass-246/main-left-interface.webp
         alt: Main-left board plan view showing control outlines and mounting features from the SC48 Design Control Document.
         aspectRatio: 1.4889162561576355
+        caption: Main-left board, revision 6. Each control center, connector and mounting hole had to land in the right place under the panel.
     featuredIndices: []
     deck: []
-  - id: frame
+  - id: review-rear-layouts
     type: gallery
-    title: Compact PCI frame
-    caption: P/N 9420-58318-00 as represented in the component visual index and cost record. This compact folded frame differs from the full-width prototype back-panel drawing bearing the same part number. No exact assembly revision is inferred.
+    title: Making room between the audio connectors
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/sc48/curation-20260930-r2/9100-58341-00-back-rev-4-3f53ff0f3915.jpg
+        alt: Rear-interface line view with two power-inlet outlines side by side below computer connectors, between audio-connector banks.
+        caption: One layout puts the two power inlets side by side, with the computer connections just above them.
+      - src: /assets/sc48/curation-20260930-r2/9100-58341-00-zoom2-a272320dbf45.jpg
+        alt: Rear-interface line view with stacked power-inlet outlines beside computer connectors, between audio-connector banks.
+        caption: Stacking the inlets makes space alongside them. The vents still have to fit above. These were layout studies.
+    featuredIndices: []
+    deck: []
+  - id: review-crossflow
+    type: gallery
+    title: Temperature rise reconstructed from the 2007 logs
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/sc48/curation-20260930-r2/trace-12-5-07c-9a82e920cecb.svg
+        alt: Temperature rise and ambient in the 3U crossflow test with two marked changes.
+        caption: December 5, 2007. The notes mark 12 V at 4,500 seconds and additional vents at 6,500. The header contradicts itself about the side covers.
+      - src: /assets/sc48/curation-20260930-r2/trace-12-7-07b-9c6c6ad965cb.svg
+        alt: Temperature rise and ambient in the hybrid front-to-back run with fan voltage increased after 50 minutes.
+        caption: December 7. Three fans moved air from front to back. The only change called out in this run is the switch from 8.5 to 12 V at 3,000 seconds.
+    featuredIndices: []
+    deck: []
+  - id: airflow
+    type: gallery
+    title: The folds in the fan shroud
     data:
       columns: 1
       layout: masonry
       images:
-      - src: /assets/sc48/01-brain-transplant/9420-58318-00.jpg
-        alt: Compact folded PCI frame with a central opening, end walls and slotted tabs.
+      - src: /assets/sc48/03-meltdown-mitigation/9440-58856-00.jpg
+        alt: The formed plastic fan shroud with mounting flanges and cutouts along its edges.
         aspectRatio: 1.2941176470588236
+        caption: The plastic shroud was 9440-58856-00. The 9420 prefix in my earlier work came from the sheet metal version I was considering.
     featuredIndices: []
     deck: []
   - id: plastics
     type: gallery
-    title: Right side cover and front bolster
-    caption: 'Component renders identified by the part ledger: right side cover 9440-58842-00 and front bolster 9440-58843-00. Blue is the render appearance; these views do not establish a production finish or the selected CD-drive revision.'
+    title: The side cover and the front edge
     data:
       columns: 2
       layout: masonry
@@ -118,120 +128,98 @@ cyberspace:
       - src: /assets/sc48/02-cosmetic-shell/9440-58842-00.jpg
         alt: Right side-cover render, P/N 9440-58842-00, showing the long contoured edge and attachment openings.
         aspectRatio: 1.2941176470588236
+        caption: The right side cover follows the slope of the control surface. It also had to accommodate a slot for the mouse tray.
       - src: /assets/sc48/02-cosmetic-shell/9440-58843-00.jpg
         alt: Front-bolster render, P/N 9440-58843-00, showing the long crosspiece, end returns and underside features.
         aspectRatio: 1.2941176470588236
+        caption: The front bolster spans the console below the faders. We studied two versions to fit different CD drives.
     featuredIndices: []
     deck: []
-  - id: review-assembly
+  - id: sc48-shell
     type: gallery
-    title: Development hardware
-    caption: A 4U development assembly exposes the board stacks, metalwork and cabling beneath the sloping surface. This is development hardware; the exact shipped configuration is not established.
+    title: Under the control surface
     data:
       columns: 1
       layout: masonry
       images:
-      - src: /assets/sc48/curation-20260930-r2/archive-dsc03749-988147048da4.jpg
-        alt: Development hardware
+      - src: /assets/sc48/edition-20261216/shell-01.webp
+        alt: SC48 shell with the fader panel, sloping control panel, end caps and front bolster in place.
+        aspectRatio: 1.4782608695652173
+        caption: Drag to lift the two panels and pull the side covers and bolster away. Follow the fader slots across the front. The open space behind them had to accommodate the electronics you saw in the development unit. This view of my CAD shows the shell alone. The colors and motion are illustrative.
     featuredIndices: []
     deck: []
-  - id: review-architecture
-    type: gallery
-    title: Architecture and acceptance conditions
-    caption: The November 30 and December 7 reports compare 4U, 3U crossflow, front-to-back and hybrid arrangements. These are reported development states, not a flow simulation or a one-way progression to a final design.
-    data:
-      columns: 1
-      layout: masonry
-      images:
-      - src: /assets/sc48/curation-20260930-r2/architecture-sequence-d089fd085122.svg
-        alt: Architecture and acceptance conditions
-    featuredIndices: []
-    deck: []
-  - id: review-comparison
-    type: gallery
-    title: Ambient, rise and absolute temperature
-    caption: Summary comparison for leftR69 with three 80 mm fans. The 8.5 V record was stopped early and is estimated. Ambient differs; these observations do not isolate voltage or demonstrate steady-state qualification.
-    data:
-      columns: 1
-      layout: masonry
-      images:
-      - src: /assets/sc48/curation-20260930-r2/4u-summary-comparison-bf06d791d488.svg
-        alt: Ambient, rise and absolute temperature
-    featuredIndices: []
-    deck: []
-  - id: review-crossflow
-    type: gallery
-    title: Crossflow run with recorded interventions
-    caption: 'December 5 filename-dated run: 12 V at 4500 seconds; vents added at 6500 seconds. Channel rise is separated from ambient. Side-cover labels conflict; undocumented changes and sensor calibration remain unresolved.'
-    data:
-      columns: 1
-      layout: masonry
-      images:
-      - src: /assets/sc48/curation-20260930-r2/trace-12-5-07c-9a82e920cecb.svg
-        alt: Crossflow run with recorded interventions
-    featuredIndices: []
-    deck: []
-  - id: review-hybrid
-    type: gallery
-    title: Hybrid run with recorded voltage change
-    caption: 'December 7 filename-dated hybrid run: three front-to-back fans, 8.5 V then 12 V at 3000 seconds. The large later changes have no corresponding source note. Filter and side-cover conditions are not established by this header.'
-    data:
-      columns: 1
-      layout: masonry
-      images:
-      - src: /assets/sc48/curation-20260930-r2/trace-12-7-07b-9c6c6ad965cb.svg
-        alt: Hybrid run with recorded voltage change
-    featuredIndices: []
-    deck: []
-  - id: review-rear-layouts
-    type: gallery
-    title: Rear-interface packaging alternatives
-    caption: Rear-interface layout views retained with the 9100-58341-00 family. One view places the power inlets side by side; the other stacks them beside computer connectors. These views have no visible dated revision history. They illustrate different arrangements, not a verified order of development or final production layout.
-    data:
-      columns: 2
-      layout: masonry
-      images:
-      - src: /assets/sc48/curation-20260930-r2/9100-58341-00-back-rev-4-3f53ff0f3915.jpg
-        alt: Rear-interface line view with two power-inlet outlines side by side below computer connectors, between audio-connector banks.
-      - src: /assets/sc48/curation-20260930-r2/9100-58341-00-zoom2-a272320dbf45.jpg
-        alt: Rear-interface line view with stacked power-inlet outlines beside computer connectors, between audio-connector banks.
-    featuredIndices: []
-    deck: []
-  - id: review-wire-guide
-    type: gallery
-    title: Cable passages and a separate seal
-    caption: Wire-guide and seal renders retained with the thermal-study family. The BOMs describe an injection-molded guide and die-cut rubber seal, both still numbered to be determined; quantity is two each in REV3 and zero in REV6. These views show component geometry, not measured airflow or an established shipped arrangement.
-    data:
-      columns: 2
-      layout: masonry
-      images:
-      - src: /assets/sc48/curation-20260930-r2/ps-wire-guide-b9f90de897fa.jpg
-        alt: Wire-guide render with two rows of rectangular openings and three larger openings in a lower central tab.
-      - src: /assets/sc48/curation-20260930-r2/ps-wire-guide-seal-8d684ab4c598.jpg
-        alt: Separate dark seal render with narrow slits and a similar stepped outer outline.
-    featuredIndices: []
-    deck: []
+synopsis:
+  version: 1
+  subtitle: A live sound console without a separate rack
+  paragraphs:
+  - id: brief
+    text: Digidesign wanted the computer, mixing engines and audio connections in the console. If we couldn’t make it work, we could put them in a separate rack.
+  - id: role
+    text: I led mechanical engineering and industrial design. My job was to work out the architecture, design the console, test it with the team and get it into manufacturing quickly. We shipped SC48 with the processing and I/O built in.
 ---
 
-## Making the integrated console fit
+## Two mix engines and a stack of boards
 
-SC48 brought the host computer, audio processing and local I/O into one live-sound console. I was brought in to work across its architecture, design, engineering and validation, and get it into manufacturing quickly. I led mechanical engineering and industrial design: the enclosure, thermal packaging, sheet-metal and plastic parts, and the physical interfaces between them. Electrical design, software, validation, sourcing and contract manufacturing were shared responsibilities.
+We could use the two mix engines from the larger D-Show system. The catch was that our control surface could be at most three quarters the size of the one on our Profile console. The whole thing was supposed to weigh 70 pounds or less before it went into its road case.
 
-The work was to keep those systems compatible while the design was changing. More room for cooling could change electromagnetic behavior. A side cover could change the airflow that had worked on an open test unit. Moving a control on the surface could move a connector or mounting hole on the board beneath it. The development record connects those decisions from the integrated-console brief to prototypes, tests, interface drawings and fabrication packages.
+“Two turntables and a microphone.” We used to joke about that line from Beck’s “Where It’s At.”
 
-## Reuse set the packaging problem
+In the June layout, each mix engine was about 11 by 5 inches. Stack two, put the Hub48 board on top, then run ribbon cables out to the input and output boards. An input board alone measured about 16 by 8 inches. Each input board had a row of 16 XLR connectors that needed to face out the back.
 
-The February 2007 requirements preferred processing and I/O inside the console, while allowing a separate rack if integration proved impractical. The COGS target was below $15,000. Mechanical assumptions called for side cooling and no aluminum extrusions. Those were design targets and assumptions, not achieved production figures.
+We started out trying to avoid aluminum extrusions. We explored a folded, perforated sheet metal beam to carry the structure beneath the sloping control surface. The tall end was already busy with the audio connectors. We needed that space for the computer connections, power inlets and ventilation, too. You can [lift the panels off the shell](#media-sc48-shell) farther down the page.
 
-By June, a high-reuse plan placed a Mini-ITX host and PCI extender alongside mix engines, Hub48, audio I/O, control-surface electronics and power distribution. The companion board-breakout document was explicitly preliminary: it identified board sizes and stacked processing boards while the top-surface electronics were still poorly defined. Existing electronics gave the project a starting point, but their dimensions, connectors and cooling needs still had to work together inside the console.
+## Laying out the surface at full size
 
-The archive's 4U rake photographs make that challenge tangible. Beneath the sloping surface are rear board stacks, intervening metalwork, ribbon cables, power wiring and host hardware. These are photographs of development hardware, not proof of a final production arrangement. Paired with the early block diagram, they show how an architecture became a physical assembly that could be investigated.
+I brought the artwork into CAD, adjusted the margins and printed the surface at full size for Product Marketing. We went through several rounds of placement. The bottom and side margins were 25 mm. I had about 37 mm at the top.
 
-## The enclosure was also part of the experiment
+The artwork gave me the center of each control. The holes in the panel and the parts on the circuit board had to line up with them. A through-hole component could clear everything on top and still put its leads right where I needed the space underneath.
 
-The November thermal files record an active investigation. Notes describe tilting plenums, taping an opening, moving a cable, changing vents around the ADCs and changing fan voltage during acquisition. The summary collects 17 configuration labels, with 28 populated Left/Right readings. These are not 17 independent controlled experiments.
+On every project at Digidesign I used Design Control Documents, or DCDs, to get the electrical engineers to review the mechanical layout. I put the board outline, the mounting holes, the connectors and the controls on a drawing. If I moved a hole, the person laying out the board had to know which hole, how far and in which direction.
 
-One 4U comparison uses three 80 mm fans and measures left R69. The source marks the 8.5 V record **stopped early/estimates**; the pair does not establish steady-state qualification.
+I sent the PCI extender drawing to Portwell in December. By February I was working on the two boards under the control surface. Look at the left one. In March I revised the drawing to match the artwork, then revised it again to match the board layout. On March 31 I deleted a mounting hole and moved a 10-pin connector. A week later I moved three more holes.
+
+## The space left at the back
+
+Try stacking the two power inlets instead of putting them side by side. It leaves room alongside for the computer connectors. The vents still have to fit above. Both arrangements had to fit between the audio connectors.
+
+## Put the side cover back on
+
+We tried two chassis heights, 3U and 4U, and built a hybrid with a 3U back and a 4U front. On the lower chassis, four 80 mm fans blowing across the console worked at 12 volts with the filter and side cover off. Fit both parts and the arrangement no longer cooled the console adequately.
+
+Three internal fans blowing front to back worked at both 12 and 8.5 volts. We still had to listen to that arrangement. The person mixing the show sits right next to the fans.
+
+We had already tried a taller version with one 80 mm and one 120 mm fan. It ran cool enough and sounded fine in our preliminary tests. Then we checked electromagnetic interference. With the power supply under the analog-to-digital converters we had a significant noise problem. We needed more sheet metal just to carry on testing.
+
+## Two hours on the bench
+
+Two temperature channels in the test files are labeled left and right R69. In the hybrid run, watch the right side cool as the left heats up about 80 minutes in. The log marks a fan voltage change half an hour earlier. It doesn’t say what happened at the crossover.
+
+We were moving cables, adjusting plenums, changing fan speeds and trying different vent openings during development. A single reading at the end of a run could miss all of that.
+
+## From air path to flat pattern
+
+I thought I might make the fan shroud out of sheet metal. I even pulled a sheet metal part number for it. We ended up forming it from plastic sheet. The flat pattern had to fold around the boards, attach to the metalwork and leave a way through for the cables without giving the air a shortcut.
+
+We sent the duct and filter package out for quotation in February. The parts list called for scored polyethylene ducts, a foam filter and a separate seal for the power supply and CPU. We also looked at a molded cable guide and a slitted rubber seal. They had quantities of two each in one cost model and zero in a later one.
+
+## The front edge of the console
+
+Of the three directions we reviewed for the plastic parts, we chose two side covers and a front bolster. We could do without a rear trim piece. I worked through the side slot for a mouse tray and three versions of the encoder design. The third went out for quotation and prototypes.
+
+We’d hoped to leave the CD drive out altogether and restore the system over USB. By March we had two versions of the front bolster ready for stereolithography, one for a full-size CD drive and one for a slimline drive. We picked the slimline for the next round of detailing.
+
+## What we shipped
+
+<span id="shared-sc48-outcome"></span>
+
+We went with 4U because it worked. SC48 passed EMI certification and shipped. I don’t have the final fan and filter combination or a final acoustic measurement.
+
+Once Arndt and the manufacturing team had it handled, I moved on to the next project at Digidesign.
+
+<details class="sc48-notes">
+<summary>How to read the separate 4U temperature comparison</summary>
+
+These are two entries in the summary sheet for three 80 mm fans. The 8.5 V run stopped early and the sheet labels the readings as estimates. Six readings in the wider summary couldn’t be matched exactly to the test logs.
 
 | Measurement | Fans at 8.5 V | Fans at 12 V |
 | --- | ---: | ---: |
@@ -245,55 +233,11 @@ One 4U comparison uses three 80 mm fans and measures left R69. The source marks 
 Compared SC48 4U configurations with three 80 mm fans at 8.5 V and 12 V: left R69 rise differed by 9.9°C and absolute temperature by 11.6°C, with differing ambient conditions. This does not isolate voltage as the cause of the full change. The 75°C log entry is an observed shutdown, not an established BIOS threshold or a basis for claiming safety margin.
 {/* shared-claim:sc48-thermal:end */}
 
-The late-November report describes another 4U arrangement, with one 80 mm and one 120 mm fan, as thermally and acoustically acceptable. Preliminary electromagnetic testing still found significant noise with the power supply under the ADCs. Additional sheet metal was needed to continue EM work. Temperature had answered one part of the packaging question and exposed the need to keep investigating others.
+</details>
 
-## Lower profiles and different airflow paths
-
-December testing returned to 3U. Four-fan crossflow worked without the filter and side cover, but did not work with them fitted. Three internal 80 mm fans running front-to-back worked at 12 V and 8.5 V; preliminary EM behavior was better than the 4U arrangement, while acoustic verification was still due. A hybrid with a 3U back and 4U front was also built and reported as looking promising.
-
-The run traces preserve the progression within those tests. The December 5 crossflow file marks a change to 12 V at 4500 seconds and added vents at 6500 seconds. The December 7 hybrid file marks 8.5 V followed by 12 V at 3000 seconds. The plotted channels show different responses, with ambient retained separately. Other abrupt transitions have no matching explanation in the notes and remain unattributed. They are visible parts of the experimental record, not grounds to invent an intervention or a clean causal gain.
-
-The summary also deserves care. Some selected values occur in several workbooks, some setup labels conflict with the headers, and six readings do not exactly reproduce any searched 14-channel run row. Four have partial matches with unexplained numerical differences. That limits a numerical ranking of all configurations. It does not prevent explaining the documented progression: crossflow, front-to-back and hybrid arrangements were investigated against thermal, acoustic and electromagnetic behavior together.
-
-We ultimately chose 4U because it worked. SC48 passed EMI certification and shipped. The retained source record does not establish the exact shipped fan/filter revision or final acoustic result.
-
-## Airflow became a set of parts
-
-The airflow work continued into fabrication definition. The BOM revisions describe die-cut, scored and formed LDPE ducts, a reticulated-polyurethane filter and a separate PS/CPU seal. The renders show folded guidance surfaces and flat patterns, while quotation drawings define the shrouds for sourcing. These are useful views of how a flow path becomes parts with edges, attachments and surrounding interfaces; a render by itself is not measured airflow.
-
-The packaging definition also considered cable passages. Retained renders show a wire guide with rectangular openings and a separate seal with narrow slits. The cost records list an injection-molded guide and die-cut rubber seal, but their quantities change from two each in REV3 to zero in REV6. These are documented options, not an identified part of the shipped airflow arrangement.
-
-The BOM uses 9420-58856-00 and 9420-58857-00 while preliminary quotation drawings use 9440-58856-00 and 9440-58857-00. No approved crosswalk has been established. Their related descriptions and geometry support discussing the duct family, but they do not establish one final production kit or justify silently changing either identity.
-
-February reporting records the duct/filter package going out for quotation, corrected metal documentation delivered for sourcing, and continued work on motherboard placement and CPU ducting. A quote, a prototype drawing and a released production assembly are different states in that process.
-
-## Surface decisions reached the boards
-
-The control surface governed more than appearance. A January keepout overlay prohibited through-hole components beneath a marked region. Later that month, control-surface PCB drawing work was waiting for the final surface arrangement. This is the physical dependency that made layout coordination necessary, not evidence of a collision in a built unit.
-
-At the back, power and computer connections occupied the space between the audio I/O banks. The retained layout views show two power inlets side by side in one arrangement and stacked in others, with computer connections in the same central zone and ventilation above. These views make the rear-panel packaging problem visible; they do not establish which arrangement was manufactured.
-
-By February, I was incorporating revised artwork into CAD, equalizing top-panel margins and printing the layout at full scale for Product Marketing. Work with the electronics team aligned board outlines, connector locations and controls. The initial PCI-extender DCD had already gone to Portwell in December; the main-left and main-right board documents followed in February.
-
-The interface work extended beyond the two main control-surface boards. A main-I/O drawing was already marked for review in October 2007. In April, a power/reset drawing relocated the buttons and added a 26-pin header. These are interface-document changes; the inspected records do not establish which revisions reached manufactured hardware.
-
-Their revision tables show the interface work continuing. Main-left updates followed artwork and layout, deleted a mounting hole, moved a 10-pin connector and moved three mounting holes by April 7. The video-board drawing records a connector-placement update on April 8. Main-right was updated to match layout on April 10. Those are dated drawing actions, not evidence of final system release or my personal handoff date. They show how changes at the surface and connector interfaces reached the controlled mechanical definition.
-
-## Plastics, access and manufacturing definition
-
-The outer parts developed alongside the internal interfaces. Three plastic directions were presented for review; the selected direction used left and right side covers and a front bolster without a rear trim piece. Work continued on the ACS encoder ring, the mouse-tray slot in the side cover and the relationship between the bolster and CD drive.
-
-March reports preserve the alternatives rather than compressing them into one finished design. Full-size and slimline-CD bolsters were prepared for SLA evaluation. A second encoder design was completed and a third developed. By late March, the third encoder version had gone to quotation and prototype work, and the slimline CD had been selected for further detailing. The component renders show those part families, while exact revision and finished appearance need their own evidence.
-
-The no-extrusion assumption directed the structure toward fabricated metal. A prototype 4U rake-back I-beam drawing defines a folded, perforated section with a 1.5 mm material note; it is marked prototype, prepared by pd and checked by en. That record explains a structural approach without turning every drawing into my work or a prototype into the shipped chassis.
-
-Cost models and quotes supported this definition work. The sheet-metal piece-part model totals $521.46 plus $40 contingency, $561.46 in all. It is a model, not achieved system COGS. CNC and hard-tool scenarios remain separate, and the Profile benchmark's extrusion category is not a demonstrated SC48 saving. Supplier feedback and successive quotes informed detailing without establishing a final supplier/process outcome from quotation paperwork alone.
-
-## The contribution
-
-<span id="shared-sc48-outcome"></span>
+<details class="sc48-notes">
+<summary>Engineering record</summary>
 
 The documented contribution spans enclosure and cooling studies, mechanical/electrical interface control, control-surface and plastic development, and fabrication definition. The clearest result is a connected engineering record: test arrangements informed packaging choices, physical constraints reached the board layouts, and changing controls and component interfaces were carried into successive drawings and supplier packages. {/* ^[evidence:LK-96661432] ^[evidence:LK-847f6299] ^[evidence:LK-e6fea936] */}
 
-The product shipped. Once Arndt and manufacturing had it handled, I moved on to other work at Digidesign. The exact handoff date and final internal hardware revisions remain unclaimed.
-
+</details>

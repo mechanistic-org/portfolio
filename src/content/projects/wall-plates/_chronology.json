@@ -16,203 +16,257 @@
       "label": "Undated records",
       "start": "",
       "end": ""
-    },
-    {
-      "id": "context",
-      "label": "Additional context",
-      "start": "2017-02-27",
-      "end": "2017-03-08"
     }
   ],
   "events": [
     {
       "id": "WAL-01",
       "date": "2017-02-08",
-      "date_label": "2017-02-08",
+      "date_label": "Feb 8, 2017",
       "title": "Appearance target defined",
-      "summary": "The internally dated Version 15 specifies a white polycarbonate cover with satin VDI15 texture, matched to the Elvis main switch. It is an appearance target, not the final resin certificate. Credit: NOON/Locoroll.",
+      "summary": "The NOON appearance specification called for satin white polycarbonate with a VDI 15 texture to match the switch.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-52617b8f7680"
       ],
-      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date."
+      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date.",
+      "anchor": "a-white-surface-still-had-to-survive-handling",
+      "link_label": "Finish"
     },
     {
       "id": "WAL-02",
       "date": "2017-02-22",
-      "date_label": "2017-02-22",
+      "date_label": "Feb 22, 2017",
       "title": "Hook stamping negotiation",
-      "summary": "Tongda proposed a 4 mm hook cut; Locoroll asked for a 2 mm minimum, which the supplier confirmed was workable. Credit: Tongda and Locoroll.",
+      "summary": "Tongda proposed a 4 mm cut in the hook. Locoroll asked about reducing it to 2 mm and Tongda agreed.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-52617b8f7680"
       ],
-      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date."
-    },
-    {
-      "id": "WAL-03",
-      "date": "2017-04-13",
-      "date_label": "2017-04-13",
-      "title": "Initial cover-stack analysis",
-      "summary": "The perimeter and snap studies separated entry clearance from seating. Their conclusions depended on assumed or borrowed drawing tolerances. Credit: Colin Davis, Function Engineering.",
-      "phase": "main",
-      "category": "documented",
-      "prominence": "prominent",
-      "source_ids": [
-        "EV-52617b8f7680"
-      ],
-      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date."
-    },
-    {
-      "id": "WAL-06",
-      "date": "2017-04-13",
-      "date_label": "2017-04-13",
-      "title": "Earlier hardness samples pass",
-      "summary": "Three Waldo samples pass the stated H-pencil check at 1 kgf. The result belongs to this sample set. Credit: FIH.",
-      "phase": "main",
-      "category": "documented",
-      "prominence": "prominent",
-      "source_ids": [
-        "EV-52617b8f7680"
-      ],
-      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date."
-    },
-    {
-      "id": "WAL-20260930-SOLVENT",
-      "date": "2017-04-13",
-      "date_label": "2017-04-13",
-      "title": "Solvent-test observations",
-      "summary": "The EVT2 table records three Waldo samples at Level 0 under its listed chemical exposures. Sample identities do not establish the final resin or coating. Credit: FIH; Jaz Yang and Sunny Yen.",
-      "phase": "main",
-      "category": "documented",
-      "prominence": "prominent",
-      "source_ids": [
-        "EV-52617b8f7680"
-      ],
-      "date_basis": "EVT2 solvent report start/report/finish date on physical pp191/193. Result table p202 belongs to this report; no unique Waldo serial or separate test date given."
-    },
-    {
-      "id": "WAL-04",
-      "date": "2017-04-17",
-      "date_label": "2017-04-17",
-      "title": "Perimeter movement threatens engagement",
-      "summary": "Allowing cover movement shows how positive centered overlap can still permit disengagement. The report proposes coordinated slot, snap-tip and perimeter-gap changes. Credit: Function Engineering.",
-      "phase": "main",
-      "category": "documented",
-      "prominence": "prominent",
-      "source_ids": [
-        "EV-52617b8f7680"
-      ],
-      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date."
-    },
-    {
-      "id": "WAL-05",
-      "date": "2017-04-17",
-      "date_label": "2017-04-17",
-      "title": "Z seating needs controlled surfaces",
-      "summary": "The revised study proposes local mating pads and tighter dimensional control to address incomplete seating or looseness. Credit: Function Engineering.",
-      "phase": "main",
-      "category": "documented",
-      "prominence": "prominent",
-      "source_ids": [
-        "EV-52617b8f7680"
-      ],
-      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date."
-    },
-    {
-      "id": "WAL-07",
-      "date": "2017-04-27",
-      "date_label": "2017-04-27",
-      "title": "System removal check",
-      "summary": "The status sheet records difficult removal after dust exposure, then a passing repeat check with the device, Bazooka and Waldo together. It does not identify a causal geometry change. Credit: FIH.",
-      "phase": "main",
-      "category": "documented",
-      "prominence": "prominent",
-      "source_ids": [
-        "EV-52617b8f7680"
-      ],
-      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date."
-    },
-    {
-      "id": "waldo-2017-05-22-drawing-review",
-      "date": "2017-05-22",
-      "date_label": "2017-05-22",
-      "title": "Snap changes visible in drawing review",
-      "summary": "Colin Davis observes that snap-fit adjustments appear mostly implemented, while chassis slot and datum concerns remain. This is a drawing-review state, without a demonstrated final hardware join. Credit: Colin Davis, Function Engineering.",
-      "phase": "main",
-      "category": "documented",
-      "prominence": "prominent",
-      "source_ids": [
-        "EV-52617b8f7680"
-      ],
-      "date_basis": "redline filenames; underlying drawings datedMay15/May12"
-    },
-    {
-      "id": "WAL-08",
-      "date": "2017-06-28",
-      "date_label": "2017-06-28",
-      "title": "Later hardness set fails",
-      "summary": "Three later Waldo samples fail the stated H-pencil check at 1 kgf. The separate sample populations do not isolate a material or coating cause. Credit: FIH.",
-      "phase": "main",
-      "category": "documented",
-      "prominence": "prominent",
-      "source_ids": [
-        "EV-52617b8f7680"
-      ],
-      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date."
-    },
-    {
-      "id": "WAL-09",
-      "date": "",
-      "date_label": "Undated",
-      "title": "Protective-film bubbles",
-      "summary": "Packaging review photographs show bubbles under film on recognizable Waldo covers; the final remedy is not established. Credit: Shared packaging review.",
-      "phase": "undated",
-      "category": "documented",
-      "prominence": "prominent",
-      "source_ids": [
-        "EV-52617b8f7680"
-      ],
-      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date."
+      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date.",
+      "anchor": "stamping-the-hooks",
+      "link_label": "Stamping"
     },
     {
       "id": "wall-plates-prior-context-1",
       "date": "2017-02-27",
-      "date_label": "2017-02-27",
+      "date_label": "Feb 27, 2017",
       "title": "Prototype cover order",
-      "summary": "The order lists nylon-12 laser-sintered finish plates. It does not establish received parts or successful fit. Credit: Locoroll procurement record.",
-      "phase": "context",
+      "summary": "Locoroll ordered laser-sintered nylon 12 plates for prototyping.",
+      "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-52617b8f7680"
       ],
-      "date_basis": "day"
+      "date_basis": "day",
+      "anchor": "stamping-the-hooks",
+      "link_label": "Stamping"
     },
     {
       "id": "wall-plates-prior-context-2",
       "date": "2017-03-07",
       "date_label": "2017-03-07/2017-03-08",
       "title": "Prototype manufacturing alternatives",
-      "summary": "Quotes consider machined chassis in several metals and covers made by machining or stereolithography. These are alternatives, not a final material or process selection. Credit: Supplier quotations.",
-      "phase": "context",
+      "summary": "Suppliers quoted several metals for machined chassis and two ways to make four-gang covers, machining and stereolithography.",
+      "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-52617b8f7680"
       ],
       "end_date": "2017-03-08",
-      "date_basis": "dated quote documents"
+      "date_basis": "dated quote documents",
+      "anchor": "stamping-the-hooks",
+      "link_label": "Stamping"
+    },
+    {
+      "id": "WAL-03",
+      "date": "2017-04-13",
+      "date_label": "Apr 13, 2017",
+      "title": "Initial cover-stack analysis",
+      "summary": "Colin Davis checked the perimeter fit and the distance the cover would sit off the chassis. The four-gang study borrowed tolerances from the two-gang drawing.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-52617b8f7680"
+      ],
+      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date.",
+      "anchor": "the-cover-could-enter-and-still-come-loose",
+      "link_label": "Snap engagement"
+    },
+    {
+      "id": "WAL-06",
+      "date": "2017-04-13",
+      "date_label": "Apr 13, 2017",
+      "title": "Earlier hardness samples pass",
+      "summary": "All three April samples passed the H-pencil check at 1 kgf in the FIH report.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-52617b8f7680"
+      ],
+      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date.",
+      "anchor": "the-pencil-test",
+      "link_label": "Scratch resistance"
+    },
+    {
+      "id": "WAL-20260930-SOLVENT",
+      "date": "2017-04-13",
+      "date_label": "Apr 13, 2017",
+      "title": "Solvent-test observations",
+      "summary": "All three Waldo samples scored Level 0 in the FIH solvent wipe test. Jaz Yang tested the samples and Sunny Yen verified the results.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-52617b8f7680"
+      ],
+      "date_basis": "EVT2 solvent report start/report/finish date on physical pp191/193. Result table p202 belongs to this report; no unique Waldo serial or separate test date given.",
+      "anchor": "the-pencil-test",
+      "link_label": "Scratch resistance"
+    },
+    {
+      "id": "waldo-centered",
+      "date": "2017-04-14",
+      "date_label": "Apr 14, 2017",
+      "title": "The centered calculation",
+      "summary": "The April 14 study gives a nominal overlap of 0.50 mm and a minimum of 0.30 mm at each snap with the cover centered.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "LK-bfdad05d"
+      ],
+      "date_basis": "Function Engineering attachment report, page 5.",
+      "anchor": "the-cover-could-enter-and-still-come-loose",
+      "link_label": "Snap engagement"
+    },
+    {
+      "id": "WAL-04",
+      "date": "2017-04-17",
+      "date_label": "Apr 17, 2017",
+      "title": "Perimeter movement threatens engagement",
+      "summary": "Function Engineering allowed for ±0.43 mm of cover movement in the revised calculation. At minimum overlap, one snap could lose engagement.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "LK-23d0d1f1"
+      ],
+      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date.",
+      "anchor": "the-cover-could-enter-and-still-come-loose",
+      "link_label": "Snap engagement"
+    },
+    {
+      "id": "WAL-05",
+      "date": "2017-04-17",
+      "date_label": "Apr 17, 2017",
+      "title": "Z seating needs controlled surfaces",
+      "summary": "Function Engineering proposed local mating pads and tighter control of a drawing dimension to help set the seating depth.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-52617b8f7680"
+      ],
+      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date.",
+      "anchor": "a-snug-fit-could-fool-you",
+      "link_label": "Seating"
+    },
+    {
+      "id": "waldo-rib",
+      "date": "2017-04-17",
+      "date_label": "Apr 17, 2017",
+      "title": "The cover also holds the module",
+      "summary": "Colin Davis calculated a gap of zero to 1.29 mm between the rib and the seated module in two limiting cases. The nominal hook engagement was about 2.5 mm.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "LK-5b4deab5",
+        "EV-6c55b732e7a4"
+      ],
+      "date_basis": "Function Engineering study of module retention, pages 2, 4 and 5.",
+      "anchor": "retaining-the-module-behind-the-plate",
+      "link_label": "Module retention"
+    },
+    {
+      "id": "WAL-07",
+      "date": "2017-04-27",
+      "date_label": "Apr 27, 2017",
+      "title": "System removal check",
+      "summary": "Removal was difficult after dust testing. A repeat check with the device, module and wall plate together passed. The report did not isolate a cause.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-52617b8f7680"
+      ],
+      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date.",
+      "anchor": "retaining-the-module-behind-the-plate",
+      "link_label": "Module retention"
+    },
+    {
+      "id": "waldo-2017-05-22-drawing-review",
+      "date": "2017-05-22",
+      "date_label": "May 22, 2017",
+      "title": "Snap changes visible in drawing review",
+      "summary": "Colin Davis saw several snap changes on the drawings and raised further questions about the chassis slots and datums.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-52617b8f7680"
+      ],
+      "date_basis": "redline filenames; underlying drawings datedMay15/May12",
+      "anchor": "changing-three-dimensions-together",
+      "link_label": "Proposed changes"
+    },
+    {
+      "id": "WAL-08",
+      "date": "2017-06-28",
+      "date_label": "Jun 28, 2017",
+      "title": "Later hardness set fails",
+      "summary": "All three June samples failed the H-pencil test under the same 1 kgf load used in April. FIH tested different parts in each round.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-52617b8f7680"
+      ],
+      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date.",
+      "anchor": "the-pencil-test",
+      "link_label": "Scratch resistance"
+    },
+    {
+      "id": "WAL-09",
+      "date": "",
+      "date_label": "Undated",
+      "title": "Protective-film bubbles",
+      "summary": "Photographs from the packaging review show air bubbles under the protective film on two covers.",
+      "phase": "undated",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-52617b8f7680"
+      ],
+      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date.",
+      "anchor": "a-white-surface-still-had-to-survive-handling",
+      "link_label": "Finish"
     }
   ],
   "clusters": [],
   "verification": {
-    "method": "229-curation-baseline-v1+timeline-visualization-v1",
-    "source_chronology": "EV-52617b8f7680",
-    "scope": "Exact existing reader event wording, order, date precision and credit; visualization adds no factual claim. Unknown dates remain unknown."
+    "status": "Private review of revised timeline",
+    "selected_events": 15,
+    "research_chronology_evidence": "EV-52617b8f7680",
+    "note": "The 15 dated and undated records distinguish analysis from drawings. Erik’s recollection of production responsibility does not date the final changes or identify final dimensions."
   }
 }

@@ -1,0 +1,115 @@
+---
+/** One snap, shown on the side that loses overlap. Dimensions per Function Engineering, April 2017. */
+---
+<waldo-fit id="snap-travel" aria-label="Explore cover movement at one snap">
+  <div class="wf-head">
+    <div><p>Waldo &nbsp; / &nbsp; Section through one snap</p>
+    <h3>How much of the tip still catches?</h3></div>
+    <output for="waldo-displacement" aria-live="polite"><strong>0.30 mm</strong> <span>overlap</span></output>
+  </div>
+  <div class="wf-board">
+    <svg viewBox="0 0 632 342" role="img" aria-labelledby="wft wfd">
+      <title id="wft">Cover snap behind the edge of the stamped chassis</title>
+      <desc id="wfd">The chassis stays fixed. Moving the cover down by 0.30 millimeters consumes the overlap. At 0.43 millimeters the snap clears the edge by 0.13 millimeters.</desc>
+      <defs>
+        <pattern id="wf-grid" patternUnits="userSpaceOnUse" width="18" height="18"><path d="M18 0H0V18" stroke="#a7cff5" stroke-opacity=".08" fill="none"/></pattern>
+        <pattern id="wf-hatch" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(35)"><rect width="10" height="10" fill="#9aa7b6"/><path d="M0 0V10" stroke="#5a697b" stroke-width="2"/></pattern>
+        <linearGradient id="wf-resin" x2="0" y2="1"><stop stop-color="#84dcff"/><stop offset="1" stop-color="#358ac6"/></linearGradient>
+      </defs>
+      <rect width="632" height="342" fill="url(#wf-grid)"/>
+      <path d="M210 -3H300V131H217Q210 131 210 124Z" fill="url(#wf-hatch)" stroke="#cad4dd" stroke-width="1.4"/>
+      <path d="M311 34H358" stroke="#afbcc9" stroke-width="1.5"/>
+      <circle cx="310" cy="34" r="3" fill="#d0d7df"/>
+      <text x="369" y="40">Fixed chassis</text>
+      <g data-moving>
+        <path d="M-3 -100H45V156Q45 176 65 176H306Q318 176 318 164V84Q318 77 325 77H360Q366 77 371 84L451 194Q464 214 443 222H65Q45 222 45 242V365H-3Z" fill="url(#wf-resin)" stroke="#ade6ff" stroke-width="1.6"/>
+        <text x="80" y="205" class="wf-label">Cover snap</text>
+        <path d="M318 142V82Q318 77 323 77H351" stroke="#e0f6ff" stroke-width="3" fill="none"/>
+      </g>
+      <path d="M310 77H479" data-tip class="wf-line"/>
+      <path d="M289 131H482" stroke="#d9e6f5" stroke-width="1.5" stroke-dasharray="4 5"/>
+      <path d="M310 77V131" data-high stroke-width="10" opacity=".95"/>
+      <path d="M472 77H492M482 77V131M472 131H492" data-dim stroke-width="2" fill="none"/>
+      <text x="503" y="112" data-dimtext>0.30 mm</text>
+
+      <g class="wf-position">
+        <path d="M83 70V135m-8-9 8 9 8-9" fill="none" stroke="#79cfff" stroke-width="2.5"/>
+        <text x="102" y="101">Travel</text>
+        <text x="102" y="124" data-shift>0.00 mm</text>
+      </g>
+    </svg>
+  </div>
+  <div class="wf-controls">
+    <label for="waldo-displacement">Slide the cover down <span aria-hidden="true">↓</span></label>
+    <input id="waldo-displacement" type="range" min="0" max="43" step="1" value="0" aria-valuetext="Centered, 0.30 millimeters of overlap"/>
+    <div class="wf-options">
+      <button type="button" data-offset="0" aria-pressed="true">Centered</button>
+      <button type="button" data-offset="30" aria-pressed="false">Edge to edge</button>
+      <button type="button" data-offset="43" aria-pressed="false">Full travel</button>
+    </div>
+    <p class="wf-note">The chassis stays fixed. At 0.30 mm of travel the two edges line up. Keep going and the tip clears the slot. This sketch uses the worst-case dimensions from Function Engineering’s April 2017 study.</p>
+  </div>
+</waldo-fit>
+<script>
+  if (!customElements.get("waldo-fit")) {
+    customElements.define("waldo-fit",class extends HTMLElement {
+      connectedCallback() {
+        const range = this.querySelector("input")!;
+        const set = (sel:string, key:string, v:string) => this.querySelector(sel)!.setAttribute(key,v);
+        const text = (sel:string, v:string) => {this.querySelector(sel)!.textContent=v};
+        const presets = this.querySelectorAll<HTMLButtonElement>("button[data-offset]");
+        const draw = () => {
+          // Positions are exact hundredths of a millimeter. 180 viewBox units = 1 mm.
+          const shift=range.valueAsNumber, remaining=30-shift;
+          const y=77+1.8*shift, value=(Math.abs(remaining)/100).toFixed(2);
+          const label=remaining>0?"overlap":remaining<0?"clearance":"edge to edge";
+          const travel=(shift/100).toFixed(2);
+          set("[data-moving]","transform","translate(0 "+(1.8*shift)+")");
+          set("[data-high]","d","M310 "+y+" V131");
+          set("[data-dim]","d","M472 "+y+"H492 M482 "+y+"V131 M472 131H492");
+          set("[data-tip]","d","M363 "+y+"H482");
+          set("[data-dimtext]","y",String((131+y)/2+7));
+
+          this.style.setProperty("--state",remaining>0?"#8fe6c3":"#ffba82");
+          range.style.setProperty("--part",(shift/43*100)+"%");
+          text("[data-shift]",travel+" mm");text("[data-dimtext]",value+" mm");
+          text("output strong",value+" mm");text("output span",label);
+          range.setAttribute("aria-valuetext",travel+" mm travel, "+value+" mm "+label);
+          presets.forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.offset)===shift)));
+        };
+        range.oninput=draw;
+        presets.forEach(b=>b.onclick=()=>{range.value=b.dataset.offset!;draw()});
+        draw();
+      }
+    });
+  }
+</script>
+<style>
+  waldo-fit{--state:#8fe6c3;display:block;max-width:49rem;margin:2rem auto 3rem;scroll-margin-top:6rem;background:#111921;border:1px solid #304050;border-radius:9px;overflow:hidden;color:#e1e7ed}
+  .wf-head,.wf-controls{padding:1.2rem 1.5rem}
+  .wf-head{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+  .wf-head p{font:500 .76rem/1.4 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#92bfd8;margin:0}
+  .wf-head h3{font:600 clamp(1.24rem,2.5vw,1.84rem)/1.15 "Barlow Condensed",sans-serif;margin:.3rem 0 0}
+  output{color:var(--state);display:grid;justify-items:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+  output strong{font-size:clamp(1.35rem,2.7vw,2rem);line-height:1.15}
+  output span{font-size:.91rem}
+  .wf-board{background:#0c131b;border-block:1px solid #273949}
+  svg{display:block;width:100%;max-height:22rem;touch-action:pan-y}
+  text{font:500 19px Barlow,system-ui;fill:#dce8f4;font-variant-numeric:tabular-nums}
+  .wf-label{fill:#071c31;font-weight:700}.wf-position text{fill:#91d8ff}
+  [data-high],[data-dim],.wf-line{stroke:var(--state)}.wf-line{stroke-dasharray:4 4}
+  [data-dimtext]{fill:var(--state);font-size:23px;font-weight:600}
+  label{display:block;font-weight:600;font-size:1.05rem}label span{color:#7aceff}
+  input{appearance:none;display:block;width:100%;cursor:grab;margin:.2rem 0 .3rem;height:44px;background:transparent;accent-color:#94daff}
+  input:active{cursor:grabbing}
+  input::-webkit-slider-runnable-track{height:7px;background:linear-gradient(to right,#72c5f9 var(--part,0%),#374c60 var(--part,0%));border-radius:8px}
+  input::-webkit-slider-thumb{appearance:none;height:24px;width:24px;border-radius:50%;margin-top:-8px;border:4px solid #8ad3ff;box-shadow:0 0 0 5px #8ad3ff24;background:#f7fbff}
+  input::-moz-range-track{height:7px;background:#374c60}
+  input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#8ad3ff}
+  .wf-options{display:flex;justify-content:space-between;gap:.35rem}
+  button{font:500 1rem Barlow,system-ui;cursor:pointer;color:#d2e1ee;background:#182534;border:1px solid #384d60;border-radius:5px;min-height:42px;padding:.42rem .8rem}
+  button:hover,button[aria-pressed="true"]{color:#afdeff;border-color:#7ebfea;background:#193146}
+  :is(input,button):focus-visible{outline:2px solid #9edfff;outline-offset:3px}
+  .wf-note{margin:1rem 0 0;font-size:.96rem;line-height:1.5;color:#b8c8d6}
+  @media(max-width:620px){.wf-head,.wf-controls{padding:.85rem}.wf-head p{font-size:.65rem}.wf-head h3{font-size:1.21rem}button{font-size:.89rem;padding:.35rem .5rem}text{font-size:23px}output strong{font-size:1.18rem}.wf-note{font-size:.9rem}.wf-position text{font-size:21px}}
+</style>

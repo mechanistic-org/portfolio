@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.0",
+  "project": "minimerc",
+  "title": "Development timeline",
+  "start": "2001-10-31",
+  "end": "2001-11-20",
+  "phases": [
+    {
+      "id": "layout",
+      "label": "Layout",
+      "start": "2001-10-31",
+      "end": "2001-11-08"
+    },
+    {
+      "id": "model",
+      "label": "Model shop",
+      "start": "2001-11-11",
+      "end": "2001-11-20"
+    }
+  ],
+  "events": [
+    {
+      "id": "minimerc-brief",
+      "date": "2001-10-31",
+      "date_label": "Oct 31, 2001",
+      "date_basis": "Date of correspondence.",
+      "title": "The demo brief",
+      "summary": "UltimateTV wanted to reuse the Mercury LC boards and move the power supply outside the receiver.",
+      "phase": "layout",
+      "category": "correspondence",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-950552429eca"
+      ],
+      "anchor": "keeping-the-boards",
+      "link_label": "The boards"
+    },
+    {
+      "id": "minimerc-proposal",
+      "date": "2001-11-05",
+      "date_label": "Nov 5, 2001",
+      "date_basis": "Date printed on the proposal.",
+      "title": "Where to put the drive",
+      "summary": "My proposal put the drive on a bracket above the main board and called for a removable rear panel.",
+      "phase": "layout",
+      "category": "proposal",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-9b6cde434fb0"
+      ],
+      "anchor": "keeping-the-boards",
+      "link_label": "The boards"
+    },
+    {
+      "id": "minimerc-open",
+      "date": "2001-11-08",
+      "date_label": "Nov 8, 2001",
+      "date_basis": "Date of correspondence.",
+      "title": "Rear panel geometry",
+      "summary": "I sent the I/O geometry for the graphics. Drive placement, vent patterns and fasteners were still open.",
+      "phase": "layout",
+      "category": "correspondence",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-91016d32e1e7"
+      ],
+      "anchor": "from-the-screen-to-the-model-shop",
+      "link_label": "Model shop"
+    },
+    {
+      "id": "minimerc-status",
+      "date": "2001-11-11",
+      "date_label": "Nov 11, 2001",
+      "date_basis": "Date of correspondence.",
+      "title": "A Sunday progress report",
+      "summary": "I had 58 hours in the job. Release of the CAD files still depended on the next morning’s review.",
+      "phase": "model",
+      "category": "correspondence",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-f18b1f21c259"
+      ],
+      "anchor": "from-the-screen-to-the-model-shop",
+      "link_label": "Model shop"
+    },
+    {
+      "id": "minimerc-bracket",
+      "date": "2001-11-12",
+      "date_label": "Nov 12, 2001",
+      "date_basis": "Date of correspondence.",
+      "title": "The drive bracket",
+      "summary": "I sent the bracket surfaces out for a quote and identified the model shop as the intended source for the painted I/O panel.",
+      "phase": "model",
+      "category": "correspondence",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-d02c800a6c17"
+      ],
+      "anchor": "from-the-screen-to-the-model-shop",
+      "link_label": "Model shop"
+    },
+    {
+      "id": "minimerc-holes",
+      "date": "2001-11-13",
+      "date_label": "Nov 13, 2001",
+      "date_basis": "Date of correspondence.",
+      "title": "The vent pattern",
+      "summary": "I sent views of the receiver and external supply and confirmed the 3 mm holes in the cover.",
+      "phase": "model",
+      "category": "correspondence",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-76b3f002c974"
+      ],
+      "anchor": "from-the-screen-to-the-model-shop",
+      "link_label": "Model shop"
+    },
+    {
+      "id": "minimerc-demo",
+      "date": "2001-11-19",
+      "date_label": "Nov 19, 2001",
+      "date_basis": "Date of the message relaying the response, not the demo date.",
+      "title": "Word from the demo",
+      "summary": "Leslie at UltimateTV relayed Tim’s report that the demo had gone well.",
+      "phase": "model",
+      "category": "correspondence",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-728460ecb948"
+      ],
+      "anchor": "the-live-demos-and-the-model",
+      "link_label": "Live demos"
+    },
+    {
+      "id": "minimerc-photos",
+      "date": "2001-11-20",
+      "date_label": "Nov 20, 2001",
+      "date_basis": "Receipt date of the forwarded photographs. The handoff took place earlier.",
+      "title": "Fourteen photos",
+      "summary": "I wrote that I had handed off the work. That afternoon I received the model photographs frog had sent on November 16.",
+      "phase": "model",
+      "category": "correspondence",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-5dbf23dcb399",
+        "EV-8a7d7b20feec"
+      ],
+      "anchor": "the-live-demos-and-the-model",
+      "link_label": "Photographs"
+    }
+  ],
+  "clusters": [],
+  "verification": {
+    "status": "Private proposal. Exact account, chronology and media pending.",
+    "selected_events": 8,
+    "research_chronology_evidence": "EV-f18b1f21c259",
+    "note": "November 19 dates the feedback. The dates of the live demos and separate model use remain open. Handoff was reported on November 20."
+  }
+}

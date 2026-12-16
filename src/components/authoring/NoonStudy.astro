@@ -1,0 +1,447 @@
+---
+interface Props { mode: "glue" | "feel" | "drop" }
+const { mode } = Astro.props;
+// FIH July 12 key life worksheet. Each pair is the peak and valley for a single reading.
+const measurements = {
+  "up": [
+    [
+      407,
+      323,
+      480,
+      436
+    ],
+    [
+      422,
+      328,
+      405,
+      343
+    ],
+    [
+      367,
+      314,
+      426,
+      380
+    ],
+    [
+      394,
+      308,
+      443,
+      406
+    ],
+    [
+      390,
+      341,
+      374,
+      342
+    ],
+    [
+      424,
+      349,
+      420,
+      383
+    ]
+  ],
+  "down": [
+    [
+      324,
+      276,
+      413,
+      365
+    ],
+    [
+      386,
+      331,
+      419,
+      389
+    ],
+    [
+      306,
+      268,
+      332,
+      292
+    ],
+    [
+      360,
+      324,
+      438,
+      332
+    ],
+    [
+      326,
+      292,
+      332,
+      287
+    ],
+    [
+      372,
+      312,
+      431,
+      380
+    ]
+  ],
+  "main": [
+    [
+      390,
+      321,
+      423,
+      342
+    ],
+    [
+      407,
+      339,
+      415,
+      350
+    ],
+    [
+      404,
+      324,
+      400,
+      325
+    ],
+    [
+      354,
+      259,
+      375,
+      277
+    ],
+    [
+      383,
+      301,
+      403,
+      319
+    ],
+    [
+      352,
+      263,
+      372,
+      291
+    ]
+  ]
+};
+const controls = [
+  { name: "Dimmer up", rows: measurements.up, cycles: "54,750" },
+  { name: "Dimmer down", rows: measurements.down, cycles: "54,750" },
+  { name: "Main button", rows: measurements.main, cycles: "109,500" },
+];
+const ratio = (a: number, b: number) => 100 * (a - b) / a;
+const units = [26, 27, 29, 30, 31, 32, 1, 2];
+const marks = { ok: "✓", noise: "●", crack: "×", blank: "–" };
+const labels = { ok: "OK", noise: "Rattle", crack: "Crack", blank: "Unrecorded" };
+type Result = keyof typeof marks;
+const drops: [string, Result[]][] = [
+  [
+    "Top",
+    [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+    ]
+  ],
+  [
+    "Bottom",
+    [
+      "ok",
+      "ok",
+      "noise",
+      "noise",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+    ]
+  ],
+  [
+    "Left",
+    [
+      "ok",
+      "noise",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+    ]
+  ],
+  [
+    "Right",
+    [
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+    ]
+  ],
+  [
+    "Front",
+    [
+      "ok",
+      "crack",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+    ]
+  ],
+  [
+    "Back",
+    [
+      "ok",
+      "blank",
+      "ok",
+      "ok",
+      "noise",
+      "noise",
+      "ok",
+      "ok"
+    ]
+  ],
+  [
+    "Left-Top",
+    [
+      "noise",
+      "blank",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+    ]
+  ],
+  [
+    "Right-Top",
+    [
+      "ok",
+      "blank",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+    ]
+  ],
+  [
+    "Left-Bottom",
+    [
+      "ok",
+      "blank",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+    ]
+  ],
+  [
+    "Right-Bottom",
+    [
+      "ok",
+      "blank",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+    ]
+  ]
+];
+const picture = (i: number) => "/assets/room-director/edition-20261216/direction-" + (i+1) + ".jpg";
+---
+{mode === "glue" && (
+  <figure class="trials">
+    <video controls playsinline muted preload="none" aria-label="Two silent views of the cap bonding trials"
+      width="1280" height="720" poster="/assets/extension-switches/edition-20261216/cap-poster.jpg"
+      src="/assets/extension-switches/edition-20261216/cap-trials.mp4"></video>
+    <figcaption>April 2017. On the left the dispenser follows the edge of the housing. On the right the operator seats the cap. These ten seconds come from two separate takes.</figcaption>
+  </figure>
+)}
+{mode === "feel" && (
+  <figure class="plate feel" data-noon-feel>
+    <header><small>Elvis &nbsp; / &nbsp; July 12, 2017</small>
+      <h3>How much click was left?</h3></header>
+    <div class="picker" role="group" aria-label="Choose button">
+      {controls.map((item,i) => <button type="button" aria-pressed={i===0} data-key={i}>{item.name}</button>)}
+    </div>
+    <div class="limits">
+      <span>After cycling</span>
+      <div class="picker" role="group" aria-label="Compare final thresholds">
+        <button type="button" aria-pressed="true" data-limit="15">Over 15%</button>
+        <button type="button" aria-pressed="false" data-limit="7">Over 7%</button>
+      </div>
+    </div>
+    {controls.map(({name,rows,cycles},index) => (
+      <div data-chart hidden={index!==0}>
+        <div class="strip">
+          <span>{cycles} cycles</span>
+          <strong data-score>{rows.filter(([, , a, b]) => ratio(a,b)>15).length} of 6 above 15%</strong>
+        </div>
+        <table aria-label={name+" tactile ratio before and after cycling"}>
+          <thead><tr><th>Unit</th><th>Before</th><th><span class="axis"><span>0</span><span>15</span><span>30%</span></span></th><th>After</th></tr></thead>
+          <tbody>{rows.map(([a,b,c,d],i) => {
+            const start = ratio(a,b), finish = ratio(c,d);
+            return <tr data-after={finish} data-above={finish>15 ? "yes":"no"}>
+              <th scope="row">{i+1}</th>
+              <td>{start.toFixed(2)}%</td>
+              <td aria-hidden="true">
+                <span class="scale">
+                  <span style={{width:start/30*100+"%"}}></span>
+                  <span style={{width:finish/30*100+"%"}}></span>
+                </span>
+              </td>
+              <td>{finish.toFixed(2)}%</td>
+            </tr>
+          })}</tbody>
+        </table>
+      </div>
+    ))}
+    <span class="sr" data-live aria-live="polite"></span>
+    <figcaption>The upper bar shows the initial click. The lower bar shows what remained. Select a limit to compare the report cover (15%) with my proposal (7%). The main button table already used 7%. Only final readings count here.</figcaption>
+  </figure>
+)}
+{mode === "drop" && (
+  <figure class="plate drops" data-noon-drop>
+    <header><small>Sativa &nbsp; / &nbsp; July 2017</small><h3>Six faces and four corners</h3></header>
+    <div class="conditions">
+      <div class="fixture">
+        <img loading="lazy" src={picture(4)} width="420" height="320" alt="Front drop setup from the July 4 worksheet"/>
+        <div aria-live="polite"><strong data-face>Front</strong><span>July 4 setup</span></div>
+      </div>
+      <table aria-label="Mechanical observations for each sample and direction">
+        <thead>
+          <tr><th></th><th scope="colgroup" colspan="6">July 4</th><th scope="colgroup" colspan="2">July 10</th></tr>
+          <tr><th scope="col">Landing</th>{units.map(id => <th scope="col">{id}</th>)}</tr>
+        </thead>
+        <tbody>{drops.map(([direction,values],i) => (
+          <tr data-select={i===4 ? "yes" : "no"}>
+            <th scope="row"><button type="button" data-direction={picture(i)} aria-pressed={i===4}>{direction}</button></th>
+            {values.map(status => <td class={status}><span aria-hidden="true">{marks[status]}</span><span class="sr">{labels[status]}</span></td>)}
+          </tr>
+        ))}</tbody>
+      </table>
+    </div>
+    <div class="legend">{Object.entries(labels).map(([key,label]) => <span><b aria-hidden="true" class={key}>{marks[key as Result]}</b> {label}</span>)}</div>
+    <figcaption>Choose a row to see the setup. Each column is one switch. The five empty entries for number 27 follow the crack on the front drop. Both groups passed the separate function check.</figcaption>
+  </figure>
+)}
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>("[data-noon-feel]")) {
+    const options = root.querySelectorAll<HTMLButtonElement>("[data-key]");
+    const limits = root.querySelectorAll<HTMLButtonElement>("[data-limit]");
+    const charts = root.querySelectorAll<HTMLElement>("[data-chart]");
+    let key = 0, threshold = 15;
+    function draw() {
+      options.forEach((btn,i) => btn.setAttribute("aria-pressed",String(i===key)));
+      limits.forEach(btn => btn.setAttribute("aria-pressed",String(Number(btn.dataset.limit)===threshold)));
+      charts.forEach((panel,i) => panel.hidden=i!==key);
+      let tally = 0;
+      const panel = charts[key];
+      panel.querySelectorAll<HTMLElement>("[data-after]").forEach(row => {
+        const good = Number(row.dataset.after)>threshold;
+        row.dataset.above = good ? "yes" : "no";
+        if (good) tally++;
+      });
+      root.style.setProperty("--cut",String(100*threshold/30)+"%");
+      const summary = tally + " of 6 above " + threshold + "%";
+      panel.querySelector<HTMLElement>("[data-score]")!.innerText = summary;
+      root.querySelector<HTMLElement>("[data-live]")!.innerText = options[key].innerText+", "+summary;
+    }
+    options.forEach((btn,i) => btn.addEventListener("click",() => { key=i; draw(); }));
+    limits.forEach(btn => btn.addEventListener("click",() => { threshold=Number(btn.dataset.limit); draw(); }));
+  }
+  for (const root of document.querySelectorAll<HTMLElement>("[data-noon-drop]")) {
+    const image = root.querySelector("img")!;
+    const rows = root.querySelectorAll<HTMLTableRowElement>("tbody tr");
+    rows.forEach(row => row.addEventListener("click",() => {
+      const action = row.querySelector("button")!;
+      rows.forEach(other => {
+        other.dataset.select = other===row ? "yes" : "no";
+        other.querySelector("button")!.setAttribute("aria-pressed",String(other===row));
+      });
+      image.alt = action.innerText+" drop setup from the July 4 worksheet";
+      image.src = action.dataset.direction!;
+      root.querySelector<HTMLElement>("[data-face]")!.innerText = action.innerText;
+    }));
+  }
+</script>
+<style>
+  figure {margin:1.5rem auto 2.5rem;width:100%;max-width:53rem;box-sizing:border-box}
+  .plate {background:linear-gradient(137deg,#171d24,#101317 65%);color:#e7edf3;border:1px solid #343b45;border-radius:6px;padding:clamp(.65rem,2.4vw,1.85rem);--ink:#a5d7ff;--rule:#303941;font-variant-numeric:tabular-nums;container-type:inline-size}
+  .feel {max-width:45rem}
+  video {display:block;width:100%;height:auto;background:#0e0e0e}
+  figcaption {font-size:.98rem;line-height:1.5;margin-top:.86rem;color:#b8c2cd}
+  small {display:block;text-transform:uppercase;letter-spacing:.14em;font:600 .79rem/1.25 monospace;color:var(--ink)}
+  h3 {font-family:var(--font-heading,inherit);font-weight:600;font-size:clamp(1.35rem,3vw,2rem);margin:.35rem 0 1rem;line-height:1.12}
+  button {color:inherit;font:inherit;cursor:pointer;border:0;background:none;line-height:1.2}
+  button:focus-visible {outline:2px solid white;outline-offset:2px}
+  .picker {display:flex;gap:.25rem;flex-wrap:wrap;font-size:clamp(.86rem,2.55vw,1rem)}
+  .picker button {padding:.62em .84em;border:1px solid #414b55;border-radius:4px}
+  .picker button[aria-pressed=true] {background:var(--ink);color:#091928;border-color:var(--ink);font-weight:600}
+  .picker button:hover {border-color:var(--ink)}
+  .limits,.strip {display:flex;align-items:center;flex-wrap:wrap;gap:.45rem;justify-content:space-between;border-top:1px solid var(--rule);padding-top:.8rem;margin-top:.85rem}
+  .limits,.strip,.fixture span {color:#bcc9d5}
+  .strip strong,.fixture strong {color:var(--ink)}
+  table {width:100%;margin-top:.55rem;border-collapse:collapse;font-size:clamp(.86rem,3vw,1.02rem);font-weight:500}
+  th,td {padding:.55em .2em;border-bottom:1px solid var(--rule);text-align:center;line-height:1.25}
+  thead {color:#afbcc9;font-size:.92em}
+  .feel tbody th,.feel thead th:first-child {text-align:left}
+  .feel th:nth-child(3) {width:55%}
+  .feel td:nth-child(2) {color:#bcc6d0}
+  .feel td:last-child {color:#ffc589;font-weight:600}
+  .feel [data-above=yes] td:last-child {color:var(--ink)}
+  .scale {position:relative;display:block;margin:0 .5rem;background:#242e36}
+  .axis {display:flex;justify-content:space-between;font-weight:400;font-size:.9em}
+  .scale::after {content:"";border-left:1px dashed #c6d3db;position:absolute;left:var(--cut,50%);top:-.5em;bottom:-.5em}
+  .scale span {display:block;height:.39em;background:#8895a2}
+  .scale span+span {margin-top:3px;background:var(--ink)}
+  [data-above=no] .scale span+span {background:#f6b673}
+  .conditions {display:grid;grid-template-columns: minmax(0,.84fr) minmax(0,1.5fr);gap:1.4rem;align-items:center}
+  .fixture img {display:block;object-fit:contain;background:#090d11;width:100%;height:auto;aspect-ratio:4/3}
+  .fixture div {display:flex;justify-content:space-between;align-items:baseline;gap:.35rem;margin-top:.5rem;flex-wrap:wrap}
+  .drops th,.drops td {padding:.08em 0}
+  .drops td {width:9.3%;font-weight:bold}
+  .drops tr>:nth-child(8),.drops [colspan="2"] {border-left:1px solid #65717d}
+  .drops thead th {padding:.36em 0}
+  .drops th:first-child {text-align:left}
+  .drops tbody tr {cursor:pointer}
+  .drops button {display:block;text-align:left;width:100%;font-size:.95em;white-space:nowrap;font-weight:500;padding:.45rem .2rem}
+  .drops [data-select=yes] {background:#263e50;box-shadow:inset 2px 0 var(--ink)}
+  .drops tr:hover {background-color:#213241}
+  .drops button[aria-pressed=true] {font-weight:700;color:var(--ink)}
+  .legend {display:flex;flex-wrap:wrap;gap:.35rem 1em;margin-top:1rem;align-items:center;font-size:.95rem}
+  .legend b {margin-right:.1rem}
+  .noise {color:#ffbf76}
+  .ok {color:#94c5d1}
+  .crack {color:#ff887f;font-size:1.35em}
+  .blank {color:#919daa}
+  .sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  @container (max-width:39rem) {
+    .conditions {grid-template-columns:1fr;gap:.25rem}
+    .fixture {display:flex;align-items:center;gap:1rem}
+    .fixture img {width:46%;max-height:11rem}
+    .fixture div {flex-direction:column}
+    .drops button {padding:.5rem .22rem}
+  }
+  @container (max-width:24rem) {
+    .picker {gap:.25rem}
+    .picker button {font-size:.81rem;padding:.67em .52em;flex:1 1 auto}
+    .feel th:nth-child(3) {width:40%}
+    .strip,.limits,.legend,figcaption {font-size:.88rem}
+    .drops button {font-size:.79rem}
+    .drops td {width:8.9%}
+  }
+</style>
