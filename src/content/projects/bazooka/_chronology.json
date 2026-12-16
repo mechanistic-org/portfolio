@@ -31,7 +31,9 @@
       "source_ids": [
         "EV-2392d2b15fc6"
       ],
-      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date."
+      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date.",
+      "anchor": "could-we-promise-ten-years",
+      "link_label": "Read this section"
     },
     {
       "id": "BAZ-02",
@@ -45,7 +47,9 @@
       "source_ids": [
         "EV-2392d2b15fc6"
       ],
-      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date."
+      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date.",
+      "anchor": "why-we-put-the-test-button-back",
+      "link_label": "Read this section"
     },
     {
       "id": "BAZ-03",
@@ -59,7 +63,25 @@
       "source_ids": [
         "EV-2392d2b15fc6"
       ],
-      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date."
+      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date.",
+      "anchor": "why-we-put-the-test-button-back",
+      "link_label": "Read this section"
+    },
+    {
+      "id": "BAZ-dust-report-1",
+      "date": "2017-04-17",
+      "date_label": "April 17, 2017",
+      "title": "Fourteen controls were hard to remove",
+      "summary": "FIH reported that seven Sativa and seven Elvis samples were hard to remove after dust exposure. All seven Sativa samples passed both functional and visual checks.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-85508849d00e"
+      ],
+      "date_basis": "FIH dust test report date, pages 137-138 and 148 respectively.",
+      "anchor": "taking-the-switch-out",
+      "link_label": "Read this section"
     },
     {
       "id": "BAZ-04",
@@ -73,7 +95,25 @@
       "source_ids": [
         "EV-2392d2b15fc6"
       ],
-      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date."
+      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date.",
+      "anchor": "what-the-four-hooks-did",
+      "link_label": "Read this section"
+    },
+    {
+      "id": "BAZ-dust-report-2",
+      "date": "2017-04-21",
+      "date_label": "April 21, 2017",
+      "title": "A separate six-sample test passed",
+      "summary": "FIH reported a pass for three Sativa and three Elvis samples. This was a smaller group. The result does not isolate a particular design change.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "detail",
+      "source_ids": [
+        "EV-85508849d00e"
+      ],
+      "date_basis": "FIH dust test report date, pages 137-138 and 148 respectively.",
+      "anchor": "taking-the-switch-out",
+      "link_label": "Read this section"
     },
     {
       "id": "BAZ-01-reader-6a947c5c",
@@ -87,7 +127,9 @@
       "source_ids": [
         "EV-2392d2b15fc6"
       ],
-      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date."
+      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date.",
+      "anchor": "could-we-promise-ten-years",
+      "link_label": "Read this section"
     },
     {
       "id": "BAZ-06",
@@ -101,7 +143,9 @@
       "source_ids": [
         "EV-2392d2b15fc6"
       ],
-      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date."
+      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date.",
+      "anchor": "getting-the-same-part-to-the-factory",
+      "link_label": "Read this section"
     },
     {
       "id": "BZW-10",
@@ -115,7 +159,9 @@
       "source_ids": [
         "EV-2392d2b15fc6"
       ],
-      "date_basis": "Deck title date and same-day catalog annotation metadata, not catalog effective date"
+      "date_basis": "Deck title date and same-day catalog annotation metadata, not catalog effective date",
+      "anchor": "why-we-put-the-test-button-back",
+      "link_label": "Read this section"
     },
     {
       "id": "BAZ-08",
@@ -129,7 +175,9 @@
       "source_ids": [
         "EV-2392d2b15fc6"
       ],
-      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date.; August29/August31 delivery and version labels. Printed July and September columns are schedule dates."
+      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date.; August29/August31 delivery and version labels. Printed July and September columns are schedule dates.",
+      "anchor": "getting-the-same-part-to-the-factory",
+      "link_label": "Read this section"
     },
     {
       "id": "BAZ-09",
@@ -143,22 +191,43 @@
       "source_ids": [
         "EV-2392d2b15fc6"
       ],
-      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date."
+      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date.",
+      "anchor": "why-we-put-the-test-button-back",
+      "link_label": "Read this section"
+    },
+    {
+      "id": "BAZ-test-button-restoration",
+      "date": "",
+      "date_label": "Undated recollection",
+      "title": "Putting the TEST button back",
+      "summary": "NOON’s executive team decided to remove the button on industrial design grounds. Erik recalls pointing out the UL requirement and the team retooling to restore the button. Credit: Erik Norris, direct recollection.",
+      "phase": "undated",
+      "category": "recollection",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-195dee638dde"
+      ],
+      "date_basis": "Personal recollection. The tracker dates the request for a square shape only.",
+      "anchor": "why-we-put-the-test-button-back",
+      "link_label": "Read this section"
     },
     {
       "id": "BAZ-operator-fault-investigation-20260930",
       "date": "",
       "date_label": "Undated recollection",
       "title": "Reversed-polarity fault investigation",
-      "summary": "Erik recalls a fuse failing violently in reversed-polarity installation tests, repeating in every trial of that series. He investigated effects and mitigations but reached no verified explanation or fix before the work stopped around the company's closure. Credit: Erik Norris, direct recollection.",
+      "summary": "Erik recalls the fuse itself smoking and a component on the board failing during reversed-polarity tests. He does not recall which board component it was. The investigation ended without a verified explanation or fix. Credit: Erik Norris, direct recollection.",
       "phase": "undated",
       "category": "recollection",
       "prominence": "prominent",
       "source_ids": [
         "EV-8d6a508c3618",
-        "EV-c3c4ac40117e"
+        "EV-c3c4ac40117e",
+        "EV-9ad10a644543"
       ],
-      "date_basis": "Direct operator recollection; calendar position unknown. No final explanation or fix verified."
+      "date_basis": "Direct operator recollection; calendar position unknown. No final explanation or fix verified.",
+      "anchor": "the-failure-i-never-explained",
+      "link_label": "Read this section"
     },
     {
       "id": "BAZ-operator-adjacent-pin-failure-20260930",
@@ -173,13 +242,15 @@
         "EV-8421b1d3f004",
         "EV-ed317f588cc6"
       ],
-      "date_basis": "Operator recollection. Exact conditions and date not established; separate failure mode."
+      "date_basis": "Operator recollection. Exact conditions and date not established; separate failure mode.",
+      "anchor": "the-failure-i-never-explained",
+      "link_label": "Read this section"
     }
   ],
   "clusters": [],
   "verification": {
     "method": "229-curation-baseline-v1+timeline-visualization-v1",
     "source_chronology": "EV-ed317f588cc6",
-    "scope": "Nine unchanged v4 events plus two separately identified, explicitly undated recollections. No conflated cause, final fix, exact per-clip configuration or date inferred."
+    "scope": "Eleven dated entries and three distinct undated recollections, including the decision to restore the TEST button."
   }
 }

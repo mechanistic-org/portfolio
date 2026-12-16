@@ -1,0 +1,80 @@
+---
+const { demo = false } = Astro.props;
+---
+{demo ? (
+	<figure class="demo" id="bench-film">
+		<video controls playsinline muted preload="none" width="640" height="480"
+			poster="/assets/sc48/edition-20261216/4u.webp" aria-label="The team opens the running SC48 development unit" aria-describedby="demo-caption">
+			<source src="/assets/sc48/edition-20261216/4u.mp4" type="video/mp4" />
+		</video>
+		<figcaption id="demo-caption"><b>In the room with the 4U console</b>
+			We had the unit running for the team. Watch the top come off. Compare the exposed boards with the photograph above.
+			<small>November 2007 · 22 seconds · Silent excerpt</small>
+		</figcaption>
+	</figure>
+) : (
+	<figure class="dcd" id="dcd-placement">
+		<figcaption>
+			<small>Design control document · Main left board</small>
+			<b>Three mounting holes, one week apart</b>
+		</figcaption>
+		<fieldset>
+			<legend>Compare the right edge of the board</legend>
+			<input id="dcd-five" name="dcd" type="radio" value="5" checked />
+			<label for="dcd-five">Rev 5 <span>Mar 31</span></label>
+			<input id="dcd-six" name="dcd" type="radio" value="6" />
+			<label for="dcd-six">Rev 6 <span>Apr 7</span></label>
+			<div class="paired">
+				<div class="strip">
+					{[5, 6].map(rev => (
+						<img class={rev === 5 ? "earlier" : "later"} loading="lazy" src={"/assets/sc48/edition-20261216/dcd-" + rev + ".png"}
+							alt={rev === 5 ? "The three mounting holes close to the board edge on March 31." : "The same three holes farther inboard on April 7."} width="1200" height="2240" />
+					))}
+					<svg viewBox="0 0 1200 2240" aria-hidden="true">
+						{[300,902,1958].map(y => <circle cx="949" cy={y} r="82" fill="none" stroke="#ae4812" stroke-width="11" />)}
+					</svg>
+				</div>
+				<div class="detail">
+					<span>Upper hole, enlarged</span>
+					<div class="lens">
+						<svg viewBox="785 150 330 240" role="img" aria-label="The dotted cross marks the March 31 center. In revision six the hole moves left while the right edge stays put.">
+							{[5,6].map(rev => <image class={rev === 5 ? "earlier" : "later"} href={"/assets/sc48/edition-20261216/dcd-" + rev + ".png"} width="1200" height="2240" />)}
+							<path d="M962.5 192V377 M843 300H1075" stroke="#ae4812" stroke-width="1.5" stroke-dasharray="4 4" />
+						</svg>
+					</div>
+					<p>Switch revisions. The cross stays at the March 31 center. All three holes move 1.778 mm in from the edge.</p>
+				</div>
+			</div>
+		</fieldset>
+		<p>The revision table says “.070”. The two CAD files confirm a shift of 0.070 inch. I’ve marked the three holes on matching crops of the drawings.</p>
+	</figure>
+)}
+<style>
+	figure {max-width: 58rem; margin: 2.4rem auto 3.6rem; color: #e6ebf2; font-size: 1rem; line-height: 1.55}
+	figure b {display:block; font: 600 clamp(1.56rem, 3vw, 2.2rem)/1.13 "Barlow Condensed","Arial Narrow",sans-serif; margin:.25rem 0 .95rem; color:#f6f8fb}
+	figure small,.detail span {display:block; color: #aec3d7; font: 600 .78rem/1.5 var(--font-mono,monospace); letter-spacing:.07em; text-transform:uppercase}
+	.demo {display:grid; grid-template-columns:minmax(0, 1.75fr) minmax(0,1fr); gap:clamp(1rem,3vw,2rem);align-items:center}
+	.demo video {display:block;width:100%;height:auto;border-radius:.3rem;background:#0b0d10}
+	.demo small {margin-top:1rem; font-size:.7rem}
+	.dcd {max-width:46rem}
+	fieldset {position:relative; padding:0; margin:0; border:0;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:.42rem}
+	legend,input {position:absolute;clip-path:inset(50%);width:1px;height:1px}
+	label {cursor:pointer;padding:.6rem .3rem;border:1px solid #455262;background:#151a21;border-radius:5px;text-align:center;font-weight:600}
+	label span {margin-left:.45rem;font-size:.9em;font-weight:400}
+	input:focus-visible+label {outline:2px solid #fcbb77;outline-offset:2px}
+	input:checked+label {background:#abd6ff;color:#0a1a28;border-color:#abd6ff}
+	.paired {grid-column:1/-1;display:grid;grid-template-columns:38% 1fr;align-items:center;padding:clamp(.65rem,2vw,1.4rem);gap:clamp(.7rem,3vw,2rem);background:#151a21;border-radius:5px}
+	.strip {position:relative;aspect-ratio:1200/2240;background:white;border-radius:3px;overflow:hidden}
+	.strip img,.strip svg {position:absolute;inset:0;width:100%;height:100%}
+	.lens svg {display:block;width:100%;height:auto;background:white;border-radius:3px;margin-top:.55rem}
+	#dcd-five:checked~.paired .later,#dcd-six:checked~.paired .earlier {visibility:hidden}
+	.dcd p {font-size:.96rem;line-height:1.5;margin:.84rem 0 0;color:#c0cbd6}
+	.detail p {color:#e4eaf0;font-size:1.03rem}
+	@media(max-width:660px) {
+		.demo {grid-template-columns:1fr}
+		.demo b {margin-bottom:.42rem}
+		.detail span {font-size:.64rem;letter-spacing:.04em}
+		.dcd p {font-size:.89rem}
+		.detail p {font-size:.84rem;line-height:1.42;margin-top:.48rem}
+	}
+</style>

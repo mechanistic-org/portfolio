@@ -2,11 +2,12 @@ import { normalizeProjectBody, splitInlineArticle } from "./inlineArticle.ts";
 import {
 	resolveProjectPresentation,
 	type Gallery,
+	type InlineStudy,
 	type ProjectPresentation,
 } from "./projectPresentation.ts";
 
 type Heading = { depth: number; slug: string; text: string };
-type Piece = { html?: string; group?: ReturnType<typeof readerGroup>; model?: any };
+type Piece = { study?: InlineStudy; html?: string; group?: ReturnType<typeof readerGroup>; model?: any };
 
 /** Adapt existing gallery data without choosing new assets or manufacturing derivatives. */
 function readerGroup(
@@ -52,9 +53,11 @@ export function buildProjectReader(
 		? resolveProjectPresentation(presentation, { ...d, title: d.title }, headings, galleries)
 		: undefined;
 	const placements = presentation?.inlineGalleries;
-	const groups = (resolved?.galleries ?? galleries).map((gallery) =>
-		readerGroup(gallery, placements?.find((p) => p.galleryId === gallery.id)?.assembly),
-	);
+	const groups = (resolved?.galleries ?? galleries).map((gallery) => {
+		const placement = placements?.find((p) => p.galleryId === gallery.id);
+		const group = readerGroup(gallery, placement?.assembly);
+		return placement?.countLabel ? { ...group, countLabel: placement.countLabel } : group;
+	});
 	if (
 		placements &&
 		(new Set(placements.map((p) => p.galleryId)).size !== placements.length ||
@@ -65,6 +68,14 @@ export function buildProjectReader(
 
 	const inserts: { beforeId: string; piece: Piece }[] = [];
 	const trailing: Piece[] = [];
+	const studies = presentation?.inlineStudies ?? [];
+	if (new Set(studies.map((study) => study.id)).size !== studies.length)
+		throw new Error("Interactive studies need unique IDs");
+	for (const study of studies) {
+		const beforeId = presentation?.sections[study.before];
+		if (!beforeId) throw new Error('Missing section for ' + study.id);
+		inserts.push({ beforeId, piece: { study: study.id } });
+	}
 	for (const group of groups) {
 		const explicit = placements?.find((p) => p.galleryId === group.id);
 		if (explicit?.before === null) {

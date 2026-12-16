@@ -1,0 +1,67 @@
+---
+/* August 31 proposal, first schedule. The availability row includes prior carry.
+   Use new input once per batch so the closing quantity never double-counts it. */
+const limit = 4500;
+let carry = 0;
+const runs = [3600, 4800, 4800, 2400].map((fresh, i) => {
+	const incoming = carry;
+	const ready = fresh + incoming;
+	const machined = Math.min(limit, ready);
+	carry = ready - machined;
+	return { run: i+1, incoming, fresh, ready, machined, left: carry };
+});
+const fmt = (n: number) => n.toLocaleString("en-US");
+const width = (n: number) => (100*n/5400)+"%";
+---
+<figure class="cnc" id="machining-plan">
+	<figcaption>
+		<span class="group-kicker">Front housing · Proposed schedule · August 31, 2017</span>
+		<h3 class="group-title">Where the housings would wait</h3>
+		<p>Select a run to follow the housings through machining.</p>
+	</figcaption>
+	<fieldset>
+		<legend>Housings ready for each CNC run</legend>
+		<div class="axis" aria-hidden="true"><span>Run</span><span><b>4,500 capacity</b></span><span>Ready</span></div>
+		{runs.map(({run,ready,machined,fresh,incoming,left})=>(
+			<label style={'--load:'+width(machined)+';--queue:'+width(left)}>
+				<input type="radio" name="cnc-run" value={run} checked={run===3} aria-label={"Run "+run+", "+fmt(ready)+" ready, "+fmt(left)+" waiting"} />
+				<span class="track" aria-hidden="true"><i></i><i></i></span>
+				<strong>{fmt(ready)}</strong>
+				<span class="detail">
+					<span><b>{fmt(fresh)}</b> new {incoming>0 && <>+ <b>{fmt(incoming)}</b> waiting </>}→ <b>{fmt(machined)}</b> machined</span>
+					<span>{left ? fmt(left)+" wait for run "+(run+1)+"." : fmt(limit-machined)+" places go unused."}</span>
+				</span>
+				<span class="number" aria-hidden="true">{run}</span>
+			</label>
+		))}
+	</fieldset>
+	<p class="note">Blue shows the planned machining load. Amber carries into the next run. The four runs account for 15,600 distinct housings in the plan.</p>
+</figure>
+<style>
+	.group-title {font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:clamp(1.45rem,3vw,2rem);line-height:1.12}
+	.cnc {margin:2rem auto; max-width:49rem; padding:clamp(1rem,3vw,2rem); background:var(--card, #15171b); border:1px solid var(--border); border-radius:8px; font-variant-numeric:tabular-nums; color:var(--foreground)}
+	.cnc h3{margin:.45rem 0 .4rem;line-height:1.1}
+	.cnc p {margin:0; font-size:1rem; line-height:1.5}
+	.cnc p.note {font-size:.91rem;color:var(--muted-foreground);margin-top:1rem}
+	fieldset {position:relative;margin:1.25rem 0 0;padding:0 0 5.2rem;border:0;min-width:0}
+	legend {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+	.axis,label {display:grid;grid-template-columns:3.2rem minmax(0,1fr) 3.65rem;gap:.65rem;align-items:center;text-align:right}
+	.axis {font-size:.85rem;margin-bottom:.5rem;color:var(--muted-foreground)}
+	.axis span:first-child {text-align:center}
+	.axis b {display:block;width:83.333%;white-space:nowrap;font-weight:500}
+	label {cursor:pointer; min-height:48px; border-radius:4px}
+	input {grid-column:1;grid-row:1; margin:0 0 0 .25rem;width:1em;height:1em;accent-color:var(--authoring-link);cursor:pointer}
+	.number {grid-column:1;grid-row:1;padding-right:.45rem}
+	label:hover,label:has(:checked) {background:color-mix(in srgb,var(--authoring-link) 10%,transparent)}
+	label:has(:focus-visible) {outline:2px solid var(--authoring-link)}
+	.track {grid-row:1;grid-column:2; display:flex; background:color-mix(in srgb,currentColor 8%,transparent);height:19px;position:relative}
+	.track::after {position:absolute;content:"";height:calc(100% + 18px);left:83.333%;top:-9px;border-left:1px dashed currentColor}
+	i {width:var(--load);background:#749fc4}
+	i+i {width:var(--queue);background:#ffb769}
+	:checked ~ span i:first-child {background:#a3d6ff}
+	strong {grid-column:3;grid-row:1; padding-right:.28rem;font-weight:500}
+	.detail {display:none;position:absolute;left:0;right:0;bottom:0;text-align:left;font-size:1rem;line-height:1.5;pointer-events:none}
+	:checked ~ .detail {display:grid;gap:.2rem}
+	.detail span:last-child {color:var(--authoring-link)}
+	@media(max-width:540px){fieldset{padding-bottom:5.4rem}.axis,label{grid-template-columns:2.6rem minmax(0,1fr) 3.1rem;gap:.35rem}.number{padding-right:.2rem}.detail,strong{font-size:.92rem}}
+</style>

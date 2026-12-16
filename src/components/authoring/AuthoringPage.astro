@@ -1,6 +1,12 @@
 ---
 import BaseLayout from "@layouts/BaseLayout.astro";
+import SC48Review from "./SC48Review.astro";
+import SC48Traces from "./SC48Traces.astro";
+import NoonStudy from "./NoonStudy.astro";
+import BazookaCapacity from "./BazookaCapacity.astro";
 import MediaGroup from "./MediaGroup.astro";
+import WaldoFit from "./WaldoFit.astro";
+import WaldoRetention from "./WaldoRetention.astro";
 import Workbench from "./Workbench.astro";
 import ReaderIndex from "./ReaderIndex.astro";
 import { readerOutline } from "../../utils/readerStructure.mjs";
@@ -188,10 +194,35 @@ const hasRail = chapters.length > 0 || browseImageCount > 0 || cast.length > 0 |
 				<slot name="lead" />
 				{
 					timeline.pieces.map((piece: any) =>
-						piece.timeline ? null : piece.workbench ? (
+						piece.timeline ? null : piece.study === "waldo-snap" ? (
+							<WaldoFit />
+						) : piece.study === "waldo-retention" ? (
+							<WaldoRetention />
+						) : piece.workbench ? (
 							<Workbench entry={piece.workbench} />
 						) : piece.group ? (
-							<MediaGroup group={piece.group} />
+							<>
+								{page.project === "extension-switches" && piece.group.id === "cap-process" && <NoonStudy mode="glue" />}
+								{page.project === "extension-switches" && piece.group.id === "click-test" && <NoonStudy mode="feel" />}
+								{page.project === "room-director" && piece.group.id === "drop-evidence" && <NoonStudy mode="drop" />}
+								{page.project === "bazooka" && piece.group.id === "factory" && <BazookaCapacity />}
+								{page.project === "sc48" && piece.group.id === "review-crossflow" ? (
+									<>
+										<SC48Traces />
+										<details class="sc48-plots">
+											<summary>Inspect the temperature rise plots</summary>
+											<MediaGroup group={piece.group} />
+										</details>
+									</>
+								) : page.project === "wall-plates" && piece.group.id === "product" ? (
+									<details class="waldo-original">
+										<summary>See early versions of the production cover and chassis</summary>
+										<MediaGroup group={piece.group} />
+									</details>
+								) : <MediaGroup group={piece.group} />}
+								{page.project === "sc48" && piece.group.id === "architecture" && <SC48Review demo />}
+								{page.project === "sc48" && piece.group.id === "keepout" && <SC48Review />}
+							</>
 						) : piece.model ? (
 							<ProjectModelEvidence models={[piece.model]} />
 						) : (
@@ -231,3 +262,31 @@ const hasRail = chapters.length > 0 || browseImageCount > 0 || cast.length > 0 |
 	</article>
 	{page.groups?.length > 0 && <MediaExperience projectLabel={projectLabel} isPublic={isPublic} />}
 </BaseLayout>
+
+<style>
+	@media (min-width:58.01rem) {
+		[data-authoring-project="bazooka"] .opening-visual {
+			left: 48%;
+			right: -2%;
+			mask-image: none;
+		}
+	}
+	.sc48-plots {margin:1rem auto 2rem;max-width:53rem}
+	.sc48-plots summary, :global(.article-prose .sc48-notes summary) {padding:.75rem 0;color:var(--authoring-link);cursor:pointer}
+	:global(.article-prose .sc48-notes) {margin-top:1rem;border-top:1px solid var(--border);font-size:1rem}
+	:is([data-authoring-project="extension-switches"],[data-authoring-project="room-director"]) .opening-visual {
+		background: radial-gradient(ellipse closest-side,#4c545e66,transparent);
+		mask-image: none;
+	}
+	:is([data-authoring-project="extension-switches"],[data-authoring-project="room-director"]) .opening-visual img {
+		object-fit: cover;
+	}
+	@media (width > 58rem) {
+		:is([data-authoring-project="extension-switches"],[data-authoring-project="room-director"]) .opening-visual {
+			left:52%;
+			right:0;
+		}
+	}
+	.waldo-original { color: #becfdf; margin: -1.35rem auto 2.8rem; max-width: 49rem; }
+	.waldo-original summary { cursor: pointer; padding-block: .65rem; font-size: 1rem; }
+</style>

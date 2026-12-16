@@ -1,0 +1,253 @@
+---
+/** Functional section. The two tolerance stacks bound the gap, not a cover stroke.
+ * Only the vertical return of the module is to scale (48 units/mm). */
+const upperGap = 129;
+---
+<waldo-retention id="module-retention" aria-labelledby="wr-title" data-gap={upperGap}>
+  <header>
+    <div>
+      <p>Waldo &nbsp; / &nbsp; Module retention</p>
+      <h3 id="wr-title">Can the module lift free?</h3>
+    </div>
+    <output for="wr-lift" aria-live="off"><strong>1.29 mm</strong><span>to the rib</span></output>
+  </header>
+  <div class="cases" role="group" aria-label="Compare tolerance limits">
+    <button type="button" data-limit="high" aria-pressed="true">Cover up <span>Max gap</span></button>
+    <button type="button" data-limit="low" aria-pressed="false">Cover down <span>Zero gap</span></button>
+  </div>
+  <div class="viewport">
+    <svg viewBox="0 0 640 386" role="img" aria-labelledby="wr-diagram wr-description">
+      <title id="wr-diagram">A section through the cover, module and one chassis hook</title>
+      <desc id="wr-description">The blue rib limits the upward travel of the amber module. Its foot sits behind the fixed hook. At the widest calculated gap the rib stops the module after 1.29 mm. It would take about 2.5 mm of lift to clear the hook at nominal dimensions.</desc>
+      <defs>
+        <pattern id="wr-grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" stroke="#a7cff5" stroke-opacity=".08" fill="none"/></pattern>
+        <pattern id="wr-metal" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+          <rect width="10" height="10" fill="#94a4b5"/><path d="M0 0V10" stroke="#5a697b" stroke-width="2"/>
+        </pattern>
+        <linearGradient id="wr-blue" x2="0" y2="1"><stop stop-color="#9be4ff"/><stop offset="1" stop-color="#479fd4"/></linearGradient>
+        <linearGradient id="wr-gold" x2=".25" y2="1"><stop stop-color="#ffda93"/><stop offset="1" stop-color="#e09945"/></linearGradient>
+        <pattern id="wr-ridges" width="7" height="6" patternUnits="userSpaceOnUse"><path d="M0 1H7" stroke="#6b4117" stroke-width="2" opacity=".58"/></pattern>
+      </defs>
+      <rect width="640" height="386" fill="url(#wr-grid)"/>
+      <!-- Chassis and upturned hook. The top of the lip is 120 drawing units above the seated foot. -->
+      <path d="M401 -4H429V390H401V351Q401 347 394 347H335Q319 347 319 330V202H343V315Q343 322 350 322H394Q401 322 401 315Z"
+        fill="url(#wr-metal)" stroke="#c9d3df" stroke-width="1.6"/>
+      <path d="M319 202H343M354 322H393" stroke="#eef6ff" stroke-width="3" />
+      <path d="M420 46H465" stroke="#cfdeed" stroke-width="1.5"/>
+      <circle cx="420" cy="46" r="4" fill="#e4eff8"/>
+      <text x="477" y="40">Fixed</text><text x="477" y="66">chassis</text>
+      <g data-rib>
+        <path d="M-3 -75H43V44Q43 55 56 55H283L279 93.08H55Q43 93.08 43 108V390H-3Z" fill="url(#wr-blue)" stroke="#bae8ff" stroke-width="1.5"/>
+        <path d="M101 93.08H279" stroke="#d6f4ff" stroke-width="3"/>
+        <text x="162" y="81" text-anchor="middle" class="ink">Cover rib</text>
+      </g>
+      <g data-module>
+        <path d="M113 155H386Q391 155 391 160V316Q391 322 385 322H364Q356 322 356 315V190Q356 183 349 183H301Q292 183 292 192V294Q292 305 281 305H113Q101 305 101 293V167Q101 155 113 155Z"
+          fill="url(#wr-gold)" stroke="#ffe1a0" stroke-width="1.8"/>
+        <text x="196" y="218" text-anchor="middle" class="ink">Lighting</text>
+        <text x="196" y="245" text-anchor="middle" class="ink">module</text>
+        <rect x="174" y="260" width="44" height="18" fill="url(#wr-ridges)" rx="3"/>
+        <path d="M69 258V202M59 213L69 202L79 213" fill="none" stroke="#ffcb79" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M362 322H386" stroke="#ffdc8a" stroke-width="3"/>
+      </g>
+      <g data-gap-marker>
+        <path data-gap-fill d="M102 93.08H278V155H102Z" fill="#83eaca" opacity=".11"/>
+        <path data-gap-line d="M239 93.08H261M250 93.08V155M239 155H261" stroke="#95efcf" stroke-width="2.5" fill="none"/>
+        <text x="110" y="132" data-gap-text>1.29 mm</text>
+      </g>
+      <path data-contact d="M109 93.08H278" stroke="#b6ffdc" stroke-width="5" visibility="hidden"/>
+      <!-- Reference travel for disengagement, independent of the changing rib clearance. -->
+      <path d="M345 202H603M390 322H603" stroke="#c5d4e4" opacity=".9" stroke-width="1.5" stroke-dasharray="5 6" />
+      <path d="M449 202H469M459 202V322M449 322H469" stroke="#e0eaf6" stroke-width="2" fill="none"/>
+      <text x="478" y="189">Hook tip</text>
+      <text x="478" y="255" class="ref">≈ 2.5 mm</text>
+      <text x="478" y="282">to clear</text>
+      <text x="478" y="354">Seat</text>
+      <path data-lift-line d="M359 322H459" stroke="#ffd285" stroke-width="2.6"/>
+      <circle data-lift-dot cx="459" cy="322" r="5" fill="#ffd285"/>
+      <path d="M326 293L300 346H252" stroke="#d9e4f0" fill="none" stroke-width="1.6"/>
+      <circle cx="326" cy="293" r="3.7" fill="#eaf3ff"/>
+      <text x="240" y="353" text-anchor="end">Chassis hook</text>
+    </svg>
+  </div>
+  <div class="control">
+    <div class="scrub">
+      <button data-play type="button">Lift to rib</button>
+      <div>
+        <label for="wr-lift">Lift the module <span data-shift>0.00 mm</span></label>
+        <input type="range" id="wr-lift" min="0" max={upperGap} value="0" step="1" aria-describedby="wr-observation" aria-valuetext="Seated, 1.29 millimeters to the rib"/>
+      </div>
+    </div>
+    <p id="wr-observation" role="status">Lift the module and watch the amber line. It has to reach the hook tip for the module to come free.</p>
+    <p class="source">Simplified section from Colin Davis’s April 17 study at Function Engineering. The two cases use different tolerance limits. Hook engagement is nominal.</p>
+  </div>
+</waldo-retention>
+<script>
+  if (!customElements.get("waldo-retention")) {
+    customElements.define("waldo-retention", class extends HTMLElement {
+      private frame = 0;
+      disconnectedCallback() { cancelAnimationFrame(this.frame); }
+      connectedCallback() {
+        const get = <T extends Element = HTMLElement>(selector: string) => this.querySelector<T>(selector)!;
+        const svg = get<SVGSVGElement>("svg");
+        const range = get<HTMLInputElement>("input");
+        const high = get<HTMLButtonElement>('[data-limit="high"]');
+        const low = get<HTMLButtonElement>('[data-limit="low"]');
+        const play = get<HTMLButtonElement>("[data-play]");
+        const limit = Number(this.dataset.gap);
+        const step = 0.48;
+        const mm = (n: number) => (n/100).toFixed(2) + " mm";
+        const status = get("#wr-observation");
+        const text = (selector: string, value: string) => {
+          const node = get(selector);
+          if (node.textContent !== value) node.textContent = value;
+        };
+        const set = (selector: string, key: string, value: string | number) =>
+          get(selector).setAttribute(key, String(value));
+
+        const draw = () => {
+          const gap = high.getAttribute("aria-pressed") === "true" ? limit : 0;
+          const lift = gap ? range.valueAsNumber : 0;
+          const room = gap - lift;
+          const rib = 155 - step * gap;
+          const top = 155 - step * lift;
+          const foot = 322 - step * lift;
+          set("[data-module]", "transform", "translate(0 " + (-lift * step) + ")");
+          set("[data-rib]", "transform", "translate(0 " + ((limit - gap) * step) + ")");
+          set("[data-gap-fill]", "d", "M102 " + rib + "H278V" + top + "H102Z");
+          set("[data-gap-line]", "d", "M239 " + rib + "H261M250 " + rib + "V" + top + "M239 " + top + "H261");
+          set("[data-gap-text]", "y", (rib+top)/2 + 8);
+          set("[data-gap-text]", "visibility", room >= 76 ? "visible" : "hidden");
+          set("[data-gap-marker]", "visibility", room ? "visible" : "hidden");
+          set("[data-contact]", "d", "M109 " + rib + "H278");
+          set("[data-contact]", "visibility", room ? "hidden" : "visible");
+          set("[data-lift-line]", "d", "M359 " + foot + "H459");
+          set("[data-lift-dot]", "cy", foot);
+          text("[data-gap-text]", mm(room));
+          text("[data-shift]", mm(lift));
+          text("output strong", mm(room));
+          text("output span", room ? "to the rib" : "at the rib");
+          text("[data-play]", !gap ? "At rib" : !room ? "Reseat" : "Lift to rib");
+          range.style.setProperty("--pct", (100 * lift / limit) + "%");
+          range.setAttribute("aria-valuetext", mm(lift)+" of lift, "+mm(room)+" to the rib");
+          const message = !gap
+            ? "The rib can touch the seated module. There’s no room to lift it in this case."
+            : !room
+            ? "The rib stops the module after 1.29 mm. Its foot is still behind the hook at nominal engagement."
+            : "Lift the module and watch the amber line. It has to reach the hook tip for the module to come free.";
+          if (status.textContent !== message) status.textContent = message;
+        };
+
+        const stop = () => { cancelAnimationFrame(this.frame); this.frame = 0; };
+        const selectCase = (up: boolean) => {
+          stop();
+          high.setAttribute("aria-pressed", String(up));
+          low.setAttribute("aria-pressed", String(!up));
+          range.value = "0";
+          range.disabled = play.disabled = !up;
+          svg.classList.toggle("locked", !up);
+          draw();
+        };
+        high.onclick = () => selectCase(true);
+        low.onclick = () => selectCase(false);
+        range.onpointerdown = stop;
+        range.oninput = () => { stop(); draw(); };
+        play.onclick = () => {
+          stop();
+          const from = range.valueAsNumber;
+          const to = from === limit ? 0 : limit;
+          if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            range.valueAsNumber = to;
+            draw();
+            return;
+          }
+          const start = performance.now();
+          const animate = (time: number) => {
+            const progress = Math.max(0, Math.min(1, (time - start) / 880));
+            range.valueAsNumber = Math.round(from + (to - from) * progress * progress * (3 - 2 * progress));
+            draw();
+            this.frame = progress < 1 ? requestAnimationFrame(animate) : 0;
+          };
+          this.frame = requestAnimationFrame(animate);
+        };
+
+        // Direct manipulation of the drawing and the keyboard range share the same travel limit.
+        const module = get<SVGGElement>("[data-module]");
+        let startY = 0, startValue = 0;
+        module.onpointerdown = (event) => {
+          if (range.disabled || !event.isPrimary || event.button !== 0) return;
+          stop();
+          module.setPointerCapture(event.pointerId);
+          startY = event.clientY;
+          startValue = range.valueAsNumber;
+        };
+        module.onpointermove = (event) => {
+          if (range.disabled || !module.hasPointerCapture(event.pointerId)) return;
+          const scale = svg.getScreenCTM()?.d ?? 1;
+          range.valueAsNumber = Math.round(startValue + (startY-event.clientY) / (scale * step));
+          draw();
+        };
+        selectCase(true);
+      }
+    });
+  }
+</script>
+<style>
+  waldo-retention{display:block;max-width:49rem;margin:2rem auto 3rem;scroll-margin-top:6rem;background:#111921;border:1px solid #304050;border-radius:9px;overflow:hidden;color:#e1e7ed;font-variant-numeric:tabular-nums}
+  header,.control{padding:1.2rem 1.5rem}
+  header{display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+  header p{font:500 .76rem/1.4 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#92bfd8;margin:0}
+  header h3{font:600 clamp(1.24rem,2.5vw,1.84rem)/1.15 "Barlow Condensed",sans-serif;margin:.3rem 0 0}
+  output{color:#95efcf;display:grid;justify-items:end;white-space:nowrap}
+  output strong{font-size:clamp(1.35rem,2.7vw,2rem);line-height:1.15}
+  output span{font-size:.94rem}
+  .viewport{background:#0c131b;border-block:1px solid #273949}
+  svg{display:block;width:100%;max-height:24rem}
+  text{font:500 20px Barlow,system-ui;fill:#dce8f4;font-variant-numeric:tabular-nums}
+  text.ink{font-weight:650;fill:#101e2e}
+  .ref{font-weight:600;font-size:24px}
+  [data-gap-text]{fill:#95efcf;font-size:23px;font-weight:600}
+  [data-module]{cursor:grab;touch-action:none;user-select:none}
+  [data-module]:active{cursor:grabbing}
+  svg.locked [data-module]{cursor:default;touch-action:auto}
+  svg.locked [data-module] :is(rect,path[fill="none"]){visibility:hidden}
+  .cases,.scrub{display:flex;align-items:center;gap:1.15rem}
+  .cases{padding:0 1.5rem 1rem;gap:.55rem}
+  button{font:600 1rem Barlow,system-ui;cursor:pointer;color:#d2e1ee;background:#182534;border:1px solid #384d60;border-radius:5px;min-height:44px;padding:.45rem 1rem}
+  .cases button{flex:1;padding-inline:.5rem}
+  .cases span{font-weight:400;opacity:.86;margin-left:.5rem;font-size:.9em}
+  .cases button[aria-pressed="true"]{color:#bfe7ff;border-color:#7ebfea;background:#193146;box-shadow:inset 0 -3px #8fd9ff}
+  @media(hover:hover){.cases button[aria-pressed="false"]:hover{border-color:#64809c;background:#203143}}
+  button[data-play]{min-width:7.4rem;border-color:#946933;background:#352819;color:#ffda99}
+  button[data-play]:enabled:hover{background:#4b381e;border-color:#f2b564}
+  button:disabled,input:disabled{opacity:.55;cursor:default}
+  .scrub div{flex:1;min-width:0}
+  label{display:flex;justify-content:space-between;font-weight:600;font-size:1rem}
+  label span{color:#ffd285}
+  input{appearance:none;display:block;width:100%;cursor:grab;margin:0;height:40px;background:transparent;accent-color:#ffd285}
+  input:active{cursor:grabbing}
+  input::-webkit-slider-runnable-track{height:7px;background:linear-gradient(to right,#f9bd6d var(--pct,0%),#374c60 var(--pct,0%));border-radius:8px}
+  input::-webkit-slider-thumb{appearance:none;height:24px;width:24px;border-radius:50%;margin-top:-8px;border:4px solid #f1bb73;box-shadow:0 0 0 5px #ffce7a25;background:#fff7e4}
+  input::-moz-range-track{height:7px;background:#374c60}
+  input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#ffd285}
+  :is(input,button):focus-visible{outline:2px solid #9edfff;outline-offset:3px}
+  .control p{margin:.5rem 0 0;font-size:1.02rem;line-height:1.45;color:#e1edf6}
+  #wr-observation{min-height:2.9em}
+  .control .source{color:#a7bbcf;font-size:.9rem;margin-top:.85rem;padding-top:.75rem;border-top:1px solid #31404c}
+  @media(max-width:620px){
+    header,.control{padding:.85rem}
+    header p{font-size:.65rem;letter-spacing:.03em}
+    header h3{font-size:1.24rem}
+    .cases{padding:0 .85rem .8rem}
+    .cases span{display:block;margin:0}
+    output strong{font-size:1.18rem}
+    output span{font-size:.82rem}
+    button,label{font-size:.9rem}
+    button[data-play]{min-width:5.4rem;padding-inline:.55rem}
+    .scrub{gap:.85rem}
+    text,.ref{font-size:23px}
+    .control p{font-size:.97rem}
+    #wr-observation{min-height:4.35em}
+    .control .source{font-size:.86rem}
+  }
+</style>

@@ -31,10 +31,14 @@ export interface SceneSpec {
 	mediaLabel?: string;
 	portalStudy?: boolean;
 }
+export type InlineStudy = "waldo-snap" | "waldo-retention";
 export interface ProjectPresentation {
+	/** Interactive sections have no asset or image-count entry. */
+	inlineStudies?: { id: InlineStudy; before: string }[];
 	/** Place existing curated galleries within the article, before a section key. */
 	inlineGalleries?: {
 		galleryId: string;
+		countLabel?: "renderings" | "images";
 		/** null deliberately places a gallery after the final paragraph. */
 		before: string | null;
 		/** A single -01.webp image can introduce a local sequence of rendered views. */

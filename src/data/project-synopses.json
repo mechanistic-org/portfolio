@@ -95,6 +95,28 @@
       "sourceSha256": "0551e98aef0327eed802235358e0677682fc2aa0fccd626edae87a9da0e099aa"
     },
     {
+      "slug": "bazooka",
+      "title": "Bazooka (Base Station)",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "subtitle": "The part of a NOON light switch that stayed in the wall",
+        "paragraphs": [
+          {
+            "id": "role",
+            "text": "I led mechanical engineering and reliability for NOON’s base station. I worked with the design team and our suppliers on everything from the travel of the TEST button to the machining schedule for the cast housing."
+          },
+          {
+            "id": "product",
+            "text": "We called the base Bazooka. You could pull either control, Sativa or Elvis, out of the wall. The base stayed put, along with the power electronics and the house wiring."
+          }
+        ],
+        "title": "Bazooka"
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "63130ed37b812ca6f9273376f3cd6bc309e944cbde2790180d1a305be5d2b6c6"
+    },
+    {
       "slug": "digi-003",
       "title": "Digi 003",
       "roleId": null,
@@ -114,6 +136,28 @@
       },
       "linkedinProjects": [],
       "sourceSha256": "8cff0bb244ba7f098fe506f071aa6de5d23f26c93b3d59939df0979596c0bff0"
+    },
+    {
+      "slug": "extension-switches",
+      "title": "Extension Switch (Elvis)",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "title": "Extension Switch",
+        "subtitle": "How much click is enough?",
+        "paragraphs": [
+          {
+            "id": "role",
+            "text": "I worked on mechanical development and reliability for NOON’s Extension Switch. I reviewed the mold tooling, drew the finish reference for the white plastic and worked with the factory on how to hold the parts together. I also proposed a way to judge the click after years of use."
+          },
+          {
+            "id": "product",
+            "text": "We called it Elvis. Click the face to turn the lights on or off. Press and hold the narrow key to dim them. The switch also took its cues from the Room Director over Bluetooth Low Energy."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "f956be9515fedfe90df110c314c65b878c08b55f7a0fa2072d1421adc0b25b84"
     },
     {
       "slug": "fissler-bbq",
@@ -138,7 +182,28 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "43fa3c28712c2b5faab6ff2265b71cf4f01a5e286e200f24f7805d4fec6270f8"
+      "sourceSha256": "a5d35e4748b460dfa3d8fac3e4eed77d46416e4bcdfaa49e6e47b5cb7314982a"
+    },
+    {
+      "slug": "minimerc",
+      "title": "MiniMerc",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "subtitle": "Two boxes for one receiver",
+        "paragraphs": [
+          {
+            "id": "brief",
+            "text": "The gray box on the right is the power supply. Moving it out of the receiver let me make the enclosure smaller and keep the existing circuit boards."
+          },
+          {
+            "id": "role",
+            "text": "In 2001 UltimateTV asked me to build a smaller receiver for an executive demo. New Deal Design did the industrial design. I worked out the mechanical layout around the Mercury LC main board and front panel board, designed the enclosure and worked with the model shop."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "b2d6a8b58e66e7674c63e1e457c8a4dc5db525283ed7880fa40f93a5d1a78309"
     },
     {
       "slug": "motorola-mp3",
@@ -189,6 +254,70 @@
       },
       "linkedinProjects": [],
       "sourceSha256": "abee6e8e73e0b30ab902e1317d6287297e1e1b03bd53825b487c82efc72638d2"
+    },
+    {
+      "slug": "room-director",
+      "title": "Room Director (Sativa)",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "title": "Room Director",
+        "subtitle": "A glass touchscreen that had to click",
+        "paragraphs": [
+          {
+            "id": "role",
+            "text": "I led mechanical design and reliability for the enclosure of NOON’s Room Director. I worked with our industrial designers and electrical engineers to fit a display into a moving switch. I drew the finish standards for the glass and housing and worked with the factory on assembly, inspection and testing."
+          },
+          {
+            "id": "product",
+            "text": "We called it Sativa. You could swipe through lighting scenes for a room or click the whole face like a light switch. The glass and the display behind it had to move together."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "d889eb97e479d85c7d4a2241361bf98da6b1e5e83de932261e84ffbcf5e794ec"
+    },
+    {
+      "slug": "sc48",
+      "title": "SC48",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "subtitle": "A live sound console without a separate rack",
+        "paragraphs": [
+          {
+            "id": "brief",
+            "text": "Digidesign wanted the computer, mixing engines and audio connections in the console. If we couldn’t make it work, we could put them in a separate rack."
+          },
+          {
+            "id": "role",
+            "text": "I led mechanical engineering and industrial design. My job was to work out the architecture, design the console, test it with the team and get it into manufacturing quickly. We shipped SC48 with the processing and I/O built in."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "eeeb7e2650d30c4c076d1459c983f9512e20eae49843676835ffcbeb3cd4c22e"
+    },
+    {
+      "slug": "wall-plates",
+      "title": "Wall Plate (Waldo)",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "subtitle": "The gap around the edge",
+        "paragraphs": [
+          {
+            "id": "face",
+            "text": "These are the two-, three- and four-gang wall plates for NOON’s lighting system. We called the plate Waldo. The cover hid the mounting screws and helped hold the lighting module in place."
+          },
+          {
+            "id": "role",
+            "text": "I oversaw mechanical architecture and reliability for NOON. By the time we took Waldo into production, I was solely responsible for the fit decisions. One was how much room to leave around the cover. Too little and it could bind. Too much and the snaps could let go."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "fba913985a2951ebf96234943894bbfa6539f412ce2fc690bd0ab62775889d73"
     }
   ]
 }

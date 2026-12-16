@@ -2,7 +2,7 @@
 title: Bazooka (Base Station)
 slug: bazooka
 tier: deep_dive
-description: 'Mechanical recovery of a wall-box lighting interface: air-gap switching, constrained fits, qualification and supplier handoff.'
+description: I led mechanical engineering and reliability on NOON’s in-wall base station, from the TEST button and the fit of the removable controls through testing and factory planning.
 category: consumer_electronics
 date: 2017-02-26 00:00:00+00:00
 draft: false
@@ -11,13 +11,13 @@ industry: consumer_electronics
 job_title: mechanical_engineer
 listed: true
 forensic_metrics:
-  process: 'Four-hook interface: define locating features, release redundant constraints and check the assembled fit.'
-  governance: Ten-year life was challenged through test and risk evidence; final qualification and shipment quantities remain unverified.
+  process: Four hooks retained the base. Their fit also determined where the base sat in the chassis.
+  governance: I challenged the ten-year life requirement and wrote test conditions into the product specification.
 forensic_summary:
-  trigger: Inconsistent air-gap contact, sticking buttons and difficult module removal exposed coupled mechanical and electrical interfaces.
-  intervention: Develop the air-gap mechanism, investigate fit and retention, define test conditions and coordinate inspectable supplier data and capacity.
-  result: A documented recovery effort through 2017, including a later passing combined interface check; final mass-production quantities are not established.
-heroImage: /assets/bazooka/hero/bazooka-hero-01-xl.webp
+  trigger: All 14 controls in the first dust test were hard to remove.
+  intervention: I led mechanical recovery and reliability work across the base, the removable controls and the wall plate, through supplier handoff and factory planning.
+  result: A separate six-unit dust test passed. The reversed-polarity failure was still open when I stopped work.
+heroImage: /assets/bazooka/edition-20261216/bazooka-pair.png
 primary_home: mech
 production: production
 productionScale: series
@@ -36,55 +36,34 @@ scars:
   description: The EVT2 dust-test matrix recorded difficulty removing all seven Sativa and seven Elvis samples from the Bazooka interface.
   severity: major
   phase: pilot
-  anchor: testing-the-complete-interface
+  anchor: taking-the-switch-out
   trigger: Dust testing exposed removal difficulty across the recorded samples.
-  intervention: Review dimple deformation, locating fits and the behavior of the complete module/base/chassis assembly.
-  result: A later combined Bazooka/Waldo check passed; the record does not establish the dimple proposal as its sole cause.
+  intervention: We examined the dimples and tested how the control engaged and pulled free.
+  result: Three Sativa and three Elvis samples passed a later test. We changed several things along the way.
   evidence:
   - LK-e0b988e3
   - LK-6e256512
-duration: 2017 documented recovery work
+duration: '2017'
 cyberspace:
   enable: true
   layout: linear
   stickies:
-  - id: airgap
+  - id: bazooka-base
     type: gallery
-    title: Air-gap concept and later spring work
+    title: The button, the bracket and the board
     data:
-      columns: 2
+      columns: 1
       layout: masonry
       images:
-      - src: /assets/bazooka/full-pass-249/airgap-guide.webp
-        alt: Concept cross-section showing a button and contactor guide mounted to a green PCB.
-        aspectRatio: 1.7777777777777777
-        caption: 'April 6, 2017 proposal, page 7: the return spring, guide and shorting components are grouped inside a guide fastened to the PCB. The slide records the proposed architecture, not an as-built release drawing.'
-      - src: /assets/bazooka/03-base-test-btn-2/IMG_20170928_153842-2-xl.webp
-        alt: Square black button parts with metal coil springs fitted inside, beside loose springs.
-        aspectRatio: 1.3333333333333333
-        caption: September 28, 2017 archive photograph of button components and formed coil springs. This documents a later physical arrangement; it does not establish the exact final released mechanism or a cycle-test result.
-    featuredIndices: []
-    deck: []
-  - id: fit
-    type: gallery
-    title: Locating and retaining the assembly
-    data:
-      columns: 2
-      layout: masonry
-      images:
-      - src: /assets/bazooka/full-pass-249/fit-tabs.webp
-        alt: Bazooka and Waldo assembly diagram with four hook locations labeled A, B, C and D.
-        aspectRatio: 0.6149425287356322
-        caption: Diagram crop from Function Engineering’s April 18, 2017 Bazooka/Waldo fit analysis, page 3. A, B, C and D mark the four hook locations; the analysis identifies over-constraint when all four are equally tight.
-      - src: /assets/bazooka/full-pass-249/fit-chamfer.webp
-        alt: Section and paired geometry views showing the proposed removal of a chamfer at a hook interface.
-        aspectRatio: 0.7277777777777777
-        caption: Diagram crop from Function Engineering’s April 18 analysis, page 6. The section shows how the chamfer couples lateral position to tightness; the lower views compare existing geometry at left with a proposed flat bearing surface at right.
+      - src: /assets/bazooka/edition-20261216/base-01.webp
+        alt: The NOON base in the August design validation assembly, with the TEST button highlighted in amber.
+        aspectRatio: 1.4583333333333333
+        caption: Drag to open the base. Follow the TEST button, highlighted in amber, back through the bracket toward the circuit board. The parts come from Bel’s August design validation assembly. The colors and movement are illustrative.
     featuredIndices: []
     deck: []
   - id: qualification
     type: gallery
-    title: Observing the physical interface
+    title: Insertion and removal testing
     data:
       columns: 2
       layout: masonry
@@ -92,16 +71,58 @@ cyberspace:
       - src: /assets/bazooka/03-base-click-testing-1/IMG_20170419_135715-lg.webp
         alt: Close view of an instrumented press above a control module mounted on a fixture.
         aspectRatio: 0.7502930832356389
-        caption: 'April 19, 2017: the module/base interface in an instrumented engagement setup. The fixture makes contact and travel observable; no force threshold or pass result is inferred from the photograph.'
+        caption: April 19, 2017. The press seats the control in the base. The force gauge sits directly above it.
       - src: /assets/bazooka/03-base-side-pull-testing/IMG_20170420_173231-xl.webp
         alt: Engineers observing a cable-and-weight load setup beside a wire rack.
         aspectRatio: 1.3333333333333333
-        caption: 'April 20, 2017: the team applies an off-axis load to the module interface using a cable and hanging weight. The image documents the setup, not a measured acceptance result or the identity of the people shown.'
+        caption: April 20. A cable and a hanging weight put a sideways load on the control. A straight pull would miss that direction.
+    featuredIndices: []
+    deck: []
+  - id: fit
+    type: gallery
+    title: Four hooks and one troublesome angle
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/bazooka/full-pass-249/fit-tabs.webp
+        alt: Bazooka and Waldo assembly diagram with four hook locations labeled A, B, C and D.
+        aspectRatio: 0.6149425287356322
+        caption: Function Engineering marked the four places where the base hooks through the Waldo chassis. If all four fits are tight, the first hook to touch can decide where the base sits.
+      - src: /assets/bazooka/full-pass-249/fit-chamfer.webp
+        alt: Section and paired geometry views showing the proposed removal of a chamfer at a hook interface.
+        aspectRatio: 0.7277777777777777
+        caption: Function Engineering, April 18. The yellow face at lower left acts as a wedge. At right, the proposed flat face bears against the chassis after the hook slides into place.
+    featuredIndices: []
+    deck: []
+  - id: special-tests
+    type: gallery
+    title: A pull, an impact and repeated use
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/bazooka/edition-20261216/pull.webp
+        alt: A gloved hand at the control with a line running down from the fixture.
+        aspectRatio: 0.75
+        caption: In the lab, we could load the control through a line attached to it. Compare this setup with the six directions in Ben’s proposal.
+      - src: /assets/bazooka/edition-20261216/pull-plan.png
+        alt: Ben Kunst’s rapid pull test sketch, with wire positions and six numbered directions.
+        aspectRatio: 1.3333333333333333
+        caption: Ben Kunst’s proposal. Look at how the wire moves from one end of the switch to the other. The arrows show the pulls he wanted us to try.
+      - src: /assets/bazooka/edition-20261216/swing.webp
+        alt: A long pendulum arm on a separate impact fixture.
+        aspectRatio: 0.75
+        caption: The impact rig. With the switch mounted in the path of the pendulum, we could hit it in the same place more than once.
+      - src: /assets/bazooka/edition-20261216/cycle.webp
+        alt: A row of actuators above several switch positions in the cycling fixture.
+        aspectRatio: 0.75
+        caption: The cycling fixture let us exercise several switches side by side. The specification called for 10,000 cycles.
     featuredIndices: []
     deck: []
   - id: factory
     type: gallery
-    title: Tooling and sample review
+    title: From the tool to the workbench
     data:
       columns: 2
       layout: masonry
@@ -109,109 +130,113 @@ cyberspace:
       - src: /assets/bazooka/03-base-test-btn-1/IMG_20170830_103733-xl.webp
         alt: Copper-colored electrode positioned above a metal tool insert on a machine table.
         aspectRatio: 1.3333333333333333
-        caption: 'August 30, 2017: a tooling machine and electrode over the button-tool insert. This is manufacturing-process imagery from the archive’s button sequence, not a switch actuation or life test.'
+        caption: August 30. The copper electrode over the insert for the button tool.
       - src: /assets/bazooka/03-base-test-btn-2/IMG_20170904_151956-xl.webp
         alt: Base-station samples arranged on a workbench with bags of small components below.
         aspectRatio: 1.3333333333333333
-        caption: 'September 4, 2017: a row of base-station samples with bagged button and spring components. The photograph documents parts available for review; it is not a count of production output.'
+        caption: September 4. A row of bases with bags of buttons and springs on the bench.
+      - src: /assets/bazooka/03-base-test-btn-2/IMG_20170928_153842-2-xl.webp
+        alt: Square black button parts with metal coil springs fitted inside, beside loose springs.
+        aspectRatio: 1.3333333333333333
+        caption: September 28. We tried coil springs inside the buttons. The photo leaves the final spring choice and cycle life open.
     featuredIndices: []
     deck: []
+  - id: pin-short
+    type: gallery
+    title: The adjacent pins
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/bazooka/edition-20261216/bench-before.webp
+        alt: A close view of the circuit board immediately before the short.
+        aspectRatio: 1.7777777777777777
+        caption: Start just to the right of the yellow block. Step through the three frames to see the short.
+      - src: /assets/bazooka/edition-20261216/bench-flash.webp
+        alt: The flash across the top of the board with sparks crossing the yellow block.
+        aspectRatio: 1.7777777777777777
+        caption: One frame catches the flash. It obscures most of the area I wanted to see.
+      - src: /assets/bazooka/edition-20261216/bench-after.webp
+        alt: The same board after the flash, with dark marks beside the pins.
+        aspectRatio: 1.7777777777777777
+        caption: The dark marks beside the pins are easier to see once the flash clears. This was a different failure from the ones I saw with the polarity reversed.
+    featuredIndices: []
+    deck: []
+synopsis:
+  version: 1
+  subtitle: The part of a NOON light switch that stayed in the wall
+  paragraphs:
+  - id: role
+    text: I led mechanical engineering and reliability for NOON’s base station. I worked with the design team and our suppliers on everything from the travel of the TEST button to the machining schedule for the cast housing.
+  - id: product
+    text: We called the base Bazooka. You could pull either control, Sativa or Elvis, out of the wall. The base stayed put, along with the power electronics and the house wiring.
+  title: Bazooka
 ---
 
-Bazooka was the wall-box base station behind Noon's removable lighting controls. It terminated mains wiring, carried the power electronics and provided the mechanical and electrical interface to the Sativa and Elvis control modules. Waldo supplied the surrounding chassis and faceplate. Those pieces met at one installation, but they had different engineering owners. 
+## Why we put the TEST button back
 
-I was brought into the program for mechanical recovery: establish focus, address the immediate failures and define useful short- and medium-term progress. My Bazooka responsibility was the Locoroll-side mechanical and reliability lead, spanning interface problems, requirements, test definitions and supplier handoff. Bel's electrical and detailed product engineering, Function Engineering's tolerance work, and FIH's controller and qualification work were part of the wider effort. 
+Pull the control out of the base and you’ll see a little square button marked TEST.
 
-## A small enclosure with several jobs
+NOON’s executive team decided to get rid of it. They thought it was ugly and spoiled the industrial design. I pointed out the requirement in the UL specification. We had to retool to put the button back.
 
-The base had to fit a crowded wall box, retain a removable control module, make its electrical connections and disconnect the line when the module was removed. The metal front housing, rear plastic enclosure, PCB, connector interfaces and external TEST button therefore could not be developed independently. Wire exit position and stiffness affected installation; mechanical travel affected switching; the mating metal surfaces also participated in the grounding connection. 
+We also had trouble getting the button to come back up. When you pulled the control out, the button was supposed to spring back and open a mechanical switch. Sometimes it stuck. Other times the contacts didn’t close when the control went in.
 
-The requirements were moving. A June 2016 baseline called for 650 W; the May 2017 PRD called for 850 W. The May document also specified a mechanical air-gap disconnect with at least 3 mm separation and a 10,000-cycle life requirement. These were design requirements to satisfy, rather than measured results of the recovery work. 
+In April we looked at fastening the guide for the return spring and the metal contact bar directly to the circuit board. The bar had to bridge two contacts on that board. Putting the guide there let us control the travel of the button relative to the contacts.
 
-## Giving the air-gap mechanism a controlled reference
+By the May design review, the large hole in the board was gone and the wires came out lower on the back of the base. That meant changing the rear housing and finding room to bend stiff wires inside a crowded electrical box.
 
-The February issue list records two connected problems: the air gap did not consistently make electrical contact, and TEST buttons could stick instead of returning. A request to restore the square TEST shape was already present at that stage. The problem extended beyond the visible button to the guiding surfaces, contacts, spring and board geometry behind it. 
+## Taking the switch out
 
-The [April 6 redesign proposal](/assets/bazooka/full-pass-249/airgap-guide.webp) brought those functions together in a contactor guide fastened to the PCB. Plated contacts on the board would be bridged by a formed-metal shorting bar; the proposed bar's compliance accommodated variation in the contact stack. The guide contained the return spring, guided movement and shorting components. This gave the mechanism a common mechanical reference close to its electrical contacts. It also required changes to the board and rear housing, including relocated wire exits. 
+Every entry in the two results columns on page 138 of the dust test report says **Pass**. After eight hours in fine dust, all seven Sativa controls worked and all seven passed visual inspection.
 
-By May, the EVT2-to-DVT action review described a new air-gap design, removal of the large PCB hole and lower rear wire exits. July prototype quotations and the later tooling and spring photographs show that the physical details continued to evolve. The April illustration remains a concept-stage view; the surviving release trail does not establish that every detail in it reached the final assembly. 
+Turn back one page and the result is **Fail**. All seven were hard to pull out of the base. So were all seven Elvis controls.
 
-A July 27 foam-spring study compared extra-soft slow-rebound PORON with soft and firm alternatives, using highlighted supplier stock sizes and stress-strain curves. This made the material response part of the spring investigation. A later square-coil concept image shows another arrangement under consideration. These records document alternatives; they do not identify one final released spring configuration.
+FIH, the team testing the controls, issued that report on April 17. Four days later they reported a pass on a different set of controls, three of each kind, tested with the base and the wall plate together. That left us with two very different results and several places to look for the cause.
 
-## Retention without an over-constrained fit
+## What the four hooks did
 
-Bazooka's drop-and-slide connection to the Waldo chassis had to feel secure while still allowing assembly and removal. Function Engineering's [four-hook analysis](/assets/bazooka/full-pass-249/fit-tabs.webp) in April identified a basic constraint problem: making all four hook locations equally tight left no reliable choice of which features controlled X and Y position. Manufacturing variation could make different hooks compete to locate the same part. 
+One fit was between the control and the base. The other was behind it. Four hooks on the base dropped through openings in the metal chassis of the [Waldo wall plate](/projects/wall-plates/) and slid into place.
 
-The proposed remedy separated locating features from features that needed clearance. The [hook-section comparison](/assets/bazooka/full-pass-249/fit-chamfer.webp) found another coupling: movement in X changed how tightly the chamfer wedged the assembly in Z. A flat bearing surface with a separate lead-in would reduce that coupling. Function Engineering also checked cover position against the remaining hook engagement, treating retention as an assembly stack rather than a nominal gap on one drawing. These were attributed analyses and proposed geometry changes, not a universal clearance adjustment. 
+Dimples in the metal set the spacing for those hooks. The large square ones seemed to be distorting the surrounding metal. We looked at making them smaller and round, keeping the same depth. I remember going back and forth on the dimples and the fits around them. I can’t credit any one of those changes for the later pass.
 
-Grounding and finish added another constraint. BAZ-41 required conductivity between Bazooka and the chassis, while the design review flagged an excessively large laser-cleared area and wear at the mating edge. The interface needed controlled contact and controlled removal; an appearance or fit decision could affect both. 
+Tighten up all four hooks and any one of them could locate the base, depending on how the parts came out of the tools. Colin Davis at Function Engineering calculated that the teeth on the base and the slots in the chassis could interfere by 0.30 mm in one direction. He proposed lengthening three of the slots.
 
-Colin Davis's retained native Y-direction calculation also examined the spacing between Bazooka's locating teeth and the chassis slots. It calculated a possible 0.30 mm interference and proposed longer slots at three locations. The workbook is undated: it establishes another analysis state, without proving when it followed the tracker or whether the proposed slots reached the hardware.
+Even a hook that went in easily could cause trouble. Look at the yellow face in the second drawing below. Moving the base sideways wedged it tighter against the chassis. Function proposed keeping a lead-in to start the hook and giving it a flat surface to bear on once it was home.
 
-## Testing the complete interface
+That joint also carried the ground connection. The finish had to leave metal exposed where the parts touched, and the sliding edge was already showing wear.
 
-The EVT2 dust-test matrix recorded difficult removal for all seven Sativa and all seven Elvis samples at the Bazooka interface. The design review identified large square dimples as a likely source of surrounding deformation and proposed smaller circular dimples at the same depth. A later entry records a passing check with the control module, Bazooka and Waldo combined. The records establish those observations separately; they do not identify the dimple proposal as the sole cause of the later pass. 
+## Could we promise ten years?
 
-That distinction matches my recollection of the work: multiple dimples and assembly fits went through iterations, including reversals. Click, axial-pull and side-pull setups made different aspects of the interface observable. The useful question was whether the assembled system could engage, remain retained and be removed under its intended conditions, not simply whether one loose part met a nominal dimension. 
+What if somebody walked past the switch and caught a sleeve on it?
 
-I also worked on turning requirements into executable tests. Comparing the May PRD with my May 31 edit shows added methods, limits and durations for operating-temperature cycling, humidity, thermal shock, drop and vibration. The same operating-test conditions also appear in the earlier requirement baseline. Some fields remained open. Defining those conditions was a necessary engineering deliverable; it did not itself demonstrate a passing product. 
+While I was traveling, I brought in Ben Kunst to lead the design failure mode and effects analysis (DFMEA). Ben put that question in his test proposal. He wanted to give the control a sudden tug from six directions. His proposal called for a loop of picture wire over the switch, a pulley and a falling weight. A steady pull straight out from the wall wouldn’t tell us what a passing sleeve could do.
 
-The ten-year operating-life requirement became a point of dispute. I challenged it using test results, DFMEA and validation failures. The contemporary action review records the related concerns: it had not been communicated at kickoff, component vendors would not guarantee it, and the mechanical design had not been developed around that life. The recovered record supports the challenge, but not a formal deletion or a completed ten-year qualification. An EVT2 EMI pretest failure also remained a vendor action, with certified third-party testing requested. 
+I ended up using most of the special tests Ben proposed. The hard part was deciding how much we could promise about the life of the product.
 
-The later bench record also contains pop and fuse-blow evaluations. Its indexes distinguish exposed-board baselines, in-wall tests, old and new TEST-button configurations, and different fuse ratings. The retained footage makes those test arrangements visible, but the sampled records do not establish a completed qualification or a single change that resolved the electrical and mechanical concerns.
+The specification called for at least 3 mm of separation at the switch, 10,000 cycles and a ten-year operating life for the base. Those were three quite different things to demonstrate.
 
-I ran the reversed-polarity test series to investigate an installation fault that made the fuse fail violently, rather than simply trip. In that series, the destructive failure repeated every time. The electrical engineer believed the part was resettable, but the failures I observed destroyed it. I investigated the effects and possible mitigations without reaching a verified explanation or fix before the work stopped around the company's closure. This is my recollection of the investigation; it does not establish a final fuse configuration or a released remedy.
+On May 31 I put the test conditions back into the specification. A drop test needs a height and an orientation. I specified a meter, on all six sides and four corners. For the humidity test, the base had to operate at 45°C and 95% relative humidity. I also spelled out the temperature cycles, thermal shock and vibration tests.
 
-A separate catastrophic failure involved two adjacent pins shorting under certain conditions and killing the unit.
+I pushed back on the ten years. The component suppliers wouldn’t guarantee it, the mechanical design hadn’t started with it, and we already had failures in validation. I took those results and our failure analysis into that discussion.
 
-## Making the supplier handoff inspectable
+Bel did the electrical and detailed product engineering. My job at NOON was to take a failure in a complete switch and work out what to ask a supplier to change or measure.
 
-The June handoff work connected part identity to usable engineering data. The CAD naming guide required model filenames to match Arena item numbers, CAD assemblies to follow the BOM structure, and drawing titles to match Arena item names. The mechanical assembly tree connected the housing, PCB, interfaces, button and bracket rather than leaving those relationships implicit in a collection of supplier files. 
+## Getting the same part to the factory
 
-The associated redlines made inspection more explicit: metric dimensions, reference planes, numbered dimensions, designated incoming-inspection features and identified process-capability dimensions. Bel's detail drawings and Function Engineering's redlines retained their own authorship. My role included coordinating that data into a consistent Locoroll handoff. The June tracker still contains open entries, so it is a record of release work in progress rather than proof that every drawing was locked on one date. 
+In June we were still matching supplier parts to our own part numbers. By July we could open individual CAD files and still have trouble putting the assembly together. I worked with the suppliers to get the model filenames to match our Arena part numbers and the assemblies to match the bill of materials. Function’s redlines on Bel’s drawings picked out which dimensions to check on incoming parts and which ones to track through the process.
 
-The retained incoming-inspection records show why those details mattered. Their photographs mark surface and edge conditions around openings and retention features of the metal housing. They preserve concrete examples for review, while leaving the final disposition of the inspected material unresolved.
+In August I drew up a production schedule for Best, our supplier for the cast metal front housing. I followed a casting through trimming, drilling, tapping, machining and finishing to final inspection. The waiting time between operations mattered as much as the cycle time on any one machine.
 
-The later package checks show why receipt of files was only one step in that handoff. June questions still identified missing part mappings; July checks could read individual parts while retaining filename and assembly-structure problems. Those records document continuing release coordination, rather than a completed hardware release or shipment.
+I allowed for 4,500 housings in each of four CNC runs. The first run would start 900 short. By the third, 600 would be waiting for the next run. On paper we had more than enough CNC capacity for the whole job. We still had to plan for a queue.
 
-## Following the part through the factory
+## The failure I never explained
 
-By August 31, my proposed schedule for Best followed the metal front housing through casting, de-gating, de-flashing, drilling, tapping, CNC machining and finishing to final inspection. It exposed cycle times, working hours, staffing assumptions, carryover and the handoff between continuous work and batch operations. Colored cells identified limiting and non-limiting capacity. That made the schedule useful for discussing where parts would wait and which operation constrained the next batch. 
+*Two recollections from the bench. Exact dates unconfirmed.*
 
-The retained earlier sheets show different batch and staffing assumptions beside that staged plan. Comparing those alternatives made the handoffs and waiting time visible without confusing a scheduled shipping date with a completed shipment.
+Our electrical engineer understood the fuse to be resettable. Every one I tested with the polarity reversed was destroyed.
 
-The August photographs show tooling work; September images show base-station samples, button sketches and return-spring arrangements. They place the mechanism work alongside the factory plan without turning proposed output into shipped units. The documented contribution is the recovery work itself: making interface failures observable, developing and checking changes, defining qualification conditions and coordinating the data and capacity needed to build the product. Final mass-production yield and shipment quantities remain outside the verified record. 
+I saw the fuse itself let the smoke out. I also saw a component on the board fail. I can’t remember which one.
 
-## Source trail
+I kept trying to work out what was happening and what we could do about it. By the time the company closed, I still didn’t have an explanation I could verify or a fix I could stand behind.
 
-The account draws on the February Bazooka issue tracker; the April air-gap proposal; Function Engineering's April fit and retention analyses; the May PRD and May 31 edit; EVT2 qualification records; June BOM, naming and drawing-review material; July prototype quotations; and the August 31 factory-capacity model. The photographs retain their dated sequence and design-stage captions. My recovery-role recollection is recorded separately from those contemporary documents.
-
-## Proposed development timeline
-
-Plans, document revisions, sample tests and product outcomes retain their separate dates and states.
-
-- **June 2016 - The base-station requirement baseline.** The earlier PRD defines the base station's electrical and mechanical requirements, including operating-test conditions that recur in the later test-definition work. Credit: NOON / Locoroll.
-- **February 26, 2017 - Air-gap contact and button-return problems recorded.** The issue tracker records inconsistent air-gap contact, sticking TEST buttons and a request to restore the square button shape. Credit: Shared engineering issue tracker.
-- **April 6, 2017 - A guide proposed for the air-gap mechanism.** The redesign proposal groups the contacts, shorting bar and return spring around a guide fastened to the PCB, giving the moving parts a common reference. Credit: Locoroll proposal; Bel detail engineering separate.
-- **April 18, 2017 - Retention and locating features separated.** Function Engineering's four-hook analysis identifies competing locating surfaces and proposes controlled bearing features with clearance elsewhere. Credit: Function Engineering.
-- **May 31, 2017 - Operating-test conditions restored to the PRD.** Erik's edit makes methods, limits and durations explicit in tables left blank in the May version. The same operating conditions were already present in the earlier requirement baseline; some fields remained open. Credit: Erik Norris.
-- **June 26, 2017 - Supplier file identities tied to the assembly structure.** The naming guide connects CAD filenames and drawing titles to Arena item identities and requires assemblies to follow the BOM structure. The June assembly tree supplies the part relationships for that handoff. Credit: Locoroll supplier coordination. Later package checks still retained naming, mapping and revision work.
-- **July 27, 2017 - Foam alternatives studied for the return spring.** The study compares extra-soft slow-rebound PORON with soft and firm alternatives using supplier stock sizes and stress-strain curves. Credit: Locoroll study; Rogers material data.
-- **August 31, 2017 - A staged plan for the front housing.** Erik's proposed factory schedule follows the housing from casting through machining and finishing to inspection, comparing batch timing and the capacity of successive operations. Credit: Erik Norris; Best factory execution separate.
-- **September 28, 2017 - Later return-spring arrangements photographed.** The retained photograph shows later physical spring arrangements alongside the continuing base-station work. Credit: NOON project archive; design authorship not assigned by the image.
-
-### Undated records
-
-These records have no established calendar position.
-
-- **Undated recollection - Reversed-polarity fault investigation.** Erik recalls a fuse failing violently in reversed-polarity installation tests, repeating in every trial of that series. He investigated effects and mitigations but reached no verified explanation or fix before the work stopped around the company's closure. Credit: Erik Norris, direct recollection.
-
-- **Undated recollection - Adjacent-pin short destroys a unit.** Erik identifies a separate failure in the retained C0002 video still: two adjacent pins shorted under certain conditions and killed the unit. The triggering conditions and any mitigation remain unspecified. Credit: Erik Norris, direct recollection.
-
-
-
-### Optional additional context
-
-These supporting records remain separate from the main development sequence.
-
-
+In a separate test, two adjacent pins shorted and we lost the unit. We caught that one on camera.

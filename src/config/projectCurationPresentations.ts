@@ -2584,23 +2584,16 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
   },
   "bazooka": {
     "sections": {
-      "architecture": "a-small-enclosure-with-several-jobs",
-      "airgap": "giving-the-air-gap-mechanism-a-controlled-reference",
-      "fit": "retention-without-an-over-constrained-fit",
-      "testing": "testing-the-complete-interface",
-      "handoff": "making-the-supplier-handoff-inspectable",
-      "factory": "following-the-part-through-the-factory",
-      "sources": "source-trail",
-      "curation-7": "proposed-development-timeline",
-      "curation-8": "optional-additional-context"
+      "airgap": "why-we-put-the-test-button-back",
+      "testing": "taking-the-switch-out",
+      "fit": "what-the-four-hooks-did",
+      "requirements": "could-we-promise-ten-years",
+      "factory": "getting-the-same-part-to-the-factory",
+      "faults": "the-failure-i-never-explained"
     },
     "media": {
-      "airgap": {
-        "galleryId": "airgap",
-        "src": "/assets/bazooka/full-pass-249/airgap-guide.webp"
-      },
       "springs": {
-        "galleryId": "airgap",
+        "galleryId": "factory",
         "src": "/assets/bazooka/03-base-test-btn-2/IMG_20170928_153842-2-xl.webp"
       },
       "tabs": {
@@ -2626,17 +2619,41 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
       "samples": {
         "galleryId": "factory",
         "src": "/assets/bazooka/03-base-test-btn-2/IMG_20170904_151956-xl.webp"
+      },
+      "special-tests-0": {
+        "galleryId": "special-tests",
+        "src": "/assets/bazooka/edition-20261216/pull.webp"
+      },
+      "special-tests-1": {
+        "galleryId": "special-tests",
+        "src": "/assets/bazooka/edition-20261216/pull-plan.png"
+      },
+      "special-tests-2": {
+        "galleryId": "special-tests",
+        "src": "/assets/bazooka/edition-20261216/swing.webp"
+      },
+      "special-tests-3": {
+        "galleryId": "special-tests",
+        "src": "/assets/bazooka/edition-20261216/cycle.webp"
+      },
+      "pin-short-0": {
+        "galleryId": "pin-short",
+        "src": "/assets/bazooka/edition-20261216/bench-before.webp"
+      },
+      "pin-short-1": {
+        "galleryId": "pin-short",
+        "src": "/assets/bazooka/edition-20261216/bench-flash.webp"
+      },
+      "pin-short-2": {
+        "galleryId": "pin-short",
+        "src": "/assets/bazooka/edition-20261216/bench-after.webp"
+      },
+      "bazooka-base-0": {
+        "galleryId": "bazooka-base",
+        "src": "/assets/bazooka/edition-20261216/base-01.webp"
       }
     },
     "scenes": [
-      {
-        "key": "architecture",
-        "eyebrow": "System",
-        "left": {
-          "kind": "context"
-        },
-        "media": []
-      },
       {
         "key": "airgap",
         "eyebrow": "Switch mechanism",
@@ -2644,8 +2661,19 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
           "kind": "none"
         },
         "media": [
-          "airgap",
-          "springs"
+          "bazooka-base-0"
+        ]
+      },
+      {
+        "key": "testing",
+        "eyebrow": "Qualification",
+        "left": {
+          "kind": "scar",
+          "section": "testing"
+        },
+        "media": [
+          "click",
+          "pull"
         ]
       },
       {
@@ -2663,24 +2691,17 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
         ]
       },
       {
-        "key": "testing",
-        "eyebrow": "Qualification",
-        "left": {
-          "kind": "scar",
-          "section": "testing"
-        },
-        "media": [
-          "click",
-          "pull"
-        ]
-      },
-      {
-        "key": "handoff",
-        "eyebrow": "Engineering data",
+        "key": "requirements",
+        "eyebrow": "Bazooka (Base Station)",
         "left": {
           "kind": "none"
         },
-        "media": []
+        "media": [
+          "special-tests-0",
+          "special-tests-1",
+          "special-tests-2",
+          "special-tests-3"
+        ]
       },
       {
         "key": "factory",
@@ -2690,484 +2711,449 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
         },
         "media": [
           "tooling",
-          "samples"
+          "samples",
+          "springs"
         ]
       },
       {
-        "key": "sources",
-        "eyebrow": "Evidence",
-        "left": {
-          "kind": "sources"
-        },
-        "media": []
-      },
-      {
-        "key": "curation-7",
+        "key": "faults",
         "eyebrow": "Bazooka (Base Station)",
         "left": {
           "kind": "none"
         },
-        "media": [],
-        "mediaLabel": "Proposed development timeline"
-      },
-      {
-        "key": "curation-8",
-        "eyebrow": "Bazooka (Base Station)",
-        "left": {
-          "kind": "none"
-        },
-        "media": [],
-        "mediaLabel": "Optional additional context"
+        "media": [
+          "pin-short-0",
+          "pin-short-1",
+          "pin-short-2"
+        ]
       }
     ],
     "featured": [],
     "breakout": {
       "eyebrow": "Mechanism, fit and factory work",
-      "description": "The April proposal and attributed fit diagrams sit alongside dated test setups, tooling and samples. Each caption identifies the stage and what the image establishes."
-    }
+      "description": "The button and the joint behind the wall plate, from the August assembly to the fixtures and production samples."
+    },
+    "inlineGalleries": [
+      {
+        "galleryId": "bazooka-base",
+        "before": "testing",
+        "assembly": {
+          "frames": 37
+        }
+      },
+      {
+        "galleryId": "qualification",
+        "before": "fit"
+      },
+      {
+        "galleryId": "fit",
+        "before": "requirements"
+      },
+      {
+        "galleryId": "special-tests",
+        "before": "factory"
+      },
+      {
+        "galleryId": "factory",
+        "before": "faults"
+      },
+      {
+        "galleryId": "pin-short",
+        "before": null
+      }
+    ]
   },
   "room-director": {
     "sections": {
-      "architecture": "a-glass-surface-with-a-mechanical-job",
-      "housing": "retaining-the-housing-while-clearing-the-display",
-      "bonding": "bonding-required-a-controlled-assembly-process",
-      "inspection": "defining-the-surface-and-how-to-inspect-it",
-      "label": "a-shared-label-problem-with-several-possible-fixes",
-      "testing": "what-the-complete-device-tests-demonstrated",
-      "outcome": "engineering-the-interfaces-through-the-handoff",
-      "sources": "source-trail",
-      "curation-8": "proposed-development-timeline",
-      "curation-9": "undated-records",
-      "curation-10": "optional-additional-context"
+      "noise": "a-rattle-with-nothing-loose",
+      "layers": "making-room-behind-the-glass",
+      "hinge": "a-stronger-hinge-and-a-little-more-clearance",
+      "glue": "a-white-line-on-the-flex",
+      "glass": "how-to-inspect-curved-glass",
+      "bronze": "matching-the-bronze",
+      "drop": "ten-ways-to-land",
+      "launch": "the-handoff-and-the-gong"
     },
     "media": {
-      "product": {
-        "galleryId": "architecture",
-        "src": "/assets/room-director/full-pass-250/product-render.webp"
+      "inside-sativa-1": {
+        "galleryId": "inside-sativa",
+        "src": "/assets/room-director/edition-20261216/inside.png"
       },
-      "assembly": {
-        "galleryId": "architecture",
-        "src": "/assets/room-director/full-pass-250/touch-assembly.webp"
+      "inside-sativa-2": {
+        "galleryId": "inside-sativa",
+        "src": "/assets/room-director/edition-20261216/hinge.png"
       },
-      "hinge": {
-        "galleryId": "housing",
+      "inside-sativa-3": {
+        "galleryId": "inside-sativa",
+        "src": "/assets/room-director/edition-20261216/right-hinge.png"
+      },
+      "sativa-layers-1": {
+        "galleryId": "sativa-layers",
+        "src": "/assets/room-director/edition-20261216/layers-01.webp"
+      },
+      "surface-fit-1": {
+        "galleryId": "surface-fit",
         "src": "/assets/room-director/full-pass-250/hinge-change.webp"
       },
-      "clearance": {
-        "galleryId": "housing",
+      "surface-fit-2": {
+        "galleryId": "surface-fit",
         "src": "/assets/room-director/full-pass-250/display-clearance.webp"
       },
-      "glue": {
-        "galleryId": "bonding",
+      "sativa-fixtures-1": {
+        "galleryId": "sativa-fixtures",
+        "src": "/assets/room-director/edition-20261216/flex-19.png"
+      },
+      "sativa-fixtures-2": {
+        "galleryId": "sativa-fixtures",
         "src": "/assets/room-director/full-pass-250/glue-process.webp"
       },
-      "clamp": {
-        "galleryId": "bonding",
+      "sativa-fixtures-3": {
+        "galleryId": "sativa-fixtures",
+        "src": "/assets/room-director/full-pass-250/touch-assembly.webp"
+      },
+      "sativa-fixtures-4": {
+        "galleryId": "sativa-fixtures",
         "src": "/assets/room-director/full-pass-250/clamp-process.webp"
       },
-      "appearance": {
-        "galleryId": "inspection",
+      "sativa-fixtures-5": {
+        "galleryId": "sativa-fixtures",
+        "src": "/assets/room-director/edition-20261216/flex-22.png"
+      },
+      "glass-print-1": {
+        "galleryId": "glass-print",
         "src": "/assets/room-director/full-pass-250/glass-appearance.webp"
       },
-      "drop": {
-        "galleryId": "inspection",
+      "glass-print-2": {
+        "galleryId": "glass-print",
+        "src": "/assets/room-director/edition-20261216/lettering.png"
+      },
+      "drop-evidence-1": {
+        "galleryId": "drop-evidence",
+        "src": "/assets/room-director/edition-20261216/display-27.jpg"
+      },
+      "drop-evidence-2": {
+        "galleryId": "drop-evidence",
         "src": "/assets/room-director/full-pass-250/drop-fixture.webp"
       }
     },
     "scenes": [
       {
-        "key": "architecture",
-        "eyebrow": "Glass and display",
-        "left": {
-          "kind": "context"
-        },
-        "media": [
-          "assembly"
-        ]
-      },
-      {
-        "key": "housing",
-        "eyebrow": "Mechanical engagement",
+        "key": "noise",
+        "eyebrow": "The right hinge",
         "left": {
           "kind": "none"
         },
         "media": [
-          "hinge",
-          "clearance"
+          "inside-sativa-1",
+          "inside-sativa-2",
+          "inside-sativa-3"
         ]
       },
       {
-        "key": "bonding",
-        "eyebrow": "Factory process",
-        "left": {
-          "kind": "metrics",
-          "keys": [
-            "process"
-          ]
-        },
-        "media": [
-          "glue",
-          "clamp"
-        ]
-      },
-      {
-        "key": "inspection",
-        "eyebrow": "Supplier definition",
+        "key": "layers",
+        "eyebrow": "From the glass to the rear contacts",
         "left": {
           "kind": "none"
         },
         "media": [
-          "appearance"
+          "sativa-layers-1"
         ]
       },
       {
-        "key": "label",
-        "eyebrow": "Alternatives",
+        "key": "hinge",
+        "eyebrow": "Two changes to the same part",
         "left": {
           "kind": "none"
-        },
-        "media": []
-      },
-      {
-        "key": "testing",
-        "eyebrow": "Reliability",
-        "left": {
-          "kind": "scar",
-          "section": "testing"
         },
         "media": [
-          "drop"
+          "surface-fit-1",
+          "surface-fit-2"
         ]
       },
       {
-        "key": "outcome",
-        "eyebrow": "Contribution",
+        "key": "glue",
+        "eyebrow": "Keeping the flex in place",
         "left": {
           "kind": "none"
         },
-        "media": []
+        "media": [
+          "sativa-fixtures-1",
+          "sativa-fixtures-2",
+          "sativa-fixtures-3",
+          "sativa-fixtures-4",
+          "sativa-fixtures-5"
+        ]
       },
       {
-        "key": "sources",
-        "eyebrow": "Evidence",
-        "left": {
-          "kind": "sources"
-        },
-        "media": []
-      },
-      {
-        "key": "curation-8",
-        "eyebrow": "Room Director (Sativa)",
+        "key": "glass",
+        "eyebrow": "The two sides of the glass",
         "left": {
           "kind": "none"
         },
-        "media": [],
-        "mediaLabel": "Proposed development timeline"
+        "media": [
+          "glass-print-1",
+          "glass-print-2"
+        ]
       },
       {
-        "key": "curation-9",
-        "eyebrow": "Room Director (Sativa)",
+        "key": "drop",
+        "eyebrow": "What happened to number 27",
         "left": {
           "kind": "none"
         },
-        "media": [],
-        "mediaLabel": "Undated records"
-      },
-      {
-        "key": "curation-10",
-        "eyebrow": "Room Director (Sativa)",
-        "left": {
-          "kind": "none"
-        },
-        "media": [],
-        "mediaLabel": "Optional additional context"
+        "media": [
+          "drop-evidence-1",
+          "drop-evidence-2"
+        ]
       }
     ],
     "featured": [],
     "breakout": {
-      "eyebrow": "Glass, assembly and test evidence",
-      "description": "The product render introduces the form. Dated geometry, assembly and appearance figures explain how the interfaces were defined; the drop-fixture photographs show physical testing. Captions retain each source's stage and scope."
-    }
+      "eyebrow": "Room Director",
+      "description": "I led mechanical design and reliability for the enclosure of NOON’s Room Director, from the hinge behind the display to the inspection standards for the curved glass."
+    },
+    "inlineGalleries": [
+      {
+        "galleryId": "inside-sativa",
+        "before": "layers"
+      },
+      {
+        "galleryId": "sativa-layers",
+        "before": "hinge",
+        "assembly": {
+          "frames": 33
+        }
+      },
+      {
+        "galleryId": "surface-fit",
+        "before": "glue"
+      },
+      {
+        "galleryId": "sativa-fixtures",
+        "before": "glass"
+      },
+      {
+        "galleryId": "glass-print",
+        "before": "bronze"
+      },
+      {
+        "galleryId": "drop-evidence",
+        "before": "launch"
+      }
+    ]
   },
   "wall-plates": {
     "sections": {
-      "architecture": "a-clean-face-with-a-mechanical-job",
-      "manufacture": "making-the-chassis-manufacturable",
-      "engagement": "the-cover-could-enter-and-still-come-loose",
-      "seating": "seating-required-its-own-controlled-surfaces",
+      "face": "behind-the-cover",
+      "make": "stamping-the-hooks",
+      "fit": "the-cover-could-enter-and-still-come-loose",
+      "changes": "changing-three-dimensions-together",
+      "seat": "a-snug-fit-could-fool-you",
       "retention": "retaining-the-module-behind-the-plate",
-      "finish": "a-white-surface-still-had-to-survive-handling",
-      "outcome": "what-this-work-established",
-      "sources": "source-trail",
-      "curation-8": "proposed-development-timeline",
-      "curation-9": "undated-records",
-      "curation-10": "optional-additional-context"
+      "surface": "a-white-surface-still-had-to-survive-handling",
+      "hardness": "the-pencil-test"
     },
-    "media": {
-      "cover": {
-        "galleryId": "product",
-        "src": "/assets/wall-plates/full-pass-251/cover-render.webp"
-      },
-      "chassis": {
-        "galleryId": "product",
-        "src": "/assets/wall-plates/full-pass-251/chassis-render.webp"
-      },
-      "hook": {
-        "galleryId": "manufacture",
-        "src": "/assets/wall-plates/full-pass-251/hook-dfm.webp"
-      },
-      "y": {
-        "galleryId": "manufacture",
-        "src": "/assets/wall-plates/full-pass-251/y-engagement.webp"
-      },
-      "z": {
-        "galleryId": "seating",
-        "src": "/assets/wall-plates/full-pass-251/z-seating.webp"
-      },
-      "evt2": {
-        "galleryId": "testing",
-        "src": "/assets/wall-plates/full-pass-251/evt2-hardness.webp"
-      },
-      "dvt": {
-        "galleryId": "testing",
-        "src": "/assets/wall-plates/full-pass-251/dvt-hardness.webp"
-      },
-      "film": {
-        "galleryId": "testing",
-        "src": "/assets/wall-plates/full-pass-251/protective-film.webp"
-      }
-    },
-    "scenes": [
+    "media": {},
+    "scenes": [],
+    "inlineStudies": [
       {
-        "key": "architecture",
-        "eyebrow": "Product architecture",
-        "left": {
-          "kind": "context"
-        },
-        "media": [
-          "chassis"
-        ]
+        "id": "waldo-snap",
+        "before": "changes"
       },
       {
-        "key": "manufacture",
-        "eyebrow": "Stamping constraints",
-        "left": {
-          "kind": "none"
-        },
-        "media": [
-          "hook"
-        ]
-      },
-      {
-        "key": "engagement",
-        "eyebrow": "Moving interfaces",
-        "left": {
-          "kind": "scar",
-          "section": "engagement"
-        },
-        "media": [
-          "y"
-        ]
-      },
-      {
-        "key": "seating",
-        "eyebrow": "Drawing control",
-        "left": {
-          "kind": "none"
-        },
-        "media": [
-          "z"
-        ]
-      },
-      {
-        "key": "retention",
-        "eyebrow": "System retention",
-        "left": {
-          "kind": "none"
-        },
-        "media": []
-      },
-      {
-        "key": "finish",
-        "eyebrow": "Appearance and test",
-        "left": {
-          "kind": "none"
-        },
-        "media": [
-          "evt2",
-          "dvt",
-          "film"
-        ]
-      },
-      {
-        "key": "outcome",
-        "eyebrow": "Contribution",
-        "left": {
-          "kind": "none"
-        },
-        "media": []
-      },
-      {
-        "key": "sources",
-        "eyebrow": "Evidence",
-        "left": {
-          "kind": "sources"
-        },
-        "media": []
-      },
-      {
-        "key": "curation-8",
-        "eyebrow": "Wall Plate (Waldo)",
-        "left": {
-          "kind": "none"
-        },
-        "media": [],
-        "mediaLabel": "Proposed development timeline"
-      },
-      {
-        "key": "curation-9",
-        "eyebrow": "Wall Plate (Waldo)",
-        "left": {
-          "kind": "none"
-        },
-        "media": [],
-        "mediaLabel": "Undated records"
-      },
-      {
-        "key": "curation-10",
-        "eyebrow": "Wall Plate (Waldo)",
-        "left": {
-          "kind": "none"
-        },
-        "media": [],
-        "mediaLabel": "Optional additional context"
+        "id": "waldo-retention",
+        "before": "surface"
       }
     ],
-    "featured": [],
-    "breakout": {
-      "eyebrow": "From form to physical samples",
-      "description": "Original cover and chassis renders introduce the product. Supplier and fit diagrams explain the mechanical decisions; sample tables and photographs preserve the distinct finish-test results."
-    }
+    "inlineGalleries": [
+      {
+        "galleryId": "waldo-pair",
+        "before": "make",
+        "assembly": {
+          "frames": 49
+        }
+      },
+      {
+        "galleryId": "product",
+        "countLabel": "renderings",
+        "before": "make"
+      },
+      {
+        "galleryId": "manufacture",
+        "before": "fit"
+      },
+      {
+        "galleryId": "snap-study",
+        "before": "changes"
+      },
+      {
+        "galleryId": "seating",
+        "before": "retention"
+      },
+      {
+        "galleryId": "finish",
+        "before": "hardness"
+      },
+      {
+        "galleryId": "testing",
+        "countLabel": "images",
+        "before": null
+      }
+    ]
   },
   "extension-switches": {
     "sections": {
-      "mechanism": "a-familiar-switch-with-a-coupled-mechanism",
-      "bonding": "holding-the-cap-meant-controlling-the-process",
-      "feel": "the-feel-depended-on-the-hidden-stack",
-      "testing": "test-requirements-and-test-results-had-different-jobs",
-      "definition": "turning-findings-into-inspectable-parts",
-      "outcome": "what-the-work-established",
-      "curation-6": "proposed-development-timeline",
-      "curation-7": "undated-records",
-      "curation-8": "optional-additional-context"
+      "cap": "the-seam-around-the-cap",
+      "glue": "five-hours-in-a-fixture",
+      "steel": "eight-cavities-for-one-key",
+      "feel": "where-the-wobble-came-from",
+      "test": "measuring-the-click",
+      "decision": "one-report-and-two-answers"
     },
     "media": {
-      "E263-F01": {
-        "galleryId": "full_pass_263_e263-f01",
+      "elvis-layers-1": {
+        "galleryId": "elvis-layers",
+        "src": "/assets/extension-switches/edition-20261216/layers-01.webp"
+      },
+      "cap-process-1": {
+        "galleryId": "cap-process",
+        "src": "/assets/extension-switches/edition-20261216/path.png"
+      },
+      "cap-process-2": {
+        "galleryId": "cap-process",
         "src": "/assets/extension-switches/full-pass-263/cap-fixture.jpg"
       },
-      "E263-F02": {
-        "galleryId": "full_pass_263_e263-f02",
+      "cap-process-3": {
+        "galleryId": "cap-process",
         "src": "/assets/extension-switches/full-pass-263/cap-placement.jpg"
       },
-      "E263-F03": {
-        "galleryId": "full_pass_263_e263-f03",
+      "cap-process-4": {
+        "galleryId": "cap-process",
+        "src": "/assets/extension-switches/edition-20261216/clamp.png"
+      },
+      "tool-review-1": {
+        "galleryId": "tool-review",
+        "src": "/assets/extension-switches/edition-20261216/cavity-1.png"
+      },
+      "tool-review-2": {
+        "galleryId": "tool-review",
+        "src": "/assets/extension-switches/edition-20261216/cavity-3.png"
+      },
+      "tool-review-3": {
+        "galleryId": "tool-review",
+        "src": "/assets/extension-switches/edition-20261216/cavity-8.png"
+      },
+      "tool-review-4": {
+        "galleryId": "tool-review",
+        "src": "/assets/extension-switches/edition-20261216/white-chip.png"
+      },
+      "pivot-study-1": {
+        "galleryId": "pivot-study",
+        "src": "/assets/extension-switches/edition-20261216/pivot.png"
+      },
+      "pivot-study-2": {
+        "galleryId": "pivot-study",
+        "src": "/assets/extension-switches/edition-20261216/preload.png"
+      },
+      "click-test-1": {
+        "galleryId": "click-test",
+        "src": "/assets/extension-switches/edition-20261216/force-curve.png"
+      },
+      "click-test-2": {
+        "galleryId": "click-test",
         "src": "/assets/extension-switches/full-pass-263/switch-test-rig.webp"
       }
     },
     "scenes": [
       {
-        "key": "mechanism",
-        "parent": "mechanism",
-        "eyebrow": "Coupled mechanism",
-        "left": {
-          "kind": "none"
-        },
-        "media": []
-      },
-      {
-        "key": "bonding",
-        "parent": "bonding",
-        "eyebrow": "Cap bonding",
+        "key": "cap",
+        "eyebrow": "Behind the white cap",
         "left": {
           "kind": "none"
         },
         "media": [
-          "E263-F01",
-          "E263-F02"
+          "elvis-layers-1"
+        ]
+      },
+      {
+        "key": "glue",
+        "eyebrow": "How the factory held the parts",
+        "left": {
+          "kind": "none"
+        },
+        "media": [
+          "cap-process-1",
+          "cap-process-2",
+          "cap-process-3",
+          "cap-process-4"
+        ]
+      },
+      {
+        "key": "steel",
+        "eyebrow": "Three cavities from my tooling review",
+        "left": {
+          "kind": "none"
+        },
+        "media": [
+          "tool-review-1",
+          "tool-review-2",
+          "tool-review-3",
+          "tool-review-4"
         ]
       },
       {
         "key": "feel",
-        "parent": "feel",
-        "eyebrow": "Operating feel",
-        "left": {
-          "kind": "none"
-        },
-        "media": []
-      },
-      {
-        "key": "testing",
-        "parent": "testing",
-        "eyebrow": "Reliability development",
+        "eyebrow": "Travel in the housing and at the switch",
         "left": {
           "kind": "none"
         },
         "media": [
-          "E263-F03"
+          "pivot-study-1",
+          "pivot-study-2"
         ]
       },
       {
-        "key": "definition",
-        "parent": "definition",
-        "eyebrow": "Part and process definition",
+        "key": "test",
+        "eyebrow": "Two ways to measure the click",
         "left": {
           "kind": "none"
         },
-        "media": []
-      },
-      {
-        "key": "outcome",
-        "parent": "outcome",
-        "eyebrow": "Documented contribution",
-        "left": {
-          "kind": "none"
-        },
-        "media": []
-      },
-      {
-        "key": "curation-6",
-        "eyebrow": "Extension Switch (Elvis)",
-        "left": {
-          "kind": "none"
-        },
-        "media": [],
-        "mediaLabel": "Proposed development timeline"
-      },
-      {
-        "key": "curation-7",
-        "eyebrow": "Extension Switch (Elvis)",
-        "left": {
-          "kind": "none"
-        },
-        "media": [],
-        "mediaLabel": "Undated records"
-      },
-      {
-        "key": "curation-8",
-        "eyebrow": "Extension Switch (Elvis)",
-        "left": {
-          "kind": "none"
-        },
-        "media": [],
-        "mediaLabel": "Optional additional context"
+        "media": [
+          "click-test-1",
+          "click-test-2"
+        ]
       }
     ],
     "featured": [],
     "breakout": {
-      "eyebrow": "Assembly and test views",
-      "description": "The cap fixture, cap placement and switch test rig show the physical work behind the Extension Switch account."
-    }
+      "eyebrow": "Extension Switch",
+      "description": "I worked on the molded parts, assembly process and reliability of NOON’s Extension Switch, from the seam around the cap to the click you could feel after thousands of cycles."
+    },
+    "inlineGalleries": [
+      {
+        "galleryId": "elvis-layers",
+        "before": "glue",
+        "assembly": {
+          "frames": 33
+        }
+      },
+      {
+        "galleryId": "cap-process",
+        "before": "steel"
+      },
+      {
+        "galleryId": "tool-review",
+        "before": "feel"
+      },
+      {
+        "galleryId": "pivot-study",
+        "before": "test"
+      },
+      {
+        "galleryId": "click-test",
+        "before": "decision"
+      }
+    ]
   },
   "fissler-bbq": {
     "sections": {
@@ -3450,63 +3436,31 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
   },
   "sc48": {
     "sections": {
-      "0": "making-the-integrated-console-fit",
-      "1": "reuse-set-the-packaging-problem",
-      "2": "the-enclosure-was-also-part-of-the-experiment",
-      "3": "lower-profiles-and-different-airflow-paths",
-      "4": "airflow-became-a-set-of-parts",
-      "5": "surface-decisions-reached-the-boards",
-      "6": "plastics-access-and-manufacturing-definition",
-      "7": "the-contribution"
+      "0": "two-mix-engines-and-a-stack-of-boards",
+      "1": "laying-out-the-surface-at-full-size",
+      "2": "the-space-left-at-the-back",
+      "3": "put-the-side-cover-back-on",
+      "4": "two-hours-on-the-bench",
+      "5": "from-air-path-to-flat-pattern",
+      "6": "the-front-edge-of-the-console",
+      "7": "what-we-shipped"
     },
     "media": {
       "architecture-0": {
         "galleryId": "architecture",
-        "src": "/assets/sc48/full-pass-246/high-reuse-plan.webp"
-      },
-      "review-assembly-0": {
-        "galleryId": "review-assembly",
         "src": "/assets/sc48/curation-20260930-r2/archive-dsc03749-988147048da4.jpg"
       },
-      "review-architecture-0": {
-        "galleryId": "review-architecture",
-        "src": "/assets/sc48/curation-20260930-r2/architecture-sequence-d089fd085122.svg"
-      },
-      "review-comparison-0": {
-        "galleryId": "review-comparison",
-        "src": "/assets/sc48/curation-20260930-r2/4u-summary-comparison-bf06d791d488.svg"
-      },
-      "review-crossflow-0": {
-        "galleryId": "review-crossflow",
-        "src": "/assets/sc48/curation-20260930-r2/trace-12-5-07c-9a82e920cecb.svg"
-      },
-      "review-hybrid-0": {
-        "galleryId": "review-hybrid",
-        "src": "/assets/sc48/curation-20260930-r2/trace-12-7-07b-9c6c6ad965cb.svg"
-      },
-      "airflow-0": {
-        "galleryId": "airflow",
-        "src": "/assets/sc48/03-meltdown-mitigation/9440-58856-00.jpg"
+      "architecture-1": {
+        "galleryId": "architecture",
+        "src": "/assets/sc48/full-pass-246/high-reuse-plan.webp"
       },
       "keepout-0": {
         "galleryId": "keepout",
         "src": "/assets/sc48/full-pass-246/control-surface-keepout.webp"
       },
-      "dcd-0": {
-        "galleryId": "dcd",
+      "keepout-1": {
+        "galleryId": "keepout",
         "src": "/assets/sc48/full-pass-246/main-left-interface.webp"
-      },
-      "frame-0": {
-        "galleryId": "frame",
-        "src": "/assets/sc48/01-brain-transplant/9420-58318-00.jpg"
-      },
-      "plastics-0": {
-        "galleryId": "plastics",
-        "src": "/assets/sc48/02-cosmetic-shell/9440-58842-00.jpg"
-      },
-      "plastics-1": {
-        "galleryId": "plastics",
-        "src": "/assets/sc48/02-cosmetic-shell/9440-58843-00.jpg"
       },
       "review-rear-layouts-0": {
         "galleryId": "review-rear-layouts",
@@ -3516,13 +3470,29 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
         "galleryId": "review-rear-layouts",
         "src": "/assets/sc48/curation-20260930-r2/9100-58341-00-zoom2-a272320dbf45.jpg"
       },
-      "review-wire-guide-0": {
-        "galleryId": "review-wire-guide",
-        "src": "/assets/sc48/curation-20260930-r2/ps-wire-guide-b9f90de897fa.jpg"
+      "review-crossflow-0": {
+        "galleryId": "review-crossflow",
+        "src": "/assets/sc48/curation-20260930-r2/trace-12-5-07c-9a82e920cecb.svg"
       },
-      "review-wire-guide-1": {
-        "galleryId": "review-wire-guide",
-        "src": "/assets/sc48/curation-20260930-r2/ps-wire-guide-seal-8d684ab4c598.jpg"
+      "review-crossflow-1": {
+        "galleryId": "review-crossflow",
+        "src": "/assets/sc48/curation-20260930-r2/trace-12-7-07b-9c6c6ad965cb.svg"
+      },
+      "airflow-0": {
+        "galleryId": "airflow",
+        "src": "/assets/sc48/03-meltdown-mitigation/9440-58856-00.jpg"
+      },
+      "plastics-0": {
+        "galleryId": "plastics",
+        "src": "/assets/sc48/02-cosmetic-shell/9440-58842-00.jpg"
+      },
+      "plastics-1": {
+        "galleryId": "plastics",
+        "src": "/assets/sc48/02-cosmetic-shell/9440-58843-00.jpg"
+      },
+      "sc48-shell-0": {
+        "galleryId": "sc48-shell",
+        "src": "/assets/sc48/edition-20261216/shell-01.webp"
       }
     },
     "scenes": [
@@ -3532,8 +3502,11 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
         "left": {
           "kind": "none"
         },
-        "media": [],
-        "mediaLabel": "Making the integrated console fit"
+        "media": [
+          "architecture-0",
+          "architecture-1"
+        ],
+        "mediaLabel": "Two mix engines and a stack of boards"
       },
       {
         "key": "1",
@@ -3542,10 +3515,10 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
           "kind": "none"
         },
         "media": [
-          "architecture-0",
-          "review-assembly-0"
+          "keepout-0",
+          "keepout-1"
         ],
-        "mediaLabel": "Reuse set the packaging problem"
+        "mediaLabel": "Laying out the surface at full size"
       },
       {
         "key": "2",
@@ -3554,10 +3527,10 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
           "kind": "none"
         },
         "media": [
-          "review-architecture-0",
-          "review-comparison-0"
+          "review-rear-layouts-0",
+          "review-rear-layouts-1"
         ],
-        "mediaLabel": "The enclosure was also part of the experiment"
+        "mediaLabel": "The space left at the back"
       },
       {
         "key": "3",
@@ -3565,11 +3538,8 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
         "left": {
           "kind": "none"
         },
-        "media": [
-          "review-crossflow-0",
-          "review-hybrid-0"
-        ],
-        "mediaLabel": "Lower profiles and different airflow paths"
+        "media": [],
+        "mediaLabel": "Put the side cover back on"
       },
       {
         "key": "4",
@@ -3578,11 +3548,10 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
           "kind": "none"
         },
         "media": [
-          "airflow-0",
-          "review-wire-guide-0",
-          "review-wire-guide-1"
+          "review-crossflow-0",
+          "review-crossflow-1"
         ],
-        "mediaLabel": "Airflow became a set of parts"
+        "mediaLabel": "Two hours on the bench"
       },
       {
         "key": "5",
@@ -3591,12 +3560,9 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
           "kind": "none"
         },
         "media": [
-          "keepout-0",
-          "dcd-0",
-          "review-rear-layouts-0",
-          "review-rear-layouts-1"
+          "airflow-0"
         ],
-        "mediaLabel": "Surface decisions reached the boards"
+        "mediaLabel": "From air path to flat pattern"
       },
       {
         "key": "6",
@@ -3605,11 +3571,11 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
           "kind": "none"
         },
         "media": [
-          "frame-0",
           "plastics-0",
-          "plastics-1"
+          "plastics-1",
+          "sc48-shell-0"
         ],
-        "mediaLabel": "Plastics, access and manufacturing definition"
+        "mediaLabel": "The front edge of the console"
       },
       {
         "key": "7",
@@ -3618,10 +3584,43 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
           "kind": "none"
         },
         "media": [],
-        "mediaLabel": "The contribution"
+        "mediaLabel": "What we shipped"
       }
     ],
-    "featured": []
+    "featured": [],
+    "inlineGalleries": [
+      {
+        "galleryId": "architecture",
+        "before": "1"
+      },
+      {
+        "galleryId": "keepout",
+        "before": "2"
+      },
+      {
+        "galleryId": "review-rear-layouts",
+        "before": "3"
+      },
+      {
+        "galleryId": "review-crossflow",
+        "before": "5"
+      },
+      {
+        "galleryId": "airflow",
+        "before": "6"
+      },
+      {
+        "galleryId": "plastics",
+        "before": "7"
+      },
+      {
+        "galleryId": "sc48-shell",
+        "before": "7",
+        "assembly": {
+          "frames": 37
+        }
+      }
+    ]
   },
   "320-slot-optical-carousel": {
     "sections": {
@@ -3755,5 +3754,25 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
       }
     ],
     "featured": []
+  },
+  "minimerc": {
+    "sections": {
+      "layout": "keeping-the-boards",
+      "shop": "from-the-screen-to-the-model-shop",
+      "photos": "the-live-demos-and-the-model"
+    },
+    "media": {},
+    "scenes": [],
+    "inlineGalleries": [
+      {
+        "galleryId": "minimerc-interfaces",
+        "countLabel": "images",
+        "before": "shop"
+      },
+      {
+        "galleryId": "minimerc-shop",
+        "before": null
+      }
+    ]
   }
 };

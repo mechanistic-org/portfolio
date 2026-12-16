@@ -1,0 +1,135 @@
+---
+import traces from "../../data/sc48-r69.json";
+const labels = ["Left R69", "Right R69", "Ambient"];
+const runs = [
+	{ title: "3U crossflow", date: "Dec 5", marks: [[450, "12 V"], [650, "Vents"] ] as const, start:450,
+		note: "Two fans in, two out. The log marks 12 V at 75 minutes and extra vents at 108 min 20 s. It gives conflicting descriptions of the side covers." },
+	{ title: "Hybrid", date: "Dec 7", marks: [[300, "12 V"]] as const, start:480,
+		note: "Three fans, front to back. The log marks the step from 8.5 to 12 V at 50 minutes. There’s no entry for the later crossover." }
+];
+const x = (i:number) => i / 720 * 100 + "%";
+const y = (tenths:number) => (1000-tenths)/8 + "%";
+const stamp = (i:number) => Math.floor(i/6) + ":" + String((i%6)*10).padStart(2,"0");
+---
+<sc48-traces class="bench" id="thermal-runs">
+	<span class="group-kicker">SC48 · December 2007</span>
+	<h3 class="group-title">The left and right R69 channels</h3>
+	<div class="choose" hidden role="group" aria-label="Select test run">
+		{runs.map((run,j)=><button type="button" aria-pressed={j===1?"true":"false"} aria-controls={"sc-run-"+j}>{run.title} <small>{run.date}</small></button>)}
+	</div>
+	{runs.map(({start,marks,note,title,date},j)=>{
+		const series=traces[j];
+		return (
+		<figure id={"sc-run-"+j} data-run>
+			<figcaption><b>{date} · {title}</b> {note}</figcaption>
+			<div class="readings">
+				{labels.map((label,k)=><span class={"k"+k}>{label}<output>{(series[k][start]/10).toFixed(1)}°C</output></span>)}
+			</div>
+			<div class="trace" aria-hidden="true">
+				{[20,40,60,80,100].map(t=><span class="gridline" style={{top:y(t*10)}}><i>{t}°</i></span>)}
+				{marks.map(([i,mark])=><span class="mark" style={{left:x(i)}}><i>{mark}</i></span>)}
+				<svg viewBox="0 0 720 800" preserveAspectRatio="none">
+					{series.map((row,k)=><polyline class={"k"+k} vector-effect="non-scaling-stroke" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" points={row.map((v,i)=> i+","+(1000-v)).join(" ")} />)}
+				</svg>
+				{[0,30,60,90,120].map(t=><span class="tick" style={{left:x(t*6)}}>{t}{t===120?" min":""}</span>)}
+				<span class="cursor" style={{left:x(start)}}>{labels.map((_,k)=><i class={"k"+k} style={{top:y(series[k][start])}}></i>)}</span>
+			</div>
+			<div class="scrub" hidden>
+				<label for={"sc-time-"+j}>Drag through the run</label>
+				<output for={"sc-time-"+j}>{stamp(start)}</output>
+				<input type="range" id={"sc-time-"+j} min="0" max="720" step="1" value={start} />
+			</div>
+		</figure>
+		);
+	})}
+	<p>Each line shows measured temperature in °C, sampled every ten seconds. The dashed lines mark changes noted in the test files.</p>
+</sc48-traces>
+<script>
+	if (!customElements.get("sc48-traces")) {
+		customElements.define("sc48-traces", class extends HTMLElement {
+			connectedCallback() {
+				if (this.dataset.active) return;
+				const buttons = this.querySelectorAll("button");
+				const runs = this.querySelectorAll<HTMLElement>("[data-run]");
+				const show = (which:number) => {
+					runs.forEach((run,j) => {
+						run.hidden = j !== which;
+						buttons[j].setAttribute("aria-pressed", String(j===which));
+					});
+				};
+				runs.forEach((run,j) => {
+					const slider = run.querySelector("input")!;
+					const cursor = run.querySelector<HTMLElement>(".cursor")!;
+					const plot = run.querySelector<HTMLElement>(".trace")!;
+					const dots = cursor.querySelectorAll("i");
+					const values = run.querySelectorAll<HTMLElement>(".readings output");
+					const series = Array.from(run.querySelectorAll("polyline"), line =>
+						Array.from(line.points, point => 1000-point.y));
+					const readout = run.querySelector<HTMLElement>(".scrub output")!;
+					function update() {
+						const i = slider.valueAsNumber;
+						cursor.style.left = i / 720 * 100 + "%";
+						readout.textContent = Math.floor(i/6) + ":" + String(i%6*10).padStart(2,"0");
+						series.forEach((line,k) => {
+							values[k].textContent = (line[i]/10).toFixed(1)+"°C";
+							dots[k].style.top = (1000-line[i])/8+"%";
+						});
+						slider.setAttribute("aria-valuetext", readout.textContent+" elapsed. Left "+values[0].textContent+", right "+values[1].textContent+", ambient "+values[2].textContent);
+					}
+					const seek = (e:PointerEvent) => {
+						const box=plot.getBoundingClientRect();
+						slider.valueAsNumber = Math.round((e.clientX-box.left) / box.width * 720);
+						update();
+					};
+					plot.addEventListener("pointerdown", e => {
+						if (!e.isPrimary || e.button!==0) return;
+						plot.setPointerCapture(e.pointerId);
+						seek(e);
+					});
+					plot.addEventListener("pointermove",e=>{if(plot.hasPointerCapture(e.pointerId)) seek(e);});
+					slider.addEventListener("input",update);
+					buttons[j].addEventListener("click",()=>show(j));
+					run.querySelector<HTMLElement>(".scrub")!.hidden=false;
+					update();
+				});
+				this.querySelector<HTMLElement>(".choose")!.hidden=false;
+				show(1);
+				this.dataset.active="true";
+			}
+		});
+	}
+</script>
+<style>
+	.group-title {font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:clamp(1.45rem,3vw,2rem);line-height:1.12}
+	.bench {display:block;margin:2rem auto 1rem;max-width:53rem;border-radius:8px;padding:clamp(1rem,3vw,2rem);border:1px solid var(--border);color:#f3f5fa;background:#10151c;font-variant-numeric:tabular-nums}
+	[hidden]{display:none!important}
+	h3{margin:.45rem 0 1.2rem;line-height:1.13}
+	.choose {display:flex;gap:.6rem;flex-wrap:wrap}
+	button {border:1px solid #455365;padding:.6rem .9rem;background:#121b26;cursor:pointer;font-weight:600;color:inherit;border-radius:6px;min-height:46px}
+	button[aria-pressed="true"]{background:#a1d2ff;color:#10151c;border-color:#a1d2ff}
+	button:hover,button:focus-visible {border-color:#fbfbff}
+	small {font-weight:400;margin-left:.35rem}
+	figure {margin:1rem 0 0}
+	figcaption,p {line-height:1.5;font-size:1rem;margin:0;color:#d2d9e3}
+	figcaption b {display:block} [data-active] figcaption b {display:none}
+	.readings {display:grid;grid-template-columns:repeat(3,1fr);margin:1.2rem 0 0;gap:.6rem}
+	.k0 {color:#ffb16a} .k1 {color:#88d6ff} .k2 {color:#b8ccbe}
+	.readings span {font-size:.96rem}
+	.readings output {display:block;font-size:clamp(1.08rem,2.6vw,1.8rem);font-weight:600}
+	.trace {margin:2.5rem 1.4rem 2.25rem 2.5rem;height:clamp(170px,26vw,254px);position:relative;touch-action:pan-y;cursor:ew-resize;user-select:none}
+	svg {position:absolute;inset:0;width:100%;height:100%}
+	svg .k2 {stroke-width:1.5}
+	.gridline,.tick,.cursor,.mark,i {position:absolute;font-style:normal;font-size:.85rem;color:#c1c9d4}
+	.gridline {left:0;right:0;border-top:1px solid #34404d}
+	.gridline i {right:calc(100% + .5rem);transform:translateY(-55%)}
+	.mark {height:100%;border-left:1px dashed #95a4b5}
+	.mark i {top:-1.6rem;white-space:nowrap;transform:translateX(-50%)}
+	.tick {top:calc(100% + .4rem);transform:translateX(-50%);white-space:nowrap}
+	.cursor{top:0;bottom:0;width:1px;background:#eef4fd}
+	.cursor i {width:11px;height:11px;border-radius:50%;background:currentColor;transform:translate(-50%,-50%);border:2px solid #10151c}
+	.scrub {display:grid;grid-template-columns:1fr auto;align-items:center}
+	.scrub output {font-weight:bold;font-size:1.15rem}
+	input {grid-column:1/-1;cursor:ew-resize;width:100%;margin:0;height:42px;accent-color:#a1d2ff}
+	p {color:#b8c5d1;font-size:.91rem}
+	@media(max-width:550px){button{font-size:.93rem;padding:.45rem .65rem;flex:auto}small{display:block;margin:0}.readings span,.scrub label{font-size:.87rem}.trace{margin-left:2rem}.gridline i,.tick,.mark i{font-size:.76rem}}
+</style>

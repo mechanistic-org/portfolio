@@ -45,8 +45,8 @@
         "EV-6932cdc2dc65"
       ],
       "verification_note": "Product requirements; not an Erik start-date or sole-author record.",
-      "anchor": "reuse-set-the-packaging-problem",
-      "link_label": "Read this phase"
+      "anchor": "two-mix-engines-and-a-stack-of-boards",
+      "link_label": "Read this section"
     },
     {
       "id": "sc48-high-reuse",
@@ -62,8 +62,8 @@
         "EV-6932cdc2dc65"
       ],
       "verification_note": "Architecture team; reused electronics not attributed to Erik.",
-      "anchor": "reuse-set-the-packaging-problem",
-      "link_label": "Read this phase"
+      "anchor": "two-mix-engines-and-a-stack-of-boards",
+      "link_label": "Read this section"
     },
     {
       "id": "sc48-delta-mainio-review",
@@ -79,8 +79,8 @@
         "EV-4bbef5fe4051"
       ],
       "verification_note": "EN recorded in prepared/checked or revision approval fields; bounded mechanical/electrical interface documentation, with electronic design shared. Drawing record only; no manufactured board, product release, circuit-design ownership or personal handoff inferred.",
-      "anchor": "surface-decisions-reached-the-boards",
-      "link_label": "Read this phase"
+      "anchor": "the-space-left-at-the-back",
+      "link_label": "Read this section"
     },
     {
       "id": "sc48-prototype-metal",
@@ -96,8 +96,8 @@
         "EV-6932cdc2dc65"
       ],
       "verification_note": "Prepared pd; checked en; names not expanded from initials.",
-      "anchor": "reuse-set-the-packaging-problem",
-      "link_label": "Read this phase"
+      "anchor": "two-mix-engines-and-a-stack-of-boards",
+      "link_label": "Read this section"
     },
     {
       "id": "sc48-plenum-trials",
@@ -114,8 +114,8 @@
       ],
       "end_date": "2007-11-16",
       "verification_note": "SC48 engineering test record; workbook operator not established.",
-      "anchor": "lower-profiles-and-different-airflow-paths",
-      "link_label": "Read this phase"
+      "anchor": "two-hours-on-the-bench",
+      "link_label": "Read this section"
     },
     {
       "id": "sc48-4u-weekly-qualified",
@@ -131,8 +131,8 @@
         "EV-6932cdc2dc65"
       ],
       "verification_note": "Shared thermal engineering; reporting is not complete product qualification.",
-      "anchor": "lower-profiles-and-different-airflow-paths",
-      "link_label": "Read this phase"
+      "anchor": "put-the-side-cover-back-on",
+      "link_label": "Read this section"
     },
     {
       "id": "sc48-side-inlet-large-fan",
@@ -149,8 +149,8 @@
       ],
       "end_date": "2007-11-28",
       "verification_note": "SC48 engineering test record; workbook operator not established.",
-      "anchor": "lower-profiles-and-different-airflow-paths",
-      "link_label": "Read this phase"
+      "anchor": "put-the-side-cover-back-on",
+      "link_label": "Read this section"
     },
     {
       "id": "sc48-4u-em-tradeoff",
@@ -166,8 +166,8 @@
         "EV-6932cdc2dc65"
       ],
       "verification_note": "Erik Norris with Digidesign engineering, validation and sourcing.",
-      "anchor": "lower-profiles-and-different-airflow-paths",
-      "link_label": "Read this phase"
+      "anchor": "put-the-side-cover-back-on",
+      "link_label": "Read this section"
     },
     {
       "id": "sc48-3u-crossflow",
@@ -184,8 +184,8 @@
       ],
       "end_date": "2007-12-05",
       "verification_note": "SC48 engineering test record; workbook operator not established.",
-      "anchor": "lower-profiles-and-different-airflow-paths",
-      "link_label": "Read this phase"
+      "anchor": "put-the-side-cover-back-on",
+      "link_label": "Read this section"
     },
     {
       "id": "sc48-3u-frontback",
@@ -201,8 +201,8 @@
         "EV-6932cdc2dc65"
       ],
       "verification_note": "SC48 engineering test record; workbook operator not established.",
-      "anchor": "lower-profiles-and-different-airflow-paths",
-      "link_label": "Read this phase"
+      "anchor": "put-the-side-cover-back-on",
+      "link_label": "Read this section"
     },
     {
       "id": "sc48-hybrid-run",
@@ -218,8 +218,8 @@
         "EV-6932cdc2dc65"
       ],
       "verification_note": "SC48 engineering test record; workbook operator not established.",
-      "anchor": "lower-profiles-and-different-airflow-paths",
-      "link_label": "Read this phase"
+      "anchor": "two-hours-on-the-bench",
+      "link_label": "Read this section"
     },
     {
       "id": "sc48-3u-hybrid-report",
@@ -235,8 +235,8 @@
         "EV-6932cdc2dc65"
       ],
       "verification_note": "Erik Norris with Digidesign engineering, validation and sourcing.",
-      "anchor": "lower-profiles-and-different-airflow-paths",
-      "link_label": "Read this phase"
+      "anchor": "put-the-side-cover-back-on",
+      "link_label": "Read this section"
     },
     {
       "id": "sc48-portwell-prelim",
@@ -252,8 +252,8 @@
         "EV-6932cdc2dc65"
       ],
       "verification_note": "Erik Norris with Digidesign engineering, validation and sourcing.",
-      "anchor": "surface-decisions-reached-the-boards",
-      "link_label": "Read this phase"
+      "anchor": "laying-out-the-surface-at-full-size",
+      "link_label": "Read this section"
     },
     {
       "id": "sc48-delta-pci-preliminary",
@@ -269,8 +269,8 @@
         "EV-4bbef5fe4051"
       ],
       "verification_note": "EN recorded in prepared/checked or revision approval fields; bounded mechanical/electrical interface documentation, with electronic design shared. Drawing record only; no manufactured board, product release, circuit-design ownership or personal handoff inferred.",
-      "anchor": "surface-decisions-reached-the-boards",
-      "link_label": "Read this phase"
+      "anchor": "laying-out-the-surface-at-full-size",
+      "link_label": "Read this section"
     },
     {
       "id": "sc48-extender-release",
@@ -286,8 +286,8 @@
         "EV-6932cdc2dc65"
       ],
       "verification_note": "Erik Norris with Digidesign engineering, validation and sourcing.",
-      "anchor": "surface-decisions-reached-the-boards",
-      "link_label": "Read this phase"
+      "anchor": "laying-out-the-surface-at-full-size",
+      "link_label": "Read this section"
     },
     {
       "id": "sc48-keepout",
@@ -303,8 +303,8 @@
         "EV-6932cdc2dc65"
       ],
       "verification_note": "Mechanical/electrical interface coordination.",
-      "anchor": "surface-decisions-reached-the-boards",
-      "link_label": "Read this phase"
+      "anchor": "laying-out-the-surface-at-full-size",
+      "link_label": "Read this section"
     },
     {
       "id": "sc48-plastic-scenarios",
@@ -320,8 +320,8 @@
         "EV-6932cdc2dc65"
       ],
       "verification_note": "Erik Norris with Digidesign engineering, validation and sourcing.",
-      "anchor": "surface-decisions-reached-the-boards",
-      "link_label": "Read this phase"
+      "anchor": "the-front-edge-of-the-console",
+      "link_label": "Read this section"
     },
     {
       "id": "sc48-dcd-layout-dependency",
@@ -337,8 +337,8 @@
         "EV-6932cdc2dc65"
       ],
       "verification_note": "Erik Norris with Digidesign engineering, validation and sourcing.",
-      "anchor": "surface-decisions-reached-the-boards",
-      "link_label": "Read this phase"
+      "anchor": "laying-out-the-surface-at-full-size",
+      "link_label": "Read this section"
     },
     {
       "id": "sc48-delta-pci-outline",
@@ -354,8 +354,8 @@
         "EV-4bbef5fe4051"
       ],
       "verification_note": "EN recorded in prepared/checked or revision approval fields; bounded mechanical/electrical interface documentation, with electronic design shared. Drawing record only; no manufactured board, product release, circuit-design ownership or personal handoff inferred.",
-      "anchor": "surface-decisions-reached-the-boards",
-      "link_label": "Read this phase"
+      "anchor": "laying-out-the-surface-at-full-size",
+      "link_label": "Read this section"
     },
     {
       "id": "sc48-filter-mount-detail",
@@ -371,8 +371,8 @@
         "EV-6932cdc2dc65"
       ],
       "verification_note": "Erik Norris with Digidesign engineering, validation and sourcing.",
-      "anchor": "surface-decisions-reached-the-boards",
-      "link_label": "Read this phase"
+      "anchor": "the-front-edge-of-the-console",
+      "link_label": "Read this section"
     },
     {
       "id": "sc48-duct-quote-package",
@@ -388,8 +388,8 @@
         "EV-6932cdc2dc65"
       ],
       "verification_note": "Erik Norris with Digidesign engineering, validation and sourcing.",
-      "anchor": "airflow-became-a-set-of-parts",
-      "link_label": "Read this phase"
+      "anchor": "from-air-path-to-flat-pattern",
+      "link_label": "Read this section"
     },
     {
       "id": "sc48-feb-layout-delta",
@@ -405,8 +405,8 @@
         "EV-6932cdc2dc65"
       ],
       "verification_note": "Erik Norris with Digidesign engineering, validation and sourcing.",
-      "anchor": "surface-decisions-reached-the-boards",
-      "link_label": "Read this phase"
+      "anchor": "laying-out-the-surface-at-full-size",
+      "link_label": "Read this section"
     },
     {
       "id": "sc48-fullscale-review",
@@ -422,8 +422,8 @@
         "EV-6932cdc2dc65"
       ],
       "verification_note": "Erik Norris with Digidesign engineering, validation and sourcing.",
-      "anchor": "surface-decisions-reached-the-boards",
-      "link_label": "Read this phase"
+      "anchor": "laying-out-the-surface-at-full-size",
+      "link_label": "Read this section"
     },
     {
       "id": "sc48-dcd-r1",
@@ -439,8 +439,8 @@
         "EV-6932cdc2dc65"
       ],
       "verification_note": "Prepared/check EN in drawing; electronics design remains shared.",
-      "anchor": "surface-decisions-reached-the-boards",
-      "link_label": "Read this phase"
+      "anchor": "laying-out-the-surface-at-full-size",
+      "link_label": "Read this section"
     },
     {
       "id": "sc48-encoder-demo",
@@ -456,8 +456,8 @@
         "EV-6932cdc2dc65"
       ],
       "verification_note": "Erik Norris with Digidesign engineering, validation and sourcing.",
-      "anchor": "surface-decisions-reached-the-boards",
-      "link_label": "Read this phase"
+      "anchor": "the-front-edge-of-the-console",
+      "link_label": "Read this section"
     },
     {
       "id": "sc48-delta-mainright-controls",
@@ -473,8 +473,8 @@
         "EV-4bbef5fe4051"
       ],
       "verification_note": "EN recorded in prepared/checked or revision approval fields; bounded mechanical/electrical interface documentation, with electronic design shared. Drawing record only; no manufactured board, product release, circuit-design ownership or personal handoff inferred.",
-      "anchor": "surface-decisions-reached-the-boards",
-      "link_label": "Read this phase"
+      "anchor": "laying-out-the-surface-at-full-size",
+      "link_label": "Read this section"
     },
     {
       "id": "sc48-dcd-r2",
@@ -490,8 +490,8 @@
         "EV-6932cdc2dc65"
       ],
       "verification_note": "Prepared/check EN; bounded mechanical interface role.",
-      "anchor": "surface-decisions-reached-the-boards",
-      "link_label": "Read this phase"
+      "anchor": "laying-out-the-surface-at-full-size",
+      "link_label": "Read this section"
     },
     {
       "id": "sc48-two-bolsters",
@@ -507,8 +507,8 @@
         "EV-6932cdc2dc65"
       ],
       "verification_note": "Erik Norris with Digidesign engineering, validation and sourcing.",
-      "anchor": "surface-decisions-reached-the-boards",
-      "link_label": "Read this phase"
+      "anchor": "the-front-edge-of-the-console",
+      "link_label": "Read this section"
     },
     {
       "id": "sc48-third-encoder",
@@ -524,8 +524,8 @@
         "EV-6932cdc2dc65"
       ],
       "verification_note": "Erik Norris with Digidesign engineering, validation and sourcing.",
-      "anchor": "surface-decisions-reached-the-boards",
-      "link_label": "Read this phase"
+      "anchor": "the-front-edge-of-the-console",
+      "link_label": "Read this section"
     },
     {
       "id": "sc48-dcd-r3",
@@ -541,8 +541,8 @@
         "EV-6932cdc2dc65"
       ],
       "verification_note": "Prepared/check EN; no attribution of electronic circuit design.",
-      "anchor": "surface-decisions-reached-the-boards",
-      "link_label": "Read this phase"
+      "anchor": "laying-out-the-surface-at-full-size",
+      "link_label": "Read this section"
     },
     {
       "id": "sc48-dcd-r4",
@@ -558,8 +558,8 @@
         "EV-6932cdc2dc65"
       ],
       "verification_note": "Prepared/check EN; no attribution of electronic circuit design.",
-      "anchor": "surface-decisions-reached-the-boards",
-      "link_label": "Read this phase"
+      "anchor": "laying-out-the-surface-at-full-size",
+      "link_label": "Read this section"
     },
     {
       "id": "sc48-encoder-cd-selection",
@@ -575,8 +575,8 @@
         "EV-6932cdc2dc65"
       ],
       "verification_note": "Erik Norris with Digidesign engineering, validation and sourcing.",
-      "anchor": "surface-decisions-reached-the-boards",
-      "link_label": "Read this phase"
+      "anchor": "the-front-edge-of-the-console",
+      "link_label": "Read this section"
     },
     {
       "id": "sc48-dcd-r5",
@@ -592,8 +592,8 @@
         "EV-6932cdc2dc65"
       ],
       "verification_note": "Prepared/check EN; mechanical/electrical interface coordination.",
-      "anchor": "surface-decisions-reached-the-boards",
-      "link_label": "Read this phase"
+      "anchor": "laying-out-the-surface-at-full-size",
+      "link_label": "Read this section"
     },
     {
       "id": "sc48-delta-mainio-connector",
@@ -609,8 +609,8 @@
         "EV-4bbef5fe4051"
       ],
       "verification_note": "EN recorded in prepared/checked or revision approval fields; bounded mechanical/electrical interface documentation, with electronic design shared. Drawing record only; no manufactured board, product release, circuit-design ownership or personal handoff inferred.",
-      "anchor": "surface-decisions-reached-the-boards",
-      "link_label": "Read this phase"
+      "anchor": "the-space-left-at-the-back",
+      "link_label": "Read this section"
     },
     {
       "id": "sc48-delta-powerreset",
@@ -626,8 +626,8 @@
         "EV-4bbef5fe4051"
       ],
       "verification_note": "EN recorded in prepared/checked or revision approval fields; bounded mechanical/electrical interface documentation, with electronic design shared. Drawing record only; no manufactured board, product release, circuit-design ownership or personal handoff inferred.",
-      "anchor": "surface-decisions-reached-the-boards",
-      "link_label": "Read this phase"
+      "anchor": "the-space-left-at-the-back",
+      "link_label": "Read this section"
     },
     {
       "id": "sc48-dcd-r6",
@@ -635,16 +635,17 @@
       "date_label": "2008-04-07",
       "date_basis": "Date printed in drawing revision table.",
       "title": "Three mounting holes moved",
-      "summary": "Main-left Rev 6 moves three mounting holes by the literal table note .070. No unit interpretation is added from the revision note alone.",
+      "summary": "Revision 6 of the main left board drawing moves three mounting holes 0.070 inch in from the right edge relative to revision 5. Both drawings show the board at full scale.",
       "phase": "interfaces",
       "category": "drawing_revised",
       "prominence": "detail",
       "source_ids": [
-        "EV-6932cdc2dc65"
+        "EV-6932cdc2dc65",
+        "EV-33ed87e23657"
       ],
       "verification_note": "Prepared/check EN; mechanical interface definition.",
-      "anchor": "surface-decisions-reached-the-boards",
-      "link_label": "Read this phase"
+      "anchor": "laying-out-the-surface-at-full-size",
+      "link_label": "Read this section"
     },
     {
       "id": "sc48-video-r5",
@@ -661,8 +662,8 @@
         "EV-4bbef5fe4051"
       ],
       "verification_note": "Prepared/check EN; mechanical/electrical connector interface, not circuit-design attribution. The drawing and model identifiers conflict; no part-number crosswalk is inferred.",
-      "anchor": "surface-decisions-reached-the-boards",
-      "link_label": "Read this phase"
+      "anchor": "laying-out-the-surface-at-full-size",
+      "link_label": "Read this section"
     },
     {
       "id": "sc48-mainright-r4",
@@ -678,8 +679,8 @@
         "EV-6932cdc2dc65"
       ],
       "verification_note": "Prepared/check EN; bounded interface definition role.",
-      "anchor": "surface-decisions-reached-the-boards",
-      "link_label": "Read this phase"
+      "anchor": "laying-out-the-surface-at-full-size",
+      "link_label": "Read this section"
     }
   ],
   "clusters": [],

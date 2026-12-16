@@ -37,7 +37,9 @@
       "source_ids": [
         "EV-c2a8f9e1ac32"
       ],
-      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date."
+      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date.",
+      "anchor": "a-stronger-hinge-and-a-little-more-clearance",
+      "link_label": "Read this section"
     },
     {
       "id": "sativa-2017-03-23-iqc",
@@ -51,7 +53,9 @@
       "source_ids": [
         "EV-c2a8f9e1ac32"
       ],
-      "date_basis": "Date precision and source state retained from the reviewed research chronology."
+      "date_basis": "Date precision and source state retained from the reviewed research chronology.",
+      "anchor": "matching-the-bronze",
+      "link_label": "Read this section"
     },
     {
       "id": "SAT-R04",
@@ -65,7 +69,9 @@
       "source_ids": [
         "EV-c2a8f9e1ac32"
       ],
-      "date_basis": "day in BOM history"
+      "date_basis": "day in BOM history",
+      "anchor": "a-white-line-on-the-flex",
+      "link_label": "Read this section"
     },
     {
       "id": "SAT-02",
@@ -79,7 +85,9 @@
       "source_ids": [
         "EV-c2a8f9e1ac32"
       ],
-      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date."
+      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date.",
+      "anchor": "a-white-line-on-the-flex",
+      "link_label": "Read this section"
     },
     {
       "id": "SAT-R05",
@@ -94,7 +102,9 @@
         "EV-c2a8f9e1ac32"
       ],
       "end_date": "2017-05-09",
-      "date_basis": "day in BOM history"
+      "date_basis": "day in BOM history",
+      "anchor": "a-white-line-on-the-flex",
+      "link_label": "Read this section"
     },
     {
       "id": "SAT-03",
@@ -108,7 +118,9 @@
       "source_ids": [
         "EV-c2a8f9e1ac32"
       ],
-      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date."
+      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date.",
+      "anchor": "a-white-line-on-the-flex",
+      "link_label": "Read this section"
     },
     {
       "id": "SAT-R08",
@@ -122,7 +134,9 @@
       "source_ids": [
         "EV-c2a8f9e1ac32"
       ],
-      "date_basis": "filename day"
+      "date_basis": "filename day",
+      "anchor": "matching-the-bronze",
+      "link_label": "Read this section"
     },
     {
       "id": "SAT-04",
@@ -136,7 +150,9 @@
       "source_ids": [
         "EV-c2a8f9e1ac32"
       ],
-      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date."
+      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date.",
+      "anchor": "how-to-inspect-curved-glass",
+      "link_label": "Read this section"
     },
     {
       "id": "SAT-05",
@@ -150,7 +166,9 @@
       "source_ids": [
         "EV-c2a8f9e1ac32"
       ],
-      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date."
+      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date.",
+      "anchor": "ten-ways-to-land",
+      "link_label": "Read this section"
     },
     {
       "id": "SAT-06",
@@ -164,7 +182,9 @@
       "source_ids": [
         "EV-c2a8f9e1ac32"
       ],
-      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date."
+      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date.",
+      "anchor": "ten-ways-to-land",
+      "link_label": "Read this section"
     },
     {
       "id": "SAT-07",
@@ -178,7 +198,9 @@
       "source_ids": [
         "EV-c2a8f9e1ac32"
       ],
-      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date."
+      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date.",
+      "anchor": "the-handoff-and-the-gong",
+      "link_label": "Read this section"
     },
     {
       "id": "SAT-08",
@@ -192,7 +214,9 @@
       "source_ids": [
         "EV-c2a8f9e1ac32"
       ],
-      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date."
+      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date.",
+      "anchor": "the-handoff-and-the-gong",
+      "link_label": "Read this section"
     },
     {
       "id": "SAT-09",
@@ -206,7 +230,9 @@
       "source_ids": [
         "EV-c2a8f9e1ac32"
       ],
-      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date."
+      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date.",
+      "anchor": "the-handoff-and-the-gong",
+      "link_label": "Read this section"
     },
     {
       "id": "SAT-10",
@@ -220,7 +246,9 @@
       "source_ids": [
         "EV-c2a8f9e1ac32"
       ],
-      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date."
+      "date_basis": "Document/report/message or stated event date, distinguished in limits; never filesystem/capture date.",
+      "anchor": "the-handoff-and-the-gong",
+      "link_label": "Read this section"
     },
     {
       "id": "room-director-prior-context-2",
@@ -234,7 +262,9 @@
       "source_ids": [
         "EV-c2a8f9e1ac32"
       ],
-      "date_basis": "day on instruction page"
+      "date_basis": "day on instruction page",
+      "anchor": "a-white-line-on-the-flex",
+      "link_label": "Read this section"
     },
     {
       "id": "room-director-prior-context-1",
@@ -248,7 +278,9 @@
       "source_ids": [
         "EV-c2a8f9e1ac32"
       ],
-      "date_basis": "undated"
+      "date_basis": "undated",
+      "anchor": "a-rattle-with-nothing-loose",
+      "link_label": "Read this section"
     }
   ],
   "clusters": [],
