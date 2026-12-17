@@ -1,11 +1,18 @@
 import type { CollectionEntry } from "astro:content";
 import { getEntityColor } from "../../config/color_registry";
 import chronology from "../../data/careerChronology.json";
-import openings from "../../data/homepage/openings.json";
+import published from "../../data/homepage/openings.json";
+import thumbnails from "../../data/homepage/thumbnails.json";
+import { readOpenings } from "./openings.mjs";
 import { getAssetUrl } from "../../utils/assets";
 import { careerTimelineRecords } from "../../utils/contextRibbon";
 import { careerRecords } from "../../utils/projectRoster";
 import { careerIdentityAliases } from "../../config/projectArticleTrial";
+
+export const openings = readOpenings(published);
+// Review-only media is served from the private loopback package.
+export const galleryAsset = (src: string) =>
+	process.env.HOMEPAGE_REVIEW_FILE ? src : getAssetUrl(src);
 
 // Short labels and captions for the gallery. Dates, tiers, employers and heroes
 // come from the same records as the project pages.
@@ -157,8 +164,11 @@ export function homeRoster(projects: CollectionEntry<"projects">[]) {
 	const rows = dated.map((record) => {
 		const id = record.slug;
 		const data = byId.get(id)!;
-		const opening = Object.hasOwn(openings, id) ? openings[id as keyof typeof openings] : undefined;
-		const pic = getAssetUrl(data.heroImage);
+		const opening = Object.hasOwn(openings, id) ? openings[id] : undefined;
+		const hero = opening && opening.hero !== "project" ? opening.hero : data.heroImage;
+		const pic = hero === data.heroImage ? getAssetUrl(hero) : galleryAsset(hero!);
+		const image = thumbnails[id as keyof typeof thumbnails];
+		const thumb = image && image.hero === hero ? galleryAsset(image.src) : undefined;
 		const color = getEntityColor(record.employer, "EMPLOYER").slice(0, 7);
 		const href = `/projects/${id}/`;
 		const synopsis = data.synopsis as { subtitle?: string } | undefined;
@@ -166,7 +176,7 @@ export function homeRoster(projects: CollectionEntry<"projects">[]) {
 		return {
 			id,
 			href,
-			label: names[id] || record.title,
+			label: opening?.label || names[id] || record.title,
 			company: employer[record.employer] || record.employer,
 			category: category[data.category ?? ""] || "Product design",
 			period: [record.period, record.context?.replace("HYPHEN period", "Employer period")]
@@ -175,8 +185,12 @@ export function homeRoster(projects: CollectionEntry<"projects">[]) {
 			x: (record.start - first) / span,
 			deep: data.tier === "deep_dive",
 			pic,
+			thumb,
 			tint: tint[color] || color,
-			type: !pic ? "type" : photo.has(id) ? "photo" : documentArt.has(id) ? "document" : "product",
+			type: !pic
+				? "type"
+				: (opening?.fit ??
+					(photo.has(id) ? "photo" : documentArt.has(id) ? "document" : "product")),
 			question: opening?.question || synopsis?.subtitle,
 			text:
 				opening?.summary ||
@@ -193,8 +207,8 @@ export function homeRoster(projects: CollectionEntry<"projects">[]) {
 	if (missing.length)
 		throw new Error("Missing career map dates for " + missing.map((n) => n.id).join(", "));
 	for (const id of Object.keys(openings)) {
-		if (!rows.some((d) => d.id === id && d.deep && d.pic))
-			throw new Error("Missing featured deep dive or hero: " + id);
+		if (!rows.some((d) => d.id === id && d.pic))
+			throw new Error("Missing featured project or hero: " + id);
 	}
 	return { rows, aliases: careerIdentityAliases, startYear, endYear };
 }

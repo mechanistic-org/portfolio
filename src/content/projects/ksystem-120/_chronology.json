@@ -24,237 +24,415 @@
       "date": "2008-06",
       "date_label": "June–July 2008",
       "date_basis": "Month-range source label; no exact endpoint days inferred.",
-      "title": "Distinguish functional and geometry builds",
-      "summary": "planning/coordination Credit: Erik; Argyle; hardware team.",
+      "title": "Two kinds of build",
+      "summary": "I planned kits for early functional tests and later checks with tooled parts.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-84d26b1132f0"
       ],
-      "end_date": "2008-07"
+      "end_date": "2008-07",
+      "anchor": "i-needed-the-boards-before-they-worked",
+      "link_label": "I needed the boards before they worked"
+    },
+    {
+      "id": "ksystem-120-2008-06-20",
+      "date": "2008-06-20",
+      "date_label": "June 20, 2008",
+      "date_basis": "Date of supplier correspondence.",
+      "title": "A longer mount for the fans",
+      "summary": "Andrzej Kocan asked for a custom fan mount. The supplier questioned whether the softer material would hold up at that length.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-609ed2031ccf"
+      ],
+      "anchor": "where-the-air-went",
+      "link_label": "Where the air went"
     },
     {
       "id": "ksystem-120-2358db519426",
       "date": "2008-06-28",
       "date_label": "June 28, 2008",
       "date_basis": "Dated source action or document record; its stated status remains unchanged.",
-      "title": "Draft mechanical FAI procedure",
-      "summary": "authored draft Credit: Erik.",
+      "title": "I draft the inspection procedure",
+      "summary": "I wanted the team to check the assembly as well as the individual parts.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-84d26b1132f0"
-      ]
+      ],
+      "anchor": "what-i-wanted-to-see-on-a-first-article",
+      "link_label": "What I wanted to see on a first article"
     },
     {
       "id": "ksystem-120-ca0a04fdb7b0",
       "date": "2008-07",
       "date_label": "July 2008",
       "date_basis": "Month-level source label; no exact day inferred.",
-      "title": "Require cage assembly/service sequence",
-      "summary": "identified issue and request Credit: Erik; mechanical team.",
+      "title": "Access to the drive board",
+      "summary": "I asked how we could install and service the board once the cages were riveted together.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-84d26b1132f0"
-      ]
+      ],
+      "anchor": "getting-the-board-out-again",
+      "link_label": "Getting the board out again"
+    },
+    {
+      "id": "ksystem-120-2008-07-03",
+      "date": "2008-07-03",
+      "date_label": "July 3, 2008",
+      "date_basis": "My dated reply with the purchase requisition.",
+      "title": "Buying the mounts for the prototypes",
+      "summary": "I sent purchasing the requisition for the fan mounts. With builds in two countries, even the shipping address needed a double check.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-609ed2031ccf"
+      ],
+      "anchor": "i-needed-the-boards-before-they-worked",
+      "link_label": "I needed the boards before they worked"
     },
     {
       "id": "ksystem-120-72f3bc1bafd8",
       "date": "2008-07-09",
       "date_label": "July 9, 2008",
       "date_basis": "Dated source action or document record; its stated status remains unchanged.",
-      "title": "Peer-review release of FAI procedure",
-      "summary": "initial peer-review release Credit: Erik; cross-functional reviewers.",
+      "title": "Inspection procedure goes out for review",
+      "summary": "The draft spelled out the roles of purchasing, quality and engineering.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-84d26b1132f0"
-      ]
+      ],
+      "anchor": "what-i-wanted-to-see-on-a-first-article",
+      "link_label": "What I wanted to see on a first article"
     },
     {
       "id": "AC01",
       "date": "2008-10-01",
       "date_label": "October 1–6, 2008",
       "date_basis": "Displayed dated interval retained; individual source actions and states remain separate.",
-      "title": "Test prototype acoustics and review fan isolation",
-      "summary": "measured prototype behavior and proposed enclosure changes; production verification unresolved Credit: Orion Bruckman; Gabe Cohn / Argyle; John Lio; cross-functional team.",
+      "title": "Noise from the fans",
+      "summary": "Orion reviewed ways to keep the fans from passing vibration to adjacent metalwork.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-e5f147950699"
       ],
-      "end_date": "2008-10-06"
+      "end_date": "2008-10-06",
+      "anchor": "where-the-air-went",
+      "link_label": "Where the air went"
     },
     {
       "id": "AC03",
       "date": "2008-10-20",
       "date_label": "October 20, 2008",
       "date_basis": "Dated source action or document record; its stated status remains unchanged.",
-      "title": "Propose a temperature-based fan table",
-      "summary": "control proposal based on thermal characterization; testing and verification still required Credit: Nathan Forster.",
+      "title": "Choosing fan speeds",
+      "summary": "Nathan proposed stepping the speed up as the temperature at the probe rose.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-e5f147950699"
-      ]
+      ],
+      "anchor": "where-the-air-went",
+      "link_label": "Where the air went"
     },
     {
       "id": "ksystem-120-cb4b160adece",
       "date": "2008-11",
       "date_label": "November 2008",
       "date_basis": "Month-level source label; no exact day inferred.",
-      "title": "Review base/cover tolerance scheme",
-      "summary": "DFM calculation/disposition Credit: Jaime Arellano/Sanmina; project team.",
+      "title": "A wide base and a narrow cover",
+      "summary": "We compared the extremes allowed on both drawings.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-84d26b1132f0"
-      ]
+      ],
+      "anchor": "eight-thousandths-to-spare",
+      "link_label": "Eight thousandths to spare"
+    },
+    {
+      "id": "ksystem-120-2008-11-06",
+      "date": "2008-11-06",
+      "date_label": "November 6, 2008",
+      "date_basis": "Dated component study, separate from system qualification.",
+      "title": "Taking some heat out of the board",
+      "summary": "Adrian changed the series resistors. Nathan reported an improvement at the regulator, D13, in a bench test. We still had to account for the enclosure.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-609ed2031ccf"
+      ],
+      "anchor": "where-the-air-went",
+      "link_label": "Where the air went"
     },
     {
       "id": "ksystem-120-0fe4f48f9005",
       "date": "2008-12-29",
       "date_label": "December 29, 2008",
       "date_basis": "Dated source action or document record; its stated status remains unchanged.",
-      "title": "Document Glow package section",
-      "summary": "drawing Credit: Mechanical/electrical/ID team; Erik integration.",
+      "title": "A section through the front",
+      "summary": "The drawing located the Glow board between the frame and the inner panel.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-84d26b1132f0"
-      ]
+      ],
+      "anchor": "light-through-the-curved-front",
+      "link_label": "Light through the curved front"
+    },
+    {
+      "id": "ksystem-120-2009-01-05",
+      "date": "2009-01-05",
+      "date_label": "January 5, 2009",
+      "date_basis": "Date of the build report.",
+      "title": "The fan bracket holds up a lid",
+      "summary": "Alexey reported the problem on a unit from Meritronics.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-609ed2031ccf"
+      ],
+      "anchor": "the-lid-would-not-close",
+      "link_label": "The lid would not close"
+    },
+    {
+      "id": "ksystem-120-2009-01-06",
+      "date": "2009-01-06",
+      "date_label": "January 6, 2009",
+      "date_basis": "Date on my email and attachment.",
+      "title": "Two pairs of drawings",
+      "summary": "I compared the hole locations and asked when to make the remaining correction.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-609ed2031ccf"
+      ],
+      "anchor": "the-lid-would-not-close",
+      "link_label": "The lid would not close"
     },
     {
       "id": "ksystem-120-fa14b32faef1",
       "date": "2009-01-10",
       "date_label": "January 10, 2009",
       "date_basis": "Dated source action or document record; its stated status remains unchanged.",
-      "title": "Consolidate mechanical changes by part",
-      "summary": "revision D change-tracking reference; implementation and retest outcomes remain separate Credit: Erik.",
+      "title": "Tracking the changes",
+      "summary": "I sorted out the mechanical changes by part number.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-84d26b1132f0"
-      ]
+      ],
+      "anchor": "getting-the-board-out-again",
+      "link_label": "Getting the board out again"
     },
     {
       "id": "ksystem-120-2ec7373cb50e",
       "date": "2009-01-15",
       "date_label": "January 15, 2009",
       "date_basis": "Dated source action or document record; its stated status remains unchanged.",
-      "title": "Compare masking methods and protect grounding contacts",
-      "summary": "supplier-method review and conditional annotated approval Credit: Erik; Orion Bruckman; Sanmina; cross-functional reviewers.",
+      "title": "Keeping paint off the contacts",
+      "summary": "I compared ways to mask the sheet metal before painting.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-84d26b1132f0"
-      ]
+      ],
+      "anchor": "what-i-wanted-to-see-on-a-first-article",
+      "link_label": "What I wanted to see on a first article"
+    },
+    {
+      "id": "ksystem-120-2009-01-22",
+      "date": "2009-01-22",
+      "date_label": "January 22, 2009",
+      "date_basis": "Date of the wiring exchange.",
+      "title": "Room for a ground wire",
+      "summary": "Orion needed a route from the hinge to the lighting board.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-609ed2031ccf"
+      ],
+      "anchor": "light-through-the-curved-front",
+      "link_label": "Light through the curved front"
+    },
+    {
+      "id": "ksystem-120-2009-01-29",
+      "date": "2009-01-29",
+      "date_label": "January 29, 2009",
+      "date_basis": "Date of the trip report.",
+      "title": "A missing resistor",
+      "summary": "The Sanmina team traced five failures to damage near a screw hole.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-609ed2031ccf"
+      ],
+      "anchor": "five-boards-that-kept-crashing",
+      "link_label": "Five boards that kept crashing"
+    },
+    {
+      "id": "ksystem-120-2009-02-23",
+      "date": "2009-02-23",
+      "date_label": "February 23, 2009",
+      "date_basis": "Date of my direction for the next sample.",
+      "title": "Another set of plastics",
+      "summary": "I specified a fade film and removal of the fence.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-609ed2031ccf"
+      ],
+      "anchor": "light-through-the-curved-front",
+      "link_label": "Light through the curved front"
     },
     {
       "id": "ksystem-120-0177d7d66a65",
       "date": "2009-03",
       "date_label": "March 2009",
       "date_basis": "Month-level source label; no exact day inferred.",
-      "title": "Clarify masking and request sample",
-      "summary": "criteria/sample request Credit: Erik; supplier.",
+      "title": "A sample for review",
+      "summary": "I asked the supplier for a sample to check the masking.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-84d26b1132f0"
-      ]
+      ],
+      "anchor": "what-i-wanted-to-see-on-a-first-article",
+      "link_label": "What I wanted to see on a first article"
     },
     {
       "id": "ksystem-120-dc173d11d9fa",
       "date": "2009-03-03",
       "date_label": "March 3, 2009",
       "date_basis": "Dated source action or document record; its stated status remains unchanged.",
-      "title": "Announce immediate availability",
-      "summary": "commercial announcement Credit: Kaleidescape.",
+      "title": "The Mini System goes on sale",
+      "summary": "Kaleidescape announced immediate availability.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-84d26b1132f0"
-      ]
+      ],
+      "anchor": "after-the-launch",
+      "link_label": "After the launch"
     },
     {
       "id": "ksystem-120-23712e313cd8",
       "date": "2009-03-10",
       "date_label": "March 10-24, 2009",
       "date_basis": "Displayed dated interval retained; individual source actions and states remain separate.",
-      "title": "Make supplier discrepancies actionable",
-      "summary": "authored mechanical reports and stock-inspection requests; supplier-reported program adjustment Credit: Erik; Cristina Soto; Sanmina engineering and quality.",
+      "title": "Checking stock at the supplier",
+      "summary": "I flagged the hole locations, dimples and DVD tray flange.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-84d26b1132f0"
       ],
-      "end_date": "2009-03-24"
+      "end_date": "2009-03-24",
+      "anchor": "after-the-launch",
+      "link_label": "After the launch"
+    },
+    {
+      "id": "ksystem-120-2009-03-12",
+      "date": "2009-03-12",
+      "date_label": "March 12, 2009",
+      "date_basis": "Dated engineering correspondence.",
+      "title": "Changing the resistors",
+      "summary": "Alexey and Orion described the variation in the LEDs and the changes to the board.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-609ed2031ccf"
+      ],
+      "anchor": "light-through-the-curved-front",
+      "link_label": "Light through the curved front"
     },
     {
       "id": "ksystem-120-78145dc926e6",
       "date": "2009-05-07",
       "date_label": "May 7-11, 2009",
       "date_basis": "Displayed dated interval retained; individual source actions and states remain separate.",
-      "title": "Review chassis tooling and operation sequence",
-      "summary": "supplier risk analysis and alternatives under investigation; implementation remains unestablished Credit: Erik; Osvaldo Hernandez; Victor Garcia; Wilson and Amada tooling specialists.",
+      "title": "Forming and cutting the chassis",
+      "summary": "The team reviewed where the forming tools could catch the sheet.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-84d26b1132f0"
       ],
-      "end_date": "2009-05-11"
+      "end_date": "2009-05-11",
+      "anchor": "after-the-launch",
+      "link_label": "After the launch"
     },
     {
       "id": "ksystem-120-d70903066f43",
       "date": "2009-05-20",
-      "date_label": "May20,2009",
+      "date_label": "May 20, 2009",
       "date_basis": "Dated source action or document record; its stated status remains unchanged.",
-      "title": "Supplier sends phased process tracker",
-      "summary": "planning and staged validation; not completed qualification Credit: Cristina Soto / Sanmina process tracking; Erik requested schedule.",
+      "title": "Planning process validation",
+      "summary": "Sanmina sent its plan for the remaining work on the tooling.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-84d26b1132f0"
-      ]
+      ],
+      "anchor": "after-the-launch",
+      "link_label": "After the launch"
     },
     {
       "id": "ksystem-120-f527823ef8ba",
       "date": "",
       "date_label": "Undated Glow study",
       "date_basis": "Date not established; no calendar coordinate assigned.",
-      "title": "Compare illumination and tuning states",
-      "summary": "visual study Credit: Project team.",
+      "title": "Two lighting samples",
+      "summary": "The comparison shows how the individual spots of light came through the front.",
       "phase": "undated",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-84d26b1132f0"
-      ]
+      ],
+      "anchor": "light-through-the-curved-front",
+      "link_label": "Light through the curved front"
     }
   ],
   "clusters": [],
   "verification": {
-    "method": "229-curation-baseline-v1+timeline-visualization-v1",
-    "scope": "Exact current reader wording, date labels, order, states and credit. Dates retain their displayed precision. Source-only material remains private; visualization is not claim approval or publication.",
+    "method": "Original event IDs and date precision preserved. New dates from the identified sources.",
+    "scope": "Article, selected media, attributions and event links.",
     "source_chronologies": [
       "EV-84d26b1132f0",
       "EV-e5f147950699"
-    ]
+    ],
+    "prominent_event_count": 25,
+    "reviewed_on": "2026-12-17"
   }
 }

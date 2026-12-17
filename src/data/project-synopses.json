@@ -292,6 +292,27 @@
       "sourceSha256": "b9b4c7c6eb09b7e1cd418bc1f066513eea2449538021462f5ce0b9eb1aab7d7e"
     },
     {
+      "slug": "ksystem-120",
+      "title": "KSYSTEM-120 / Orpheus",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "subtitle": "Four disk cartridges behind one door",
+        "paragraphs": [
+          {
+            "id": "brief",
+            "text": "The Kaleidescape Mini System put a movie server, a DVD/CD drive and playback for several rooms into one box. It could sit on a shelf or fit into two rack spaces. Open the curved front and you could change any of the four disk cartridges."
+          },
+          {
+            "id": "role",
+            "text": "I was the senior mechanical design engineer on the project we called Orpheus. I worked with Argyle Design and our hardware team to fit it all together, organized the mechanical builds and took the parts into production with our suppliers. I also wrote the procedure for inspecting the first parts off the tools."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "706b9076ed8c9bfbd1bae89e7d1acc9faed54af588ffe88162b3f11149ed72ca"
+    },
+    {
       "slug": "media-nodes",
       "title": "Pluto",
       "roleId": null,
@@ -509,6 +530,27 @@
       },
       "linkedinProjects": [],
       "sourceSha256": "eeeb7e2650d30c4c076d1459c983f9512e20eae49843676835ffcbeb3cd4c22e"
+    },
+    {
+      "slug": "sundance",
+      "title": "Sundance",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "subtitle": "Changing a drive without pulling the server out of the rack",
+        "paragraphs": [
+          {
+            "id": "brief",
+            "text": "You had to be able to pull off the front panel, replace one of four hard drives and put the panel back on. The server had to stay in the rack and the other three drives had to stay put."
+          },
+          {
+            "id": "role",
+            "text": "As a senior mechanical design engineer at Kaleidescape, I worked on the chassis, the removable front and the drive rails. I coordinated those parts with our hardware team, Function Engineering and the shops making the tools. We had to get each drive past the formed edges of its bay and make sure it latched without losing the connection at the back."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "e47226789f010b3022ffd2ff7041411e5ff920dd374b970a074bd486b15673c7"
     },
     {
       "slug": "wall-plates",
