@@ -449,6 +449,27 @@
       "sourceSha256": "1159c76a6d317abe70d5026c3586020ff4d8685062de8d8266796025341353cd"
     },
     {
+      "slug": "webtv-galaxy",
+      "title": "WebTV Galaxy",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "subtitle": "Two hard drives, three tuners and a way through for the air",
+        "paragraphs": [
+          {
+            "id": "brief",
+            "text": "WebTV wanted one box to receive satellite television, record it and share it around the house. In the space under the TV we had to cool a computer as well as two hard drives."
+          },
+          {
+            "id": "role",
+            "text": "I worked with WebTV’s hardware team on the mechanical layout. I designed the chassis, drive support and internal partitions in Pro/ENGINEER, worked out the CPU enclosure with Frank Salinas and released the files for prototypes."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "efb9191f506cfb3649e23752fa1c9071c169de38474aeb35fa97cc17a212b0ec"
+    },
+    {
       "slug": "xbox",
       "title": "Xbox",
       "roleId": null,

@@ -1,0 +1,68 @@
+---
+const cos30 = Math.sqrt(3) / 2;
+const scale = 12;
+const cases = [
+  { tab: "Across flats", r: 6.25 / cos30, note: "August 5", text: "I measured between opposite flat edges. From one corner to the opposite corner the opening is 14.43 mm." },
+  { tab: "Across points", r: 6.25, note: "September 4", text: "The change list measured from corner to corner. The flats are now just 10.83 mm apart. The area of one opening is 25% smaller." }
+];
+const points = (r: number) => Array.from({length:6}, (_,i) => [158+r*scale*Math.cos(i*Math.PI/3),110+r*scale*Math.sin(i*Math.PI/3)].join(",")).join(" ");
+---
+<figure class="study" data-vents id="galaxy-vents">
+  <figcaption>
+    <div><small>CPU cover &nbsp; / &nbsp; 2001</small><strong>Two ways to measure 12.5 mm</strong></div>
+    <div class="choices" role="group" aria-label="Dimension across the hexagon">
+      {cases.map((v,i) => <button type="button" data-vent={i} aria-pressed={i===0}>{v.tab}</button>)}
+    </div>
+  </figcaption>
+  <div aria-live="polite">
+    {cases.map(({r,tab,text,note},i) => <div class="stage" hidden={i!==0}>
+      <svg viewBox="0 0 352 238" role="img" aria-label={tab + ", 12.5 millimeters"}>
+        <defs>
+          <marker id={"tip"+i} markerWidth="7" markerHeight="7" refX="6.8" refY="3.5" orient="auto-start-reverse">
+            <path d="M0,0 L7,3.5 0,7Z" fill="#f2bb71"/>
+          </marker>
+        </defs>
+        <polygon points={points(r)} stroke="#abd9ff" stroke-width="1.8" fill="#18324a"/>
+        <polygon points={points(cases[1-i].r)} stroke="#9eb0be" stroke-width="1.2" fill="none" stroke-dasharray="4 4"/>
+        <path stroke="#9ebcdc" stroke-width=".85" d="M144 110h28 M158 96v28"/>
+        <g stroke="#f2bb71" stroke-width="1.45" fill="none">
+          <path opacity=".8" d={i===0 ? "M204 35H283 M204 185H283" : "M83 116V211 M233 116V211"}/>
+          <path d={i===0 ? "M273 35V185" : "M83 202H233"} marker-start={"url(#tip"+i+")"} marker-end={"url(#tip"+i+")"}/>
+        </g>
+        <text x={i===0?290:158} y={i===0?114:226} text-anchor={i===0?"start":"middle"} fill="#ffd297">12.5</text>
+      </svg>
+      <div><small>{note}</small><p>{text}</p><span>Dimensions in millimeters. The dashed line shows the other opening at the same scale.</span></div>
+    </div>)}
+  </div>
+</figure>
+<script>
+  for (const el of document.querySelectorAll("[data-vents]")) {
+    const buttons=el.querySelectorAll("button");
+    buttons.forEach((b,i) => b.addEventListener("click", () => {
+      buttons.forEach((t,k) => t.setAttribute("aria-pressed",String(i===k)));
+      el.querySelectorAll<HTMLElement>(".stage").forEach((v,k)=>v.hidden=i!==k);
+    }));
+  }
+</script>
+<style>
+  .study{margin:2rem 0 3.5rem;color:#eceff3}
+  figcaption{display:flex;gap:1rem;justify-content:space-between;align-items:end;flex-wrap:wrap;margin:0 0 .95rem}
+  strong,small{display:block}
+  strong{font:600 clamp(1.6rem,3vw,2.1rem)/1.2 "Barlow Condensed",sans-serif}
+  small{font:600 .78rem/1.3 "Share Tech Mono",monospace;text-transform:uppercase;letter-spacing:.13em;color:#a0b0bd;margin-bottom:.38rem}
+  [hidden]{display:none!important}
+  .choices{display:flex;border:1px solid #465364;border-radius:.45rem;padding:.2rem;background:#11161d;gap:.2rem}
+  button{min-height:2.7rem;cursor:pointer;border:0;background:none;color:#c4d5e5;font:600 1rem/1.25 "Barlow",sans-serif;padding:.45rem 1.05rem;border-radius:.27rem;flex:1;white-space:nowrap}
+  button:hover{background:#253646}
+  button[aria-pressed="true"]{background:#9ed4ff;color:#0b1722}
+  button:focus-visible{outline:2px solid white;outline-offset:2px}
+ @media(max-width:43rem){.choices{width:100%}button{padding:.5rem .25rem;min-width:0;font-size:.95rem}}
+
+ .stage{display:grid;grid-template-columns: 1.1fr 1fr;align-items:center;background:#10171f;border:1px solid #343f4e;border-radius:.4rem}
+ svg{width:100%;max-height:23rem}
+ svg text{font:600 17px/1 monospace}
+ .stage div{padding:1.6rem 2rem 1.6rem 0}
+ .stage p{font-size:1.1rem;line-height:1.53;margin:.65em 0 1em}
+ span{color:#b1c1d1;font-size:.94rem;line-height:1.4;display:block}
+ @media(max-width:43rem){.stage{grid-template-columns:1fr}.stage div{padding:1rem 1.15rem 1.3rem}.stage p{font-size:1rem}}
+</style>
