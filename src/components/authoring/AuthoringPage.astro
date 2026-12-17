@@ -8,6 +8,8 @@ import ReceiverCompare from "./ReceiverCompare.astro";
 import WebTVStudy from "./WebTVStudy.astro";
 import MercuryLayers from "./MercuryLayers.astro";
 import ConsoleStudy from "./ConsoleStudy.astro";
+import KaleidescapeStudy from "./KaleidescapeStudy.astro";
+import KaleidescapeFit from "./KaleidescapeFit.astro";
 import DControlStand from "./DControlStand.astro";
 import CinemaDetail from "./CinemaDetail.astro";
 import NoonStudy from "./NoonStudy.astro";
@@ -237,6 +239,16 @@ const hasRail = chapters.length > 0 || browseImageCount > 0 || cast.length > 0 |
 										<summary>See early versions of the production cover and chassis</summary>
 										<MediaGroup group={piece.group} />
 									</details>
+								) : (page.project === "ksystem-120" && piece.group.id === "o-assembly") || (page.project === "sundance" && piece.group.id === "s-assembly") ? (
+									<>
+										<KaleidescapeStudy mini={page.project === "ksystem-120"} />
+										<MediaGroup group={piece.group} />
+									</>
+								) : (page.project === "ksystem-120" && piece.group.id === "o-revs") || (page.project === "sundance" && piece.group.id === "s-latch") ? (
+									<>
+										<KaleidescapeFit mini={page.project === "ksystem-120"} />
+										<MediaGroup group={piece.group} />
+									</>
 								) : page.project === "d-control" && piece.group.id === "console-stand" ? (
 									<DControlStand><ConsoleStudy group={piece.group} /></DControlStand>
 								) : page.project === "d-command" && piece.group.id === "console-stack" ? (
@@ -301,7 +313,7 @@ const hasRail = chapters.length > 0 || browseImageCount > 0 || cast.length > 0 |
         }
     }
 	@media (min-width:58.01rem) {
-		:is([data-authoring-project="kserver-2500"], [data-authoring-project="rack-002"], [data-authoring-project="xbox"], [data-authoring-project="newscorp-stb"], [data-authoring-project="media-nodes"], [data-authoring-project="remote"], [data-authoring-project="webtv-elmer"], [data-authoring-project="webtv-galaxy"], [data-authoring-project="mercury-lc"], [data-authoring-project="d-control"], [data-authoring-project="d-command"]) .opening-visual {
+		:is([data-authoring-project="kserver-2500"], [data-authoring-project="rack-002"], [data-authoring-project="xbox"], [data-authoring-project="newscorp-stb"], [data-authoring-project="media-nodes"], [data-authoring-project="remote"], [data-authoring-project="webtv-elmer"], [data-authoring-project="webtv-galaxy"], [data-authoring-project="mercury-lc"], [data-authoring-project="d-control"], [data-authoring-project="d-command"], [data-authoring-project="ksystem-120"], [data-authoring-project="sundance"]) .opening-visual {
 			left: 51%;
 			right: 0;
 			mask-image: none;
@@ -318,9 +330,23 @@ const hasRail = chapters.length > 0 || browseImageCount > 0 || cast.length > 0 |
 		}
 	}
 	@media (max-width: 58rem) {
-		:is([data-authoring-project="webtv-elmer"], [data-authoring-project="webtv-galaxy"], [data-authoring-project="mercury-lc"], [data-authoring-project="d-control"], [data-authoring-project="d-command"]) .opening-visual {
+		:is([data-authoring-project="webtv-elmer"], [data-authoring-project="webtv-galaxy"], [data-authoring-project="mercury-lc"], [data-authoring-project="d-control"], [data-authoring-project="d-command"], [data-authoring-project="ksystem-120"], [data-authoring-project="sundance"]) .opening-visual {
 			height: min(62vw, 21rem);
 		}
+	}
+	[data-authoring-project="ksystem-120"] :global(.opening-heading) { container-type:inline-size; }
+	[data-authoring-project="ksystem-120"] :global(.opening-heading h1) { font-size: min(10.4cqi, 4.25rem); }
+	[data-authoring-project="ksystem-120"] :global(.masthead-subtitle) { max-width:100%;text-wrap:balance; }
+	[data-authoring-project="sundance"] .opening-visual img {
+		height:auto;
+		aspect-ratio:1.85;
+		object-fit:cover;
+		object-position:50% 53%;
+	}
+	@media (max-width:58rem) {
+		[data-authoring-project="sundance"] .project-opening-with-media .opening-visual,
+		[data-authoring-project="sundance"] .opening-visual { height:auto; max-width:36rem; margin:auto; }
+		[data-authoring-project="ksystem-120"] .opening-visual { height:min(41vw,18rem); }
 	}
 	.sc48-plots {margin:1rem auto 2rem;max-width:53rem}
 	.sc48-plots summary, :global(.article-prose .sc48-notes summary) {padding:.75rem 0;color:var(--authoring-link);cursor:pointer}

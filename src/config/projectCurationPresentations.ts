@@ -725,260 +725,85 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
   },
   "ksystem-120": {
     "sections": {
-      "product": "a-complete-system-in-a-compact-enclosure",
-      "builds": "making-physical-builds-useful",
-      "fit": "closing-the-base-to-cover-fit",
-      "glow": "the-glow-was-a-mechanical-and-optical-interface",
-      "factory": "defining-the-factorys-acceptance-criteria",
-      "outcome": "product-outcome",
-      "sources": "source-notes",
-      "curation-7": "proposed-development-timeline",
-      "curation-8": "undated-records"
+      "build": "i-needed-the-boards-before-they-worked",
+      "cage": "getting-the-board-out-again",
+      "air": "where-the-air-went",
+      "lid": "the-lid-would-not-close",
+      "stack": "eight-thousandths-to-spare",
+      "board": "five-boards-that-kept-crashing",
+      "glow": "light-through-the-curved-front",
+      "factory": "what-i-wanted-to-see-on-a-first-article",
+      "release": "after-the-launch"
     },
-    "media": {
-      "product-open": {
-        "galleryId": "mechanical-evidence",
-        "src": "/assets/ksystem-120/full-pass-244/product-open.webp"
+    "media": {},
+    "scenes": [],
+    "inlineGalleries": [
+      {
+        "galleryId": "o-assembly",
+        "before": "cage",
+        "countLabel": "images"
       },
-      "base-cover-stack": {
-        "galleryId": "mechanical-evidence",
-        "src": "/assets/ksystem-120/full-pass-244/base-cover-stack.webp"
+      {
+        "galleryId": "o-revs",
+        "before": "stack"
       },
-      "glow-comparison": {
-        "galleryId": "mechanical-evidence",
-        "src": "/assets/ksystem-120/full-pass-244/glow-comparison.webp"
+      {
+        "galleryId": "o-cover",
+        "before": "board"
       },
-      "glow-section": {
-        "galleryId": "mechanical-evidence",
-        "src": "/assets/ksystem-120/full-pass-244/glow-section.webp"
+      {
+        "galleryId": "o-glow",
+        "before": "factory",
+        "countLabel": "images"
       },
-      "masked-panel": {
-        "galleryId": "shop-process",
-        "src": "/assets/ksystem-120/bubbles/01_hammered_lid/DSC05318.jpg"
-      },
-      "panel-fixture": {
-        "galleryId": "shop-process",
-        "src": "/assets/ksystem-120/bubbles/01_hammered_lid/DSC05404.jpg"
+      {
+        "galleryId": "o-inspect",
+        "before": "release"
       }
-    },
-    "scenes": [
-      {
-        "key": "product",
-        "eyebrow": "System architecture",
-        "left": {
-          "kind": "context"
-        },
-        "media": [
-          "product-open"
-        ]
-      },
-      {
-        "key": "builds",
-        "eyebrow": "Build and service interfaces",
-        "left": {
-          "kind": "none"
-        },
-        "media": [
-          "product-open"
-        ]
-      },
-      {
-        "key": "fit",
-        "eyebrow": "Tolerance decisions",
-        "left": {
-          "kind": "none"
-        },
-        "media": [
-          "base-cover-stack"
-        ]
-      },
-      {
-        "key": "glow",
-        "eyebrow": "Optical packaging",
-        "left": {
-          "kind": "none"
-        },
-        "media": [
-          "glow-comparison",
-          "glow-section"
-        ]
-      },
-      {
-        "key": "factory",
-        "eyebrow": "Inspection and process",
-        "left": {
-          "kind": "metrics",
-          "keys": [
-            "process"
-          ]
-        },
-        "media": [
-          "masked-panel",
-          "panel-fixture"
-        ]
-      },
-      {
-        "key": "outcome",
-        "eyebrow": "Commercial product",
-        "left": {
-          "kind": "context"
-        },
-        "media": [
-          "product-open"
-        ]
-      },
-      {
-        "key": "sources",
-        "eyebrow": "Source record",
-        "left": {
-          "kind": "sources"
-        },
-        "media": []
-      },
-      {
-        "key": "curation-7",
-        "eyebrow": "KSYSTEM-120 / Orpheus",
-        "left": {
-          "kind": "none"
-        },
-        "media": [],
-        "mediaLabel": "Proposed development timeline"
-      },
-      {
-        "key": "curation-8",
-        "eyebrow": "KSYSTEM-120 / Orpheus",
-        "left": {
-          "kind": "none"
-        },
-        "media": [],
-        "mediaLabel": "Undated records"
-      }
-    ],
-    "breakout": {
-      "eyebrow": "Orpheus engineering record",
-      "description": "The product, interface studies and selected shop views. Captions distinguish design review, visual comparison and manufacturing context."
-    },
-    "featured": []
+    ]
   },
   "sundance": {
     "sections": {
-      "front": "a-front-that-had-to-open",
-      "isolation": "isolation-changed-the-drive-constraint",
-      "retention": "retention-and-connection-shared-a-tolerance-loop",
-      "fit": "toolability-and-assembled-fit",
-      "prototype": "making-the-prototype-build-assemble",
-      "outcome": "from-detailed-design-into-production",
-      "sources": "source-notes",
-      "curation-7": "proposed-development-timeline",
-      "curation-8": "undated-records"
+      "panel": "a-place-to-put-your-fingers",
+      "board": "where-the-connectors-had-to-land",
+      "face": "what-came-off-with-the-front",
+      "rail": "a-hard-rail-with-a-soft-lining",
+      "snap": "a-click-at-one-end-and-a-connection-at-the-other",
+      "metal": "where-the-rails-scraped",
+      "shop": "getting-parts-we-could-build-with",
+      "land": "what-went-into-production"
     },
-    "media": {
-      "service-layout": {
-        "galleryId": "service-layout",
-        "src": "/assets/sundance/full-pass-245/front-service-schematic.svg"
+    "media": {},
+    "scenes": [],
+    "inlineGalleries": [
+      {
+        "galleryId": "s-assembly",
+        "before": "board"
       },
-      "front-retention": {
-        "galleryId": "interface-analysis",
-        "src": "/assets/sundance/full-pass-245/front-retention.png"
+      {
+        "galleryId": "s-dcd",
+        "before": "face",
+        "countLabel": "drawings"
       },
-      "connector-section": {
-        "galleryId": "interface-analysis",
-        "src": "/assets/sundance/full-pass-245/connector-section.png"
+      {
+        "galleryId": "s-front",
+        "before": "rail",
+        "countLabel": "drawings"
+      },
+      {
+        "galleryId": "s-latch",
+        "before": "metal",
+        "countLabel": "drawings"
+      },
+      {
+        "galleryId": "s-bay",
+        "before": "shop"
+      },
+      {
+        "galleryId": "s-parts",
+        "before": "land"
       }
-    },
-    "scenes": [
-      {
-        "key": "front",
-        "eyebrow": "System and service",
-        "left": {
-          "kind": "product"
-        },
-        "media": [
-          "service-layout"
-        ],
-        "mediaLabel": "Requirements schematic"
-      },
-      {
-        "key": "isolation",
-        "eyebrow": "Contact and constraint",
-        "left": {
-          "kind": "scar",
-          "section": "isolation"
-        },
-        "media": []
-      },
-      {
-        "key": "retention",
-        "eyebrow": "January review configuration",
-        "left": {
-          "kind": "none"
-        },
-        "media": [
-          "front-retention",
-          "connector-section"
-        ],
-        "mediaLabel": "Original analysis diagrams"
-      },
-      {
-        "key": "fit",
-        "eyebrow": "Supplier fit",
-        "left": {
-          "kind": "none"
-        },
-        "media": []
-      },
-      {
-        "key": "prototype",
-        "eyebrow": "Build configuration",
-        "left": {
-          "kind": "none"
-        },
-        "media": []
-      },
-      {
-        "key": "outcome",
-        "eyebrow": "Production disposition",
-        "left": {
-          "kind": "metrics",
-          "keys": [
-            "process",
-            "governance"
-          ]
-        },
-        "media": []
-      },
-      {
-        "key": "sources",
-        "eyebrow": "Source context",
-        "left": {
-          "kind": "sources"
-        },
-        "media": []
-      },
-      {
-        "key": "curation-7",
-        "eyebrow": "Sundance",
-        "left": {
-          "kind": "none"
-        },
-        "media": [],
-        "mediaLabel": "Proposed development timeline"
-      },
-      {
-        "key": "curation-8",
-        "eyebrow": "Sundance",
-        "left": {
-          "kind": "none"
-        },
-        "media": [],
-        "mediaLabel": "Undated records"
-      }
-    ],
-    "breakout": {
-      "eyebrow": "Product context and interface analysis",
-      "description": "The selected product-family photograph, a requirements schematic and two original workbook diagrams, with their distinct roles and attribution retained."
-    },
-    "featured": []
+    ]
   },
   "morpheus": {
     "sections": {

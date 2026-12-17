@@ -205,6 +205,11 @@ body:has(.chronicle) #universal-hud {
 .thumbnail[data-type="photo"] img {
 	object-fit: cover;
 }
+/* Use the same crop as the family photograph on the Sundance article. */
+#object-frame[data-id="sundance"][data-type="photo"] img,
+.thumbnail[data-id="sundance"][data-type="photo"] img {
+	object-position: 50% 53%;
+}
 #object-frame[data-type="document"],
 .thumbnail[data-type="document"] {
 	background: #e8e8e6;

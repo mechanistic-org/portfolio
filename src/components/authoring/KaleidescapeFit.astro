@@ -1,0 +1,96 @@
+---
+interface Props { mini: boolean }
+const { mini } = Astro.props;
+const rows = mini ? [
+  ["As built", "Base 7 · Tray 5", "1.082″", "0.130″ low", "Both parts could pass inspection. The hole in the tray sat below the hole in the base."],
+  ["Revised", "Base 8 · Tray 6", "1.217″", "0.005″ high", "The base stayed the same. Raising the hole in the tray by 0.135 inch put it just above the other hole."]
+] : [
+  ["Nominal", "At drawing dimensions", "0.50 mm", "Clearance", "There was half a millimeter between the snap and the catch with the drive against the connector stop."],
+  ["Worst case", "At the limits", "−0.36 mm", "Interference", "If the tolerances all went against us, the snap could run into the catch before it cleared the lip."],
+  ["RSS", "Root sum of squares", "0.12 mm", "Clearance", "Combining the same tolerances statistically left a small gap. We still had to check the worst case and the contact at the other end."]
+];
+---
+<figure class="measurement" data-k-fit>
+  <figcaption>
+    <small>{mini ? "January 6, 2009" : "January 15, 2015"}</small>
+    <strong>{mini ? "Did the holes line up?" : "Would the drive latch?"}</strong>
+  </figcaption>
+  <div class="instrument">
+    <div class="switches" role="group" aria-label={mini ? "Drawing pair" : "Calculation"}>
+      {rows.map(([label],i) => <button type="button" aria-pressed={i===0}>{label}</button>)}
+    </div>
+    {mini ? (
+      <svg viewBox="0 0 520 215" role="img" aria-label="A fixed base hole and the mating hole on the movable fan tray, seen from the side.">
+        <g fill="#98d4ff"><text x="126" y="32">Base</text><text x="126" y="200">1.212″</text></g>
+        <g fill="#ffc17c"><text x="394" y="32">Fan tray</text><text data-readout x="394" y="200">1.082″</text></g>
+        <path d="M36 54 H216 V167 H36" stroke="#78a9c9" fill="#1a3347"/>
+        <path d="M484 54 H304 V167 H484" stroke="#c19360" fill="#453222"/>
+        <circle cx="126" cy="91" r="24" fill="#0b1016" stroke="#98d4ff" stroke-width="2"/>
+        <path d="M47 91H470 M126 59V123" stroke="#98d4ff" stroke-dasharray="8 4"/>
+        <g data-moving>
+          <circle cx="394" cy="136.5" r="24" fill="#0b1016" stroke="#ffc17c" stroke-width="2"/>
+          <path d="M48 136.5H472 M394 105V168" stroke="#ffc17c" stroke-dasharray="5 3"/>
+        </g>
+      </svg>
+    ) : (
+      <svg viewBox="0 0 520 194" role="img" aria-label="Signed gap in millimeters. Negative values indicate interference and positive values indicate clearance.">
+        <text fill="#ffb889" x="142" y="36">Interference</text><text fill="#98d4ff" x="378" y="36">Clearance</text>
+        <rect x="44" y="59" width="216" height="52" fill="#3c2c24"/><rect x="260" y="59" width="216" height="52" fill="#183044"/>
+        <rect data-width x="260" y="73" width="180" height="24" rx="2" fill="#98d4ff"/>
+        <path d="M260 49V121" stroke="white" stroke-width="2"/>
+        {[-.6,-.3,0,.3,.6].map(v => <text x={260+360*v} y="146">{String(v).replace("-", "−")}</text>)}
+        <text class="unit" x="260" y="179">Snap gap in millimeters</text>
+      </svg>
+    )}
+    <div aria-live="polite">
+      {rows.map((row,i) => <div class="result" hidden={i!==0}>
+        <strong>{mini ? row[3] : row[2]}</strong><span>{row[1]}</span><p>{row[4]}</p>
+      </div>)}
+    </div>
+  </div>
+  <p class="note">{mini ? "Detail of the hole centers. Both heights are measured from the bottom of the parts. The offset is magnified for clarity." : "Three calculations for the same design. T. DeArk prepared the analysis at Function Engineering. C. Davis checked it."}</p>
+</figure>
+<script>
+  for (const chart of document.querySelectorAll<HTMLElement>("[data-k-fit]")) {
+    const buttons = chart.querySelectorAll("button");
+    const results = chart.querySelectorAll<HTMLElement>(".result");
+    const bar = chart.querySelector<SVGElement>("[data-width]");
+    const move = chart.querySelector<SVGElement>("[data-moving]");
+    buttons.forEach((button,i) => button.addEventListener("click", () => {
+      buttons.forEach((item,j) => {
+        item.setAttribute("aria-pressed",String(i===j));
+        results[j].hidden=i!==j;
+      });
+      if(move){
+        move.style.transform = i ? "translateY(-47.25px)" : "";
+        chart.querySelector("[data-readout]")!.textContent = i ? "1.217″" : "1.082″";
+      }
+      if(bar){
+        const amount = [0.5, -0.36, 0.12][i] * 360;
+        bar.setAttribute("x",String(260+Math.min(0,amount)));
+        bar.setAttribute("width",String(Math.abs(amount)));
+        bar.setAttribute("fill",amount < 0 ? "#ffb889" : "#98d4ff");
+      }
+    }));
+  }
+</script>
+<style>
+  .measurement{max-width:44rem;margin:2rem auto 2.6rem;color:#ecf2f9;font-family:"Barlow",sans-serif}
+  .measurement figcaption{margin:0 0 .8rem;padding:0}
+  small{font-weight:600;font-size:.83rem;color:#aebbc9;letter-spacing:.12em;text-transform:uppercase}
+  figcaption strong{display:block;font:600 clamp(1.55rem,3.2vw,2rem)/1.2 "Barlow Condensed",sans-serif;margin-top:.25rem}
+  .instrument{border:1px solid #38414d;background:#0d1218;border-radius:6px;overflow:hidden}
+  .switches{display:flex;background:#161d25}
+  button{font:600 1rem "Barlow",sans-serif;padding:.85rem .2rem;flex:1;cursor:pointer;border:0;border-bottom:2px solid #363f4d;background:none;color:#ccdae9}
+  button:hover,button[aria-pressed=true]{background:#203245;color:#c3e4ff;border-color:#9fd2fc}
+  button:focus-visible{outline:2px solid white;outline-offset:-4px}
+  svg{display:block;width:100%;max-width:34rem;margin:.6rem auto;text-anchor:middle;fill:#e1eaf3;font:500 22px "Barlow",sans-serif;font-variant-numeric:tabular-nums}
+  .unit{font-size:20px;fill:#b9c4cf}
+  .result{border-top:1px solid #303945;padding:.9rem 5% 1.15rem}
+  .result strong{font:600 1.62rem "Barlow Condensed",sans-serif}
+  .result span{color:#bfcddd;margin-left:.9rem}
+  .result p,.measurement .note{margin:.4rem 0 0;line-height:1.5;color:#d5dfe9;font-size:1.05rem}
+  .measurement .note{font-size:.93rem;color:#b7c5d2}
+  @media(prefers-reduced-motion:no-preference){[data-moving]{transition:transform .38s ease}}
+  @media(max-width:480px){.result span{display:block;margin:.2rem 0}.result p{font-size:1rem}svg{font-size:24px}}
+</style>

@@ -8,12 +8,15 @@ import {
 	VIEWPORTS,
 } from "./browser_contract_harness.mjs";
 
+import { readOpenings } from "../../src/components/Homepage/openings.mjs";
+
 const cacheDirectory = path.join(process.cwd(), "node_modules/.cache/homepage-contract");
 const artifacts = path.join(cacheDirectory, "artifacts");
 await mkdir(artifacts, { recursive: true });
-const openings = JSON.parse(
+const published = JSON.parse(
 	await readFile(new URL("../../src/data/homepage/openings.json", import.meta.url), "utf8"),
 );
+const openings = readOpenings(published);
 const desktop = VIEWPORTS[0];
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const pip = (id) => '#marks [data-project="' + id + '"]';
@@ -168,9 +171,17 @@ const specs = [
 		},
 	],
 	[
-		"Six reviewed introductions, loaded figures and article destinations",
+		"All reviewed introductions, loaded figures and article destinations",
 		async (page) => {
-			assert.equal(Object.keys(openings).length, 6);
+			for (const id of [
+				"avegant-glyph",
+				"c24",
+				"makeline",
+				"dispensers",
+				"portion-cup",
+				"backsplash",
+			])
+				assert.ok(published[id], id);
 			await open(page);
 			for (const [id, opening] of Object.entries(openings)) {
 				await page.click(pip(id));
@@ -402,6 +413,42 @@ const specs = [
 					isolated.click('.static-projects a[href="/projects/c24/"]'),
 				]);
 				assert.equal(new URL(isolated.url()).pathname, "/projects/c24/");
+			} finally {
+				await isolated.close();
+			}
+		},
+	],
+	[
+		"Small gallery images load and a failed derivative retries the project hero",
+		async (page) => {
+			await open(page);
+			await page.waitForFunction(
+				() => document.querySelector("#slide-avegant-glyph img")?.naturalWidth > 0,
+			);
+			const small = await page.$eval("#slide-avegant-glyph img", (img) => [
+				img.src,
+				img.naturalWidth,
+			]);
+			assert.match(small[0], /\/homepage\/thumbs\//);
+			assert.ok(small[1] <= 400);
+			const isolated = await page.browser().newPage();
+			try {
+				await isolated.setCacheEnabled(false);
+				await isolated.setRequestInterception(true);
+				isolated.on("request", (req) =>
+					req.url().includes("/homepage/thumbs/avegant-glyph-") ? req.abort() : req.continue(),
+				);
+				await open(isolated);
+				await isolated.waitForFunction(
+					() => {
+						const thumb = document.querySelector("#slide-avegant-glyph img");
+						return (
+							thumb?.naturalWidth > 0 &&
+							thumb.src === document.querySelector("#object-frame img")?.src
+						);
+					},
+					{ timeout: 8000 },
+				);
 			} finally {
 				await isolated.close();
 			}

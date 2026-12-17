@@ -2,7 +2,7 @@
 title: Sundance
 slug: sundance
 tier: deep_dive
-description: 'Mechanical design for a four-drive, 2RU server: making front service, vibration isolation, connector engagement and manufactured fit work in the same enclosure.'
+description: I worked on the enclosure and drive mechanism for a four-drive Kaleidescape server, from connector placement and vibration isolation to two fit corrections that went into production.
 category: home_entertainment
 client: []
 date: 2014-06-10 00:00:00+00:00
@@ -40,155 +40,156 @@ cyberspace:
   enable: true
   layout: linear
   stickies:
-  - id: product-family
+  - id: s-assembly
     type: gallery
-    title: The product family
-    caption: Kaleidescape product-family photograph selected from the project archive. Sundance was the shared program code name; this account focuses on the four-drive server mechanics within that program.
-    data:
-      columns: 1
-      layout: masonry
-      images:
-      - src: /assets/sundance/full-pass-245/encore-product-family.webp
-        alt: Three Kaleidescape enclosures, with two smaller units above a wider unit, in the product-family photograph selected by Erik Norris.
-        aspectRatio: 1
-    featuredIndices: []
-    deck: []
-  - id: service-layout
-    type: gallery
-    title: Front-service arrangement
-    caption: 'An explanatory schematic drawn from the requirements: four drives in two stacked rows, accessible while the server stays in the rack. It is not final industrial design or a dimensional drawing.'
-    data:
-      columns: 1
-      layout: masonry
-      images:
-      - src: /assets/sundance/full-pass-245/front-service-schematic.svg
-        alt: Requirements schematic of four front-access drive bays in two stacked rows behind a removable front. Author-created explanation; not a product photograph or final CAD geometry.
-        aspectRatio: 1.5625
-    featuredIndices: []
-    deck: []
-  - id: interface-analysis
-    type: gallery
-    title: The two ends of the retention loop
-    caption: Original embedded section views from the January 15, 2015 tolerance workbook. Analysis by T. DeArk, checked by C. Davis. These show the configuration under review, before the later validated production corrections.
+    title: The drive and its two rails
     data:
       columns: 2
       layout: masonry
       images:
-      - alt: Front retention section showing the latch feature, adjacent sheet metal and fasteners. Original image from the January 15 tolerance workbook by T. DeArk, checked by C. Davis; the colors do not identify final materials or a released revision.
-        src: /assets/sundance/full-pass-245/front-retention.png
-        aspectRatio: 0.801980198019802
-      - alt: Connector section at the other end of the drive-retention stack. Original image from the same January 15 workbook; a geometry study, not evidence of the final connector wipe length.
-        src: /assets/sundance/full-pass-245/connector-section.png
-        aspectRatio: 1.3616600790513833
-    featuredIndices: []
-    deck: []
+      - src: /assets/sundance/edition-20261217/orange-rail.webp
+        alt: A hard drive and a bright orange side rail on the bench.
+        caption: A drive from the February fit review. You can see the two screws that locate the rail on this side.
+  - id: s-dcd
+    type: gallery
+    title: The board dimensions I gave the hardware team
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/sundance/edition-20261217/reach.webp
+        alt: Rear connectors and the reset switch in plan view with five dimensions from the board edge.
+        caption: In this detail from revision 7, the reset switch is second from the left. Its dimension is 1.05 mm.
+      - src: /assets/sundance/edition-20261217/locations.webp
+        alt: Dimensioned connector locations on the main board.
+        caption: The connector centers share a pair of reference edges. That gave us a way to check the board against the enclosure.
+  - id: s-front
+    type: gallery
+    title: Between the board and the plate
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/sundance/edition-20261217/exploded.webp
+        alt: Exploded view of the face, circuit board, two insulators, backing plate and screws.
+        caption: The two thin pieces between the board and the metal plate are the insulators.
+      - src: /assets/sundance/edition-20261217/insulator.webp
+        alt: The installation drawing identifies edges, openings and vent holes that the insulation must clear.
+        caption: The lower edge of the slot located the first piece. A wrinkle in the film or a piece covering a vent was cause to reject it.
+  - id: s-latch
+    type: gallery
+    title: The two ends of the same drive
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/sundance/full-pass-245/front-retention.png
+        alt: Section of the rail snap at the inside edge of the bezel.
+        caption: At the front, the hook on the rail has to clear the catch before it can spring back.
+      - src: /assets/sundance/full-pass-245/connector-section.png
+        alt: Section through the SATA connection at the rear of the drive.
+        caption: At the back, the connector sets a hard stop. These two sections go with the January calculation.
+  - id: s-bay
+    type: gallery
+    title: Inside the drive bay
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/sundance/edition-20261217/shelves.webp
+        alt: Formed shelf along the perforated side wall of the sheet-metal drive cage.
+        caption: Look along the shelf just under the perforations. That edge was scraping the rail.
+      - src: /assets/sundance/edition-20261217/samples.webp
+        alt: Three sheet-metal chassis viewed from the front.
+        caption: The front openings gave us four places to check the fit on each chassis.
+  - id: s-parts
+    type: gallery
+    title: The November prototypes
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/sundance/edition-20261217/ribs.webp
+        alt: The back of a molded part with arrows identifying three broken ribs and empty bosses.
+        caption: One part arrived with three ribs broken off. The M3 inserts were missing as well.
+      - src: /assets/sundance/edition-20261217/inserts.webp
+        alt: Two arrows point to holes for missing threaded inserts.
+        caption: These bosses should have had 4-40 inserts.
 heroImage: /assets/sundance/full-pass-245/encore-product-family.webp
+synopsis:
+  version: 1
+  subtitle: Changing a drive without pulling the server out of the rack
+  paragraphs:
+  - id: brief
+    text: You had to be able to pull off the front panel, replace one of four hard drives and put the panel back on. The server had to stay in the rack and the other three drives had to stay put.
+  - id: role
+    text: As a senior mechanical design engineer at Kaleidescape, I worked on the chassis, the removable front and the drive rails. I coordinated those parts with our hardware team, Function Engineering and the shops making the tools. We had to get each drive past the formed edges of its bay and make sure it latched without losing the connection at the back.
 ---
 
-Sundance was our internal code name for the shared program behind Kaleidescape's Strato and Alto products. The commercial names were settled late, close to release. In Kaleidescape's [October 2015 Encore announcement](https://www.kaleidescape.com/news/EncoreLineAnnouncementPage/), Strato and Alto were the movie players and Terra was the movie server. This case study follows my mechanical work on the program's four-drive, two-rack-unit server and its front-drive mechanism.
+## A place to put your fingers
 
-The server brought four front-access hard drives into a shallow enclosure. The user needed to remove a drive while the server stayed in the rack. Inside, that same drive had to remain isolated from the enclosure, locate against its connector and latch securely behind a removable cosmetic front.
+We had two rows of 3½-inch drives, two fans and a custom circuit board to fit in a box about ten inches deep. We tried the height of our Cinema One. That crowded the drives together and left us fighting for space around the button. We went to two rack units.
 
-My contribution was senior mechanical design engineering for the enclosure and front-drive mechanism. I worked across the chassis, bezel, drive rails and supplier interfaces with Kaleidescape's hardware team and Function Engineering. Industrial design, electrical design, system testing and manufacturing remained shared responsibilities. The work developed through 2014 and early 2015, from the service-access concept into tooling, prototype fit and validated production corrections.
+With a hinged door we would have needed room to swing it open. A detachable panel left the whole front clear. The scoops at the ends gave you a grip and let air in.
 
-## A front that had to open
+We were still debating those scoops in January. Would they make people think about a drive failing? Mark McKenzie liked the way the panel felt when he took it off. He also pointed out what would happen if you needed a special tool and couldn't find it. It would be easy to scratch the panel trying to get it off.
 
-The requirements proposal called for four 3.5-inch drives in two stacked rows, accessible without rack removal or enclosure disassembly. The proposed package was 17 inches wide, 3.438 inches high and 10 inches deep. It also needed room for a custom main board and two 60 mm fans. The 15 CFM airflow figure was a design target.
+## Where the connectors had to land
 
-The June system concept put the drive connectors on a mounting plate and considered both internal and external power supplies. A June 18 packaging study also tested the shallower Cinema One height. It exposed crowded drive spacing and interference around the button assembly, while comparing formed-metal guides, plastic guides and a complete sled as different ways to locate the drives. By the July industrial-design review, the team had narrowed several front-access ideas, including hinged doors, to two preferred treatments with a detachable face. Finger scoops also served as air vents. The front was therefore part of the cooling path as well as the user's route to a failed drive.
+Before I could use the connector models to lay out the back of the box, I had to check them against the suppliers’ drawings. Some of the models were for a different version of the connector. A reset switch could look fine on the board and still be hard to reach through the back panel.
 
-Those relationships persisted into the detailed work. January tasks assigned me changes to the bezel's drive openings and perimeter air inlets, along with matching changes to the blanking plate and HDD frame. Function Engineering carried lead-in and retention-feature tasks. A useful front opening required the cosmetic surface, internal frame and drive mechanism to agree on where the drive could move.
+I used a Design Control Document to give the electrical engineers a set of dimensions to review. It showed where the connectors sat relative to the edges of the board, how far they stuck out and where I needed room for the mounting hardware.
 
-## Fitting the board to the enclosure
+The September 2 revisions changed the reset switch dimension from 1.30 to 1.05 mm and moved the SATA power and data connectors 20 mm to the right. I signed off on the next two revisions, which added the height limit for components and changed the reference part for the Ethernet connector.
 
-The main-board review made the electrical components part of the enclosure problem. In August, the review compared supplied connector models with their drawings and checked connector overhang, reset-switch reach, SATA orientation and mounting-hole clearance. Some reference models represented a different connector variant, so their geometry could not simply be accepted as the mechanical definition. The review also considered moving the board mounts to preserve usable space in front of the board. These were coordination questions for the hardware team, not a record that every proposed adjustment was adopted.
+## What came off with the front
 
-## Isolation changed the drive constraint
+The front carried the board that lit the Kaleidescape logo. Behind the board was a sheet-metal plate. Between them we had two pieces of insulating film. One had to fit around a slot and two holes. The other had to stay clear of the air inlets.
 
-The HDD rail had several jobs: guide insertion, retain the drive, permit removal and limit the hard contact paths carrying vibration into the enclosure. Resolving one of those jobs could disturb another. A stiffer guide could improve location while undermining isolation; a looser interface could improve freedom of movement while reducing control at the latch and connector.
+I went through the construction with Nissha. We needed bosses for threaded inserts so we could screw the backplate down. If we left too much plastic around a boss, it would shrink as it cooled and leave a dimple on the side you saw.
 
-The January task record assigned me two explicit changes: fully enclose the drive in elastomer with no plastic contact points, and return to shoulder screws. The assembly definition records eight rails and sixteen shoulder screws across four drives. The screw's shoulder provides a defined locating geometry instead of relying only on how far a threaded fastener is tightened.
+There were snaps in the front panel itself, too. Jeff Neaves modeled what happened when they flexed a millimeter during assembly. He suggested widening the opening in front of the middle snaps to 20 mm if we could spare the room. Those snaps only had to go together once.
 
-This was a specific contact-and-constraint design, with the rail coordinated against the bezel opening, blanking plate and formed HDD frame. The record supports that mechanical account. It does not establish a measured acoustic improvement attributable to the rail change alone.
+## A hard rail with a soft lining
 
-## Retention and connection shared a tolerance loop
+The rails on the drives had a different job. You could pull a drive out and slide it back in. The rails had to guide it straight to a connector you couldn't see. We also wanted to keep the vibration of four spinning disks out of the metal enclosure.
 
-The January 15 tolerance review made the relationship between the front latch and the rear connector explicit. T. DeArk's analysis, checked by C. Davis, followed the stack from the interior bezel catch through the chassis and HDD cage to the SATA connector hard stop, then back through the drive screw location and the rail's snap feature.
+The first prototype quotes brought up a good question. Were we getting the soft material as well as the hard plastic? Nathan Forster could check the shape with printed parts. He used stock rubber grommets on the prints.
 
-The nominal gap was positive, but the combined limits allowed interference:
+My job in January was to change the rails so the drive sat entirely on elastomer, with no hard plastic touching it, and to go back to shoulder screws. Two rails and four screws per drive made eight rails and sixteen screws in the box.
 
-| January review condition | Calculated minimum gap |
-| --- | ---: |
-| Nominal geometry | 0.50 mm |
-| Worst-case stack | -0.36 mm |
-| Root-sum-square stack | 0.12 mm |
+I was responsible for changing the openings and air inlets in the bezel and for the corresponding changes to the blanking plate and drive frame. Function Engineering worked on the lead-ins and the features that held the drive in place.
 
-These are different calculations of the same review configuration. The positive RSS result was not a later fix. The workbook's conclusion called for a larger snap-to-bezel gap and a check of SATA wipe length to maintain connector continuity.
+## A click at one end and a connection at the other
 
-That distinction shaped the engineering work. Moving a latch until it could engage was only useful if the drive still reached its electrical connection. The corrective geometry had to satisfy both ends of the stack. The section views below show those interfaces in the configuration under review; they do not depict a verified final clearance.
+When you pushed a drive home, the snap on the rail had to get past a catch just inside the bezel. At the other end of the drive, the SATA connector limited how far you could push.
 
-The subsequent snap/SATA correction was taken through tolerance analysis and validation into production. The worksheet above captures the earlier risk.
+In January, T. DeArk at Function Engineering followed the dimensions from the catch through the chassis and the drive cage to the connector stop, then back through the drive and the rail. C. Davis checked the work.
 
-## Toolability and assembled fit
+On the nominal dimensions we had half a millimeter to spare. Put the parts at the wrong ends of their tolerances and we could come up 0.36 mm short.
 
-The removable front also changed how the cosmetic face was supported. October reviews with Nissha distinguished Sundance's threaded-insert bosses and metal backing plate from the heat-staked construction of an earlier front. The supplier's proposed boss and parting-line details had to preserve the visible surface as well as the fastening arrangement. Nissha's response warned that the current boss geometry would leave visible sink marks and proposed thinner sections; the exchange records that manufacturing tradeoff, not a verified final cosmetic result.
+We needed more room at the catch. We also had to check the wipe at the connector, the distance the electrical contacts slide against each other as they engage. Giving the drive more room to move at the front could cost us contact at the back.
 
-The rail also had to survive the molding process. The October plastics quote gave its tool a 45-day lead, compared with 30 or 35 days for the other listed tools. November supplier DFM comments addressed thin walls, ribs, draft and the junction between the two shots. February comments continued to address fill, deformation and warping. Those were consequential geometry and process decisions inside the functional part.
+## Where the rails scraped
 
-The February supplier reviews connected those concerns to the geometry of the whole removable front. Yomura proposed wider openings around the carrier faceplate's four end features so the mold would not depend on thin, fragile steel. Its bezel proposal used angled tooling to release eight hooks. On the two-shot drive rail, the supplier flagged a thin first-shot wall that could deform during overmolding, a notch vulnerable to warping, and a hook whose molded shape had to preserve a functional tolerance. The review tied mold filling, tool release and local stiffness to the same interfaces that made the front serviceable. These were supplier proposals for review, not a record that every proposed change reached production.
+When AFT measured the drive bay at the bends, the width was in tolerance. Nathan Forster pointed out that the rail had to fit at the entrance to the bay. On one chassis the widths there ranged from 117.6 to 118.6 mm against a nominal 118.
 
-The sheet-metal prototypes exposed a different part of the same interface problem. The February AFT inspection record described an inward-bent front flange preventing bezel hooks from engaging. It also reported drive insertion binding where formed shelves scraped the rail, even though the rail's checked width was within tolerance. Our observations did not agree on every sample condition, which made the actual mating features more useful than a blanket judgment that the chassis was good or bad.
+The rail itself checked out. As you slid the drive in, though, it scraped on the long shelves formed into the sides of the cage. The width across the bends told us very little about what was happening at the edges of those shelves.
 
-The follow-up sent to AFT separated specific forming, alignment and flange-relief changes from options still being discussed, including rivets, spot welds and fixture features. The part had to fit after forming and assembly, at the location where the drive actually traveled. Passing a nominal dimension elsewhere on the bend was insufficient.
+We had another problem right at the front. On some parts the flange bent inward far enough that the bezel hooks couldn't engage. We went back to AFT with specific changes to the forming and the relief around the flange.
 
-The flange/rail-fit correction, like the snap/SATA correction, was carried through tolerance analysis and validation into production. That result does not turn every supplier proposal in the review packet into an adopted change.
+## Getting parts we could build with
 
-## Making the prototype build assemble
+In November the prototype parts arrived loose in bags. Some inserts were missing and three ribs had broken off one part. I had already worked around the missing inserts. I told Solid Concepts we could use that batch and asked them to take care of the problems before they shipped the cosmetic parts.
 
-The February 6 change notice, ECO-001466, released mechanical files and updated the related BOMs. It distinguished prototype rack ears and other prototype metal assemblies from the broader set of hardware and board changes. MASS Precision then asked which parts it should quote and build. The release organized the next build; it did not, by itself, certify an assembled server.
+The production rail took two shots to mold. A thin wall from the first shot could move under the pressure of the second. The hook had to come out in the right place after the part cooled. The shop quoted 45 days for that tool, the longest lead time on the list.
 
-Cosmetic finish added another assembly variable. In February, Nathan Forster reported that assembling painted cast-plastic prototypes required more filing and scraping than Hunter could reasonably perform. He proposed proceeding with unpainted parts for the engineering build.
+In February the paint on the cast prototypes was costing us too much time. Nathan reported that Hunter was having to file and scrape the parts just to put them together. I called Stratasys Direct and asked them to leave the paint and graphics off the next engineering parts. Jason Prior confirmed the change on February 26.
 
-I agreed, called Stratasys Direct and instructed Jason Prior to omit paint and graphics from the cast parts. Mark McKenzie supported the decision. On February 26, Jason confirmed that he had instructed his team to ship the available parts unpainted and without graphics.
+## What went into production
 
-This selected a prototype build configuration focused on assembly and engineering evaluation. It was separate from the production forming and interface corrections. The correspondence records the supplier instruction and a planned build; it does not establish a measured yield or prove that every planned unit assembled successfully.
+We took both fixes through tolerance analysis and validation and into production. One let the rail latch while keeping the SATA connection. The other got the drive past the formed shelves and the bezel hooks over the flange.
 
-## From detailed design into production
+By early March I was arranging to hand over the CAD files on an external drive.
 
-The engineering result connected the front-service mechanism to the physical behavior of its mating parts. Both the snap/SATA and AFT flange/rail-fit corrections reached production following tolerance analysis and validation. Function Engineering's analysis and Kaleidescape's hardware and supplier work were part of that result, alongside my mechanical design contribution.
-
-By early March 2015, my work was moving into handoff. March 5 correspondence arranged the return of an external drive with CAD data on March 9. That is the documented handoff plan; it does not establish a complete transferred database or the date of final product shipment.
-
-## Source notes
-
-The architecture and mechanical assignments come from the requirements proposal, June and July design presentations, January task records and the assembly BOM. The retention calculation comes from the original January 15 workbook, authored by T. DeArk and checked by C. Davis. Supplier DFM and AFT review records establish the manufacturing iterations. Retained February and March correspondence records the prototype-finishing decision and scheduled handoff. My September 2026 recollection confirms that both interface corrections entered production after tolerance analysis and validation.
-
-My September 2026 recollection also identifies Sundance as the shared program code name and places the commercial naming late in development. The October 2015 product announcement establishes the public family names and roles.
-
-The hero is the product-family photograph I selected from the project archive. The gallery schematic explains the front-service requirements. The two original workbook diagrams show the earlier analysis configuration, with their authorship and limits preserved.
-
-## Proposed development timeline
-
-This proposed selection preserves the dates and states in the source record. Plans, tests, drawing releases and delivered outcomes remain distinct; undated records are not assigned calendar coordinates.
-
-- **June–July 2014 - Develop front-access concept.** concept/ID review Credit: Kaleidescape; Function/ID partners.
-- **August 30, 2014 - Review board-to-enclosure interfaces.** Connector-model checks, overhang and mounting-clearance questions for hardware coordination. Credit: Erik; Kaleidescape hardware team.
-- **October 8-22, 2014 - Review the removable-front construction with Nissha.** Supplier DFM, engineering explanation and supplier response on threaded inserts, visible surfaces and parting lines. Credit: Erik; Nissha; Rob Wudrick for artwork.
-- **October–November 2014; February 2015 follow-up - Review rail toolability.** quote/DFM Credit: Supplier; engineering.
-- **January 2015 - Coordinate bezel/frame and retention work.** assigned work Credit: Erik; Function.
-- **January 2015 - Define elastomer contact and shoulder screws.** design assignments/assembly definition Credit: Erik; team.
-- **January 15, 2015 - Review snap/connector tolerance loop.** earlier analysis configuration Credit: T.DeArk analysis; C.Davis check.
-- **February 6, 2015 - Mechanical files and BOM changes released.** Effective ECO; prototype build quoting still requested Credit: Arena change notice; MASS supplier correspondence; cross-functional BOM.
-- **February 9-16, 2015 - Review how the front and rail would mold.** Supplier DFM proposals for hook release, thin tool steel, filling and local deformation; adoption remains separate. Credit: Yomura tool engineering; engineering review.
-- **February 2015 - Investigate formed-part interference.** sample inspection Credit: AFT; engineering.
-- **February 26, 2015 - Acknowledge unpainted-parts instruction.** supplier acknowledgement Credit: Erik instruction; Jason Prior; Nathan concern; Mark support.
-- **March 5, 2015; March 9 planned - Arrange CAD-data handoff.** arrangement for future handoff Credit: Erik; handoff participants.
-- **October 2015 - Announce public Encore family roles.** company announcement Credit: Kaleidescape.
-
-### Undated records
-
-These records retain their own evidence and are not placed after the dated events as a claim about sequence.
-
-- **Date not established - Take snap/SATA correction into production.** accepted qualitative outcome Credit: Erik; cross-functional team.
-- **Date not established - Take flange/rail-fit correction into production.** accepted qualitative outcome Credit: Erik; cross-functional team.
-
+We called the whole program Sundance. It included the Strato and Alto players. We settled on the product names late. When Kaleidescape [announced the Encore line](https://www.kaleidescape.com/news/EncoreLineAnnouncementPage/) that October, it called the server Terra. The four-drive assembly here is the one we worked on during development.

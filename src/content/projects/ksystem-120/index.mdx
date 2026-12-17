@@ -5,7 +5,7 @@ tier: deep_dive
 category: home_entertainment
 client: []
 date: 2008-06-11 00:00:00+00:00
-description: 'Mechanical integration and NPI for Kaleidescape''s compact Mini System: removable drives, enclosure tolerances, front-panel Glow and supplier build control.'
+description: I coordinated mechanical builds and first article inspection for Kaleidescape’s Mini System, from the drive cage and cooling system to the illuminated front panel.
 draft: false
 employer: kaleidescape
 forensic_metrics:
@@ -31,144 +31,152 @@ cyberspace:
   enable: true
   layout: linear
   stickies:
-  - id: mechanical-evidence
+  - id: o-assembly
     type: gallery
-    caption: Original product photograph and engineering pages used in this account.
-    featuredIndices: []
+    title: On the bench
     data:
       columns: 2
       layout: masonry
       images:
-      - alt: Mini System with its front open, showing the four removable disk cartridges and optical-drive opening. The product enclosure and its service openings; distinct from the later Cinema One.
-        src: /assets/ksystem-120/full-pass-244/product-open.webp
-        aspectRatio: 1.3333333333333333
-      - alt: 'Sanmina base-and-cover tolerance study: original worst-case interference and revised limits marked approved. DFM response page 22. Nominal clearance could become interference at the original drawing limits.'
-        src: /assets/ksystem-120/full-pass-244/base-cover-stack.webp
-        aspectRatio: 1.2941176470588236
-      - alt: Glow presentation showing two illumination conditions, including a visibly uneven row of bright spots. Engineering comparison from the retained presentation; neither image is identified as a final shipping configuration.
-        src: /assets/ksystem-120/full-pass-244/glow-comparison.webp
-        aspectRatio: 1.3333333333333333
-      - alt: Section drawing of the Glow board constrained between the frame and inner panel behind the curved screen. Board position and screen curvature are part of the same optical package.
-        src: /assets/ksystem-120/full-pass-244/glow-section.webp
-        aspectRatio: 1.5449438202247192
-    title: Product and interface studies
-    deck: []
-  - id: shop-process
+      - src: /assets/ksystem-120/full-pass-244/product-open.webp
+        alt: Mini System with the front door open, four disk cartridges and the optical drive visible.
+        caption: With the door down, all four disk cartridges slide straight out the front.
+      - src: /assets/ksystem-120/edition-20261217/bench-5.webp
+        alt: Open chassis with drives, power supply, boards and cabling.
+        caption: With the lid off you can see how little space there was to get cables from one side of the chassis to the other.
+      - src: /assets/ksystem-120/edition-20261217/bench-3.webp
+        alt: Three black fans in a row beside the board in the drive cage.
+        caption: The fan tray ran across the chassis, right up against the drive cage.
+      - src: /assets/ksystem-120/edition-20261217/bench-6.webp
+        alt: Ribbon and power cables beside the drive cage and fan tray.
+        caption: Some of the space between the assemblies went to the cables and their connectors.
+  - id: o-revs
     type: gallery
-    caption: Selected original shop views. Operation date, exact part revision and any final corrective disposition are not established by these photographs alone.
-    featuredIndices: []
+    title: My January 6 drawing comparison
     data:
       columns: 2
       layout: masonry
       images:
-      - alt: Sheet-metal panel with paper and tape masking; the image does not establish a throughput result.
-        src: /assets/ksystem-120/bubbles/01_hammered_lid/DSC05318.jpg
-        aspectRatio: 1.5
-      - alt: Panel supported on a machine table with fixturing around the formed edge.
-        src: /assets/ksystem-120/bubbles/01_hammered_lid/DSC05377.jpg
-        aspectRatio: 1.5
-      - alt: Panel held against a fixture with a toggle clamp; retained as assembly-process context.
-        src: /assets/ksystem-120/bubbles/01_hammered_lid/DSC05404.jpg
-        aspectRatio: 1.5
-    title: Enclosure process views
-    deck: []
+      - src: /assets/ksystem-120/edition-20261217/fan-tray.webp
+        alt: Two base elevations and two fan tray sections with hole heights dimensioned from the bottom.
+        caption: The upper pair shows the parts MASS built. Below them are the drawings current on January 6, 2009.
+  - id: o-cover
+    type: gallery
+    title: How the cover fit over the base
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/ksystem-120/full-pass-244/base-cover-stack.webp
+        alt: Sanmina’s comparison of the tolerance limits on the base and cover.
+        caption: The original limits allowed 0.022 inch of interference. The revised limits took that to zero.
+  - id: o-glow
+    type: gallery
+    title: Behind the screen
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/ksystem-120/full-pass-244/glow-comparison.webp
+        alt: Two views of the lit front with distinct bright spots in one row.
+        caption: See how easily you can count the individual lights in one of the samples.
+      - src: /assets/ksystem-120/full-pass-244/glow-section.webp
+        alt: Section through the LED board, inner panel, frame and screen.
+        caption: The frame located the board. The face of the screen curved away from it.
+  - id: o-inspect
+    type: gallery
+    title: Three things to check on the sheet metal
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/ksystem-120/edition-20261217/bench-0.webp
+        alt: An inspection arrow calls out a standoff relative to the panel.
+        caption: Was the standoff square to the sheet? An error at the bottom moves the screw hole at the top.
+      - src: /assets/ksystem-120/edition-20261217/bench-1.webp
+        alt: Two red arrows mark the flange above the perforations.
+        caption: The inspector marked the length of the flange to check for flatness.
+      - src: /assets/ksystem-120/edition-20261217/bench-2.webp
+        alt: Green arrows point to the edges of two formed features.
+        caption: The concern here was how much metal the shop had exposed while deburring the edges.
+synopsis:
+  version: 1
+  subtitle: Four disk cartridges behind one door
+  paragraphs:
+  - id: brief
+    text: The Kaleidescape Mini System put a movie server, a DVD/CD drive and playback for several rooms into one box. It could sit on a shelf or fit into two rack spaces. Open the curved front and you could change any of the four disk cartridges.
+  - id: role
+    text: I was the senior mechanical design engineer on the project we called Orpheus. I worked with Argyle Design and our hardware team to fit it all together, organized the mechanical builds and took the parts into production with our suppliers. I also wrote the procedure for inspecting the first parts off the tools.
 ---
 
-The Kaleidescape Mini System brought a movie server, playback electronics, music zones and a DVD/CD reader into one enclosure. Developed as Orpheus and sold as the KSYSTEM-120, it combined four removable disk cartridges with a front panel intended to sit beside the rest of a home's entertainment equipment.
+## I needed the boards before they worked
 
-My contribution covered mechanical integration and new-product introduction: coordinating physical builds, working through enclosure and board interfaces, supporting the front-panel Glow development, and defining how first articles would be inspected and their discrepancies resolved. I worked with Kaleidescape's electrical, hardware-program, manufacturing and quality teams, Argyle Design, and the suppliers building the parts.
+In the first few builds I had two different uses for a circuit board. The electrical engineers needed working boards to run the system. I needed to know whether I could get a board into the chassis.
 
-## A complete system in a compact enclosure
+I could use a bare board that had already been rejected. Put the connectors and the tallest components on it and I had enough to check the clearances. That left the good boards available for testing.
 
-The product combined functions that had previously occupied separate Kaleidescape components. The mechanical package had to accommodate the server and player electronics, an optical drive, four disk cartridges, a power supply and cooling hardware, while remaining usable as a freestanding component or a two-rack-unit installation.
+I kept the mechanical build schedule and put together kits for the builds at Kaleidescape and at Argyle. The plan was to get a system running with prototype plastics while we waited for parts from the tools.
 
-That put the important work at the interfaces. The drive cage had to locate cartridges against the drive-plane board. The motherboard and player board needed support without losing connector alignment. Cable routes competed with the removable-drive assembly, and grounding, shielding and airflow had to survive the same assembly sequence.
+## Getting the board out again
 
-The mechanical BOM makes this structure explicit: chassis base, PCB bracket, fan tray, power-supply enclosure, DVD bracket, inner and outer drive cages, front controls, gaskets and harnesses. Its assembly annotations also show the level at which integration happened: relocating fasteners, clarifying thermal-probe attachment, and changing harness routes so wires did not pass over the drive cage. These were working changes to a buildable assembly, with different revisions still visible in the record.
+The four disk cartridges plugged into a board at the back of a sheet-metal cage. We had an inner cage and an outer one. If we riveted the two together first, could we still get the board in? More to the point, how would we get it out again?
 
-## Making physical builds useful
+I asked for the sequence for both assembly and service. I also wanted the wiring off the top of the drive cage. We needed that space when we put the cover on.
 
-In June and July 2008, the team distinguished an early functional mechanical build from a build approaching production geometry. The early version combined sheet metal with functional prototype plastics; the later version was intended to bring metalwork and plastics toward tooled parts. Treating those as different configurations made the schedule more useful than a single promise that a prototype would be ready.
+I kept a list of changes by part number. A rack ear screw could run into a circuit board. The mounting holes for the DVD drive were in the wrong place. These were the sorts of things I wanted to find with a set of parts on the bench.
 
-I distributed the mechanical schedule and coordinated the parts needed for build kits at Argyle and in-house. Functional boards were scarce, so rejected bare boards were to be populated with the connectors and tall components needed for mechanical evaluation. That let the mechanical team check the physical interfaces without waiting for every board to be electrically functional.
+## Where the air went
 
-The drive enclosure illustrates why those builds mattered. A hard-drive grounding requirement prompted the team to reconsider mounting and enclosure concepts, including formed metal, plastic and magnesium-alloy alternatives. The July meeting record also identified an assembly problem: riveting the inner and outer cages together could prevent installation of the drive-plane PCB. I carried the request for an assembly and service procedure into the mechanical review. A drive cage that located the parts still needed a workable order of assembly and a way to service them.
+Nathan Forster ran early cooling tests with the chassis on a wire shelf and the plastic parts off. He suspected the fans could draw air through the vents underneath the drive cage. That gave the air a shorter way in and left less of it flowing past the drives. Putting the front on could make things worse. The next tests included a prototype bezel and mock side panels.
 
-I kept the mechanical changes in a part-by-part tracking record. It connected assembly problems to concrete changes: a rack-ear screw interfering with a PCB, a DVD drive that could be mounted in the wrong set of holes, and cable openings that needed more room. The proposed responses included moving the screw location, adding DVD stop lances and enlarging routing slots. The tracker also separated estimated parts availability and retest recommendations from the change description. It was a working reference; controlled drawings and CAD in PLM remained the design authority.
+We also had to decide who would qualify a less expensive processor heatsink. Kontron had already checked the pressure its clip put on the processor and how well the assembly cooled it. If we changed the cooler, we took on the work of checking both in our enclosure.
 
-## Cooling and noise shared the enclosure
+Then there was the noise. Orion Bruckman wanted to isolate the fans from the chassis and the trays on either side. Gabe Cohn at Argyle worked out ways to mount them. John Lio wanted to know what would happen to the electrical shielding and how well the mounts would survive shipping.
 
-Cooling and noise were also enclosure problems. Orion Bruckman's October 1, 2008 acoustic test used an assembled prototype with metal drive cases, front plastics and mockup side panels. The report proposed reducing vibration transmitted through the fan cage's connections to the chassis, power-supply tray and DVD tray, or improving damping at the fan mounts. Argyle's Gabe Cohn developed the isolation proposal further, while John Lio questioned whether the next parts were intended for prototypes or production before their EMI and shipping behavior had been tested. The correspondence records proposed changes and disputed release assumptions, not a verified production correction.
+## The lid would not close
 
-Fan speed connected that mechanical work to thermal control. On October 20, Nathan Forster circulated a proposed fan table based on thermal measurements in a confined test enclosure. It linked temperatures at an internal probe to component temperatures and stepped the fan speed as the probe reading rose, with the aim of cooling the system without unnecessary noise or abrupt speed changes. Nathan explicitly said the table still needed real testing and verification. The acoustic test and control proposal therefore document development work, without establishing that the final system met its noise target.
+In January, Alexey Fridman reported that the fan bracket was holding up the lid on a unit Meritronics had built for emissions testing. I arranged to get parts back and laid out two pairs of drawings side by side.
 
-## Closing the base-to-cover fit
+MASS had built the parts to the first pair of drawings. The hole in the base was 1.212 inches up from the bottom. The mating hole in the fan tray was at 1.082. Both parts could be right to print and the holes would still miss each other by 0.130 inch.
 
-Sanmina's Orpheus DFM response shows a specific problem with relying on nominal dimensions. A 15.920-inch base appeared to fit inside a 15.928-inch cover. Applying a plus-or-minus 0.015-inch tolerance to each, however, allowed a maximum base of 15.935 inches and a minimum cover opening of 15.913 inches: 0.022 inches of interference.
+By then we had revised both drawings. The hole in the tray had moved up to 1.217 inches. We were now off by five thousandths in the other direction. I could live with that. I put it on the change list and asked whether to fix it then or roll it in with whatever else we found on the trip to Sanmina.
 
-The reviewed alternative limited the base's positive tolerance and prevented the cover opening from falling below nominal. Both worst-case limits then met at 15.928 inches. The response marks that scheme approved. The calculation removed the stated worst-case overlap; it did not create a generous running clearance or establish the fit of every subsequently built unit.
+## Eight thousandths to spare
 
-The same review considered rolled edges versus protective grommets, formed features and threaded extrusions, cover-lip flexibility, and welding methods. Some items were approved while tooling questions remained pending. The useful distinction was between an idea, a reviewed drawing change and a physically verified part. Those stages could not be collapsed into one production-ready label.
+We had already run into a different problem with the cover. The base was 15.920 inches wide. The opening in the cover was 15.928. That gave us eight thousandths of clearance across the whole box.
 
-## The Glow was a mechanical and optical interface
+We allowed fifteen thousandths either way on each part. Take a wide base and a narrow cover and the base could be 0.022 inch too wide to fit. In the limits Sanmina marked approved, the widest base and the narrowest opening both came to 15.928 inches. At that extreme they would just touch.
 
-The blue Glow across the front was part of the product's appearance, but its uniformity depended on a tightly constrained package. The December 29, 2008 section drawing shows the LED board captured by the frame and inner panel, behind a curved screen. Changing the light pattern therefore involved the relationship between board position, screen geometry and electrical tuning.
+## Five boards that kept crashing
 
-The retained Glow presentation shows visible bright spots in one condition and a more diffuse band in another. A separate slide records resistor tuning on the right side. These are useful records of the visual problem and the tuning work. They do not provide a measured uniformity ratio or establish that either photograph represents the final shipping configuration.
+At the end of a day of testing at Sanmina, the team found damage on five of the thirteen audio/video boards. Slide the board a little too far across the electronics tray and the edge of a screw hole could shear a resistor off the board.
 
-## Defining the factory's acceptance criteria
+With the resistor gone, the video chip went into test mode and the system kept restarting. Adrian Fung got all five boards running by grounding the test line. Orion showed the team a way to install the board that kept the resistor clear.
 
-The manufacturing handoff included both dimensional requirements and instructions for judging parts. I authored the June 28 draft and July 9, 2008 peer-review release of the mechanical first-article inspection procedure. It assigned responsibilities across Quality, Engineering, Manufacturing Engineering and Purchasing, and distinguished inspection from trial assembly.
+We had been swapping boards in and out of a test chassis as well as assembling units. At that point we couldn’t tell which step had damaged those five. Either way, we wanted to change the hardware.
 
-When a part fell outside its drawing limits, the procedure provided two routes: change the part or process to meet the design, or revise the design documentation through the engineering change process. It also called for the affected parts and assemblies to be checked again. That is a more useful description of the work than treating the inspection form's rejection count as a product-yield metric.
+## Light through the curved front
 
-In March 2009, I made the supplier discrepancies specific enough to act on. The chassis report connected low mounting dimples to connector misalignment, misplaced rack-ear holes to difficult screw installation, and punching flash to loose-metal risk inside the enclosure. A separate DVD-bracket report traced control-board flex to an uneven mounting flange. I asked Sanmina to inspect stock and return results. For a visibly distorted cover edge, I requested a change in the forming and blanking sequence; the supplier subsequently reported that its soft-tool program had been adjusted. That response records a corrective action, while verification of the resulting parts remains a separate question.
+We called the illuminated front panel Glow. The frame and the inner panel held a flat board behind a curved screen. You could see the individual LEDs through it. We wanted an even wash of light.
 
-The supplier process itself needed review. In May, Sanmina's chassis presentation showed why combining cutting and forming in one turret setup could deform or trap the sheet: the special forming dies stood higher than the standard cutting dies. The supplier recommended a separate hard-tool operation. I worked through alternatives with its NPI team and brought tooling specialists from Wilson and Amada into the discussion. The correspondence records that investigation and the hoped-for removal of secondary operations; it does not establish that the one-setup process was achieved.
+The remote had to work with the door open and closed. To ground the Glow board, we needed a channel for a wire all the way back to the hinge.
 
-That distinction remained visible after launch. A process tracker sent by Sanmina on May 20, 2009 separated drawing review, tooling, individual-part inspection, an assembly build and customer validation. Several later steps were still planned activities. The tracker shows how the handoff was organized, without establishing that production validation was complete.
+For the next set of plastics I specified a film with a gradual fade and asked to take out the fence behind it. Nathan wanted to try the actual printing process. Toner on a clear sheet let too much light through for a useful comparison.
 
-The masking discussion began with the electrical contacts. In January, I circulated the supplier's comparison of painting the base and cover together versus masking and painting them separately, and requested relative cost information. Orion Bruckman preferred the tape-and-paper approach because other trials left paint on grounding features. The annotated reply made approval conditional on keeping the contact surfaces free of paint. That made the requirement more precise than a cosmetic instruction to paint the inside of the box.
+There was an electrical side to it, too. In March Alexey traced some of the variation in brightness to differences in the forward voltage of the blue LEDs. Orion reported changing 37 resistors.
 
-Paint masking raised a related issue during the March 2009 supplier discussions. I distinguished acceptable light overspray inside the chassis from the need to keep threaded electrical-contact surfaces protected. After discussing the masking requirements with the supplier, I requested a painted sample for review. The record establishes that clarification and sample-review step; it does not establish a measured recovery in masking throughput.
+## What I wanted to see on a first article
 
-The retained shop photographs below show a masked panel and a panel held in machining and clamping fixtures. They provide physical context for the enclosure work. The images alone do not identify a particular dimensional deviation or prove that a corrective operation was released to production.
+I wrote our mechanical first article inspection procedure in June, while we were still planning the builds. I wanted two checks. Measure the part against its drawing. Then put it together with the parts it had to fit.
 
-## Product outcome
+Quality, mechanical engineering, manufacturing engineering and purchasing each had a hand in the review. If a part was out of tolerance, we could have the supplier correct the part or the process. If the drawing was wrong, we had to change it formally and check the affected assembly again.
 
-Kaleidescape announced the Mini System on March 3, 2009 as immediately available. Its KSYSTEM-120 datasheet identifies the four-cartridge product and its freestanding or two-rack-unit installation. That establishes the commercial product outcome independently of the earlier pilot schedules and part-level inspection records.
+The finish was a good example of where I had some latitude. I could accept a little overspray inside the box. I wanted the threaded contacts we used for grounding left bare, and I asked for a sample so we could agree on what that looked like.
 
-My documented contribution was the mechanical work connecting the product package to physical builds and supplier execution: coordinating the interfaces, making discrepancies reviewable, and defining how parts and trial assemblies would be evaluated. Electrical design, industrial design, manufacturing execution and product certification remained cross-functional responsibilities. The surviving record does not establish a production-volume or whole-product-yield result attributable to me.
+## After the launch
 
-## Source notes
+Kaleidescape announced the Mini System on March 3, 2009, with units available immediately. A week later I was asking the supplier to check the parts they still had in stock.
 
-The account draws on the June-July 2008 mechanical meeting records, the Orpheus BOM and assembly annotations, Sanmina's November 2008 DFM response, the retained Glow presentation and section drawing, the mechanical first-article procedure, and the preserved March 2009 supplier correspondence. The October 2008 acoustic-test correspondence and proposed fan-control table also inform the cooling account. The source originals, revision distinctions and unresolved discrepancies are maintained in the private project record.
+Some holes were out of position. Shallow dimples left connectors out of alignment. An uneven flange on the DVD tray was bending the controller board when it was fastened down.
 
-The public product identity and availability are corroborated by Kaleidescape's [March 3, 2009 announcement](https://www.kaleidescape.com/news/introducing-kaleidescape-mini-system-complete-multi-zone-entertainment-server-compact-affordable-package/) and [KSYSTEM-120 datasheet](https://www.kaleidescape.com/pdfs/Kaleidescape-Mini-System.pdf).
-
-## Proposed development timeline
-
-This proposed selection preserves the dates and states in the source record. Plans, tests, drawing releases and delivered outcomes remain distinct; undated records are not assigned calendar coordinates.
-
-- **June–July 2008 - Distinguish functional and geometry builds.** planning/coordination Credit: Erik; Argyle; hardware team.
-- **June 28, 2008 - Draft mechanical FAI procedure.** authored draft Credit: Erik.
-- **July 2008 - Require cage assembly/service sequence.** identified issue and request Credit: Erik; mechanical team.
-- **July 9, 2008 - Peer-review release of FAI procedure.** initial peer-review release Credit: Erik; cross-functional reviewers.
-- **October 1–6, 2008 - Test prototype acoustics and review fan isolation.** measured prototype behavior and proposed enclosure changes; production verification unresolved Credit: Orion Bruckman; Gabe Cohn / Argyle; John Lio; cross-functional team.
-- **October 20, 2008 - Propose a temperature-based fan table.** control proposal based on thermal characterization; testing and verification still required Credit: Nathan Forster.
-- **November 2008 - Review base/cover tolerance scheme.** DFM calculation/disposition Credit: Jaime Arellano/Sanmina; project team.
-- **December 29, 2008 - Document Glow package section.** drawing Credit: Mechanical/electrical/ID team; Erik integration.
-- **January 10, 2009 - Consolidate mechanical changes by part.** revision D change-tracking reference; implementation and retest outcomes remain separate Credit: Erik.
-- **January 15, 2009 - Compare masking methods and protect grounding contacts.** supplier-method review and conditional annotated approval Credit: Erik; Orion Bruckman; Sanmina; cross-functional reviewers.
-- **March 2009 - Clarify masking and request sample.** criteria/sample request Credit: Erik; supplier.
-- **March 3, 2009 - Announce immediate availability.** commercial announcement Credit: Kaleidescape.
-- **March 10-24, 2009 - Make supplier discrepancies actionable.** authored mechanical reports and stock-inspection requests; supplier-reported program adjustment Credit: Erik; Cristina Soto; Sanmina engineering and quality.
-- **May 7-11, 2009 - Review chassis tooling and operation sequence.** supplier risk analysis and alternatives under investigation; implementation remains unestablished Credit: Erik; Osvaldo Hernandez; Victor Garcia; Wilson and Amada tooling specialists.
-- **May20,2009 - Supplier sends phased process tracker.** planning and staged validation; not completed qualification Credit: Cristina Soto / Sanmina process tracking; Erik requested schedule.
-
-### Undated records
-
-These records retain their own evidence and are not placed after the dated events as a claim about sequence.
-
-- **Undated Glow study - Compare illumination and tuning states.** visual study Credit: Project team.
-
+In May we were still working out the order of operations on the chassis. Form a feature too early and the stock could catch on the tall forming tools during the next cut. Sanmina was working through the tooling with Wilson and Amada. Their May schedule still had a step for us to validate the process.

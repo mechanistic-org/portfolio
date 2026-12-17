@@ -24,222 +24,350 @@
       "date": "2014-06",
       "date_label": "June–July 2014",
       "date_basis": "Month-range source label; no exact endpoint days inferred.",
-      "title": "Develop front-access concept",
-      "summary": "concept/ID review Credit: Kaleidescape; Function/ID partners.",
+      "title": "A removable front",
+      "summary": "We compared doors, removable panels and ways to guide the drives into the chassis.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-a6f632e42109"
       ],
-      "end_date": "2014-07"
+      "end_date": "2014-07",
+      "anchor": "a-place-to-put-your-fingers",
+      "link_label": "A place to put your fingers"
     },
     {
       "id": "sundance-911d218c4d9c",
       "date": "2014-08-30",
       "date_label": "August 30, 2014",
       "date_basis": "Dated source action or document record; its stated status remains unchanged.",
-      "title": "Review board-to-enclosure interfaces",
-      "summary": "Connector-model checks, overhang and mounting-clearance questions for hardware coordination. Credit: Erik; Kaleidescape hardware team.",
+      "title": "Check the connector models",
+      "summary": "I checked the locations and reach of the connectors with the hardware team.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-a6f632e42109"
-      ]
+      ],
+      "anchor": "where-the-connectors-had-to-land",
+      "link_label": "Where the connectors had to land"
+    },
+    {
+      "id": "sundance-2014-09-02",
+      "date": "2014-09-02",
+      "date_label": "September 2, 2014",
+      "date_basis": "Revision 4 and 5 entries on the main PCB drawing.",
+      "title": "The reset switch and SATA connectors",
+      "summary": "The reset dimension changed to 1.05 mm and the two SATA connectors moved 20 mm.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-463348af3f7f"
+      ],
+      "anchor": "where-the-connectors-had-to-land",
+      "link_label": "Where the connectors had to land"
+    },
+    {
+      "id": "sundance-2014-09-08",
+      "date": "2014-09-08",
+      "date_label": "September 8, 2014",
+      "date_basis": "Revision 7 entry.",
+      "title": "A revised Ethernet connector",
+      "summary": "I approved revision 7 of the board drawing. The previous revision had added the height limit.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-463348af3f7f"
+      ],
+      "anchor": "where-the-connectors-had-to-land",
+      "link_label": "Where the connectors had to land"
+    },
+    {
+      "id": "sundance-2014-09-12",
+      "date": "2014-09-12",
+      "date_label": "September 12, 2014",
+      "date_basis": "Analysis email date.",
+      "title": "Checking the middle snaps",
+      "summary": "Jeff Neaves suggested more room at the middle snaps if the front allowed it.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-463348af3f7f"
+      ],
+      "anchor": "what-came-off-with-the-front",
+      "link_label": "What came off with the front"
     },
     {
       "id": "sundance-e16d3771253d",
       "date": "2014-10-08",
       "date_label": "October 8-22, 2014",
       "date_basis": "Displayed dated interval retained; individual source actions and states remain separate.",
-      "title": "Review the removable-front construction with Nissha",
-      "summary": "Supplier DFM, engineering explanation and supplier response on threaded inserts, visible surfaces and parting lines. Credit: Erik; Nissha; Rob Wudrick for artwork.",
+      "title": "Threaded inserts behind the front",
+      "summary": "I explained the backing plate to Nissha. They wanted thinner walls at the bosses.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-a6f632e42109"
       ],
-      "end_date": "2014-10-22"
+      "end_date": "2014-10-22",
+      "anchor": "what-came-off-with-the-front",
+      "link_label": "What came off with the front"
     },
     {
       "id": "sundance-3463335f14a3",
       "date": "2014-10",
       "date_label": "October–November 2014; February 2015 follow-up",
       "date_basis": "Month-range source label; no exact endpoint days inferred. Recorded, reported, planned and follow-up qualifiers in the date label remain separate.",
-      "title": "Review rail toolability",
-      "summary": "quote/DFM Credit: Supplier; engineering.",
+      "title": "A tool for two materials",
+      "summary": "The shop reviewed where the first shot might move during the second.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-a6f632e42109"
       ],
-      "end_date": "2014-11"
+      "end_date": "2014-11",
+      "anchor": "getting-parts-we-could-build-with",
+      "link_label": "Getting parts we could build with"
+    },
+    {
+      "id": "sundance-2014-11-10",
+      "date": "2014-11-10",
+      "date_label": "November 10, 2014",
+      "date_basis": "Acoustic test discussion.",
+      "title": "How much noise came from the room?",
+      "summary": "Swapnil Patel corrected the calculation for background noise in the theater. Nathan still wanted to test the system in an anechoic chamber.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-463348af3f7f"
+      ],
+      "anchor": "a-hard-rail-with-a-soft-lining",
+      "link_label": "A hard rail with a soft lining"
+    },
+    {
+      "id": "sundance-2014-11-20",
+      "date": "2014-11-20",
+      "date_label": "November 20, 2014",
+      "date_basis": "Reply to the supplier.",
+      "title": "A batch we could use",
+      "summary": "I asked Solid Concepts to address the problems on the next set of parts.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-463348af3f7f"
+      ],
+      "anchor": "getting-parts-we-could-build-with",
+      "link_label": "Getting parts we could build with"
     },
     {
       "id": "sundance-49f09958448b",
       "date": "2015-01",
       "date_label": "January 2015",
       "date_basis": "Month-level source label; no exact day inferred.",
-      "title": "Coordinate bezel/frame and retention work",
-      "summary": "assigned work Credit: Erik; Function.",
-      "phase": "main",
-      "category": "documented",
-      "prominence": "prominent",
-      "source_ids": [
-        "EV-a6f632e42109"
-      ]
-    },
-    {
-      "id": "sundance-ab494d4ced02",
-      "date": "2015-01",
-      "date_label": "January 2015",
-      "date_basis": "Month-level source label; no exact day inferred.",
-      "title": "Define elastomer contact and shoulder screws",
-      "summary": "design assignments/assembly definition Credit: Erik; team.",
-      "phase": "main",
-      "category": "documented",
-      "prominence": "prominent",
-      "source_ids": [
-        "EV-a6f632e42109"
-      ]
-    },
-    {
-      "id": "sundance-bad81c5ab2ff",
-      "date": "2015-01-15",
-      "date_label": "January 15, 2015",
-      "date_basis": "Dated source action or document record; its stated status remains unchanged.",
-      "title": "Review snap/connector tolerance loop",
-      "summary": "earlier analysis configuration Credit: T.DeArk analysis; C.Davis check.",
-      "phase": "main",
-      "category": "documented",
-      "prominence": "prominent",
-      "source_ids": [
-        "EV-a6f632e42109"
-      ]
-    },
-    {
-      "id": "sundance-7fea7e4bbc7c",
-      "date": "2015-02-06",
-      "date_label": "February 6, 2015",
-      "date_basis": "Dated source action or document record; its stated status remains unchanged.",
-      "title": "Mechanical files and BOM changes released",
-      "summary": "Effective ECO; prototype build quoting still requested Credit: Arena change notice; MASS supplier correspondence; cross-functional BOM.",
-      "phase": "main",
-      "category": "documented",
-      "prominence": "prominent",
-      "source_ids": [
-        "EV-a6f632e42109"
-      ]
-    },
-    {
-      "id": "sundance-ee230f3ea16b",
-      "date": "2015-02-09",
-      "date_label": "February 9-16, 2015",
-      "date_basis": "Displayed dated interval retained; individual source actions and states remain separate.",
-      "title": "Review how the front and rail would mold",
-      "summary": "Supplier DFM proposals for hook release, thin tool steel, filling and local deformation; adoption remains separate. Credit: Yomura tool engineering; engineering review.",
+      "title": "The openings had to agree",
+      "summary": "I had the bezel, inlets, blanking plate and frame to coordinate with Function.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-a6f632e42109"
       ],
-      "end_date": "2015-02-16"
+      "anchor": "a-hard-rail-with-a-soft-lining",
+      "link_label": "A hard rail with a soft lining"
+    },
+    {
+      "id": "sundance-ab494d4ced02",
+      "date": "2015-01",
+      "date_label": "January 2015",
+      "date_basis": "Month-level source label; no exact day inferred.",
+      "title": "Eliminating hard contact",
+      "summary": "I was to isolate the drive with elastomer and switch back to shoulder screws.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-a6f632e42109"
+      ],
+      "anchor": "a-hard-rail-with-a-soft-lining",
+      "link_label": "A hard rail with a soft lining"
+    },
+    {
+      "id": "sundance-2015-01-02",
+      "date": "2015-01-02",
+      "date_label": "January 2, 2015",
+      "date_basis": "Service access discussion.",
+      "title": "A grip at either end",
+      "summary": "Mark made the case for keeping the finger scoops.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-463348af3f7f"
+      ],
+      "anchor": "a-place-to-put-your-fingers",
+      "link_label": "A place to put your fingers"
+    },
+    {
+      "id": "sundance-bad81c5ab2ff",
+      "date": "2015-01-15",
+      "date_label": "January 15, 2015",
+      "date_basis": "Dated source action or document record; its stated status remains unchanged.",
+      "title": "Would the snap clear the catch?",
+      "summary": "Function Engineering checked the rail against the connector stop and the bezel.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-a6f632e42109"
+      ],
+      "anchor": "a-click-at-one-end-and-a-connection-at-the-other",
+      "link_label": "A click at one end and a connection at the other"
+    },
+    {
+      "id": "sundance-7fea7e4bbc7c",
+      "date": "2015-02-06",
+      "date_label": "February 6, 2015",
+      "date_basis": "Dated source action or document record; its stated status remains unchanged.",
+      "title": "Files for the build",
+      "summary": "ECO-001466 released mechanical files and updated the bills of materials.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-a6f632e42109"
+      ],
+      "anchor": "getting-parts-we-could-build-with",
+      "link_label": "Getting parts we could build with"
+    },
+    {
+      "id": "sundance-ee230f3ea16b",
+      "date": "2015-02-09",
+      "date_label": "February 9-16, 2015",
+      "date_basis": "Displayed dated interval retained; individual source actions and states remain separate.",
+      "title": "How to release the hooks",
+      "summary": "Yomura proposed angled tooling for the bezel hooks and more room for the mold steel.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-a6f632e42109"
+      ],
+      "end_date": "2015-02-16",
+      "anchor": "getting-parts-we-could-build-with",
+      "link_label": "Getting parts we could build with"
     },
     {
       "id": "sundance-5242cadee32b",
       "date": "2015-02",
       "date_label": "February 2015",
       "date_basis": "Month-level source label; no exact day inferred.",
-      "title": "Investigate formed-part interference",
-      "summary": "sample inspection Credit: AFT; engineering.",
+      "title": "The rail scraped the formed shelf",
+      "summary": "The AFT review compared the entry opening with measurements taken at the bends.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-a6f632e42109"
-      ]
+      ],
+      "anchor": "where-the-rails-scraped",
+      "link_label": "Where the rails scraped"
     },
     {
       "id": "sundance-a496edca0d50",
       "date": "2015-02-26",
       "date_label": "February 26, 2015",
       "date_basis": "Dated source action or document record; its stated status remains unchanged.",
-      "title": "Acknowledge unpainted-parts instruction",
-      "summary": "supplier acknowledgement Credit: Erik instruction; Jason Prior; Nathan concern; Mark support.",
+      "title": "Leave off the paint",
+      "summary": "Jason confirmed my request for unpainted cast parts without graphics.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-a6f632e42109"
-      ]
+      ],
+      "anchor": "getting-parts-we-could-build-with",
+      "link_label": "Getting parts we could build with"
     },
     {
       "id": "sundance-3b059dfae22f",
       "date": "2015-03-05",
       "date_label": "March 5, 2015; March 9 planned",
       "date_basis": "Dated source action or document record; its stated status remains unchanged. Recorded, reported, planned and follow-up qualifiers in the date label remain separate.",
-      "title": "Arrange CAD-data handoff",
-      "summary": "arrangement for future handoff Credit: Erik; handoff participants.",
+      "title": "Planning the handoff",
+      "summary": "We arranged to return an external drive with the CAD data on March 9.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-a6f632e42109"
-      ]
+      ],
+      "anchor": "what-went-into-production",
+      "link_label": "What went into production"
     },
     {
       "id": "sundance-f4f08ff06551",
       "date": "2015-10",
       "date_label": "October 2015",
       "date_basis": "Month-level source label; no exact day inferred.",
-      "title": "Announce public Encore family roles",
-      "summary": "company announcement Credit: Kaleidescape.",
+      "title": "The Encore line",
+      "summary": "Kaleidescape announced the Strato and Alto players and the Terra server.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-a6f632e42109"
-      ]
+      ],
+      "anchor": "what-went-into-production",
+      "link_label": "What went into production"
     },
     {
       "id": "sundance-d58bb6ee2f15",
       "date": "",
       "date_label": "Date not established",
       "date_basis": "Date not established; no calendar coordinate assigned.",
-      "title": "Take snap/SATA correction into production",
-      "summary": "accepted qualitative outcome Credit: Erik; cross-functional team.",
+      "title": "The latch and connector",
+      "summary": "We validated the change to the snap and connector fit and took it into production.",
       "phase": "undated",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-a6f632e42109"
-      ]
+      ],
+      "anchor": "what-went-into-production",
+      "link_label": "What went into production"
     },
     {
       "id": "sundance-da8ac7e356c5",
       "date": "",
       "date_label": "Date not established",
       "date_basis": "Date not established; no calendar coordinate assigned.",
-      "title": "Take flange/rail-fit correction into production",
-      "summary": "accepted qualitative outcome Credit: Erik; cross-functional team.",
+      "title": "The flange and rail",
+      "summary": "The correction to the formed parts and rail fit also went into production.",
       "phase": "undated",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-a6f632e42109"
-      ]
+      ],
+      "anchor": "what-went-into-production",
+      "link_label": "What went into production"
     }
   ],
   "clusters": [],
   "verification": {
-    "method": "229-curation-baseline-v1+timeline-visualization-v1",
-    "scope": "Exact current reader wording, date labels, order, states and credit. Dates retain their displayed precision. Source-only material remains private; visualization is not claim approval or publication.",
+    "method": "Original event IDs and date precision preserved. New dates from the identified sources.",
+    "scope": "Article, selected media, attributions and event links.",
     "source_chronologies": [
       "EV-a6f632e42109"
-    ]
+    ],
+    "prominent_event_count": 21,
+    "reviewed_on": "2026-12-17"
   }
 }
