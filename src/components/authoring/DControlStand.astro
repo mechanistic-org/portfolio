@@ -1,0 +1,264 @@
+---
+const root = "https://assets.eriknorris.com/d-control/edition-20261217";
+const frames = [
+  { label: "16 faders", at: 0, start: 0, caption: "The two amber rails carry the pans. The blue crossbar ties the legs together." },
+  { label: "Third leg", at: 3.55, start: 1.55, caption: "The right leg moves out. A new leg takes its place at the end of the blue crossbar." },
+  { label: "48 faders", at: 5.98, start: 4.32, caption: "The shorter amber rails and the new pair meet over the middle leg." },
+  { label: "Steel pans", at: 9.58, start: 6.68, caption: "The wide pan carries the main unit. The pan beside it carries 16 faders. I left the other span open so you can see the rails." },
+];
+// February 2004, PCII_CONFIGS rev 3. A vertical stroke marks an intermediate leg.
+// Use the same scale for all seven rows. Each m takes about 1.6 module widths.
+const rows = [
+  { size: "16", spans: "A", orders: ["xm", "mx"] },
+  { size: "32", spans: "B", orders: ["xmx", "xxm", "mxx"] },
+  { size: "48", spans: "AC", orders: ["xm|xx"] },
+  { size: "64", spans: "CB", orders: ["xx|mxx"] },
+  { size: "80", spans: "DB", orders: ["xxx|mxx"] },
+  { size: "80+1", spans: "CAD", orders: ["xx|xm|xxx"] },
+  { size: "80+2", spans: "DAD", orders: ["xxx|xm|xxx"] },
+];
+const width = (part: string) => part.length + (part.includes("m") ? 0.6 : 0);
+const max = width("xxxxxxxm");
+---
+<div class="study" data-dc-stand>
+  <figure aria-labelledby="dc-change">
+    <figcaption>
+      <small>From the engineering models</small>
+      <strong id="dc-change">From two legs to three</strong>
+    </figcaption>
+    <div class="holder">
+    <div class="player">
+      <video preload="metadata" muted playsinline controls width="1536" height="864"
+        src={root + "/span-change.mp4"} poster={root + "/solo.webp"}
+        aria-label="D-Control stand changing from 16 to 48 faders" aria-describedby="dc-motion">
+        <a href={root + "/span-change.mp4"}>Watch the stand change</a>
+      </video>
+      <div class="transport" hidden>
+        <button type="button" class="play">▶ Play</button>
+        <input type="range" min="0" max="10" step="0.04" value="0" aria-label="Scrub the stand animation" />
+        <button type="button" class="fill" aria-label="Expand player" title="Expand player">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path class="expand" d="M2 8V2H8 M12 2H18V8 M18 12V18H12 M8 18H2V12"/>
+            <path class="close" d="M3 3L17 17 M3 17L17 3"/>
+          </svg>
+        </button>
+      </div>
+      <div class="stops" role="group" aria-label="Jump to a stage" hidden>
+        {frames.map(({label,at,start},i) => (
+          <button type="button" data-at={at} data-start={start} aria-pressed={i===0}>{label}</button>
+        ))}
+      </div>
+      <div id="dc-motion">
+        {frames.map(({caption},i) => <p hidden={i!==0}>{caption}</p>)}
+      </div>
+    </div>
+    </div>
+    <dialog aria-label="Expanded view of the D-Control stand"></dialog>
+    <p class="credit">Rendered from two stand models and a separate pan assembly. The rendering shifts the right-hand rails to show the clearance at the middle leg. Colors and motion are illustrative. Covers and fasteners are omitted.</p>
+  </figure>
+  <figure class="matrix" aria-labelledby="dc-plans">
+    <figcaption>
+      <small>Plan views &nbsp; / &nbsp; February 2004</small>
+      <strong id="dc-plans">Four crossbar lengths, seven stands</strong>
+    </figcaption>
+    <div class="legend">
+      <span><i class="main"></i>Main unit</span>
+      <span><i></i>Module space</span>
+      <span><i class="leg"></i>Leg</span>
+    </div>
+    {rows.map(({size,spans,orders}) => (
+      <div class="strip" data-layout>
+        <span class="size">{size}</span>
+        <div class="track">
+          {orders.map((order,i) => (
+            <div class="plan" hidden={i!==0} style={{width: (width(order.replaceAll("|","")) / max * 100) + "%"}}
+              role="img" aria-label={size+" configuration. "+(spans.length+1)+" legs. "+order.split("|").map((str,n)=>"Span "+spans[n]+", "+Array.from(str).map(ch=>ch==="m"?"main unit":"module space").join(", ")).join(". ")}>
+              {order.split("|").map((str,n) => (
+                <span class="bay" style={{flex: width(str)}} aria-hidden="true">
+                  <b class:list={{highlight:spans[n]==="A"}}>{spans[n]}</b>
+                  {Array.from(str).map(ch => <i class:list={{main:ch==="m"}} />)}
+                </span>
+              ))}
+            </div>
+          ))}
+          {orders.length>1 && (
+            <button type="button" class="swap" aria-label={"Move the main unit on the "+size+"-fader stand"} hidden>
+              <span aria-hidden="true">⇄</span> <span class="option">1 / {orders.length}</span>
+            </button>
+          )}
+        </div>
+      </div>
+    ))}
+    <div class="sr" role="status"></div>
+    <p class="hint" hidden>Use the arrows on the 16 and 32 to move the main unit. The legs stay put.</p>
+    <p>Each letter identifies a crossbar. Follow A down the drawing. On the 16 it stands alone, on the 48 it’s at one end, and on the two widest stands it’s in the middle. The bar stays the same length in all three positions.</p>
+    <div class="lengths" role="group" aria-label="Length of each rail over the A crossbar">
+      <span>Rails over A</span>
+      <span>Alone<b>62.97 in</b></span>
+      <span>At one end<b>61.24 in</b></span>
+      <span>In the middle<b>59.59 in</b></span>
+    </div>
+    <p class="credit">The numbers count faders. The +1 and +2 stands have room for one or two extra modules. These plans follow my February drawing. In the animation, the main pan is on the left, as it was in the separate pan assembly.</p>
+  </figure>
+  <details>
+    <summary>Explore the four original assembly drawings</summary>
+    <slot />
+  </details>
+</div>
+<script>
+  for (const section of document.querySelectorAll<HTMLElement>("[data-dc-stand]")) {
+    const video = section.querySelector("video")!;
+    const player = section.querySelector<HTMLElement>(".player")!;
+    const input = player.querySelector("input")!;
+    const play = player.querySelector<HTMLButtonElement>(".play")!;
+    const fill = player.querySelector<HTMLButtonElement>(".fill")!;
+    const stops = [...player.querySelectorAll<HTMLButtonElement>("[data-at]")];
+    const captions = player.querySelectorAll<HTMLElement>("#dc-motion p");
+    const sync = () => {
+      let step = 0;
+      stops.forEach((btn,i) => { if (video.currentTime >= Number(btn.dataset.start)) step = i; });
+      stops.forEach((btn,i) => {
+        btn.setAttribute("aria-pressed", String(step === i));
+        captions[i].hidden = step !== i;
+      });
+      input.value = String(video.currentTime);
+      input.style.setProperty("--position", (video.currentTime * 10) + "%");
+      input.setAttribute("aria-valuetext", stops[step].textContent + ", " + video.currentTime.toFixed(1) + " seconds");
+      play.textContent = video.ended ? "↻ Replay" : video.paused ? "▶ Play" : "Ⅱ Pause";
+    };
+    const seek = (t: number) => {
+      video.pause();
+      video.currentTime = t;
+      sync();
+    };
+    const toggle = () => {
+      if (video.paused) {
+        if (video.ended) video.currentTime = 0;
+        video.play().catch(() => { if (video.error) video.controls = true; });
+      } else video.pause();
+    };
+    const native = () => {
+      video.controls = true;
+      player.querySelector<HTMLElement>(".transport")!.hidden = true;
+      player.querySelector<HTMLElement>(".stops")!.hidden = true;
+      video.removeEventListener("click", toggle);
+    };
+    if (!video.error && video.canPlayType("video/mp4")) {
+      video.controls = false;
+      player.querySelector<HTMLElement>(".transport")!.hidden = false;
+      player.querySelector<HTMLElement>(".stops")!.hidden = false;
+      play.addEventListener("click", toggle);
+      video.addEventListener("click", toggle);
+      input.addEventListener("input", () => seek(Number(input.value)));
+      stops.forEach(btn => btn.addEventListener("click", () => seek(Number(btn.dataset.at))));
+      video.addEventListener("error", native);
+      for (const e of ["play","pause","ended","timeupdate","loadedmetadata","seeked"]) video.addEventListener(e, sync);
+      const holder = section.querySelector<HTMLElement>(".holder")!;
+      const theatre = section.querySelector("dialog")!;
+      // A modal also works in embedded browsers that deny native fullscreen.
+      const move = (expand: boolean) => {
+        const resume = !video.paused;
+        if (expand) holder.style.height = player.offsetHeight + "px";
+        (expand ? theatre : holder).append(player);
+        if (expand) theatre.showModal();
+        else holder.style.removeProperty("height");
+        fill.title = expand ? "Close expanded player" : "Expand player";
+        fill.setAttribute("aria-label", fill.title);
+        fill.focus({ preventScroll:true });
+        if (resume) video.play().catch(sync);
+      };
+      fill.addEventListener("click", () => theatre.open ? theatre.close() : move(true));
+      theatre.addEventListener("close", () => move(false));
+      sync();
+    }
+    const status = section.querySelector<HTMLElement>(".sr")!;
+    section.querySelector<HTMLElement>(".hint")!.hidden = false;
+    section.querySelectorAll<HTMLElement>("[data-layout]").forEach(row => {
+      const swap = row.querySelector<HTMLButtonElement>(".swap");
+      if (!swap) return;
+      swap.hidden = false;
+      const plans = row.querySelectorAll<HTMLElement>(".plan");
+      let index = 0;
+      swap.addEventListener("click", () => {
+        index = (index + 1) % plans.length;
+        plans.forEach((plan,i) => { plan.hidden = i !== index; });
+        swap.querySelector(".option")!.textContent = (index+1) + " / " + plans.length;
+        status.textContent = plans[index].getAttribute("aria-label");
+      });
+    });
+  }
+</script>
+<style>
+  .study{--ice:#9fd2fc;--edge:#353c44;max-width:60rem;width:100%;margin:2.25rem auto 3rem;color:#ecf0f5;min-width:0;font-family:"Barlow",sans-serif}
+  .study [hidden]{display:none!important}
+  .study figure{margin:0 auto;padding:0;width:100%}
+  figcaption{display:grid;gap:.35rem;margin-bottom:1rem}
+  small{font:500 .78rem/1.4 "Barlow",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9fb4c7}
+  strong{font:600 clamp(1.55rem,3.1vw,2rem)/1.13 "Barlow Condensed",sans-serif}
+  .player{background:#101419;border:1px solid var(--edge);border-radius:.42rem;overflow:hidden}
+  video{width:100%;height:auto;max-height:68vh;display:block;cursor:pointer;background:#151b22;object-fit:contain}
+  dialog{max-width:none;max-height:none;inset:0;position:fixed;width:100%;height:100%;margin:0;padding:0;border:none;background:#101419;color:inherit}
+  dialog:not([open]),.fill .close,dialog .fill .expand{display:none}
+  dialog::backdrop{background:#101419}
+  dialog .fill .close{display:block}
+  :global(body:has([data-dc-stand] dialog[open])){overflow:hidden}
+  dialog .player{display:flex;flex-direction:column;justify-content:center;height:100%;border:none;border-radius:0}
+  dialog .player video{min-height:0;max-height:none;flex:1 1 auto}
+  button,summary{font:600 1rem/1.25 "Barlow",sans-serif;color:inherit;border:none;cursor:pointer}
+  button{background:transparent;min-height:44px;border-radius:.25rem;padding:.42rem .6rem}
+  button:hover,summary:hover{color:white;background:#263442}
+  button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--ice);outline-offset:-2px}
+  .transport{display:flex;gap:.6rem;align-items:center;padding:.5rem .75rem}
+  .play{min-width:6.25rem;color:#101c27;background:var(--ice);white-space:nowrap}
+  .play:hover{color:#050c11;background:#c8e6ff}
+  .fill{width:44px;display:grid;place-items:center}
+  input{appearance:none;cursor:ew-resize;min-width:0;flex:1;height:40px;margin:0 .3rem;padding:0;background:linear-gradient(90deg,var(--ice) var(--position,0%),#54606d var(--position,0%)) center/100% 5px no-repeat;accent-color:var(--ice);touch-action:pan-y}
+  input::-webkit-slider-thumb{appearance:none;width:26px;height:22px;border-radius:15px;background:var(--ice);border:1px solid #071524}
+  .stops{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--edge)}
+  .stops button{color:#cdd6e0;border-radius:0;border-bottom:2px solid var(--edge)}
+  .stops button[aria-pressed=true]{background:#1d2d3c;border-color:var(--ice);color:var(--ice)}
+  .study p{font:400 1.08rem/1.5 "Barlow",sans-serif;margin:.9rem 0 0;color:#e2e7ed}
+  #dc-motion p{padding:.85rem 1.15rem;min-height:4.9em;margin:0;box-sizing:border-box}
+  .study .credit{font-size:.94rem;line-height:1.52;color:#b3bdc8;margin-top:.7rem}
+  .study .matrix{max-width:48rem;margin:2.8rem auto 0}
+  .legend,.legend span,.track,.plan,.bay,.lengths{display:flex;align-items:center}
+  .legend{gap:1rem;color:#d5dee7;font-size:.94rem;flex-wrap:wrap;margin:.4rem 0 1.1rem}
+  .legend span{gap:.38rem}
+  i{display:block;background:#414e60}
+  .legend i{width:1.1rem;height:.88rem;border-radius:2px}
+  i.main{background:var(--ice)}
+  i.leg{width:.3rem;height:1.2rem;background:#e7ecf0}
+  .strip{display:grid;grid-template-columns:4.55rem 1fr;align-items:center;min-height:3.55rem;border-top:1px solid #31363b}
+  .size,.lengths b{font:600 1.23rem/1.15 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+  .track{gap:.75rem;min-width:0}
+  .plan{height:2.38rem;align-items:stretch;box-sizing:border-box;border-right:4px solid #e7ecf0}
+  .bay{border-left:4px solid #e7ecf0;align-items:flex-end;position:relative}
+  .bay b{position:absolute;inset:0 .16rem auto .16rem;text-align:center;color:#b8c5d2;background:#262e37;font:600 .78rem/1.25 "Barlow",sans-serif}
+  .bay .highlight{background:#164467;color:#d0eaff}
+  .bay i{flex:1;height:1.15rem;margin:0 1px .09rem}
+  .bay .main{flex:1.6}
+  .swap{display:flex;align-items:center;gap:.5rem;padding:.25rem .75rem;border:1px solid #425565;font-size:.92rem;color:var(--ice)}
+  .swap span:first-child{font-size:1.3rem}
+  .study .hint{color:#b7c9da;font-size:.96rem;margin-top:.52rem}
+  .lengths{border-block:1px solid var(--edge);margin-top:1.3rem;font-size:.96rem;color:#c8d2dc;padding:.8rem 0;justify-content:space-between;gap:.38rem}
+  .lengths b{display:block;margin-top:.24rem;color:#fff}
+  .lengths span:first-child{color:var(--ice);font-weight:600}
+  .sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  details{margin:1.45rem auto 0}
+  summary{color:var(--ice);padding:.88rem 0;max-width:48rem;margin:auto}
+  @media(max-width:560px){
+    .stops button{font-size:.84rem;padding:.4rem .1rem;min-height:3.1rem}
+    .transport{gap:.2rem;padding:.4rem}
+    .play{min-width:5rem;font-size:.93rem}
+    .legend{font-size:.8rem;gap:.65rem}
+    .strip{grid-template-columns:3.15rem 1fr}
+    .track{gap:.5rem}
+    .lengths{font-size:.8rem;display:grid;grid-template-columns:repeat(3,1fr)}
+    .lengths span:first-child{grid-column:1/-1}
+    #dc-motion p{padding:.8rem;font-size:.99rem;min-height:7.65em}
+    .plan{border-right-width:3px}
+    .bay{border-left-width:3px}
+    .swap{gap:.4rem;padding:.25rem .42rem}
+  }
+  @media(max-height:540px){dialog .player #dc-motion{display:none}}
+</style>

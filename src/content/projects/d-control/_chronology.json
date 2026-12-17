@@ -24,249 +24,350 @@
       "date": "2003-04",
       "date_label": "April–June 2003",
       "date_basis": "Month-range source label; no exact endpoint days inferred.",
-      "title": "Develop stand features",
-      "summary": "alternatives and cost review Credit: Erik; ID/program team.",
+      "title": "A longer heel",
+      "summary": "I extended the cover over the rear of the steel foot to carry the shelf load.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-c84321781b75"
       ],
-      "end_date": "2003-06"
+      "end_date": "2003-06",
+      "anchor": "where-the-shelf-load-went",
+      "link_label": "Where the shelf load went"
     },
     {
       "id": "DC-R09",
       "date": "2003-07-28",
       "date_label": "July 28, 2003",
       "date_basis": "Dated source action or document record; its stated status remains unchanged.",
-      "title": "Record Configuration A Rev1A",
-      "summary": "Worksheet for one main and one fader, listing three A crossbars and six crossbar brackets; not a build milestone.",
+      "title": "The first cost model",
+      "summary": "For a main unit with one fader bank I was carrying three crossbars and six brackets in the estimate.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-c84321781b75"
-      ]
+      ],
+      "anchor": "where-the-shelf-load-went",
+      "link_label": "Where the shelf load went"
+    },
+    {
+      "id": "dc-2003-08-05",
+      "date": "2003-08-05",
+      "date_label": "August 5, 2003",
+      "date_basis": "Date of the original message",
+      "title": "Five views of the stand",
+      "summary": "I circulated the early CAD views showing the shelf, crossbars, legs and pan supports.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-6b9833bafd23"
+      ],
+      "anchor": "where-the-shelf-load-went",
+      "link_label": "Where the shelf load went"
+    },
+    {
+      "id": "dc-2003-10-13",
+      "date": "2003-10-13",
+      "date_label": "October 13, 2003",
+      "date_basis": "Date of the original message",
+      "title": "Checking stiffness before tooling",
+      "summary": "I wanted to evaluate the next round of sheet metal before releasing the plastic parts.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-6b9833bafd23"
+      ],
+      "anchor": "where-the-shelf-load-went",
+      "link_label": "Where the shelf load went"
+    },
+    {
+      "id": "dc-2004-01-20",
+      "date": "2004-01-20",
+      "date_label": "January 20, 2004",
+      "date_basis": "Date of the original message",
+      "title": "Rebuilding the master model",
+      "summary": "I restored the model after a change in overlap broke it. I still had to regenerate the parts.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-6b9833bafd23"
+      ],
+      "anchor": "six-and-a-half-hours-for-a-tenth-of-an-inch",
+      "link_label": "Six and a half hours for a tenth of an inch"
     },
     {
       "id": "DC-R12",
       "date": "2004-01-28",
       "date_label": "January 28, 2004",
       "date_basis": "Dated source action or document record; its stated status remains unchanged.",
-      "title": "Record Configuration A Rev1C",
-      "summary": "Revised worksheet lists two A crossbars and two brackets, expanded supports and pending quotes; not a verified cost reduction.",
+      "title": "Two crossbars instead of three",
+      "summary": "The revised estimate for the same arrangement listed two crossbars, two brackets and a more detailed breakdown of the supports.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-c84321781b75"
-      ]
+      ],
+      "anchor": "six-and-a-half-hours-for-a-tenth-of-an-inch",
+      "link_label": "Six and a half hours for a tenth of an inch"
+    },
+    {
+      "id": "dc-2004-02-03",
+      "date": "2004-02-03",
+      "date_label": "February 3, 2004",
+      "date_basis": "Date of the original message",
+      "title": "Keeping the threaded inserts",
+      "summary": "I kept the socket screws for this round. We could revisit the price once we could see the covers in place.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-6b9833bafd23"
+      ],
+      "anchor": "six-and-a-half-hours-for-a-tenth-of-an-inch",
+      "link_label": "Six and a half hours for a tenth of an inch"
     },
     {
       "id": "DC-R19",
       "date": "2004-06",
       "date_label": "June 2004",
       "date_basis": "Month-level source label; no exact day inferred.",
-      "title": "Recover fader-pan manufacturing",
-      "summary": "accepted retained account Credit: Erik and manufacturing/supplier team.",
+      "title": "Making the assembly jigs",
+      "summary": "I made jigs at home during a manufacturing push that took two and a half weeks. We had allowed two months.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-c84321781b75"
-      ]
+      ],
+      "anchor": "straightening-the-first-fader-pans",
+      "link_label": "Straightening the first fader pans"
     },
     {
       "id": "DC-R21",
       "date": "2004-07-07",
       "date_label": "July 7, 2004",
       "date_basis": "Dated source action or document record; its stated status remains unchanged.",
-      "title": "Recap stand changes",
-      "summary": "Foot reinforcement and cable-opening changes, with expected availability and a remaining cable-protection limitation. Credit: Erik mechanical work; Gannon Kashiwa recap.",
+      "title": "Stiffer feet and larger holes",
+      "summary": "Gannon Kashiwa described the new foot reinforcement and larger openings for the cables.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-c84321781b75"
-      ]
+      ],
+      "anchor": "how-much-gap-could-we-live-with",
+      "link_label": "How much gap could we live with?"
     },
     {
       "id": "DC-R22",
       "date": "2004-07",
       "date_label": "July 2004",
       "date_basis": "Month-level source label; no exact day inferred.",
-      "title": "Measure neighboring module gaps",
-      "summary": "inspection and discussion Credit: Tom Oiwa; team.",
+      "title": "Twenty finished units",
+      "summary": "Tom Oiwa measured ten main and ten fader units. The largest top gap in both groups was 0.028 inch.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-c84321781b75"
-      ]
+      ],
+      "anchor": "how-much-gap-could-we-live-with",
+      "link_label": "How much gap could we live with?"
     },
     {
       "id": "DC-R27",
       "date": "2004-08",
       "date_label": "August 2004",
       "date_basis": "Month-level source label; no exact day inferred.",
-      "title": "Review crossbar lengths",
-      "summary": "dimension review Credit: Tom Oiwa; Erik.",
+      "title": "How long to make the rails",
+      "summary": "I explained to Tom why the crossbars were shorter than the units above them.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-c84321781b75"
-      ]
+      ],
+      "anchor": "when-a-studio-wanted-a-different-layout",
+      "link_label": "When a studio wanted a different layout"
     },
     {
       "id": "DC-R33",
       "date": "2004-12-09",
       "date_label": "December 9–13, 2004",
       "date_basis": "Displayed dated interval retained; individual source actions and states remain separate.",
-      "title": "Define corrected B-Mid rails",
-      "summary": "ECO 6581 includes revised drawings and a kit-revision request; full approval and delivery remain unresolved. Credit: Tom Oiwa preparation; Erik drawing check and approval.",
+      "title": "Checking the revised rails",
+      "summary": "I checked and approved the drawings Tom prepared for the 82.669 inch middle rails.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-c84321781b75"
       ],
-      "end_date": "2004-12-13"
+      "end_date": "2004-12-13",
+      "anchor": "when-a-studio-wanted-a-different-layout",
+      "link_label": "When a studio wanted a different layout"
     },
     {
       "id": "d-control-f1e8ac16cdd8",
       "date": "2005-01-05",
       "date_label": "January 5, 2005",
       "date_basis": "Dated source action or document record; its stated status remains unchanged.",
-      "title": "Release side-plate prototypes",
-      "summary": "Separate left and right parts at Rev 1. Credit: Erik.",
-      "phase": "main",
-      "category": "documented",
-      "prominence": "prominent",
-      "source_ids": [
-        "EV-c84321781b75"
-      ]
-    },
-    {
-      "id": "DC-R37",
-      "date": "2005-02-15",
-      "date_label": "February 15, 2005",
-      "date_basis": "Dated source action or document record; its stated status remains unchanged.",
-      "title": "Test replacement side plates",
-      "summary": "manual test then approval Credit: Brandon Cammack test; Erik approval.",
-      "phase": "main",
-      "category": "documented",
-      "prominence": "prominent",
-      "source_ids": [
-        "EV-c84321781b75"
-      ]
-    },
-    {
-      "id": "DC-R38",
-      "date": "2005-02-22",
-      "date_label": "February 22, 2005",
-      "date_basis": "Dated source action or document record; its stated status remains unchanged.",
-      "title": "Review side-plate rework feasibility",
-      "summary": "Proposed conversion process and compatibility question. Credit: Ed Stegall; Mary; engineering and manufacturing team.",
-      "phase": "main",
-      "category": "documented",
-      "prominence": "prominent",
-      "source_ids": [
-        "EV-c84321781b75"
-      ]
-    },
-    {
-      "id": "DC-R39",
-      "date": "2005-02-24",
-      "date_label": "February 24, 2005",
-      "date_basis": "Dated source action or document record; its stated status remains unchanged.",
-      "title": "Compare supplier revision states",
-      "summary": "Tracker separates drawing and ordered revisions from production balances; transmitted in March. Credit: m.cho and Ed Stegall tracker entries; Erik follow-up.",
-      "phase": "main",
-      "category": "documented",
-      "prominence": "prominent",
-      "source_ids": [
-        "EV-c84321781b75"
-      ]
-    },
-    {
-      "id": "d-control-19e586d2b5fc",
-      "date": "2005-02",
-      "date_label": "February–April 2005",
-      "date_basis": "Month-range source label; no exact endpoint days inferred.",
-      "title": "Carry side-plate change into manufacturing",
-      "summary": "rework/documentation progression Credit: Supplier; QA; Tom Oiwa; Erik.",
+      "title": "A new fastening detail",
+      "summary": "I issued left and right prototype plates with a threaded standoff in a formed recess.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-c84321781b75"
       ],
-      "end_date": "2005-04"
+      "anchor": "could-we-save-the-old-side-plates",
+      "link_label": "Could we save the old side plates?"
+    },
+    {
+      "id": "DC-R37",
+      "date": "2005-02-15",
+      "date_label": "February 15, 2005",
+      "date_basis": "Dated source action or document record; its stated status remains unchanged.",
+      "title": "An abuse test",
+      "summary": "Brandon Cammack damaged the cap while driving the screw. The attachment held.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-c84321781b75"
+      ],
+      "anchor": "could-we-save-the-old-side-plates",
+      "link_label": "Could we save the old side plates?"
+    },
+    {
+      "id": "DC-R38",
+      "date": "2005-02-22",
+      "date_label": "February 22, 2005",
+      "date_basis": "Dated source action or document record; its stated status remains unchanged.",
+      "title": "Could we convert the plates?",
+      "summary": "Mary O'Callaghan asked whether Mass Precision could rework the old plates. Ed Stegall described how the shop could do it.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-c84321781b75",
+        "EV-7a6d93176a39"
+      ],
+      "anchor": "could-we-save-the-old-side-plates",
+      "link_label": "Could we save the old side plates?"
+    },
+    {
+      "id": "DC-R39",
+      "date": "2005-02-24",
+      "date_label": "February 24, 2005",
+      "date_basis": "Dated source action or document record; its stated status remains unchanged.",
+      "title": "Which revision was on order?",
+      "summary": "The supplier records separated the revision we wanted from the one on the purchase order.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-c84321781b75"
+      ],
+      "anchor": "could-we-save-the-old-side-plates",
+      "link_label": "Could we save the old side plates?"
+    },
+    {
+      "id": "d-control-19e586d2b5fc",
+      "date": "2005-02",
+      "date_label": "February–April 2005",
+      "date_basis": "Month-range source label; no exact endpoint days inferred.",
+      "title": "Getting reworked parts through inspection",
+      "summary": "QA accepted the reworked parts. Tom started the change order and I delivered the drawings and models.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-c84321781b75"
+      ],
+      "end_date": "2005-04",
+      "anchor": "could-we-save-the-old-side-plates",
+      "link_label": "Could we save the old side plates?"
     },
     {
       "id": "DC-R42",
       "date": "2005-04",
       "date_label": "April 2005",
       "date_basis": "Month-level source label; no exact day inferred.",
-      "title": "Diagnose SVT stand flange",
-      "summary": "field diagnosis Credit: Erik; installation team.",
+      "title": "The flange under the pan",
+      "summary": "I reviewed the stand at Swedish Television. A high flange could hold the pan off the rails.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-c84321781b75"
-      ]
+      ],
+      "anchor": "on-the-studio-floor-and-in-a-truck",
+      "link_label": "On the studio floor and in a truck"
     },
     {
       "id": "DC-R45",
       "date": "2005-08",
       "date_label": "August 2005",
       "date_basis": "Month-level source label; no exact day inferred.",
-      "title": "Approve ECO6310 T1 samples",
-      "summary": "scoped sample approval Credit: Erik; supplier.",
+      "title": "Signing off on the molded samples",
+      "summary": "I checked the larger mounting holes and revised bosses and sent the approval to PPI.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-c84321781b75"
-      ]
+      ],
+      "anchor": "could-we-save-the-old-side-plates",
+      "link_label": "Could we save the old side plates?"
     },
     {
       "id": "DC-R48",
       "date": "",
       "date_label": "Undated production episode",
       "date_basis": "Date not established; no calendar coordinate assigned.",
-      "title": "Contain bowed steel fader pans",
-      "summary": "problem and recovery Credit: Erik; manufacturing/supplier team.",
+      "title": "The first 42 steel pans",
+      "summary": "I showed the team how to straighten the pans. The supplier changed the insertion sequence and added flattening.",
       "phase": "undated",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-c84321781b75"
-      ]
+      ],
+      "anchor": "straightening-the-first-fader-pans",
+      "link_label": "Straightening the first fader pans"
     },
     {
       "id": "DC-R49",
       "date": "",
       "date_label": "Undated prototype episode",
       "date_basis": "Date not established; no calendar coordinate assigned.",
-      "title": "Quarantine nonconforming boards",
-      "summary": "containment Credit: Erik; team; unnamed vendor.",
+      "title": "Four shop marks",
+      "summary": "We quarantined the prototype boards. None of the affected boards reached customers.",
       "phase": "undated",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-c84321781b75"
-      ]
+      ],
+      "anchor": "four-logos-on-prototype-boards",
+      "link_label": "Four logos on prototype boards"
     }
   ],
   "clusters": [],
   "verification": {
-    "method": "229-curation-baseline-v1+timeline-visualization-v1",
-    "scope": "Exact current reader wording, date labels, order, states and credit. Dates retain their displayed precision. Source-only material remains private; visualization is not claim approval or publication.",
+    "method": "Project 229 editorial review. Prior IDs and date precision retained. New material follows source dates only.",
+    "scope": "Article, selected media, attributions and event links.",
     "source_chronologies": [
       "EV-c84321781b75"
-    ]
+    ],
+    "prominent_event_count": 21,
+    "reviewed_on": "2026-12-17"
   }
 }

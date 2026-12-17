@@ -161,6 +161,48 @@
       "sourceSha256": "8b5ec07331bd4750a5398ad4f0becc9d9ffd4077eed1ffaa67b9d561627ea74e"
     },
     {
+      "slug": "d-command",
+      "title": "D-Command",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "subtitle": "A smaller desk built around the same controls",
+        "paragraphs": [
+          {
+            "id": "brief",
+            "text": "We wanted to put D-Control’s mixing and editing controls on a tabletop. The main unit had eight faders. We could add another 16 alongside it."
+          },
+          {
+            "id": "role",
+            "text": "I led mechanical engineering on D-Command. I designed the structure and panels and did the part and assembly drawings. That meant more than two dozen sheet metal parts and nine drawings that set out the mechanical requirements for the circuit boards."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "6b7fc9f3911ecdac1684f91f0085db8eb0978caee5e6a9af02a2239c52d4033c"
+    },
+    {
+      "slug": "d-control",
+      "title": "D-Control",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "subtitle": "One desk, up to 80 faders",
+        "paragraphs": [
+          {
+            "id": "brief",
+            "text": "We built D-Control in sections. A studio could put five banks of 16 faders alongside the main unit. Each section had its own steel pan. Once we bolted them together, the controls had to line up across the whole desk."
+          },
+          {
+            "id": "role",
+            "text": "I designed the stand and took over the mechanical work on the console early in the program. I worked out how the sections fit together, built assembly jigs and helped the factory recover the first run of warped steel pans. I was also the mechanical contact for installations."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "03399066d0e4275e650ffcdf611e5c4959020ee474327fccba569cbcc5a1343b"
+    },
+    {
       "slug": "digi-003",
       "title": "Digi 003",
       "roleId": null,

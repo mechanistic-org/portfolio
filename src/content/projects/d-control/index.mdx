@@ -4,7 +4,7 @@ slug: d-control
 tier: deep_dive
 category: control_surface
 date: 2003-04-14 00:00:00+00:00
-description: Designing the stand and integrating a modular studio console through assembly development, manufacturing recovery and sustaining changes.
+description: I designed the modular stand for Digidesign’s D-Control and took over mechanical engineering on the console, from assembly and tooling through production and installation.
 draft: false
 employer: digidesign
 forensic_metrics:
@@ -57,281 +57,357 @@ cyberspace:
   enable: true
   layout: linear
   stickies:
-  - id: early
+  - id: console-stand
     type: gallery
-    title: Early control-surface composition
-    caption: An early industrial-design rendering establishes the console and stand composition. It is design context, not a released configuration or sole-authorship claim.
-    data:
-      columns: 1
-      layout: masonry
-      images:
-      - src: /assets/d-control/bubbles/02_early_id/PCll_Rendering.jpg
-        alt: Early oblique rendering of D-Control and its stand.
-        aspectRatio: 1.1666666666666667
-    featuredIndices: []
-    deck: []
-  - id: stand
-    type: gallery
-    title: Modules on a configurable stand
-    caption: Exploded view from the stand packet, PDF page 77. A fader module is lifted above the rails; legs, foot plates and the rear crossbar remain visible. This is an assembly illustration, not a load-test result.
-    data:
-      columns: 1
-      layout: masonry
-      images:
-      - src: /assets/d-control/full-pass-247/stand-and-module.webp
-        alt: Exploded drawing of a D-Control fader module above the stand rails, crossbar, legs and foot plates.
-        aspectRatio: 1.54539600772698
-    featuredIndices: []
-    deck: []
-  - id: main
-    type: gallery
-    title: Inside the main unit
-    caption: Main-unit assembly drawing M910012268-00 Rev A, sheet 3 of 7 (MPI packet PDF page 7). The lifted upper panels expose supports and the lower assembly. Drawing callouts belong to this assembly sequence.
-    data:
-      columns: 1
-      layout: masonry
-      images:
-      - src: /assets/d-control/full-pass-247/main-unit-assembly.webp
-        alt: Main-unit assembly drawing with upper control panels lifted above the pan, rails and internal supports.
-        aspectRatio: 1.54539600772698
-    featuredIndices: []
-    deck: []
-  - id: gaps
-    type: gallery
-    title: Fit inspection across neighboring parts
-    caption: An inspection photograph records differing gaps where adjacent panels meet. It does not establish a root cause or a completed corrective-action disposition.
-    data:
-      columns: 1
-      layout: masonry
-      images:
-      - src: /assets/d-control/bubbles/03_gap_check/gap differences.jpg
-        alt: Close-up comparing gaps where adjacent D-Control panels meet.
-        aspectRatio: 1.2144846796657383
-    featuredIndices: []
-    deck: []
-  - id: molding
-    type: gallery
-    title: The molded edge
-    caption: The original annotation identifies a molding error at the side interface. The image is retained as inspection evidence without assigning it to a particular ECO or claiming the photographed unit was corrected.
-    data:
-      columns: 1
-      layout: masonry
-      images:
-      - src: /assets/d-control/bubbles/03_gap_check/moulding error.jpg
-        alt: Annotated close-up of the molded edge at the console side interface.
-        aspectRatio: 1.3915211970074812
-    featuredIndices: []
-    deck: []
-  - id: fit
-    type: gallery
-    title: Stand-to-console fit check
-    caption: Physical fit-check photograph from the stand inspection sequence. It illustrates the interface under review, without identifying a final corrective-action release.
-    data:
-      columns: 1
-      layout: masonry
-      images:
-      - src: /assets/d-control/bubbles/04_stand_fit_check/Picture 037.jpg
-        alt: Physical inspection photograph of the D-Control stand and console interface.
-        aspectRatio: 1.3333333333333333
-    featuredIndices: []
-    deck: []
-  - id: installed
-    type: gallery
-    title: D-Control in use
-    caption: An installed D-Control configuration from the project archive. This supports the product’s deployment context; it does not measure yield, prove closure of every field issue or identify an 80-fader installation.
-    data:
-      columns: 1
-      layout: masonry
-      images:
-      - src: /assets/d-control/bubbles/05_installations/D_Control_Music.jpg
-        alt: D-Control installed in a studio control room.
-        aspectRatio: 1.408450704225352
-    featuredIndices: []
-    deck: []
-  - id: review-foot-cover
-    type: gallery
-    title: Foot-cover design views, April 2003
-    caption: Two design views attached to the April 14, 2003 foot-cover email. The original ID option left a rear cutout; the selected extended heel covered the structural rear foot used with a loaded rear shelf. These are design views, not as-built dimensions or load-test evidence.
+    title: From the feet to the faders
     data:
       columns: 2
       layout: masonry
       images:
-      - src: /assets/d-control/curation-20260930/foot-cover-original-id.png
-        alt: Original foot-cover design view with rear cutout and exposed steel rear foot.
-        caption: Original ID option with a rear cutout for cable access, attached as vb2.pdf to the April 14, 2003 design email. This design view does not establish as-built dimensions or load capacity.
-      - src: /assets/d-control/curation-20260930/foot-cover-extended-heel.png
-        alt: Extended-heel foot-cover design view covering the rear foot with a side cable opening.
-        caption: Extended-heel option shown in vf2.pdf from the same email. The email records its selection to cover the structural rear foot for a loaded rear shelf; the drawing is not a production or load-test record.
-    featuredIndices: []
-    deck: []
-  - id: review-a-crossbar
+      - src: /assets/d-control/edition-20261217/stand-66.webp
+        alt: Leg with the two covers lifted away from the foot
+        caption: The steel foot extends behind the leg. The molded covers wrap around it.
+      - src: /assets/d-control/edition-20261217/stand-67.webp
+        alt: Two legs and a crossbar assembly
+        caption: The crossbar ties the two legs together at the back of the desk.
+      - src: /assets/d-control/edition-20261217/stand-69.webp
+        alt: Long rails bridging the two top brackets
+        caption: The rails bridge the legs. These are the surfaces the pans sit on.
+      - src: /assets/d-control/edition-20261217/stand-77.webp
+        alt: A fader module above the assembled stand
+        caption: The module sits across the rails. Its neighbors have to meet it at both the front and the back.
+  - id: early-stand
     type: gallery
-    title: The crossbar assembly
-    caption: A crossbar assembly, drawing 919013184-00 Rev A, sheet 1 of 1. The exploded view shows four panels between two extrusions. Its revision table records release per ECO 6159 on April 1, 2004; this is an assembly definition, not a record of a particular manufactured stand.
+    title: The shelf and the heel
     data:
-      columns: 1
+      columns: 2
       layout: masonry
       images:
-      - src: /assets/d-control/curation-20260930/a-crossbar-assembly-reva.png
-        alt: Exploded A crossbar assembly showing four perforated panels, two extrusions and their fasteners.
-        caption: A crossbar assembly, drawing 919013184-00 Rev A, sheet 1 of 1. The exploded view shows four panels between two extrusions. Its revision table records release per ECO 6159 on April 1, 2004; this is an assembly definition, not a record of a particular manufactured stand.
-    featuredIndices: []
-    deck: []
-  - id: review-d-front-support
+      - src: /assets/d-control/edition-20261217/corner.webp
+        alt: CAD detail of the shelf, upright and stand leg
+        caption: One of five views I sent around in August 2003. Look at the upright under the shelf and where it meets the crossbars.
+      - src: /assets/d-control/edition-20261217/architecture.webp
+        alt: Early arrangement of the shelf, two legs and support panels
+        caption: The shelf runs across the back of the console. The panels above the rails support the control surface.
+      - src: /assets/d-control/edition-20261217/review-foot-cover0.webp
+        alt: A steel heel protruding from the early plastic cover
+        caption: The silver end of the steel foot extends past the original cutout.
+      - src: /assets/d-control/edition-20261217/review-foot-cover1.webp
+        alt: Longer plastic cover following the profile of the foot
+        caption: I carried the cover back over the heel.
+  - id: sheet
     type: gallery
-    title: Defining the front pan support
-    caption: D front pan support, drawing 942011687-00 Rev 3, sheet 1 of 1. The revision table dates the added-slot change to February 20, 2004. Compared with Rev 2, the sheet shows a second slot and the same 70.564-inch overall dimension. This is a part definition, not evidence that the requested revision had been received or installed.
+    title: What the panels sit on
     data:
-      columns: 1
+      columns: 2
       layout: masonry
       images:
-      - src: /assets/d-control/curation-20260930/d-front-pan-support-rev3.png
-        alt: Full drawing sheet for D front pan support 942011687-00 Rev 3, with two visible slots and the revision table.
-        caption: D front pan support, drawing 942011687-00 Rev 3, sheet 1 of 1. The revision table dates the added-slot change to February 20, 2004. Compared with Rev 2, the sheet shows a second slot and the same 70.564-inch overall dimension. This is a part definition, not evidence that the requested revision had been received or installed.
-    featuredIndices: []
-    deck: []
+      - src: /assets/d-control/edition-20261217/main.webp
+        alt: Exploded drawing of the main unit
+        caption: The controls lift away in groups. Below them are the supports, rails and pan that hold them in register.
+      - src: /assets/d-control/edition-20261217/review-a-crossbar0.webp
+        alt: Drawing of a crossbar with four separate panels
+        caption: The drawing for the shorter stand shows how the four panels attach to a common crossbar.
+      - src: /assets/d-control/edition-20261217/review-d-front-support0.webp
+        alt: Front pan support with two long slots
+        caption: On this longer support a February revision added a second slot while holding the overall length at 70.564 inches.
+  - id: fit-check
+    type: gallery
+    title: One joint seen from three sides
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/d-control/edition-20261217/front.webp
+        alt: Two sets of faders on opposite sides of the joint
+        caption: At the front edge, sight along the silver trim across the joint.
+      - src: /assets/d-control/edition-20261217/rear.webp
+        alt: The joint between the two rear housings
+        caption: From behind, the upper edges meet over the gap between the housings.
+      - src: /assets/d-control/edition-20261217/screws.webp
+        alt: A row of fasteners under the pan
+        caption: The view from below shows the attachment points near the joint.
+  - id: gap-check
+    type: gallery
+    title: Reading the joints
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/d-control/edition-20261217/rise.webp
+        alt: Raised edge on the main panel
+        caption: The arrow marks a step in height. The main panel sits proud of the side panel.
+      - src: /assets/d-control/edition-20261217/panner.webp
+        alt: Panner panel with arrows at the four corners
+        caption: Here the width of the gap changes as you go around the panel.
+      - src: /assets/d-control/edition-20261217/good.webp
+        alt: Aligned surfaces at the right edge
+        caption: The inspector marked this joint as a good fit.
+      - src: /assets/d-control/edition-20261217/gap.webp
+        alt: Two pieces of silver trim at a vertical seam
+        caption: The ends of the trim make it easy to see the difference across the seam.
+      - src: /assets/d-control/edition-20261217/part.webp
+        alt: A mark where the molded cap meets the panel
+        caption: The inspection photo points out a local problem at the molded edge.
+  - id: studios
+    type: gallery
+    title: The desk in a room
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/d-control/edition-20261217/installed0.webp
+        alt: D-Control installed between studio monitors
+        caption: The control surface assembled in a studio. The long front edge makes a useful sight line across the modules.
+      - src: /assets/d-control/edition-20261217/early0.webp
+        alt: Early industrial design concept for D-Control
+        caption: An early industrial design rendering, with the monitor shelf elevated behind the meter bridge.
+synopsis:
+  version: 1
+  subtitle: One desk, up to 80 faders
+  paragraphs:
+  - id: brief
+    text: We built D-Control in sections. A studio could put five banks of 16 faders alongside the main unit. Each section had its own steel pan. Once we bolted them together, the controls had to line up across the whole desk.
+  - id: role
+    text: I designed the stand and took over the mechanical work on the console early in the program. I worked out how the sections fit together, built assembly jigs and helped the factory recover the first run of warped steel pans. I was also the mechanical contact for installations.
+cast:
+- name: Matt Cho
+  role: Drew the early circuit board outlines, mounting holes and control locations. I took over his mechanical work early in the program.
+  org: Digidesign
+  roster: key
+  linkedin: https://www.linkedin.com/in/matthewmcho
+  consent: editorial-approved
+- name: Tom Oiwa
+  role: Measured gaps on ten main units and ten fader units, drew the custom rails I designed and started the change order for the replacement side plates.
+  org: Digidesign
+  roster: key
+  consent: unset
+- name: Gannon Kashiwa
+  role: Summarized our changes to the feet and cable openings. Flagged the risk of shearing a cable if someone moved the console.
+  org: Digidesign
+  roster: key
+  linkedin: https://www.linkedin.com/in/gannon-kashiwa-62b962
+  consent: editorial-approved
+- name: Neal Breitbarth
+  role: Clarified which stand layouts engineering had approved when a request came in for three B sections.
+  org: Digidesign
+  roster: key
+  linkedin: https://www.linkedin.com/in/neal-breitbarth-8830bb7
+  consent: editorial-approved
+- name: Vicky Moreno
+  role: Specified how to package the new rail sets. Asked Tom to start the side plate change after the reworked parts checked out.
+  org: Digidesign
+  roster: key
+  consent: unset
+- name: Terri Merrell
+  role: Required the change order, models and drawings for the B-Mid rails and followed up on the first molded samples of the side caps.
+  org: Digidesign
+  roster: key
+  linkedin: https://www.linkedin.com/in/terri-merrell-54326312
+  consent: editorial-approved
+- name: Richard Entenman
+  role: Requested the three-B stand configuration and brought me the question about the stand flange at Swedish Television.
+  org: Digidesign
+  roster: key
+  linkedin: https://www.linkedin.com/in/richardentenman
+  consent: editorial-approved
+- name: Brandon Cammack
+  role: Put a load on the side cap while driving the screw. He damaged the cap, but the screw held.
+  org: Digidesign
+  roster: key
+  consent: unset
+- name: Mary O'Callaghan
+  role: Worked in manufacturing at the Menlo Park plant. Asked Mass Precision whether it could rework the existing side plates to the new design.
+  org: Digidesign
+  roster: key
+  linkedin: https://www.linkedin.com/in/mary-o-callaghan-463a1626
+  consent: editorial-approved
+- name: George Gouveia
+  role: Specified what he needed to send the rework to the supplier, including the change order, drawings, data files and instructions.
+  org: Digidesign
+  roster: key
+  consent: unset
+- name: Andreas Rimroth
+  role: Reported a 5 to 6 mm gap between the fader unit and the stand at Swedish Television when a replacement end cap would not fit.
+  org: Digidesign
+  roster: key
+  consent: unset
+- name: Ed Stegall
+  role: Proposed a way to rework the side plates and reported that the shop scrapped parts during the first setup.
+  org: Mass Precision
+  roster: key
+  linkedin: https://www.linkedin.com/in/edward-stegall-89a63814
+  consent: editorial-approved
+- name: Fidel Saucedo
+  role: Worked with Tom to trace a discrepancy in the rail lengths to the way the shop read the models.
+  org: Mass Precision
+  roster: key
+  consent: unset
+- name: Eli Manjarrez
+  role: Weighed the cost of visible fasteners and told the team which boards were ready for the prototype fader packs.
+  org: Digidesign
+  roster: stakeholder
+  linkedin: https://www.linkedin.com/in/eli-manjarrez-37a719
+  consent: editorial-approved
+- name: Stan Cotey
+  role: Suggested using less expensive Phillips screws where the person mixing could not see them.
+  org: Digidesign
+  roster: stakeholder
+  linkedin: https://www.linkedin.com/in/stan-cotey-1060941
+  consent: editorial-approved
+- name: Dave Lebolt
+  role: Asked the team to pay particular attention to the finish and heads of the visible screws near the top of the stand.
+  org: Digidesign
+  roster: stakeholder
+  linkedin: https://www.linkedin.com/in/davelebolt
+  consent: editorial-approved
+- name: Tom Dambly
+  role: Checked the stand assembly sequence with me and warned the trade show crew that the screws in the manual could differ from the prototype hardware.
+  org: Digidesign
+  roster: stakeholder
+  consent: unset
+- name: Brad Doran
+  role: Sent my fastener drawing to the crews in Europe and Asia and asked for the stand assembly manual for their trade shows.
+  org: Digidesign
+  roster: stakeholder
+  consent: unset
+- name: Carl Eikenberry
+  role: Put together a packaging spreadsheet for four crossbar lengths and seven support lengths.
+  org: Digidesign
+  roster: stakeholder
+  consent: unset
+- name: Al Siy
+  role: Flagged a difference between our rail lengths and the ones Mass Precision saw and asked me to check the models and drawings.
+  org: Digidesign
+  roster: stakeholder
+  consent: unset
+- name: Mary Carnero
+  role: Asked where the C-Mid and D-Mid parts went and requested clearer descriptions on the drawings for purchasing.
+  org: Digidesign
+  roster: stakeholder
+  consent: unset
+- name: Rosemary Rerich
+  role: Circulated the B-Mid rail change order, ECO 6581, for comment and approval.
+  org: Digidesign
+  roster: stakeholder
+  consent: unset
+- name: Doug Tornio
+  role: Explained the trackball board clearance problem and proposed separate part numbers for the D-Control and D-Show boards.
+  org: Digidesign
+  roster: stakeholder
+  consent: unset
+- name: Kerwin Yuen
+  role: Confirmed that the mechanical team accepted the proposed trackball board change.
+  org: Digidesign
+  roster: stakeholder
+  linkedin: https://www.linkedin.com/in/kerwin-yuen-981843a
+  consent: editorial-approved
+- name: Javier Villa
+  role: Reported test results for the fader boards and sent Eli prototype board sets for the main and fader units.
+  org: Digidesign
+  roster: stakeholder
+  linkedin: https://www.linkedin.com/in/javier-villa-a3bb465
+  consent: editorial-approved
+- name: Eamonn Fay
+  role: Offered firmware for the fader motor controller and explained why the boards needed a JTAG debugger to load it.
+  org: Digidesign
+  roster: stakeholder
+  linkedin: https://www.linkedin.com/in/eamonn-fay-11387443
+  consent: editorial-approved
+- name: Ed Bangert
+  role: Offered to program the controller chip from Eamonn’s output file.
+  org: Digidesign
+  roster: stakeholder
+  linkedin: https://www.linkedin.com/in/ed-bangert-32606317
+  consent: editorial-approved
+- name: Cheryl Taylor
+  role: Asked Fidel whether the shop could rework the B-Mid rails and who would cover the cost.
+  org: Mass Precision
+  roster: stakeholder
+  linkedin: https://www.linkedin.com/in/cheryl-taylor-830b8117
+  consent: editorial-approved
+- name: Glenn Brown
+  role: Quoted tooling and aluminum for the stand leg and both crossbars.
+  org: Anaheim Extrusion
+  roster: stakeholder
+  consent: unset
+- name: Jason Middleton
+  role: Confirmed receipt of my approval for the first molded side caps.
+  org: Preproduction Plastics
+  roster: stakeholder
+  consent: unset
 ---
 
-D-Control, known internally as Buckley, PC II or ProControl II, put a large Pro Tools control surface on a configurable stand. I designed the stand and took over Matt Cho's mechanical work early in the program. The responsibility grew into console integration, manufacturing recovery and sustaining changes. Matt's earlier work remains part of that history: the surviving 2002-2003 PCB interface drawings carry his authorship. Electrical design, software, industrial design, purchasing, quality and production were shared team responsibilities. 
+## How the stand held the console
 
-## One console, several configurations
+[Matt Cho](https://www.linkedin.com/in/matthewmcho) had laid out the circuit boards, mounting holes and control locations on the early mechanical drawings. My job was to carry those relationships through the rest of the structure. How do you support a row of separate steel pans and get their top surfaces to line up?
 
-The product combined a main unit with separate 16-channel fader modules. The D-Control guide describes expansion to 80 faders: five fader modules **plus the main unit**. Each main or fader unit had its own power connection. That modularity made the stand and the interfaces between neighboring units central engineering problems. A configuration had to work as an assembled structure, with the surface controls, meter bridges and cosmetic edges meeting correctly. 
+The legs carried the rails, the rails carried the pans and each pan carried a set of panels full of controls. A high spot under one pan could show up as a step between two panels. There were adjustments to make at every joint.
 
-The main-unit assembly drawing shows the physical layers: a lower pan, side structure and rails, internal supports, and upper control-panel assemblies. PCB dimensional-control drawings located board outlines, mounting holes, controls and connectors within that package. They defined mechanical interfaces to the electronics; they were not circuit-design ownership. 
+## The stand in seven configurations
 
-## The stand began with feature tradeoffs
+On a 32-fader D-Control, the engineer could put the main unit on the left, in the middle or on the right. All three layouts sat on the same two legs. I modeled all seven stand configurations in Pro/ENGINEER and made a drawing for each one.
 
-The 2003 correspondence follows the stand before the production problems. In April I extended the heel of the foot cover to support the rear steel foot when the shelf was loaded, departing from the earlier industrial-design cutout. By May, unresolved price points were holding up the stand and shelving work. The June feature review put construction choices in front of the team: a separate bolt-on heel, a thick flat foot with a formed saddle, two-piece legs, shelf fasteners and cable routing. 
+Going from 16 to 48 faders meant adding two more banks of 16 and a third leg. I could reuse the 57.11-inch crossbar behind the first two pans. The front and rear rails under those pans now shared the middle leg with a second pair. To make room, I shortened both rails by 1.73 inches.
 
-Those were interacting choices. A cable path inside the leg changed fabrication work; concealed shelf fasteners affected the shelf structure; the heel had to support the loaded arrangement while fitting the intended appearance. The June exchange records proposals and cost questions, rather than a single frozen design. The later stand packet carries those interfaces into part and assembly definitions. A July 6, 2004 drawing, for example, releases a stiffened main foot plate with a welded reinforcement under ECO 6325.
+## Where the shelf load went
 
-The stand kept changing as the team learned from assembly. A July 7 recap of the mechanical changes described a welded foot stiffener to address reported flex and larger openings through the top brackets and feet for cables. It also recorded a remaining compromise: the cable exit at the foot provided no shear protection if someone moved the console. The recap called the changes effective immediately while warning that parts might take another month to become available. 
+Industrial design had cut back the plastic cover at the heel, but I needed the steel foot to extend under the loaded shelf. I drew the cover out over it.
 
-Configuration work continued after the initial release. In August 2004, Tom Oiwa questioned the C-Mid and D-Mid crossbar lengths and the precision of their dimensions. I explained that the crossbars were intentionally shorter than the overall dimensions of the units they supported. The exchange is useful evidence of design intent and manufacturing review. Its four-decimal calculations do not establish a measured system tolerance.
+The shelf also attached to the horizontal crossbars. Changing the shelf meant revisiting the same metalwork I was trying to stiffen. In October 2003 I wanted another round of sheet metal in hand to check the rigidity before we committed to the plastics.
 
-In the follow-up I agreed to three decimal places, but asked which feature Tom wanted to loosen and said I did not want parts less accurate than those already being received. The custom-configuration rails also had a separate handoff: I designed the parts, Tom completed drawings and submitted ECO 6371, and Vicky Moreno described her team's planned pre-staging and custom stand builds. The surviving ECO requests Rev A for four C-Mid and D-Mid front and rear rail parts. Its blank approval and effectivity fields leave their release and delivery unresolved. 
+## Six and a half hours for a tenth of an inch
 
-Custom requests also had a defined approval boundary. On October 7, 2004, Richard Entenman requested B-Mid supports for a customer's three-B stand arrangement and proposed an in-house test before shipment. Neal Breitbarth corrected the premise: only configurations on the chart supplied to production had engineering approval. Vicky Moreno confirmed the distinction between those configurations and custom stand requests. That exchange records a request and an approval boundary; it does not establish a tested or delivered three-B stand.
+In January I made a cover for the middle leg, tightened the margin around the outline from 0.040 to 0.015 inch and increased the overlap to 0.100 inch. Anything over 0.050 broke the master model. I spent more than six and a half hours on the overlap alone. By the time I wrote back that night I had the master back together. I still had to regenerate the individual parts.
 
-Later B-Mid work exposed a different handoff problem. In December 2004, Tom Oiwa reported that MASS read the rail models as 84.478 inches until regeneration changed the reading to the intended 82.83 inches. I identified unregenerated files and asked whether the pan mounting holes had been adjusted for the shorter length. Tom described adapting the existing B-End models; the B-End PDFs I supplied still defined the longer parts. He later reported sending cleaned files to Terri Merrell with my help. Terri required the ECO, files and PDFs to go through DOC IN for signatures, and Vicky Moreno was still asking whether the ECO was complete on December 13. This records diagnosis and a reported file handoff; it does not establish approved release or delivery of corrected rails.
+Even the screw heads had to be settled before I could send out the sheet metal. The socket heads we wanted needed threaded inserts. The cheaper screws would cut their own threads and take a different hole. I kept the inserts for that round so we could see the screws in the finished assembly before deciding where to economize.
 
-The later drawing package makes the next definition explicit. ECO 6581, dated December 9, changed the B-Mid length from 82.83 to 82.669 inches. Tom prepared the revised front and rear drawings, and I checked and approved those sheets. The ECO also requested a revision to the associated kit. Its approval and effectivity fields remained blank in the surviving copy, and the December 13 email still requested approval. Corrected drawings are therefore documented; production release and delivery are not established by this package.
+## Leave the screws loose
 
-The stand was still being defined at the component level as its cost model developed. The July 2003 and January 2004 sheets both describe a one-main, one-fader configuration, but list different crossbar and bracket quantities and a more detailed list of support parts. The later sheet still marks several prices as estimates awaiting quotes. These records show the configuration taking shape; they do not establish a production-cost reduction.
+At the factory the main and fader units went together with the fasteners loose. The assemblers checked the top, front and inside faces for flatness and squareness, then adjusted the parts and checked again. The main unit went through burn-in before the cosmetic overlays went on.
 
-| Configuration A worksheet | July 28, 2003 · Rev1A | January 28, 2004 · Rev1C |
-|---|---|---|
-| Named system | One main, one fader | One main, one fader |
-| Crossbar A quantity | 3 | 2 |
-| Crossbar-bracket quantity | 6 | 2 |
-| Recorded support parts | Pan supports and ankle braces | Pan supports, support brackets, pan plates and main/fader panels |
-| Plastic-cover rows | Left/right inner shrouds listed | Heel caps listed; no inner-shroud rows |
-| Cost-model state | Displayed sheet-metal subtotal differs from its row sum | Several prices await quotes or re-quotes; one quantity remains tentative |
+We did much the same thing a second time at the studio. With the units loose on the rails, the installer engaged the alignment pins between them and used a nylon ratchet strap to draw the legs together. If the units still needed help coming together, the strap could do that too. You had to keep it off the switches and encoders.
 
-*Two surviving configuration worksheets show changing part definitions, not a verified production-cost trend. Part scope and total-cost bases differ; these sheets do not establish realized savings or prove that the listed variants were built.*
+## Straightening the first fader pans
 
-The January 13, 2004 Mass Precision pricing sheet lists unit costs for quarterly releases against annual planning quantities. Several of those prices recur in the January 28 configuration model, while the crossbar bracket carries a separate estimate pending re-quote. This connects the working model to supplier pricing without establishing what was ordered or delivered.
+We rejected more than half of the first 42 steel fader pans. Pressing in the threaded hardware stretched the sheet locally. The pans bowed enough that the side plates wouldn’t line up.
 
-The stand’s modular structure is visible inside the crossbar assemblies. The A crossbar’s Rev1 bill of materials lists four different panel parts: a small-slot and a slotted version for both the main and fader sections. Rev A lists two of each slotted panel instead, retaining two crossbar extrusions. The exploded drawing shows those four panels fastening between the extrusions. This is a change in the documented assembly definition; the surviving lists do not establish the reason for it or a manufacturing saving.
+I showed how to work a pan back over the edge of a table. That let us salvage parts while the supplier changed the order of insertion and added a flattening operation.
 
-The stand also needed the right revision of each part at assembly. An undated parts-tracking sheet lists Rev 3 for the D front and rear pan supports, but records that Rev 2 had arrived. The front-support drawing shows a concrete difference: its February 20, 2004 revision adds a second visible slot while retaining the same overall length. The front-support drawing’s March 31 table identifies Rev A with Rev 3. These records establish the intended definition and a reported receiving mismatch; they do not show when replacement parts arrived or that the discrepancy was closed.
+I made assembly jigs at home during that production push. We had allowed two months for the manufacturing work. I got through that round in two and a half weeks. We were still finding fit problems as more units came together.
 
-Revision control extended beyond the stand. A February 2005 supplier tracker kept Digidesign’s drawing revision, the revision ordered at Mass Precision, purchase-order quantities, production balances and quantities still due in separate columns. Several console parts still showed different drawing and ordered revisions. The March correspondence used that comparison to chase missing files and correct a part-number typo. It records the work of aligning design and supplier records, rather than a completed shipment or a closed revision discrepancy.
+## How much gap could we live with?
 
-## Geometry had to survive assembly
+Tom Oiwa took a precision square and thickness gauges to ten finished main units and ten fader units. The widest gap across the top was 0.028 inch in each group. We were still trying to decide what to accept. Tom wanted to compare the units on their own and on the stand before we ordered fixtures.
 
-The manufacturing instructions make alignment part of the build sequence. Both main and fader assemblies started with screws loose enough for adjustment. Before installing the covers, the process called for flatness and squareness checks across the top, front and inside surfaces. Assemblers were to loosen, realign and recheck a unit that failed those checks. The main-unit instructions also controlled harness routing and delayed the cosmetic overlays until after burn-in. 
+The stand needed work too. [Gannon Kashiwa](https://www.linkedin.com/in/gannon-kashiwa-62b962) described the changes in July 2004. We welded a stiffener under the foot and opened up the cable passages through the top bracket and the foot. Moving the console could still pinch a cable at the exit.
 
-The installation guide used the same principle at system scale. Alignment pins joined neighboring units while their attachments to the rails remained loose. A ratcheting nylon strap closed the stand legs; if necessary, it also brought the units together before the remaining fasteners were tightened. The guide explicitly kept the strap clear of switches and encoders. Adjustment was designed into the assembly method.
+## When a studio wanted a different layout
 
-Service access depended on those interfaces too. The service guide describes reaching internal assemblies through removable control panels and separating cable connections in sequence. To reach the side plates on a console in its stand, it calls for loosening the stand joints before moving the legs apart. The structure had to support disassembly as well as the initial build. 
+I designed the custom rails and Tom drew them. The rails had to be a little shorter than the overall width of the units they carried. When Tom asked about the decimal places on the drawing I wanted to know which feature we could actually afford to loosen.
 
-Inspection then tested whether the parts and process delivered that intent. Tom’s July 14, 2004 report measured ten completed main units and ten fader units with a precision square and thickness gauges. The widest top-panel gap reached 0.028 inch in both groups. He was collecting data to help choose an allowable manufacturing gap; the report does not establish an adopted acceptance limit. On July 30, he called for further squareness checks with units both separate and installed before ordering fixtures. The inspection photographs locate the interfaces under review, without proving that every condition was resolved by one change. 
+In October [Richard Entenman](https://www.linkedin.com/in/richardentenman) asked about a custom layout with three B stands. [Neal Breitbarth](https://www.linkedin.com/in/neal-breitbarth-8830bb7) reminded us that production had a chart of the combinations Engineering had approved. This one was outside it.
 
-The inspection photographs recorded different local conditions: one panel stood above its neighbor, a panner panel showed unequal gaps, and another joint was marked as meeting well. Together with the underside assembly views, these images locate the interfaces being checked. They do not establish a single cause or a common resolution for every condition.
+That December the sheet metal shop opened a model for a middle rail and got 84.478 inches. Regenerating the file brought it down to 82.830. I asked Tom whether the mounting holes in the pan had moved with it. [Terri Merrell](https://www.linkedin.com/in/terri-merrell-54326312) needed the models, drawings and change order to go through document control together. The revised rail drawings I checked and approved called for 82.669 inches.
 
-## Recovering the manufacturing process
+## Four logos on prototype boards
 
-The first 42 steel fader pans exposed a basic forming problem. PEM hardware insertion stretched the sheet locally and bowed the pans enough that more than half were rejected; the side-plate interfaces would not line up. My immediate response was to demonstrate cold work over a table edge to recover flatness. The supplier correction redistributed the insertion sequence and added flattening after insertion. Immediate salvage and the process change were separate parts of the recovery. 
+We had specified V-0 material. We found V-2 on 90 percent of the prototype boards from one supplier. Four different shop marks turned up on the boards. The supplier had been farming out the work.
 
-The June 2004 manufacturing and DFM campaign was estimated at two months; my retained account records completing it in 2.5 weeks, including home-built assembly jigs. The immediate recovery got usable parts and tooling into the process, while fit and production work continued afterward. 
+We quarantined the boards and checked what had reached customers. None of the affected boards shipped. We stopped using that supplier for prototypes.
 
-### Prototype board containment
+## Could we save the old side plates?
 
-A separate prototype-board investigation found V-2 material in 90% of one unnamed vendor's prototype population, where V-0 was required. Four shop logos exposed uncontrolled subcontracting. We quarantined the affected prototypes, checked customer exposure and terminated that vendor for prototype work. The retained correction record states that no affected boards shipped. This was a bounded containment result, separate from the pan and stand work. 
+I changed the way the side cap fastened to the console. My new left and right side plates put a threaded standoff in a formed recess. Brandon Cammack leaned on the cap and moved it around while driving the screw. He damaged the cap. The fastener held, and I approved the parts.
 
-## Sustaining work after launch
+We still had the old plates. [Mary O'Callaghan](https://www.linkedin.com/in/mary-o-callaghan-463a1626) asked Mass Precision if they could convert them. [Ed Stegall](https://www.linkedin.com/in/edward-stegall-89a63814) worked out a sequence to remove the old insert, flatten and reform the sheet, fit the standoff and repaint the plate. The first setup scrapped parts. By April 2005 QA had accepted reworked samples and I’d delivered the drawings and models for the change.
 
-The engineering responsibility continued into installed systems and production changes. In June 2004 I volunteered as the mechanical group's point person for assembly and installation issues, working with installers, QA and manufacturing. The 2005 correspondence shows why that role still mattered: a successful part test did not automatically settle rework, documentation or release. 
+That August I signed off on the molded samples for a separate change to the side caps. We’d opened the mounting holes from 0.200 to 0.250 inch, enlarged the bosses and raised five of them by 0.050 inch.
 
-The replacement side plates had a prototype definition before their production transition. My January 5, 2005 drawings identify separate left and right parts, both at Rev 1 and released to prototype. They replace the older fastening detail with a standoff at a formed recess.
+## On the studio floor and in a truck
 
-For those replacement side plates, Brandon Cammack reported an aggressive manual test on February 15, 2005. He loaded and moved the side cap while driving the screw, damaging the cap while the fastening interface continued to hold. I approved the parts after that report. It was a useful abuse test, not a quantified qualification of every production unit. 
+At Swedish Television the question was whether a flange on the stand was too high. It needed to sit parallel to the underside of the console. If it held the pan up off the rails, we could lose the alignment we’d worked for at the factory.
 
-A February 22 supplier exchange still treated rework as a feasibility question. Ed Stegall proposed removing the old insert, flattening and forming the sheet, installing the new standoff, and repainting. Mary asked whether that process could convert the old plates to the new design; the exchange was not an instruction to start work.
+On some of the bigger custom installations the crew was having the middle feet drilled to anchor the desk. Before adding holes to every foot I wanted to know what the floor was made of, which legs needed anchors and how much room there was for the bolts.
 
-Getting the change into manufacturing took further work. The team still needed second-operation drawings and an ECO; the supplier's first rework setup scrapped parts. By April, QA reported acceptable reworked parts. Tom initiated urgent ECO 8045 to replace the old side plates with my 9420-13080-01/-02 designs, and I delivered the drawings and models on April 15. Purchasing, QA, manufacturing and mechanical engineering each owned part of that transition. 
-
-The Swedish Television installation raised a different interface question. In April 2005 I reviewed the stand-flange condition and explained that the flange was intended to lie parallel to the underside of the unit. The concerning case was a flange sitting too high and preventing the pan from seating squarely on the rails. The selected correspondence establishes that diagnosis; it does not establish a completed replacement or inspection-gauge rollout. 
-
-The plastic changes had their own verification trail. ECO 6310 enlarged mounting holes from 0.200 to 0.250 inch, enlarged their bosses and raised five bosses by 0.050 inch. Deviation 1212 covered interim reaming; the Rev B part record specifies Noryl. On August 1, 2005, I confirmed that the T1 samples incorporated the ECO changes and sent the signed approval to PPI, the molder. That is a documented sample-approval endpoint, not proof that all field fit issues had disappeared. ECO 8197's side-plate relief remains a separate change. 
-
-## What the record establishes
-
-| Period | Engineering work |
-| --- | --- |
-| 2002-2003 | Matt Cho's early interface drawings; my stand development and feature/cost reviews in 2003. |
-| Spring-summer 2004 | Stand release, assembly instructions, manufacturing recovery and installation feedback. |
-| Later 2004 | Configuration dimensions, crossbar review and continuing fit investigation. |
-| 2005 | Side-plate testing and release work, field-interface diagnosis and ECO 6310 T1 sample approval. |
-
-These are documented stages, not exact employment or responsibility-transfer dates. I designed the stand and took over Matt's work early; the precise handoff date remains unspecified. The selected record establishes involvement through August 2005 without making that my final D-Control deliverable. 
-
-D-Control shipped and appears in the installed-system archive. The engineering outcome was a modular product supported by detailed part definitions, an adjustable assembly sequence, containment when parts failed and continued production support. The stand, console and cosmetic interfaces had to work together in the factory and again when assembled at a customer's studio. 
-
-## Source trail
-
-The eight remaining native stand workbooks distinguish supplier pricing, planning quantities, blank costing fields and leg definitions; their source-state and arithmetic limits remain in the private research record.
-
-The December B-Mid follow-up joins the native model and file-identity discussion to the December 9 ECO 6581 package. That package documents corrected 82.669-inch front and rear drawings and a requested kit revision. Full ECO approval, effectivity and physical delivery remain unresolved; its B-End reuse instruction also conflicts with the earlier B-End length definition.
-
-The later stand check joins four native parts workbooks, the August 25 dimension-drawing transmission, the September notch correspondence and the October 7 custom-configuration approval boundary. The examined record still does not close ECO 6371 or the corrected 48-fader drawing delivery.
-
-The August rail account uses the native C-Mid correspondence and its ECO 6371 attachment. Earlier drawings with the same part numbers describe different crossbars and lengths, so they are not treated as the August release definitions.
-
-The stand revision account also uses the undated parts-receiving sheet and the front-support Rev 2, Rev 3 and Rev A drawing states. Those definitions do not establish replacement-part receipt or closure.
-
-The account draws on the stand and PCB drawing packets, the main/fader manufacturing instructions, the D-Control installation guide, contemporaneous 2003-2005 correspondence and my retained corrections and role clarification. Assembly illustrations, design renders, inspection photographs and installed-system photographs serve different purposes; their captions preserve those distinctions.
-
-## Proposed development timeline
-
-This proposed selection preserves the dates and states in the source record. Plans, tests, drawing releases and delivered outcomes remain distinct; undated records are not assigned calendar coordinates.
-
-- **April–June 2003 - Develop stand features.** alternatives and cost review Credit: Erik; ID/program team.
-- **July 28, 2003 - Record Configuration A Rev1A.** Worksheet for one main and one fader, listing three A crossbars and six crossbar brackets; not a build milestone.
-- **January 28, 2004 - Record Configuration A Rev1C.** Revised worksheet lists two A crossbars and two brackets, expanded supports and pending quotes; not a verified cost reduction.
-
-- **June 2004 - Recover fader-pan manufacturing.** accepted retained account Credit: Erik and manufacturing/supplier team.
-
-- **July 7, 2004 - Recap stand changes.** Foot reinforcement and cable-opening changes, with expected availability and a remaining cable-protection limitation. Credit: Erik mechanical work; Gannon Kashiwa recap.
-- **July 2004 - Measure neighboring module gaps.** inspection and discussion Credit: Tom Oiwa; team.
-- **August 2004 - Review crossbar lengths.** dimension review Credit: Tom Oiwa; Erik.
-
-- **December 9–13, 2004 - Define corrected B-Mid rails.** ECO 6581 includes revised drawings and a kit-revision request; full approval and delivery remain unresolved. Credit: Tom Oiwa preparation; Erik drawing check and approval.
-- **January 5, 2005 - Release side-plate prototypes.** Separate left and right parts at Rev 1. Credit: Erik.
-- **February 15, 2005 - Test replacement side plates.** manual test then approval Credit: Brandon Cammack test; Erik approval.
-
-- **February 22, 2005 - Review side-plate rework feasibility.** Proposed conversion process and compatibility question. Credit: Ed Stegall; Mary; engineering and manufacturing team.
-- **February 24, 2005 - Compare supplier revision states.** Tracker separates drawing and ordered revisions from production balances; transmitted in March. Credit: m.cho and Ed Stegall tracker entries; Erik follow-up.
-- **February–April 2005 - Carry side-plate change into manufacturing.** rework/documentation progression Credit: Supplier; QA; Tom Oiwa; Erik.
-- **April 2005 - Diagnose SVT stand flange.** field diagnosis Credit: Erik; installation team.
-- **August 2005 - Approve ECO6310 T1 samples.** scoped sample approval Credit: Erik; supplier.
-
-### Undated records
-
-These records retain their own evidence and are not placed after the dated events as a claim about sequence.
-
-- **Undated production episode - Contain bowed steel fader pans.** problem and recovery Credit: Erik; manufacturing/supplier team.
-- **Undated prototype episode - Quarantine nonconforming boards.** containment Credit: Erik; team; unnamed vendor.
-
+Effanel wanted a 32-fader console for a remote truck. I helped the team prepare that one for travel. Vicky Moreno reported that the crew had locked down screws, secured the connectors and soldered the wires directly to the LED power supply board. The truck installation was still ahead of them.

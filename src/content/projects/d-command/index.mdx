@@ -5,7 +5,7 @@ tier: deep_dive
 category: control_surface
 client: []
 date: 2004-04-14 00:00:00+00:00
-description: Adapting a studio-console architecture through component reuse, mechanical interfaces, coated panels and production transfer.
+description: I led mechanical engineering on D-Command, from the first board layouts and the design of the molded panels to assembly drawings, tooling and the production handoff.
 draft: false
 employer: digidesign
 heroImage: /assets/d-command/d-command-hero-01-xl.webp
@@ -45,73 +45,96 @@ cyberspace:
   enable: true
   layout: linear
   stickies:
-  - id: product
+  - id: console-stack
     type: gallery
-    title: The modular surface
-    caption: 'Top view of a 24-fader D-Command configuration: the 16-channel fader module sits beside the main unit and its eight channel strips. Product context, not a thermal or compliance test.'
+    title: Look through the control surface
     data:
-      columns: 1
+      columns: 2
       layout: masonry
       images:
-      - src: /assets/d-command/bubbles/01_intro/D-CommandLarge.jpg
-        alt: Top view of D-Command, showing the fader module on the left and main unit on the right.
-        aspectRatio: 1.8199233716475096
-    featuredIndices: []
-    deck: []
-  - id: layout
+      - src: /assets/d-command/edition-20261217/stage0.webp
+        alt: Main unit with the fader bank on the left and the controls on the right
+        caption: Start at the row of eight faders. Follow the split in the surface from the rightmost fader up to the meters.
+      - src: /assets/d-command/edition-20261217/stage1.webp
+        alt: Switches and rotary controls on the boards under the panels
+        caption: With the covers hidden you can see just how many parts on the boards have to find their way through the plastic.
+      - src: /assets/d-command/edition-20261217/stage2.webp
+        alt: Green board outlines and their mounting patterns
+        caption: The vertical rib divides the eight channel strips from the rest of the desk. The holes in the boards locate them on the metalwork.
+      - src: /assets/d-command/edition-20261217/stage3.webp
+        alt: Main chassis, rails and ventilated pan
+        caption: The rails span the width of the desk. Look down through the open bays to the air holes in the bottom pan.
+  - id: layouts
     type: gallery
-    title: An early main-unit layout
-    caption: Annotated PC2 Jr main layout, Rev 6, dated October 3, 2003. The labels describe provisional assembly divisions; the visible placeholder part numbers are not released part identities.
+    title: Eight channels on their own or 24 together
     data:
-      columns: 1
+      columns: 2
       layout: masonry
       images:
-      - src: /assets/d-command/bubbles/02_architecture/danko_main_withlabels.png
-        alt: Early annotated main-unit layout with eight channel strips, processing controls and provisional assembly labels.
-        aspectRatio: 0.8363780778395552
-    featuredIndices: []
-    deck: []
-  - id: assembly
+      - src: /assets/d-command/edition-20261217/product.webp
+        alt: D-Command with the expansion module on the left
+        caption: The first 16 faders belong to the expansion unit. The eight on the right are part of the main unit.
+      - src: /assets/d-command/edition-20261217/layout.webp
+        alt: Early control layout of the main section
+        caption: The fader bank occupies the lower left. The transport controls sit along the front, within reach of the faders.
+      - src: /assets/d-command/edition-20261217/review-pcjr-fader.webp
+        alt: Earlier layout for the expansion unit
+        caption: The 16-channel module in the October 2003 layout. The project was still called PC Jr.
+  - id: board-locations
     type: gallery
-    title: Structure beneath the controls
-    caption: Crop from main-unit assembly drawing 9100-12900-00 Rev B, sheet 2 of 5. The lifted control assembly exposes the perforated pan, supporting rails and power supplies. Numbered callouts belong to the original drawing.
+    title: Two of my board drawings
     data:
-      columns: 1
+      columns: 2
       layout: masonry
       images:
-      - src: /assets/d-command/full-pass-248/main-unit-open.webp
-        alt: Main-unit assembly drawing with channel-strip controls lifted above the pan and rails, and power supplies visible on the right.
-        aspectRatio: 1.75658419792498
-    featuredIndices: []
-    deck: []
-  - id: masking
+      - src: /assets/d-command/edition-20261217/main-top.webp
+        alt: Main Top board drawing with the hole pattern and control centers
+        caption: Main Top, Revision 4. Compare the mounting pattern with the rows of encoders. The connector changes I sent back in January are on the next revision.
+      - src: /assets/d-command/edition-20261217/main-bottom.webp
+        alt: Main Bottom board drawing with the transport switch layout
+        caption: Main Bottom, Revision 2. Look for the cutout at the lower edge. You can see the same opening in the board view above.
+  - id: panels
     type: gallery
-    title: The panel and its coating boundaries
-    caption: Retained masking-detail sheet for plastic main-bottom panel 9440-12920-00. It shows the panel underside, openings and masking boundaries. The Rev B history removes sheet 2; this view documents design history and is not the released work instruction.
+    title: From the pan to the button openings
     data:
-      columns: 1
+      columns: 2
       layout: masonry
       images:
-      - src: /assets/d-command/full-pass-248/main-panel-masking.webp
-        alt: Historical drawing of the control-panel underside with openings, bosses and coating-mask callouts.
-        aspectRatio: 1.5449438202247192
-    featuredIndices: []
-    deck: []
-  - id: review-pcjr-fader
+      - src: /assets/d-command/edition-20261217/assembly.webp
+        alt: D-Command main assembly with the front panels lifted away
+        caption: The open main assembly shows the control boards relative to the front rail and the sheet metal underneath.
+      - src: /assets/d-command/edition-20261217/masking.webp
+        alt: Masking detail on the main bottom panel
+        caption: The masking drawing defines where the conductive coating goes on the underside of the lower panel.
+  - id: sprue
     type: gallery
-    title: The companion fader-module layout
-    caption: Annotated PC2 Jr fader-pack layout, Rev 6, dated October 3, 2003. The sixteen faders and provisional Danko assembly labels complement the main-unit layout. Placeholder part numbers document the layout study; they are not released part identities.
+    title: Where the sprue would land
     data:
-      columns: 1
+      columns: 2
       layout: masonry
       images:
-      - src: /assets/d-command/curation-20260930/pc2-jr-fader-rev6.png
-        alt: Early sixteen-fader expansion-module layout labelled PC2 Jr, with provisional Danko meter, knob and fader-panel assemblies.
-        caption: Annotated PC2 Jr fader-pack layout, Rev 6, dated October 3, 2003. The sixteen faders and provisional Danko assembly labels complement the main-unit layout. Placeholder part numbers document the layout study; they are not released part identities.
-    featuredIndices: []
-    deck: []
+      - src: /assets/d-command/edition-20261217/option.webp
+        alt: The molder’s original arrow pointing to the central gate
+        caption: The molder’s proposal. The purple post shows where the material would come in. Trimming it would still leave a high spot.
+      - src: /assets/d-command/edition-20261217/revised.webp
+        alt: Two arrows pointing inside the locating features
+        caption: My reply. Either of the two pockets I marked would keep the trimmed end away from the mating surface.
+      - src: /assets/d-command/edition-20261217/flange1.webp
+        alt: Original thin flange proposal
+        caption: The first option reduced the flange to an eighth of an inch. Look at the bottom left view.
+      - src: /assets/d-command/edition-20261217/flange2.webp
+        alt: Ribs inside the deeper flange
+        caption: I chose the second option. Coring out the full quarter-inch flange left a ribbed structure inside.
 teamSize: Cross-functional
 endDate: 2005-05-13 00:00:00+00:00
+synopsis:
+  version: 1
+  subtitle: A smaller desk built around the same controls
+  paragraphs:
+  - id: brief
+    text: We wanted to put D-Control’s mixing and editing controls on a tabletop. The main unit had eight faders. We could add another 16 alongside it.
+  - id: role
+    text: I led mechanical engineering on D-Command. I designed the structure and panels and did the part and assembly drawings. That meant more than two dozen sheet metal parts and nine drawings that set out the mechanical requirements for the circuit boards.
 cast:
 - name: Marc Schuman
   role: Proposed a separate communications board for the fader unit and ran preliminary thermal tests with Gannon.
@@ -265,143 +288,76 @@ cast:
   consent: unset
 ---
 
-D-Command, known internally as Danko, PCJr or ProControl Jr, brought D-Control's control-surface architecture into a smaller console. My responsibility was lead mechanical engineering, including the part and assembly drawings, more than 24 unique sheet-metal parts and nine PCB dimensional-control drawings. Reuse reduced the amount of new hardware, but it left a substantial integration problem: inherited controls and boards had to meet new panels, a compact structure and a different manufacturing process. Electrical design, software, industrial design, sourcing, regulatory execution and production remained shared responsibilities. 
+## Inside the eight-fader main unit
 
-## A compact main unit with room to expand
+In September 2003 I put the main assembly on a little website. I wanted people who didn’t use Pro/ENGINEER to be able to look around inside it. You could pick a part from a list or the model tree and see it in a still image or load the 3D model in a browser.
 
-The main unit combined eight channel strips with transport, monitoring and dedicated processing controls. A separate 16-channel fader module made a 24-fader system. External analog monitoring connections went through XMON, a separate shared interface controlled from the console. That distinction matters to the mechanical account: packaging the D-Command controls and integrating their interfaces did not make the whole monitoring system my design. 
+We still called the project PC Jr. When the 3D view hung up on a colleague’s machine I suggested opening the individual parts. The stills worked without a plug-in.
 
-The modular form also required an architectural choice. In August 2003, Marc Schuman proposed giving the expansion unit its own communications board, citing interconnect, ground-return and manufacturing-test concerns. [Stan Cotey](https://www.linkedin.com/in/stan-cotey-1060941) objected to the cost and expansion implications. Robin Parnaby later disputed several technical assumptions and saw firmware development time as the stronger reason for a second board. By the September team review, two boards were the working assumption for revised costing and sign-off. This was a contested team tradeoff, with the external monitor unit remaining a separate common subsystem.
+## What we could keep
 
-The assembly drawings show the structure beneath the surface. Extruded rails and sheet-metal parts support the panel assemblies above a perforated pan. The main unit packages channel-strip hardware beside the larger control sections, with power supplies below. The boards, switches, knobs, panel openings and structural supports have to agree on where each interface sits. A PCB dimensional-control drawing defines that mechanical agreement; circuit and PCB-layout work remained with the electrical team. 
+I started with the D-Control models. My first pass at the stand kept the larger legs and crossbars and changed the brackets and the supports for the pans. I could use some extruded rails as they were. For others I could start with the same aluminum section and change the machining. The circuit boards were more work. I started rebuilding the geometry so I could see where every switch, encoder and mounting hole landed.
 
-## Reuse changed the machining and the interfaces
+Marc Schuman asked whether we could cut the unused lower extension off the main meter board. As long as the mounting holes stayed put, I was happy to lose it.
 
-The early record calls this project PC Jr, also written PC2 Jr, before the D-Command name. By August 2003, I was working through which features of PC II, the larger D-Control, could carry over: fastening, panel divisions, side covers and the console profile. Its Pro/ENGINEER models were useful references, but did not transfer directly into the smaller design. I began recreating the PCB geometry and sent dimensional-control definitions for the meter and fader-encoder boards. Those were mechanical interface definitions, with circuit and PCB-layout work still belonging to the electrical team.
+The expansion unit was a different question. Marc wanted it to have its own communications board. [Stan Cotey](https://www.linkedin.com/in/stan-cotey-1060941) questioned the cost and what it would mean for expansion. Robin Parnaby thought the time it would save on firmware was the better argument for a second board. By September we were pricing two. The analog monitoring connections stayed in a separate box called XMON.
 
-In June 2004, I sent extrusion prototype definitions that retained existing D-Control rails unchanged and reused other extrusion blanks with different secondary machining. The November parts list and December assembly trees show the same approach at another level: new D-Command structure and electronics alongside selected inherited board assemblies. Reuse was a part-by-part decision, not a uniform reduction of the larger console. 
+## Getting the boards and the panels to agree
 
-One useful tradeoff concerned the transport-switch board. In May, Marc Schuman recorded the team's decision to mount it from below instead of proceeding with the earlier arrangement and its additional molded cover. I participated with [Neal Breitbarth](https://www.linkedin.com/in/neal-breitbarth-8830bb7), [Gannon Kashiwa](https://www.linkedin.com/in/gannon-kashiwa-62b962), [Bob Gardyne](https://www.linkedin.com/in/bobgardyne) and Marc. The change required a new dimensional-control drawing and PCB layout, but no electrical changes. Avoiding extra tooling was a reason for the decision; the correspondence does not turn the estimate into a measured program saving.
+I used Design Control Documents on the Digidesign projects. I’d draw the outline of the board, locate the mounting holes and put the controls and connectors where I needed them. That gave the electrical engineer a drawing to review against the board layout while I could still change the mechanical parts.
 
-The inherited main-meter board offered a smaller example. Marc asked whether its unused lower extension could be removed for Danko without moving the mounting holes. I confirmed that there was no mechanical reason to keep it, and the team proceeded with the simpler outline. The mounting interface stayed stable while unneeded board area could be removed. 
+On the lower board I moved ribs and bosses in the plastic to give Marc room to shift a 50-pin connector as much as 0.450 inch to the right. I didn’t think we needed to move it. Marc could now make that call without starting over on the panel.
 
-The visible shape also received its own review. A September discussion preferred a smooth side-plastic treatment over a scaled version of Buckley's gills. [Eli Manjarrez](https://www.linkedin.com/in/eli-manjarrez-37a719) recorded the shared decision after meeting with Stan and me. The choice was one part of the team's industrial-design work.
+On the upper board the layout engineer asked me to move the power connector 0.136 inch left and the 50-pin connector 0.229 inch down. I made the changes, checked the DXF and got word back on January 29 that he had Revision 5.
 
-## A conductive skin that still let the buttons move
+## A new board layout saved a mold
 
-D-Command's molded ABS control panels replaced steel top covers used on D-Control. The plastic needed conductive coating to participate in the enclosure's shielding, while its many openings still had to clear switches and other controls. The panel drawings connect those concerns: material requirements, openings, bosses, masking and appearance surfaces all belong to the same part. 
+We could eliminate a molded cover and its tool if we mounted the transport switch board from underneath. Marc, [Neal Breitbarth](https://www.linkedin.com/in/neal-breitbarth-8830bb7), [Gannon Kashiwa](https://www.linkedin.com/in/gannon-kashiwa-62b962), [Bob Gardyne](https://www.linkedin.com/in/bobgardyne) and I went that way. The circuit stayed the same. I had to redo the control drawing and the board had to be laid out again.
 
-Early coating buildup interfered with button movement. In December 2004, I reported receiving the three panel types with a revised EMI-coating formula, measuring less than 4 ohms corner-to-corner and finding no sticky buttons. I approved those samples for texturing. This was a specific sample disposition, not a claim that every production panel was defect-free. 
+With the power supplies I wanted the opposite. I wanted the assembler to be able to put the screws in from above. A supply in a U-shaped channel would have meant turning the chassis over. Marc agreed to take that preference to the supplier.
 
-The printed overlays also had to agree with the mechanical panels. Neal Breitbarth coordinated artwork changes while I prepared the overlay drawings and change package. The fader overlay’s Rev C artwork moves the display windows and updates the silver layer to match, with a separate instruction to match the color to a supplied plastic sample. The package was still awaiting artwork in March; Neal’s April 13 approval names all six overlays at Rev C. This records the reviewed design states and team responsibilities, without establishing the result for every production part.
+## Conductive paint and sticky buttons
 
-Reusing a cable also meant checking the grounding path in the correct product. In January 2005, Marc Schuman proposed adding chassis-ground leads to two D-Command power harnesses. I supplied the drawing location and part numbers. He then withdrew the change after finding that the required ground path already ran through the mounting holes; the comparison that prompted the request had been a D-Control pilot unit. The exchange records a corrected cross-product assumption, not a completed harness redesign.
+D-Control had steel top panels. On D-Command we molded them in ABS. The plastic gave us the shapes we wanted, but we had to make the inside conductive for shielding.
 
-Cable reuse still required checking the exact wiring definition. After a February 2005 preproduction headphone-channel report, Marc Schuman clarified that D-Command should use the connections already shipping in D-Control. I checked that understanding with [Javier Villa](https://www.linkedin.com/in/javier-villa-a3bb465), who confirmed the pinout and called for testing with clearly marked left and right headphones. In March I sent [Terri Merrell](https://www.linkedin.com/in/terri-merrell-54326312) the D-Command headphone-cable drawing and resolved a part-number typo in her request. That delivered drawing specifies 52 inches, while the February exchange describes 35 inches. The surviving record establishes the pinout clarification and drawing delivery; it leaves the exact installed length and the extent of any preproduction retrofit unresolved.
+The coating built up around the button openings and the buttons stuck. In December 2004 I checked samples of all three panels with the revised coating. I measured less than four ohms from corner to corner and couldn’t find a sticky button. I gave the molder the go-ahead to texture the tools.
 
-The coating was only one part of enclosure closure. ECO 6531 recorded copper foil in the plastic-cover assemblies. After its November 2004 approval, the ECO was backed out of the change-control system and revised files were submitted in December. The initial approval alone does not establish the final released definition. ECO 8114 addressed the missing EMI gasket. Routing and sealing also mattered near the RJ45 opening. The final system passed FCC Class A, CE and Canadian emissions. These were connected mechanical and electrical efforts, with the later gasket work still appearing in the post-ship cleanup list. 
+I also drew the printed overlays. On the fader panel the display windows moved, so the silver behind the artwork had to move with them. Neal approved the revised artwork for all six overlays in April.
 
-## Testing the fanless arrangement
+## A little rubber part at the meter bridge
 
-Marc Schuman and Gannon Kashiwa ran the August 2004 thermal trial on the fader unit, which combined a smaller enclosure with greater dissipation than the main unit. The unit sat flat on a table, restricting the underside air entry. Marc estimated room temperature at 20-22°C. The record separates two operating conditions: 
+[Eli Manjarrez](https://www.linkedin.com/in/eli-manjarrez-37a719), Stan and I settled on smooth side covers. We left the gills on the bigger console. One part I did scale down was the Santoprene cap at the break in the meters.
 
-| Test condition | Internal “attic” | LED-supply heatsink |
-| --- | --- | --- |
-| Continuous fader motion in Vegas Mode, after roughly 30-40 minutes | 31°C | 56°C |
-| Pro Tools operation with nearly all LEDs lit and the faders moving | 41°C | 61°C |
+The molder gave me two choices. We could cut the flange thickness in half or keep the quarter-inch profile and core out the back. I chose the second and asked for ribs to tie the lip back to the two features that locate the cap.
 
-Marc and Eli explicitly called the results preliminary. They were useful evidence about the arrangement, not a substitute for complete qualification. A heatsink reading also cannot be subtracted from the supply's ambient rating to produce a temperature margin. 
+Then I saw where they wanted to put the gate. Even a little nub left after trimming the sprue would hit the mating part. I marked up the picture and sent it back. Inside the locating features there was room for that nub to disappear into the extrusion.
 
-The mechanical response preserved the natural-convection path. Manufacturing instructions kept the internal cable bundle away from the supplies, and the user guidance carried the airflow warning. The production method had to preserve the air space on which the fanless design depended. The installation guide makes the airflow requirement concrete: the back panel and the front half of the bottom panel have to remain exposed to ambient air. 
+A line where two pieces of the tool met ran right across the interference fit. I had the molder put a no-flash requirement on the drawing. In February I told the team I could approve the samples mechanically. Color and finish still needed approval.
 
-## Drawings were an integration responsibility
+## Running the faders with no fan
 
-That coordination began before the production drawings. In September 2003 I built a prototype browser for the PC Jr main assembly, pairing a parts tree with static views and optional 3D models so teammates without Pro/ENGINEER could inspect the layout. Eli Manjarrez reported that 3D viewing stalled his computer; I suggested inspecting individual parts and explained the navigation controls. The following month, a connector-placement discussion linked PCB outlines and mounting references to plastic ribs and bosses. I made room for a possible connector move while the electrical team worked through which board and reference geometry to use. In November, I said the dimensional-control drawing was correct, while Marc identified the industrial-design print he was comparing as version 6. That exchange does not establish the final connector position or completed implementation.
+The expansion unit was the tougher thermal problem. It had more heat to get rid of in a smaller box. Marc and Gannon set it flat on the table, restricting the air coming in from below.
 
-By January 2005, the main and fader assembly drawings were circulating for review. In February, Neal described me as working solo on the part and assembly drawings while other team members helped with BOM and SAP work. Reviewers still needed time for redlines and access to the correct revisions. Concentrated drawing ownership existed inside a cross-functional release process. 
+With the faders cycling continuously in Vegas Mode, the air at the top reached 31°C and the heat sink on the LED supply reached 56°C. In Pro Tools, with nearly all the LEDs on and the faders moving, they measured 41°C and 61°C in the same two places. Marc estimated the room at 20 to 22°C.
 
-The stand’s top brackets also went through a prototype simplification. On January 10, 2005, I initially allowed the supplier’s proposed two-piece construction, provided the emboss depth was preserved; my follow-up stressed that the bracket still had to sit flush on the extrusion. Later that day I sent Revision 2 drawings with the embosses removed and a wider tab, eliminating the need for that deviation. I also asked that two small U-brackets be stopped if they had not yet been made. The surviving drawings and mail establish the revised definition and its transmission, not which version was manufactured or whether the stop request was carried out.
+Those were preliminary readings. To keep the air moving we had to route the cable bundle clear of the supplies at the factory and leave the rear and the front half of the underside open to room air in the studio.
 
-One February review exposed why a revision letter alone was not enough. A main-meter panel drawing at Rev B cited the wrong ECO. [Mary O'Callaghan](https://www.linkedin.com/in/mary-o-callaghan-463a1626) asked which version the supplier had received. The later correspondence reported that the production supplier had received Rev B. Surviving copies carry different correction histories even at the same revision, so the drawing, change order and supplier copy have to be read together.
+## Which drawing did the shop have?
 
-The next main-meter correction moved four LED-holder mounting holes 0.035 inch to the right. ECO 7969 was held in early May because the change was not clearly identified; I resubmitted the deliverables after that review. The later form records approvals and a May 19 incorporation update, while retaining both D and E as shippable assembly revisions under an exhaust-stock disposition. On May 23, I supplied the revised assembly drawing. That record establishes the document-control progression, without proving which revision was installed in a particular console.
+I was doing the part and assembly drawings myself. Other people were helping with the bills of material and getting the parts into SAP. The reviewers had to be able to tell which version of a part they had in front of them.
 
-A reused cable could still arrive with contradictory instructions. In November 2004, Terri Merrell asked me to reconcile the 16-position ribbon-cable drawing with the part used on another product. I sent a drawing covering the five- and eleven-inch versions, then removed a strain-relief description that contradicted its assembly note. The retained attachments preserve both versions of that correction. Document control needed a separate follow-through: in March, Terri distinguished the supplier's drawing in Current Masters from Digidesign's own definition, and Mary Carnero reported adding the Digidesign drawing alongside it. These exchanges establish the drawing correction and later filing of Digidesign's five-inch definition, without establishing a hardware retrofit or supplier-production outcome.
+We had a report about the headphone channels on a preproduction unit. [Javier Villa](https://www.linkedin.com/in/javier-villa-a3bb465) confirmed the pinout and wanted us to mark the headphones left and right for the test. I sent [Terri Merrell](https://www.linkedin.com/in/terri-merrell-54326312) the cable drawing and cleared up a part number in the request.
 
-That responsibility linked the physical design to the build. The main-unit drawing carries the panel and board assemblies, rails, pan and supplies into one assembly definition. The plastic drawing carries changes through tooling, transport-switch webs and conductive treatment. A design change could require a corresponding drawing, BOM, board-interface or manufacturing update before the intended hardware reached the line. 
+One drawing for the main meter panel had the right revision letter and the wrong change order. [Mary O'Callaghan](https://www.linkedin.com/in/mary-o-callaghan-463a1626) went back to find out what had reached the shop. Later we moved four holes for the LED holders 0.035 inch to the right. That change came back to me because it wasn’t clear enough on the drawing. I resubmitted the package.
 
-## Compliance and the production handoff
+## After the first shipment
 
-The pre-production AC-withdrawal test found that unplugged mains-pin voltage did not fall below 60 Vdc within two seconds. Phong Do and Ken Lee worked with UL on the failure. The line-to-neutral bleeder changed from 1 MΩ to 750 kΩ; production later moved to a filter with an integral bleeder, removing the manual harness crimp. This was a regulatory and electrical correction that also affected the assembly process. 
+Phong Do and Ken Lee worked with UL on a problem that showed up when the power cord was pulled. The voltage on the exposed pins took too long to decay. The electrical change eventually saved an assembly operation. A filter with the discharge resistor built in eliminated a hand crimp on the harness.
 
-UL issued its Notice of Approval on April 19, 2005. First customer ship followed on April 28, nine days later. That launch did not end mechanical work. The May cleanup list still tracked gasket, label, rear-bracket, side-plate and fit changes, and distinguished identified ECOs from changes that had completed approval. 
+UL issued the approval on April 19, 2005. We shipped the first D-Command to a customer nine days later.
 
-The same handoff separated remaining mechanical deliverables from further assembly improvements. Manufacturing would decide which of those improvements to pursue and implement, with me available as a consultant. The record establishes a transfer of responsibility, not that every suggestion was implemented or that May 13 was the exact end of my involvement. 
+In May we agreed that Manufacturing would decide which further assembly improvements to pursue. I still had parts to finish. Changing the molded revision marks on the side caps to ink meant we could change the markings without cutting the tool again.
 
-D-Command's mechanical work extended from adapting existing parts to defining new interfaces and carrying them into production. The useful result is visible in the assembled product, but also in the decisions beneath it: preserve a mounting pattern, change a secondary machining operation, control a coating boundary, protect an airflow path, and make the released drawings agree with the build.
+In July I sent out another set of engineering parts for quotation. [Ed Stegall](https://www.linkedin.com/in/edward-stegall-89a63814) at Mass Precision got the quote started. When Fidel Saucedo asked what I’d changed on the main pan, I sent the new file. The only change to that part was the artwork.
 
-A screw drawing I prepared on May 26, 2005 records a further step in that cleanup: an undercut flat-head screw defined for quotation and review. It supports the existence of the proposed part definition after the May handoff discussion; it does not establish that the change was manufactured or that the cleanup was complete.
-
-The sidecaps illustrate how a drawing note could create a tooling problem. Their earlier definition called for molded part and revision markings. I prepared a change to use ink for the part number, revision and date code instead. The May draft and June 2 approval record show that progression, retaining both revisions as shippable under an exhaust-stock disposition. Purchasing still needed an updated supplier schedule; the approved definition does not establish when the revised parts arrived.
-
-Document support continued after the handoff. In June I clarified that the rake-extrusion change altered an overall-length tolerance, while purchasing and the supplier were still assembling the complete file package. In July, Fidel Saucedo at Mass Precision asked whether the main pan itself had changed. Only the artwork had changed, and I sent him the revised file. These exchanges establish clarification and file transmission; they leave the supplier’s build outcome unresolved.
-
-There was also a separate round of proposed improvements. On July 6, 2005, I sent an engineering-test package covering rake parts, back panels, side plates, a center rib and supports. The drawings included separate side-plate pieces for the meter area. The plan was to evaluate the changes before deciding which should enter production through ECOs. Neal identified these as engineering parts. [Ed Stegall](https://www.linkedin.com/in/edward-stegall-89a63814) at Mass Precision told us the shop had started work on the quote. The retained record does not establish that the test parts were built, evaluated or adopted.
-
-A later sustaining exchange shows one interface returning after launch. In June 2006, [Ping Zhang](https://www.linkedin.com/in/ping-zhang-05691a4) reported that larger-diameter standoffs on the main-meter panel interfered with the plastic meter shrouds. The retained correspondence quotes my response that I saw no problem using normal-wall 4-40 standoffs. It records advice on a proposed change, not completed rework or uninterrupted involvement after the original production handoff.
-
-## Source trail
-
-- Post-handoff sidecap marking, extrusion tolerance, pan-artwork and engineering-test records: draft, approval, quotation and transmission states remain separate from manufacture, receipt and adoption.
-- D-Command Fader Module installation guide, Rev A, May 2005, for the stated ventilation requirement.
-
-The stand top-bracket REV1/REV2 drawings, January 10 native messages and their exact attachments distinguish temporary prototype permission, revised definitions and a conditional stop request; manufacture and receipt remain unestablished.
-
-Remaining ribbon/fader definitions and the two cable/artwork compilations, joined to the November 2004 strain-relief drawing correction, March 2005 Current Masters filing, and unresolved supplier length/approval states.
-
-February-March 2005 headphone pinout clarification and exact drawing delivery, reconciled with the power/mic/headphone definition family and the unresolved 35/52-inch length discrepancy.
-
-January 2005 power-harness review and withdrawn grounding-change request, checked against the exact cable drawings and held correspondence captures.
-
-- Main-meter drawing and ECO 7969 approval/incorporation record, read with the later assembly-drawing submission.
-- Overlay geometry, B/C artwork and exact approval correspondence, with artwork and mechanical responsibilities kept distinct.
-
-- Dated 2003-2005 correspondence: early reuse and interface work, prototype definitions, shared interface decisions, thermal reports, drawing review, compliance and manufacturing handoff.
-- June 2006 sustaining correspondence, including Ping Zhang's report and the quoted reply attributed to me; implementation remains unestablished.
-- Original main and fader assembly drawings, November parts list and December-January assembly trees.
-- Plastic-panel drawing 9440-12920-00 and its retained masking sheet, read with the revision history.
-- Retained operator corrections for role boundaries, enclosure closure, thermal interpretation and the compliance-to-ship dates.
-- [Avid D-Command Guide, October 2011](https://resources.avid.com/SupportFiles/attach/Pro_Tools/10.0/ENGLISH/D-Command_Guide.pdf), for product configuration and the external XMON interface.
-
-## Proposed development timeline
-
-This proposed selection preserves the dates and states in the source record. Plans, tests, drawing releases and delivered outcomes remain distinct; undated records are not assigned calendar coordinates.
-
-- **August 6, 2003 - Define the boundary of PC Jr reuse.** Design questions and model work in progress. Credit: Erik Norris; Neal Breitbarth.
-- **August 18-21, 2003 - Send meter and fader-encoder dimensional definitions.** Mechanical interface transmission, not circuit design. Credit: Erik Norris; Doug Tornio.
-- **August-September 2003 - Debate expansion-unit interconnects.** Competing technical, cost and expansion arguments; two communications boards became a costing assumption pending sign-off. Credit: Marc Schuman; Stan Cotey; Robin Parnaby; Eli Manjarrez; hardware team.
-- **September 4-5, 2003 - Prototype a mechanical assembly browser.** Static/3D review tool with reported 3D performance limits and an individual-part workaround; no adoption measure. Credit: Erik Norris; feedback from Eli Manjarrez.
-- **October 3, 2003 - Record PC2 Jr main and fader layouts.** Rev 6 provisional assemblies; placeholder part identities. The drawings carry unexpanded N/B initials.
-- **October 24-27, 2003 - Coordinate connector clearance.** Plastic redesign and open board/reference decisions; final connector implementation unestablished. Credit: Erik Norris and the electrical team.
-
-- **May 2004 - Choose bottom-mounted transport board.** team decision Credit: Marc; Neal; Gannon; Bob; Erik.
-- **June 2004 - Reuse rails and extrusion blanks.** prototype definitions Credit: Erik.
-- **June 2004 - Remove unused meter-board extension.** clearance response Credit: Marc Schuman; Erik.
-- **August 2004 - Run preliminary thermal trial.** preliminary test Credit: Marc Schuman; Gannon Kashiwa.
-- **September 2004 - Select smooth side treatment.** shared design choice Credit: Eli Manjarrez; Stan; Erik.
-- **December 2004 - Accept coated samples for texturing.** sample test/scoped approval Credit: Erik; supplier.
-- **January–February 2005 - Review part/assembly drawings.** drawing review Credit: Erik; team BOM/SAP/redlines.
-- **Pre-production, March 2005 - Address AC-withdrawal failure.** test failure/corrective path Credit: Phong Do; Ken Lee; UL.
-- **April 19, 2005 - UL Notice of Approval.** approval Credit: UL; compliance team.
-- **April 28, 2005 - First customer ship.** product shipment milestone Credit: Cross-functional team.
-- **May 2005 - Hand off continuing improvements.** handoff with open work Credit: Manufacturing; Erik consulting support.
-
-### Optional additional context
-
-These records are retained as additional context in this account. Their documentary dates and states do not extend the accepted employment metadata.
-
-- **2005-05-26 - Recorded context.** quotation/review drawing date, not manufacture or closure Credit: Erik Norris prepared; EN revision approval initials.
-- **May 26-June 2, 2005 - Change sidecap marking instructions.** Draft followed by recorded ECO approvals and supplier transmission; exhaust-stock disposition, with actual receipt unestablished. Credit: Erik Norris; Terri Merrell; approval functions; supplier.
-- **July 6, 2005 - Submit engineering-test parts for quotation.** Proposed evaluation before possible production ECOs; supplier quoting begun, with build, test and adoption outcomes unestablished. Credit: Erik Norris; Neal Breitbarth; Terri Merrell; Mass Precision.
-- **July 8, 2005 - Clarify main-pan artwork and send the revised definition.** Artwork-only clarification and exact transmission; supplier build outcome unestablished. Credit: Erik Norris; Fidel Saucedo; purchasing and document-control contributors.
-- **2006-06-12 - Advise on a later meter-panel interference question.** Ping Zhang reported larger standoffs contacting plastic shrouds; the retained message quotes my reply that I saw no problem using normal-wall 4-40 standoffs. Advice on a proposed change; implementation and continuous involvement remain unestablished.
+A year after launch, [Ping Zhang](https://www.linkedin.com/in/ping-zhang-05691a4) called out a clash between larger standoffs and the plastic meter shrouds. I told him I was comfortable using a normal-wall 4-40 standoff.
