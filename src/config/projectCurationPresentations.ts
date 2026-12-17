@@ -2466,136 +2466,39 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
   },
   "webtv-elmer": {
     "sections": {
-      "interfaces": "establishing-the-interfaces",
-      "elmer": "reworking-the-elmer-hardware",
-      "zeus": "turning-elmer-into-zeus",
-      "connector": "connector-identity-drove-the-rear-boundary",
-      "perforations": "reviewing-contact-area-and-perforations",
-      "fabrication": "from-geometry-to-fabricated-parts",
-      "assembly": "assembly-still-had-open-details",
-      "people": "people-and-responsibilities",
-      "sources": "source-trail",
-      "curation-9": "proposed-development-timeline"
+      "start": "how-much-of-mercury-could-we-use",
+      "bezel": "four-screws-and-a-new-lens",
+      "server": "a-different-server-for-the-next-show",
+      "panel": "where-to-put-the-holes",
+      "perf": "where-to-leave-metal",
+      "end": "five-sets-of-sheet-metal"
     },
-    "media": {
-      "worksheet": {
-        "galleryId": "reference",
-        "src": "/assets/webtv-elmer/full-pass-254/mercury-interface-worksheet.webp"
+    "media": {},
+    "scenes": [],
+    "inlineGalleries": [
+      {
+        "galleryId": "elmer-open",
+        "before": "bezel",
+        "assembly": {
+          "frames": 49
+        }
       },
-      "exception": {
-        "galleryId": "reference",
-        "src": "/assets/webtv-elmer/full-pass-254/power-supply-exception.webp"
+      {
+        "galleryId": "face",
+        "before": "server",
+        "countLabel": "images"
       },
-      "connector": {
-        "galleryId": "connector",
-        "src": "/assets/webtv-elmer/full-pass-254/stacked-dsub.webp"
+      {
+        "galleryId": "adapter",
+        "before": "perf",
+        "countLabel": "images"
       },
-      "review": {
-        "galleryId": "review",
-        "src": "/assets/webtv-elmer/full-pass-254/perforation-review.webp"
+      {
+        "galleryId": "patterns",
+        "before": "end",
+        "countLabel": "drawings"
       }
-    },
-    "scenes": [
-      {
-        "key": "interfaces",
-        "eyebrow": "Component inputs",
-        "left": {
-          "kind": "metrics",
-          "keys": [
-            "governance"
-          ]
-        },
-        "media": [
-          "worksheet",
-          "exception"
-        ]
-      },
-      {
-        "key": "elmer",
-        "eyebrow": "Prototype revisions",
-        "left": {
-          "kind": "none"
-        },
-        "media": []
-      },
-      {
-        "key": "zeus",
-        "eyebrow": "Enclosure conversion",
-        "left": {
-          "kind": "none"
-        },
-        "media": []
-      },
-      {
-        "key": "connector",
-        "eyebrow": "Connector definition",
-        "left": {
-          "kind": "none"
-        },
-        "media": [
-          "connector"
-        ]
-      },
-      {
-        "key": "perforations",
-        "eyebrow": "Thermal review",
-        "left": {
-          "kind": "none"
-        },
-        "media": [
-          "review"
-        ]
-      },
-      {
-        "key": "fabrication",
-        "eyebrow": "Supplier release and receipt",
-        "left": {
-          "kind": "metrics",
-          "keys": [
-            "process"
-          ]
-        },
-        "media": []
-      },
-      {
-        "key": "assembly",
-        "eyebrow": "Assembly support",
-        "left": {
-          "kind": "none"
-        },
-        "media": []
-      },
-      {
-        "key": "people",
-        "eyebrow": "Contribution boundaries",
-        "left": {
-          "kind": "context"
-        },
-        "media": []
-      },
-      {
-        "key": "sources",
-        "eyebrow": "Source context",
-        "left": {
-          "kind": "sources"
-        },
-        "media": []
-      },
-      {
-        "key": "curation-9",
-        "eyebrow": "Elmer / Zeus (HomeNet)",
-        "left": {
-          "kind": "none"
-        },
-        "media": [],
-        "mediaLabel": "Proposed development timeline"
-      }
-    ],
-    "featured": [],
-    "breakout": {
-      "eyebrow": "Interfaces and enclosure review",
-      "description": "The original component worksheet, corrected connector reference and annotated perforation layout show the mechanical decisions. Captions distinguish reference parts, review instructions and unverified outcomes."
-    }
+    ]
   },
   "bazooka": {
     "sections": {

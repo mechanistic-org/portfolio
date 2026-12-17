@@ -428,6 +428,27 @@
       "sourceSha256": "6d815a3e63a941cde944d9c4e6ab85ffe26cd325897c917a6fcb877402e3d18d"
     },
     {
+      "slug": "webtv-elmer",
+      "title": "Elmer and Zeus",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "subtitle": "Two WebTV servers, one front panel",
+        "paragraphs": [
+          {
+            "id": "brief",
+            "text": "WebTV wanted you to be able to record a show in one room and watch it in another. We had two trade shows coming up and the custom chips were still in development. We had to build the demos with boards and cards we could get then."
+          },
+          {
+            "id": "role",
+            "text": "I did the mechanical design for both Elmer and Zeus. I laid out the hardware, detailed the bezel and enclosure in Pro/ENGINEER and worked with the model shop and sheet metal supplier through the prototype builds."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "1159c76a6d317abe70d5026c3586020ff4d8685062de8d8266796025341353cd"
+    },
+    {
       "slug": "xbox",
       "title": "Xbox",
       "roleId": null,

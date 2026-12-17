@@ -279,7 +279,7 @@ const hasRail = chapters.length > 0 || browseImageCount > 0 || cast.length > 0 |
         }
     }
 	@media (min-width:58.01rem) {
-		:is([data-authoring-project="kserver-2500"], [data-authoring-project="rack-002"], [data-authoring-project="xbox"]) .opening-visual {
+		:is([data-authoring-project="kserver-2500"], [data-authoring-project="rack-002"], [data-authoring-project="xbox"], [data-authoring-project="webtv-elmer"]) .opening-visual {
 			left: 51%;
 			right: 0;
 			mask-image: none;
@@ -288,6 +288,16 @@ const hasRail = chapters.length > 0 || browseImageCount > 0 || cast.length > 0 |
 			left: 48%;
 			right: -2%;
 			mask-image: none;
+		}
+	}
+	@media (min-width: 72rem) {
+		[data-authoring-project="webtv-elmer"] #cast-credits :global(ul:has(> li:nth-child(6):last-child)) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+	@media (max-width: 58rem) {
+		[data-authoring-project="webtv-elmer"] .opening-visual {
+			height: min(62vw, 21rem);
 		}
 	}
 	.sc48-plots {margin:1rem auto 2rem;max-width:53rem}

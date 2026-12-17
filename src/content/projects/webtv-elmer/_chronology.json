@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "project": "webtv-elmer",
-  "title": "Development timeline",
+  "title": "From Mercury to the Zeus delivery",
   "start": "2000-09-14",
   "end": "2000-12-05",
   "phases": [
@@ -16,181 +16,206 @@
     {
       "id": "ELM-R30-01",
       "date": "2000-09-14",
-      "date_label": "2000-09-14/2000-09-26",
-      "title": "Recover Mercury reference geometry",
-      "summary": "Frank sought current Mercury enclosure files. Ron Draeger explained the parts were out of revision, then reported recreating a base and preparing a reference assembly. Erik sought usable geometry for quick-turn quotation. Credit: Frank Salinas; Ron Draeger / Bermo; Erik quotation preparation.",
+      "date_label": "September 14, 2000",
+      "title": "The Mercury files",
+      "summary": "Frank Salinas asked Bermo for the sheet metal files. Ron Draeger had an older revision.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-41afcefc3029"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology.",
-      "end_date": "2000-09-26"
+      "date_basis": "document-date",
+      "end_date": "2000-09-26",
+      "anchor": "how-much-of-mercury-could-we-use",
+      "link_label": "Starting geometry"
     },
     {
       "id": "ELM-E01",
       "date": "2000-09-19",
-      "date_label": "2000-09-19",
-      "title": "Interface import and ID handoff",
-      "summary": "Erik reported a clean import of Leonard's outline and passed dimensions to PSDA. Usable interface data preceded hardware validation. Credit: Leonard DXF; Erik integration; PSDA ID.",
+      "date_label": "September 19, 2000",
+      "title": "A board outline for PSDA",
+      "summary": "I let Leslie know I could use Leonard’s drawing and had given PSDA the dimensions.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-41afcefc3029"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "document-date",
+      "anchor": "how-much-of-mercury-could-we-use",
+      "link_label": "The board outline"
     },
     {
       "id": "ELM-E02",
       "date": "2000-10-25",
-      "date_label": "2000-10-25",
-      "title": "Double-height option dropped",
-      "summary": "The team dropped the double-height Elmer/Mercury alternative in favor of the existing Elmer box; the reason was not recorded. Credit: Leslie correspondence.",
+      "date_label": "October 25, 2000",
+      "title": "One enclosure for the show",
+      "summary": "We dropped the double-height idea. I had added four cap screws to the bezel.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-41afcefc3029"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "document-date",
+      "anchor": "four-screws-and-a-new-lens",
+      "link_label": "The front panel"
     },
     {
       "id": "ELM-E03",
       "date": "2000-10-31",
-      "date_label": "2000-10-31",
-      "title": "Five enclosures in review",
-      "summary": "Five Elmer enclosures were in review while PCI, reset-switch and IR-lens changes were being organized. Credit: Leslie report; Erik mechanical changes.",
+      "date_label": "October 31, 2000",
+      "title": "Five Elmer enclosures",
+      "summary": "I listed the changes for the PCI card and reset switch. A larger receiver meant reworking the infrared window.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-41afcefc3029"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "document-date",
+      "anchor": "four-screws-and-a-new-lens",
+      "link_label": "The new receiver"
     },
     {
       "id": "ELM-E04",
       "date": "2000-11-05",
-      "date_label": "2000-11-05",
-      "title": "Zeus adaptation scoped",
-      "summary": "The Zeus proposal aimed to retain useful Elmer work while adapting the base, I/O and internal mounting. Its 100 hours were planned effort. Credit: Mechanistic mechanical scope; WebTV program.",
+      "date_label": "November 5, 2000",
+      "title": "The Zeus proposal",
+      "summary": "I proposed keeping as much of Elmer as I could while reworking the base for a different set of connectors.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-41afcefc3029"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "document-date",
+      "anchor": "a-different-server-for-the-next-show",
+      "link_label": "The second server"
     },
     {
       "id": "ELM-E05",
       "date": "2000-11-08",
-      "date_label": "2000-11-08",
-      "title": "Stacked connector corrected",
-      "summary": "Keva corrected the connector reference to the stacked D-sub, defining the actual envelope needed at the rear panel. Credit: Keva correction; Erik request.",
+      "date_label": "November 8, 2000",
+      "title": "A corrected part number",
+      "summary": "Keva sent the drawing for the stacked D-sub. I needed room for two connectors, one above the other.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-41afcefc3029"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "document-date",
+      "anchor": "where-to-put-the-holes",
+      "link_label": "The rear panel"
     },
     {
       "id": "ELM-E06",
       "date": "2000-11-15",
-      "date_label": "2000-11-15/2000-11-17",
-      "title": "Perforation review episode",
-      "summary": "The drawing and correspondence balanced heat-spreader contact with perforation placement. They record review instructions, not a thermal test pass. Credit: Leslie markup/transmission; Erik recipient; Roy/Mark thermal discussion.",
+      "date_label": "November 15, 2000",
+      "title": "Contact under the board",
+      "summary": "Mark asked about the holes under the heat spreader. Leslie sent the marked drawing back the following day.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-41afcefc3029"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology.",
-      "end_date": "2000-11-17"
+      "date_basis": "document-date",
+      "end_date": "2000-11-17",
+      "anchor": "where-to-leave-metal",
+      "link_label": "Cooling the board"
     },
     {
       "id": "ELM-E07",
       "date": "2000-11-19",
-      "date_label": "2000-11-19/2000-11-20",
-      "title": "Geometry export and supplier receipt",
-      "summary": "Erik exported the top, base and fan bracket; the supplier acknowledged receipt. The files preserve the Elmer-to-Zeus part lineage. Credit: Erik export; supplier acknowledgement.",
+      "date_label": "November 19, 2000",
+      "title": "Three files for the shop",
+      "summary": "I exported the cover, base and fan bracket. Shelly Evans confirmed the next day that she had the files.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-41afcefc3029"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology.",
-      "end_date": "2000-11-20"
+      "date_basis": "document-date",
+      "end_date": "2000-11-20",
+      "anchor": "where-to-leave-metal",
+      "link_label": "The release drawings"
     },
     {
       "id": "ELM-R30-02",
       "date": "2000-11-21",
-      "date_label": "2000-11-21/2000-11-22",
-      "title": "Separate board and mechanical BOM responsibilities",
-      "summary": "The ECO addressed a board-BOM import error. Leslie planned a mechanical BOM session with Erik and Erturk; Keva required quantities, approved-vendor information and descriptions before standardizing and releasing that separate BOM. Credit: Keva Nelson; Leslie Leland; Erturk Kocalar; Erik mechanical inputs.",
+      "date_label": "November 21, 2000",
+      "title": "Two parts lists",
+      "summary": "WebTV was correcting the bill of materials for the board. Leslie and I planned to review the mechanical parts separately. Erturk offered to help.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-41afcefc3029"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology.",
-      "end_date": "2000-11-22"
+      "date_basis": "document-date",
+      "end_date": "2000-11-22",
+      "anchor": "five-sets-of-sheet-metal",
+      "link_label": "The hardware"
     },
     {
       "id": "ELM-E08",
       "date": "2000-11-22",
-      "date_label": "2000-11-22",
-      "title": "Top change clarified",
-      "summary": "The supplier correspondence distinguished the changed top, revised base and new bracket. A zinc-plating callout does not verify delivered finish. Credit: Engineering/supplier correspondence.",
+      "date_label": "November 22, 2000",
+      "title": "One more hole",
+      "summary": "The supplier explained the new hole and the plating note on the drawing for the cover.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-41afcefc3029"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "document-date",
+      "anchor": "five-sets-of-sheet-metal",
+      "link_label": "The cover"
     },
     {
       "id": "ELM-E09",
       "date": "2000-12-01",
-      "date_label": "2000-12-01/2000-12-04",
-      "title": "Enclosure delivery acknowledged",
-      "summary": "The supplier confirmed delivery and Erturk acknowledged five enclosure sets. That receipt does not establish five operating systems. Credit: Supplier/Leslie coordination; Erturk receipt.",
+      "date_label": "December 1, 2000",
+      "title": "Delivery",
+      "summary": "The five sets of enclosure parts arrived on Friday. Erturk confirmed receipt on Monday.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-41afcefc3029"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology.",
-      "end_date": "2000-12-04"
+      "date_basis": "document-date",
+      "end_date": "2000-12-04",
+      "anchor": "five-sets-of-sheet-metal",
+      "link_label": "The delivery"
     },
     {
       "id": "ELM-E10",
       "date": "2000-12-05",
-      "date_label": "2000-12-05",
-      "title": "Fastener standard and open fit",
-      "summary": "Erik confirmed 4-40 hardware while Erturk still needed shorter standoffs. Final fit and system qualification remain unknown. Credit: Erik confirmation; Erturk fit issue.",
+      "date_label": "December 5, 2000",
+      "title": "The standoffs",
+      "summary": "We were using 4-40 screws throughout Zeus. Erturk found that some of the standoffs were too long.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-41afcefc3029"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "document-date",
+      "anchor": "five-sets-of-sheet-metal",
+      "link_label": "The fit"
     }
   ],
   "clusters": [],
   "verification": {
     "method": "229-curation-baseline-v1+timeline-visualization-v1",
     "source_chronology": "EV-41afcefc3029",
-    "scope": "Exact producer reader selection; richer material findings and omitted events retained in registered chronology. No new dates or claims inferred by rendering."
+    "scope": "Twelve event identifiers, dates and references retained. Added first-person summaries and return links. Enclosure receipt is the delivery endpoint.",
+    "reviewed_on": "2026-12-16"
   }
 }
