@@ -203,70 +203,41 @@ try {
 		);
 		await page.emulateMediaFeatures([]);
 	});
-	await check(
-		"Homepage neutral overview, explicit selection and held state during scrubbing",
-		async () => {
-			await page.goto(base + "/", { waitUntil: "domcontentloaded" });
-			await page.waitForSelector('[data-hxo-hydrated="true"]');
-			assert.equal(await page.$(slider), null);
-			assert.equal((await state()).home, "");
-			await page.$eval('[data-career-overview] a[data-project="avegant-glyph"]', (el) =>
-				el.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })),
-			);
-			await page.waitForSelector(slider);
-			await page.$eval(slider, (el) => el.scrollIntoView({ block: "center" }));
-			const before = await state();
-			assert.equal(before.viewer, "avegant-glyph");
-			assert.ok(before.url.endsWith("#project=avegant-glyph"));
-			const neighborhood = await page.$eval(".career-neighborhood", (el) => el.outerHTML);
-			await drag();
-			await pause(220);
-			const during = await state();
-			aligned(during);
-			assert.notEqual(during.preview, before.home);
-			assert.equal(during.viewer, before.viewer);
-			assert.equal(during.url, before.url);
-			assert.deepEqual(during.pips, before.pips);
-			assert.equal(during.years, before.years);
-			assert.equal(await page.$eval(".career-neighborhood", (el) => el.outerHTML), neighborhood);
-			await page.screenshot({ path: path.join(out, "homepage-desktop-preview.png") });
-			await page.keyboard.press("Escape");
-			await page.mouse.up();
-			assert.equal((await state()).viewer, before.viewer);
-			assert.equal((await state()).url, before.url);
-			await page.focus(slider);
-			await page.keyboard.press("ArrowLeft");
-			await pause(900);
-			aligned(await state());
-			assert.equal((await state()).viewer, before.viewer);
-			// Modified clicks retain native behavior, ordinary clicks acquire a new home.
-			const modified = await page.$eval('[data-career-overview] a[data-project="c24"]', (el) => {
-				const event = new MouseEvent("click", { bubbles: true, cancelable: true, ctrlKey: true });
-				let wasPrevented;
-				document.addEventListener(
-					"click",
-					(e) => {
-						wasPrevented = e.defaultPrevented;
-						e.preventDefault();
-					},
-					{ once: true },
-				);
-				el.dispatchEvent(event);
-				return wasPrevented;
+	await check("Homepage scrubbing previews without selecting until release", async () => {
+		await page.goto(base + "/#project=avegant-glyph", { waitUntil: "domcontentloaded" });
+		await page.waitForSelector("#work[data-ready]");
+		await page.evaluate(() => document.fonts.ready);
+		const home = async () =>
+			page.evaluate(() => ({
+				selected: document.querySelector("#marks .on").dataset.project,
+				shown: document.querySelector("#object-frame").dataset.id,
+				shift: document.querySelector("#reel").style.getPropertyValue("--shift"),
+				hash: location.hash,
+			}));
+		const point = async (id) =>
+			page.$eval(`#marks [data-project="${id}"]`, (el) => {
+				const rect = el.getBoundingClientRect();
+				return { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 };
 			});
-			assert.equal(modified, false);
-			assert.equal((await state()).viewer, before.viewer);
-			await page.focus(slider);
-			await page.keyboard.press("ArrowLeft");
-			await page.$eval('[data-career-overview] a[data-project="c24"]', (el) =>
-				el.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })),
-			);
-			await pause(900);
-			assert.equal((await state()).home, "c24");
-			assert.equal((await state()).viewer, "c24");
-			return { years: before.years, pips: before.pips.length };
-		},
-	);
+		const before = await home();
+		const start = await point("avegant-glyph");
+		const end = await point("c24");
+		await page.mouse.move(start.x, start.y);
+		await page.mouse.down();
+		await page.mouse.move(end.x, end.y, { steps: 10 });
+		assert.deepEqual(await home(), { ...before, shown: "c24" });
+		await page.screenshot({ path: path.join(out, "homepage-desktop-preview.png") });
+		await page.keyboard.press("Escape");
+		await page.mouse.up();
+		assert.deepEqual(await home(), before);
+		await page.mouse.click(end.x, end.y);
+		const after = await home();
+		assert.equal(after.hash, "#project=c24");
+		assert.equal(after.selected, "c24");
+		assert.equal(after.shown, "c24");
+		assert.notEqual(after.shift, before.shift);
+		return { selected: after.selected };
+	});
 	await check("Route unmount during a pending return leaves native navigation intact", async () => {
 		await load();
 		await page.focus(slider);

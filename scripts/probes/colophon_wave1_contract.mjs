@@ -26,20 +26,26 @@ const entries = readdirSync("src/content/colophon")
 // The Pulse is the only route explicitly retired under #290.
 const retainedSlugs = [
 	"ar-viewer",
+	"closing-the-miner-keeping-the-colophon",
 	"darkroom",
 	"en-os",
 	"living-style-guide",
+	"looking-for-an-old-website",
 	"missing-evidence",
 	"physical-spec",
+	"retiring-telemetry",
 	"reversible-editorial-queue",
 	"shipped-means-reachable",
+	"testing-what-memory-could-find",
 	"the-institution",
+	"the-pdf-that-passed-the-wrong-check",
+	"when-citations-became-an-inventory",
 	"work-survives-a-session",
 ];
 assert.deepEqual(
 	entries.map((entry) => entry.data.slug || entry.name.replace(/\.mdx$/, "")).sort(),
 	retainedSlugs,
-	"#290 preserves all ten retained article routes",
+	"Preserve the complete inventory, including the original #290 articles",
 );
 const wave = entries.filter((entry) => entry.data.wave === "423");
 assert.equal(wave.length, 4, "Only the four approved Wave 1 pages may be published");
@@ -107,13 +113,12 @@ for (const viewport of VIEWPORTS) {
 			await page.goto("about:blank");
 			await page.goto(BASE_URL, { waitUntil: "networkidle0" });
 			assert.equal(await page.$$eval("h1", (els) => els.length), 1);
-			await page.waitForSelector('[data-hxo-hydrated="true"]');
-			await page.waitForSelector('[data-swarm-ready="true"]');
-			const overview = await page.$$eval("[data-career-overview] a, .career-undated a", (els) =>
-				els.map((el) => el.dataset.project).sort(),
+			await page.waitForSelector("#work[data-ready]");
+			const overview = await page.$$eval(".static-projects li a", (els) =>
+				els.map((el) => el.pathname.split("/")[2]).sort(),
 			);
-			const targets = await page.$$eval(".node-group", (els) =>
-				els.map((el) => el.dataset.id).sort(),
+			const targets = await page.$$eval("#marks [data-project]", (els) =>
+				els.map((el) => el.dataset.project).sort(),
 			);
 			assert.ok(targets.length > 0);
 			assert.deepEqual(overview, targets, "Every map target retains a native overview link");
@@ -146,7 +151,12 @@ for (const viewport of VIEWPORTS) {
 				assert.equal(await page.$(other + ' a[href="/colophon/' + story.slug + '/"]'), null);
 				assert.equal(await page.$(other + ' a[href="/colophon/' + story.slug + '"]'), null);
 			}
-			assert.equal(await page.$$eval("#build-log li", (els) => els.length), 2);
+			const logDates = entries
+				.filter((entry) => entry.data.entryType === "build-log")
+				.map((entry) => entry.data.pubDate)
+				.sort()
+				.reverse();
+			assert.equal(await page.$$eval("#build-log li", (els) => els.length), logDates.length);
 			assert.deepEqual(
 				await page.$$eval("#colophon-features h3 a", (els) =>
 					els.map((el) => el.getAttribute("href")),
@@ -223,7 +233,7 @@ for (const viewport of VIEWPORTS) {
 			assert.equal(await page.$('a[href="/colophon/the-pulse/"]'), null);
 			assert.deepEqual(
 				await page.$$eval("#build-log time", (els) => els.map((el) => el.getAttribute("datetime"))),
-				["2026-09-05", "2026-09-05"],
+				logDates,
 			);
 			assert.ok(
 				await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
@@ -288,16 +298,23 @@ specs.push([
 		const image = await fetch(new URL(await meta("og:image")), { method: "HEAD" });
 		assert.ok(image.ok);
 		assert.equal(image.headers.get("content-type")?.split(";")[0], "image/png");
-		for (const route of ["/", "/about/", "/colophon/en-os/", "/projects/c24/"]) {
+		const { pages } = JSON.parse(readFileSync("src/data/biography-metadata.json", "utf8"));
+		const expectedImages = {
+			"/": pages["/"].image,
+			"/about/": pages["/about/"].image,
+			"/colophon/en-os/": { type: "image/png", width: 949, height: 969, alt: "Erik Norris logo" },
+			"/projects/c24/": { type: "image/webp", width: 1200, height: 800, alt: "C|24" },
+		};
+		for (const [route, expected] of Object.entries(expectedImages)) {
 			await page.goto(BASE_URL + route, { waitUntil: "networkidle0" });
-			assert.equal(
-				await meta("og:image:type"),
-				"image/webp",
-				route + " retains existing metadata defaults",
-			);
-			assert.equal(await meta("og:image:width"), "1200");
-			assert.equal(await meta("og:image:height"), "800");
-			assert.equal(await meta("og:image:alt"), await page.title());
+			for (const field of ["type", "width", "height", "alt"]) {
+				assert.equal(
+					await meta("og:image:" + field),
+					String(expected[field]),
+					route + " retains its " + field,
+				);
+			}
+			if (expected.src) assert.equal(await meta("og:image"), expected.src);
 		}
 	},
 ]);
@@ -381,7 +398,7 @@ specs.push([
 	},
 ]);
 specs.push([
-	"All ten retained article routes remain available",
+	"All retained article routes remain available",
 	async (page) => {
 		for (const slug of retainedSlugs) {
 			const entry = entries.find(

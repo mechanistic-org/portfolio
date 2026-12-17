@@ -111,15 +111,19 @@ for (const [name, width, height] of [
 					return r.left >= 0 && r.right <= innerWidth + 1 && r.bottom <= innerHeight;
 				}),
 			);
-			// Tab reaches a real result and Enter follows it through ClientRouter.
+			// Other indexed articles can also mention "nose". Exercise the actual
+			// Glyph result via keyboard regardless of Pagefind's ranking.
 			await page.focus("#pagefind-search-container input");
+			const glyphResult = '.pagefind-ui__result-link[href*="/projects/avegant-glyph/"]';
 			for (let i = 0; i < 30; i++) {
-				if (await page.evaluate(() => document.activeElement?.matches(".pagefind-ui__result-link")))
+				if (
+					await page.evaluate((selector) => document.activeElement?.matches(selector), glyphResult)
+				)
 					break;
 				await page.keyboard.press("Tab");
 			}
 			assert(
-				await page.evaluate(() => document.activeElement.matches(".pagefind-ui__result-link")),
+				await page.evaluate((selector) => document.activeElement.matches(selector), glyphResult),
 			);
 			await page.keyboard.press("Enter");
 			await page.waitForFunction(() => location.pathname.includes("/projects/avegant-glyph/"));
