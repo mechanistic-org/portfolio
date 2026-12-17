@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "project": "remote",
+  "title": "Four dates in May",
+  "start": "2000-05-11",
+  "end": "2000-05-18",
+  "phases": [
+    {
+      "id": "design",
+      "label": "Mechanical design",
+      "start": "2000-05-11",
+      "end": "2000-05-18"
+    }
+  ],
+  "events": [
+    {
+      "id": "turn-1",
+      "date": "2000-05-11",
+      "date_label": "May 11, 2000",
+      "date_basis": "document-date",
+      "title": "The industrial design",
+      "summary": "Scott Summit supplies the industrial design model for Cambria, including the navigation keys.",
+      "phase": "design",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-0c9099c97c15",
+        "EV-112849f3969d"
+      ],
+      "anchor": "one-set-of-surfaces",
+      "link_label": "The original model"
+    },
+    {
+      "id": "turn-2",
+      "date": "2000-05-15",
+      "date_label": "May 15, 2000",
+      "date_basis": "document-date",
+      "title": "A request from WebTV",
+      "summary": "Leslie points me to the Cambria geometry while I’m working on Cortez.",
+      "phase": "design",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-0c9099c97c15"
+      ],
+      "anchor": "the-buttons-and-the-keyboard",
+      "link_label": "The keyboard"
+    },
+    {
+      "id": "turn-3",
+      "date": "2000-05-16",
+      "date_label": "May 16, 2000",
+      "date_basis": "document-date",
+      "title": "Working surfaces",
+      "summary": "I send images to Leslie. I export the remote and the navigation surfaces as separate files.",
+      "phase": "design",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-0c9099c97c15"
+      ],
+      "anchor": "the-shape-underneath",
+      "link_label": "Turn the remote"
+    },
+    {
+      "id": "turn-4",
+      "date": "2000-05-18",
+      "date_label": "May 18, 2000",
+      "date_basis": "document-date",
+      "title": "The Cortez master",
+      "summary": "The keyboard model now includes a feature for an imported navigation cluster.",
+      "phase": "design",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-0c9099c97c15"
+      ],
+      "anchor": "the-buttons-and-the-keyboard",
+      "link_label": "The exchange"
+    }
+  ],
+  "clusters": [],
+  "verification": {
+    "reviewed_on": "2026-12-16",
+    "prominent_event_count": 4,
+    "research_chronology_evidence": "EV-0c9099c97c15",
+    "method": "Dates on original correspondence, drawings and design files. No shipping date inferred."
+  }
+}

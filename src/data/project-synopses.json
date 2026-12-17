@@ -250,6 +250,48 @@
       "sourceSha256": "b9b4c7c6eb09b7e1cd418bc1f066513eea2449538021462f5ce0b9eb1aab7d7e"
     },
     {
+      "slug": "media-nodes",
+      "title": "Pluto",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "subtitle": "A media node for the next room",
+        "paragraphs": [
+          {
+            "id": "brief",
+            "text": "Pluto was the box beside the second TV. The idea was to watch a program in one room while the receiver sat in another. The smaller model is MiniMe."
+          },
+          {
+            "id": "role",
+            "text": "I worked out the mechanical layout for WebTV, designed the enclosure and worked with the shops that built the prototypes. By December the team was testing three units. When WebTV asked for a fourth, I found out what it had taken to fit the boards into the first three."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "b8005ad35da90cfa36af7c105da99f68e2b655df10554a3777c2fc94d2a1bb9a"
+    },
+    {
+      "slug": "mercury-lc",
+      "title": "Mercury LC",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "subtitle": "Where to put the hard drive",
+        "paragraphs": [
+          {
+            "id": "brief",
+            "text": "When Frank Salinas sent me WebTV’s layout, he warned me the main board was going to be bigger than the one in the drawing. We had 260 mm from front to back. The board would take up 150 mm. I still had to find room for a hard drive."
+          },
+          {
+            "id": "role",
+            "text": "I worked out the mechanical layout of the Mercury LC receiver, designed the chassis and drive mount, and modeled the front panel in Pro/ENGINEER. New Deal Design did the industrial design."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "03bdbecb806e3a529ca1910debedbffc6351348cbd37d394d404bee5734e197c"
+    },
+    {
       "slug": "minimerc",
       "title": "MiniMerc",
       "roleId": null,
@@ -296,6 +338,27 @@
       "sourceSha256": "8421fa641fccafec2be80879d92ae504f90a1b2546a0dd9c86209dc99aece6ac"
     },
     {
+      "slug": "newscorp-stb",
+      "title": "Newscorp STB",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "subtitle": "One chassis for several countries",
+        "paragraphs": [
+          {
+            "id": "brief",
+            "text": "Newscorp wanted to introduce a satellite receiver in several countries at once. The power supply, smart card and front panel could all change from one market to the next."
+          },
+          {
+            "id": "role",
+            "text": "I worked with frogdesign on the mechanical layout and detailed the parts in Pro/ENGINEER. We wanted to know how much of the receiver we could build the same way for every market."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "4d5775e2bc7da74efa36b6612f5f75e35c9b31498992f149bb4f9f3706681180"
+    },
+    {
       "slug": "portion-cup",
       "title": "Portion Cup",
       "roleId": null,
@@ -340,6 +403,27 @@
       },
       "linkedinProjects": [],
       "sourceSha256": "f37bb95ba19361adde7ca9c2353a43581cd9d31e4596992c9e4987af42cce9f3"
+    },
+    {
+      "slug": "remote",
+      "title": "Cambria",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "subtitle": "Laying out a remote before we had all the parts",
+        "paragraphs": [
+          {
+            "id": "brief",
+            "text": "WebTV wanted two sets of navigation keys on Cambria, one just below the wheel and the other above the number keys. We were still choosing some of the parts that had to fit underneath."
+          },
+          {
+            "id": "role",
+            "text": "I worked out the mechanical layout and built the master surfaces in Pro/ENGINEER. That let me move things around inside the remote and keep the shape Scott Summit had designed."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "30a0d32d2ca6be337ade9920096412a6e9d6cba5f3678094b126f59fcfbfec55"
     },
     {
       "slug": "room-director",

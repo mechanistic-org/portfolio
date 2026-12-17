@@ -1,49 +1,141 @@
 ---
-description: "Distributed media-node enclosures for the HomeNet-era connected home (2000-01): compact networked A/V endpoints from the early independent consulting years."
+title: Pluto
+slug: media-nodes
+tier: lite
 category: smart_home
-client: []
-cyberspace:
-  enable: true
-  layout: linear
-  stickies:
-    - align: center
-      data: null
-      id: intro
-      text: >-
-        <strong>YEAR:</strong> 2000<br/><strong>ROLE:</strong> Mechanistic
-        (Consulting)
-      title: Media Nodes
-      type: media
-date: 2000-11-01T00:00:00.000Z
-documents: []
+client:
+- webtv
+date: '2000-11-01 00:00:00+00:00'
+endDate: '2001-04-01 00:00:00+00:00'
+description: I worked out the mechanical layout for WebTV, designed the enclosure and worked with the shops that built the prototypes. By December the team was testing three units. When WebTV asked for a fourth, I found out what it had taken to fit the boards into the first three.
 draft: false
 employer: mechanistic
-endDate: 2001-04-01T00:00:00.000Z
-gallery: []
 industry: consumer_electronics
-presentation_mode: standard
-production: production
-productionScale: one_off
 tags:
-  - Leadership
-theme: hyperspace
-title: Media Nodes
-tools: []
+- mechanical
+tools:
+- pro_engineer
+theme: article
+heroImage: /assets/media-nodes/edition-20261216/pair.webp
+synopsis:
+  version: 1
+  subtitle: A media node for the next room
+  paragraphs:
+  - id: brief
+    text: Pluto was the box beside the second TV. The idea was to watch a program in one room while the receiver sat in another. The smaller model is MiniMe.
+  - id: role
+    text: I worked out the mechanical layout for WebTV, designed the enclosure and worked with the shops that built the prototypes. By December the team was testing three units. When WebTV asked for a fourth, I found out what it had taken to fit the boards into the first three.
+production: prototype
+cyberspace:
+  stickies:
+  - id: corners
+    type: gallery
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/media-nodes/edition-20261216/corner.webp
+        alt: A circled corner in plan and a side view of the board against the inner wall.
+        caption: Leslie’s sketch, March 28, 2001. The circle marks the rear corner. At right she drew the board running into the wall.
+      - src: /assets/media-nodes/edition-20261216/back.webp
+        alt: A sketch of the rear openings with dimensions between the connectors.
+        caption: The slot for the card is at the left. The Ethernet jack sits above the group of audio and video jacks.
+    title: Where the board hit the case
+    deck: []
+  - id: stack
+    type: gallery
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/media-nodes/edition-20261216/section.webp
+        alt: Hand sketch of the Ethernet card parallel to the main board.
+        caption: November 15, 2000. Leslie’s sketch puts the top of the Ethernet card components 42.6 mm above the bottom of the stack. We still had to fit the fans.
+    title: The height of the stack
+    deck: []
+  - id: node-open
+    type: gallery
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/media-nodes/edition-20261216/node-01.webp
+        alt: Pluto seen from the rear with the glass over a perforated panel.
+        caption: Lift the glass and the perforated sheet to see the mounting bosses in the floor. I sent these surfaces to the model shop in December 2000. The view omits the electronics and fasteners. Finishes and motion are illustrative.
+    title: Pluto under the glass
+    deck: []
+  - id: rear
+    type: gallery
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/media-nodes/edition-20261216/ports.webp
+        alt: Rear panel with a narrow horizontal slot at the far left and the power socket on the right.
+        caption: The card slides through the long opening on the left. The round power socket at the right sits well inside the case.
+      - src: /assets/media-nodes/edition-20261216/detail.webp
+        alt: Glass, a spacer and the perforated sheet at one corner.
+        caption: At the corner you can see the gap above the perforated sheet and the spacer that holds up the glass.
+    title: The back of the prototype
+    deck: []
+  - id: pair
+    type: gallery
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/media-nodes/edition-20261216/stacked.webp
+        alt: MiniMe resting on the glass of the larger node.
+        caption: MiniMe on top of Pluto. Look at the profile of the two cases and the space under each piece of glass.
+      - src: /assets/media-nodes/edition-20261216/lens.webp
+        alt: Front elevation showing the position of the infrared lens.
+        caption: Leslie marked the infrared window on this sketch for the next model. The small indicator is just above it.
+    title: Pluto and MiniMe
+    deck: []
 ---
 
-## The Challenge
-> **Context:** As a lead mechanical engineer at Mechanistic, I tackled diverse challenges across consumer electronics, medical devices, and robotics.
+## Filing the corners of the boards
 
-This project required a rapid development cycle to move from concept to functional prototype within a tight timeline.
+The rear corners of the circuit boards hit the inside wall of the case. The team filed the corners off the boards to get them in.
 
-## Engineering Approach
-We adopted a rigorous engineering methodology to solve these problems.
+I got the sketch in March 2001. WebTV wanted a spare for the demo room and Leslie Leland had a question for me. Could we take a millimeter or two out of the wall of the case instead?
 
-*   **Leveraged Strategy:** Leveraged rapid prototyping (3D printing, laser cutting) to iterate on mechanisms daily.
-*   **Conducted Strategy:** Conducted feasibility analysis to select the optimal manufacturing process for scale.
-*   **Designed Strategy:** Designed custom jigs and fixtures to aid in assembly and testing.
-*   **Collaborated Strategy:** Collaborated cross-functionally with electrical and firmware teams to integrate complex subsystems.
+## Laying the network card flat
 
-## Impact
-Delivered a fully functional prototype that met all performance requirements and enabled the client to secure Series A funding.
+The previous fall we were trying to make the smallest box we could. It had to look like the rest of WebTV’s home network equipment, with a slab of glass floating above a machined aluminum case.
 
+We figured we could get the main board down to eight inches square. The home network was supposed to be wireless, but for the demo we had an Ethernet card to fit in the box. Plug it straight into a PCI slot and the box would have to be tall enough to stand the card on end.
+
+I laid it over the main board on a right-angle riser. That put the top of the stack at about 43 mm before we allowed for clearance above and below. I put two 40 mm fans side by side to keep the height down.
+
+## Under the glass
+
+The glass sat on spacers at the corners. Under it was a perforated sheet. We split the work between two shops. Sputnik got the case and top. EMS got the sheet and the fan bracket. I sent out the surfaces while the board layout was still changing.
+
+## Moving the card slot
+
+Titan was the name of the board inside Pluto. By late November it measured 8½ by 8 inches. My mounting holes were in the layout. Now we had to check what happened when somebody put a card in.
+
+Karen Haufschild spotted a possible collision between a CompactFlash card and the mounting hole in the upper right corner. Leonard moved the connector on the board. Karen made sure I had the new layout so I could put the slot in the right place in the case.
+
+The two board drawings are thirteen days apart. Switch between them and watch the two rows of contacts move relative to the mounting hole.
+
+## Room for the plug
+
+At the other end of the back panel I found that the Ethernet card I’d drawn would run into the power socket. Karen was using a different card. She checked it and came back with the same problem.
+
+The socket also had to work from outside the box. I asked for the diameter of the plug on the cable. The plug had to get through the curved wall of the case to reach the socket.
+
+The Ethernet card needed support at its free end. I faxed over a sketch and Karen added a spacer to the parts list.
+
+## Three enclosures and a little one
+
+On December 27 Leslie wrote to say that all three enclosures had arrived and the team was running functional tests. MiniMe had come in the week before.
+
+I’d done a separate model for MiniMe. On Pluto the gap under the glass left the perforated sheet open to the air. On MiniMe the same gap was enough to make the two look like a pair.
+
+## One more for the demo room
+
+That fourth unit brought me back to both ends of the box. Along with the sketch of the filed corners, Leslie sent the spacing she wanted me to check between the Ethernet opening and the RCA jacks. The card slot was tight, too.
+
+At the front, the CAD was missing the infrared lens. I put it into the model. The April files for Solid Concepts show the two optical parts separately. One let the signal from the remote in. The other carried light from the indicator out.

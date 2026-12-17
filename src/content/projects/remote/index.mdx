@@ -1,49 +1,109 @@
 ---
-description: "Remote control program (2000): consumer input-device mechanical design from the HomeNet-era consulting years."
+title: Cambria
+slug: remote
+tier: lite
 category: input_device
-client: []
-cyberspace:
-  enable: true
-  layout: linear
-  stickies:
-    - align: center
-      data: null
-      id: intro
-      text: >-
-        <strong>YEAR:</strong> 2000<br/><strong>ROLE:</strong> Mechanistic
-        (Consulting)
-      title: Remote
-      type: media
-date: 2000-04-01T00:00:00.000Z
-documents: []
+client:
+- webtv
+date: '2000-04-01 00:00:00+00:00'
+endDate: '2000-05-01 00:00:00+00:00'
+description: I worked out the mechanical layout and built the master surfaces in Pro/ENGINEER. That let me move things around inside the remote and keep the shape Scott Summit had designed.
 draft: false
 employer: mechanistic
-endDate: 2000-05-01T00:00:00.000Z
-gallery: []
 industry: consumer_electronics
-presentation_mode: standard
-production: production
-productionScale: one_off
 tags:
-  - Leadership
-theme: hyperspace
-title: Remote
-tools: []
+- mechanical
+tools:
+- pro_engineer
+theme: article
+heroImage: /assets/remote/edition-20261216/graphite.webp
+synopsis:
+  version: 1
+  subtitle: Laying out a remote before we had all the parts
+  paragraphs:
+  - id: brief
+    text: WebTV wanted two sets of navigation keys on Cambria, one just below the wheel and the other above the number keys. We were still choosing some of the parts that had to fit underneath.
+  - id: role
+    text: I worked out the mechanical layout and built the master surfaces in Pro/ENGINEER. That let me move things around inside the remote and keep the shape Scott Summit had designed.
+production: prototype
+cast:
+- name: Scott Summit
+  role: Designed the remote and supplied the original Cambria model.
+  org: Summit ID
+  roster: key
+  linkedin: https://www.linkedin.com/in/scottsummit/
+  consent: editorial-approved
+- name: Leslie Leland
+  role: Coordinated the navigation button work on Cambria and Cortez.
+  org: WebTV
+  roster: key
+  consent: unset
+cyberspace:
+  stickies:
+  - id: cambria-turn
+    type: gallery
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/remote/edition-20261216/turn-01.webp
+        alt: The working surfaces of the WebTV remote with a thumbwheel and two button clusters.
+        caption: Turn the remote on its edge to see the hollow in the back. This is my May 16 working model. I used different colors for the housing and keys in these views to make the shapes easier to read.
+    title: Cambria from front to back
+    deck: []
+  - id: nav-keys
+    type: gallery
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/remote/edition-20261216/summit-cluster.webp
+        alt: Four separate rounded directional keys surround a central button.
+        caption: Scott Summit’s design, May 11. The four keys have rounded edges and gaps between them.
+      - src: /assets/remote/edition-20261216/camraw-cluster.webp
+        alt: A single four-lobed surface now surrounds the center key.
+        caption: My working surfaces, May 16. The four lobes still share a surface at this stage of the model.
+    title: Four keys around a center button
+    deck: []
+  - id: layout
+    type: gallery
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/remote/edition-20261216/concept.webp
+        alt: Original rendering of Cambria with blue keys and a wheel.
+        caption: Summit’s rendering of the remote. The wheel sits in a recess above the larger cluster.
+      - src: /assets/remote/edition-20261216/profile.webp
+        alt: Side view of the two rises on the back of the remote.
+        caption: In profile you can see the two different depths of the handle.
+      - src: /assets/remote/edition-20261216/layout.webp
+        alt: A line drawing with two navigation groups between a wheel and the numeric keypad.
+        caption: The plan view puts both groups of navigation keys between the wheel and the number keys.
+    title: Cambria on the drawing board
+    deck: []
 ---
 
-## The Challenge
-> **Context:** As a lead mechanical engineer at Mechanistic, I tackled diverse challenges across consumer electronics, medical devices, and robotics.
+## The shape underneath
 
-This project required a rapid development cycle to move from concept to functional prototype within a tight timeline.
+The plan view tells you almost nothing about how Cambria would sit in your hand. Turn it on its side. There’s a hollow behind the upper set of buttons and a long swell under the keypad.
 
-## Engineering Approach
-We adopted a rigorous engineering methodology to solve these problems.
+I started with the components we had and estimated how much room to leave for the rest. [Scott Summit](https://www.linkedin.com/in/scottsummit/)’s design and my working model are both about 210 mm long and just under 50 mm wide. Look closely at the navigation keys and you can see where the two models differ.
 
-*   **Leveraged Strategy:** Leveraged rapid prototyping (3D printing, laser cutting) to iterate on mechanisms daily.
-*   **Conducted Strategy:** Conducted feasibility analysis to select the optimal manufacturing process for scale.
-*   **Designed Strategy:** Designed custom jigs and fixtures to aid in assembly and testing.
-*   **Collaborated Strategy:** Collaborated cross-functionally with electrical and firmware teams to integrate complex subsystems.
+## One set of surfaces
 
-## Impact
-Delivered a fully functional prototype that met all performance requirements and enabled the client to secure Series A funding.
+The upper housing needed an opening for each key. The rubber keypad needed a button in the same place, at the right height above the housing. I used the same set of surfaces to lay out both. If we moved a key during review, the two parts had to change together.
 
+On Scott’s model, four rounded keys surround the center button. There’s a little valley between each pair. In my working model you can trace one continuous surface around the center button.
+
+## The buttons and the keyboard
+
+I was also working on WebTV’s Cortez keyboard. On May 15 Leslie Leland sent me a link to Scott’s Cambria files. The next morning she wanted to know if I’d been able to bring the navigation buttons into the keyboard model.
+
+I sent her pictures of the surfaces and exported the navigation geometry separately that afternoon. Two days later the Cortez master had an imported navigation cluster in it. We were still getting new drawings for those buttons in June.
+
+## From the master to the parts
+
+We used the master surfaces to detail the upper and lower housings and the elastomeric keypad between them. I think I did the detail work on the keypad and a few other parts myself. All I can find now are the surface models.
+
+Even with several design reviews and changes along the way, we released the files for prototyping less than two weeks after I started the layout.

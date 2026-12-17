@@ -378,6 +378,16 @@
       "basis": "employment-period",
       "context": "HYPHEN period"
     },
+    "media-nodes": {
+      "start": "2000-11-01T00:00:00.000Z",
+      "end": "2001-04-01T00:00:00.000Z",
+      "basis": "project-record"
+    },
+    "mercury-lc": {
+      "start": "2001-08-06T00:00:00.000Z",
+      "end": "2002-01-08T00:00:00.000Z",
+      "basis": "project-record"
+    },
     "minimerc": {
       "start": "2001-11-01T00:00:00.000Z",
       "end": null,
@@ -398,6 +408,11 @@
       "end": null,
       "basis": "unresolved"
     },
+    "newscorp-stb": {
+      "start": "1997-02-01T00:00:00.000Z",
+      "end": "1997-10-01T00:00:00.000Z",
+      "basis": "project-record"
+    },
     "portion-cup": {
       "start": "2021-01-01T00:00:00.000Z",
       "end": "2022-01-01T00:00:00.000Z",
@@ -412,6 +427,11 @@
     "rack-002": {
       "start": "2003-05-01T00:00:00.000Z",
       "end": "2003-10-01T00:00:00.000Z",
+      "basis": "project-record"
+    },
+    "remote": {
+      "start": "2000-04-01T00:00:00.000Z",
+      "end": "2000-05-01T00:00:00.000Z",
       "basis": "project-record"
     },
     "room-director": {
@@ -584,19 +604,9 @@
       "end": "2006-11-01T00:00:00.000Z",
       "basis": "published-record"
     },
-    "media-nodes": {
-      "start": "2000-11-01T00:00:00.000Z",
-      "end": "2001-04-01T00:00:00.000Z",
-      "basis": "published-record"
-    },
     "netscreen-500": {
       "start": "2000-02-01T00:00:00.000Z",
       "end": "2000-04-01T00:00:00.000Z",
-      "basis": "published-record"
-    },
-    "newscorp-stb": {
-      "start": "1997-02-01T00:00:00.000Z",
-      "end": "1997-10-01T00:00:00.000Z",
       "basis": "published-record"
     },
     "node": {
@@ -622,11 +632,6 @@
     "rack-003": {
       "start": "2007-05-01T00:00:00.000Z",
       "end": "2007-10-01T00:00:00.000Z",
-      "basis": "published-record"
-    },
-    "remote": {
-      "start": "2000-04-01T00:00:00.000Z",
-      "end": "2000-05-01T00:00:00.000Z",
       "basis": "published-record"
     },
     "speed-reader": {

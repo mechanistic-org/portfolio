@@ -1,0 +1,62 @@
+---
+import { marked } from "marked";
+const { group } = Astro.props;
+const levels = ["Board", "Layers", "Front", "Bezel"];
+const versions = ["With card", "Without card"];
+---
+<figure class="compare" id={"media-" + group.id} data-receiver data-gallery={group.id} data-title={group.title} data-items={JSON.stringify(group.items.map((item:any)=>({...item,captionHtml:marked.parseInline(item.caption || item.alt || "")})))} data-interactive-gallery>
+  <figcaption>
+    <div><small>Front panel &nbsp; / &nbsp; 1997</small><strong>Follow the card slot</strong></div>
+    <div class="choices" role="group" aria-label="Smart card configuration">
+      {versions.map((v,i) => <button type="button" aria-pressed={i===0} data-version={i}>{v}</button>)}
+    </div>
+  </figcaption>
+  <div class="pictures">
+    {group.items.map((im:any,i:number) => <img src={im.src} alt={im.alt} loading={i===0 ? "eager" : "lazy"} hidden={i!==0} />)}
+  </div>
+  <div role="group" aria-label="View" class="choices views">
+    {levels.map((l,i) => <button type="button" data-level={i} aria-pressed={i===0}>{l}</button>)}
+  </div>
+  <div class="notes" aria-live="polite">
+    {group.items.map((im:any,i:number) => <p hidden={i!==0}>{im.caption}</p>)}
+  </div>
+</figure>
+<script>
+  for (const panel of document.querySelectorAll<HTMLElement>("[data-receiver]")) {
+    let version = 0, level = 0;
+    const buttons = panel.querySelectorAll<HTMLButtonElement>("button");
+    const update = () => {
+      for (const b of buttons) {
+        const active = b.hasAttribute("data-level") ? +b.dataset.level! === level : +b.dataset.version! === version;
+        b.setAttribute("aria-pressed",String(active));
+      }
+      for (const sel of [".pictures img",".notes p"]) {
+        panel.querySelectorAll<HTMLElement>(sel).forEach((n,i)=>n.hidden = i !== 2*level+version);
+      }
+    };
+    buttons.forEach(b => b.addEventListener("click", () => {
+      if (b.hasAttribute("data-level")) level = Number(b.dataset.level);
+      else version = Number(b.dataset.version);
+      update();
+    }));
+  }
+</script>
+<style>
+  .compare{margin:2rem 0 3.5rem;color:#eceff3}
+  figcaption{display:flex;gap:1rem;justify-content:space-between;align-items:end;flex-wrap:wrap;margin:0 0 .95rem}
+  strong,small{display:block}
+  strong{font:600 clamp(1.6rem,3vw,2.1rem)/1.2 "Barlow Condensed",sans-serif}
+  small{font:600 .78rem/1.3 "Share Tech Mono",monospace;text-transform:uppercase;letter-spacing:.13em;color:#a0b0bd;margin-bottom:.38rem}
+  .pictures{background:#111923;aspect-ratio:2;overflow:hidden;border-radius:.32rem;display:grid;place-items:center}
+  img{width:100%;height:100%;object-fit:contain;min-height:0}
+  [hidden]{display:none!important}
+  .choices{display:flex;border:1px solid #465364;border-radius:.45rem;padding:.2rem;background:#11161d;gap:.2rem}
+  button{min-height:2.7rem;cursor:pointer;border:0;background:none;color:#c4d5e5;font:600 1rem/1.25 "Barlow",sans-serif;padding:.45rem 1.05rem;border-radius:.27rem;flex:1;white-space:nowrap}
+  button:hover{background:#253646}
+  button[aria-pressed="true"]{background:#9ed4ff;color:#0b1722}
+  button:focus-visible{outline:2px solid white;outline-offset:2px}
+  .views{margin:.8rem auto .7rem;width:fit-content}
+  .notes{max-width:70ch;margin:auto;min-height:4.3em}
+  .notes p{font-size:1.04rem;line-height:1.45;margin:0;color:#cfd7e0}
+  @media (max-width:42rem){.choices{width:100%}button{padding:.5rem .24rem;min-width:0;font-size:.92rem}.notes{min-height:6em}.pictures{aspect-ratio:1.64}.pictures img{object-fit:contain}}
+</style>
