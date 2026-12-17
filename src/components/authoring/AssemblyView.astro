@@ -1,7 +1,7 @@
 ---
 import { marked } from "marked";
 import { mediaUrl } from "./media-url";
-const { item, title, frames, compact, cycle, turn, cover } = Astro.props;
+const { item, title, frames, compact, cycle, turn, cover, mercury } = Astro.props;
 ---
 
 <figure
@@ -17,10 +17,17 @@ const { item, title, frames, compact, cycle, turn, cover } = Astro.props;
 			alt={item.alt}
 			loading="lazy"
 			draggable="false"
-			width={cover ? 1680 : turn ? 1440 : cycle ? 1320 : 1260}
-			height={cover ? 1152 : turn ? 810 : cycle ? 1320 : 864}
+			width={mercury ? 1512 : cover ? 1680 : turn ? 1440 : cycle ? 1320 : 1260}
+			height={mercury ? 1036 : cover ? 1152 : turn ? 810 : cycle ? 1320 : 864}
 		/>
-		{cover && (
+		{mercury ? (
+			<div class="layout-labels" aria-hidden="true">
+				<span style="left:16%;top:42%">Power supply</span>
+				<span style="left:46%;top:35%">Main board</span>
+				<span style="left:74%;top:58%">Drive bracket</span>
+				<span style="left:42%;top:64%">Vent</span>
+			</div>
+		) : cover && (
 			<div class="layout-labels" aria-hidden="true">
 				<span style="left:25%;top:52%">Optical drive</span>
 				<span style="left:53%;top:68%">Main board</span>
@@ -58,7 +65,7 @@ const { item, title, frames, compact, cycle, turn, cover } = Astro.props;
 				value="1"
 				step="1"
 				autocomplete="off"
-				aria-label={cover ? "Lift the cover to see the drives and main board" : turn ? "Rotate the Cortez surface from front to back" : cycle ? `Move through ${title}` : `Pull apart or reassemble ${title}`}
+				aria-label={mercury ? "Lift the cover of Mercury LC" : cover ? "Lift the cover to see the drives and main board" : turn ? "Rotate the surface from front to back" : cycle ? `Move through ${title}` : `Pull apart or reassemble ${title}`}
 			/>
 		</label>
 	</div>

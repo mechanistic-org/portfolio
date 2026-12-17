@@ -1,0 +1,200 @@
+{
+  "schema_version": "1.0",
+  "project": "media-nodes",
+  "title": "Building the media nodes",
+  "start": "2000-11-01",
+  "end": "2001-04-11",
+  "phases": [
+    {
+      "id": "design",
+      "label": "Mechanical design",
+      "start": "2000-11-01",
+      "end": "2001-04-11"
+    }
+  ],
+  "events": [
+    {
+      "id": "node-1",
+      "date": "2000-11-01",
+      "date_label": "November 1, 2000",
+      "date_basis": "document-date",
+      "title": "A box for a second TV",
+      "summary": "WebTV lays out the roles of the server and the wireless node for the upcoming demonstration.",
+      "phase": "design",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-3a83e24949de"
+      ],
+      "anchor": "laying-the-network-card-flat",
+      "link_label": "The layout"
+    },
+    {
+      "id": "node-2",
+      "date": "2000-11-05",
+      "date_label": "November 5, 2000",
+      "date_basis": "document-date",
+      "title": "The enclosure assignment",
+      "summary": "My proposal covers the changes to the industrial design, the mechanical layout, the optical parts and the prototypes.",
+      "phase": "design",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-3a83e24949de"
+      ],
+      "anchor": "under-the-glass",
+      "link_label": "Enclosure parts"
+    },
+    {
+      "id": "node-3",
+      "date": "2000-11-15",
+      "date_label": "November 15, 2000",
+      "date_basis": "document-date",
+      "title": "The network card on its side",
+      "summary": "The first stack measures 42.6 mm. I flag a possible conflict with the power connector.",
+      "phase": "design",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-3a83e24949de"
+      ],
+      "anchor": "laying-the-network-card-flat",
+      "link_label": "The stack"
+    },
+    {
+      "id": "node-4",
+      "date": "2000-11-21",
+      "date_label": "November 21, 2000",
+      "date_basis": "document-date",
+      "title": "Mounting holes on the board",
+      "summary": "WebTV sends the Titan drawing with my mounting hole locations.",
+      "phase": "design",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-3a83e24949de"
+      ],
+      "anchor": "moving-the-card-slot",
+      "link_label": "The board"
+    },
+    {
+      "id": "node-5",
+      "date": "2000-12-03",
+      "date_label": "December 3, 2000",
+      "date_basis": "document-date",
+      "title": "Surfaces for the model shop",
+      "summary": "The case, glass and screen go into the set of files for Sputnik.",
+      "phase": "design",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-3a83e24949de"
+      ],
+      "anchor": "under-the-glass",
+      "link_label": "The surfaces"
+    },
+    {
+      "id": "node-6",
+      "date": "2000-12-04",
+      "date_label": "December 4, 2000",
+      "date_basis": "document-date",
+      "title": "A new position for the card",
+      "summary": "The connector has moved 3.81 mm. I also need to check clearance for the power plug.",
+      "phase": "design",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-3a83e24949de"
+      ],
+      "anchor": "moving-the-card-slot",
+      "link_label": "Compare layouts"
+    },
+    {
+      "id": "node-7",
+      "date": "2000-12-06",
+      "date_label": "December 6, 2000",
+      "date_basis": "document-date",
+      "title": "Support for the free end",
+      "summary": "Karen adds a spacer for the Ethernet card to the parts list after my fax.",
+      "phase": "design",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-3a83e24949de"
+      ],
+      "anchor": "room-for-the-plug",
+      "link_label": "The support"
+    },
+    {
+      "id": "node-8",
+      "date": "2000-12-11",
+      "date_label": "December 11, 2000",
+      "date_basis": "document-date",
+      "title": "MiniMe",
+      "summary": "The smaller model has its own assembly, case, glass and spacer.",
+      "phase": "design",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-3a83e24949de"
+      ],
+      "anchor": "three-enclosures-and-a-little-one",
+      "link_label": "The smaller model"
+    },
+    {
+      "id": "node-9",
+      "date": "2000-12-27",
+      "date_label": "December 27, 2000",
+      "date_basis": "document-date",
+      "title": "Three units in test",
+      "summary": "Leslie reports that the team has all three enclosures and is running functional tests.",
+      "phase": "design",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-3a83e24949de"
+      ],
+      "anchor": "three-enclosures-and-a-little-one",
+      "link_label": "First units"
+    },
+    {
+      "id": "node-10",
+      "date": "2001-03-28",
+      "date_label": "March 28, 2001",
+      "date_basis": "document-date",
+      "title": "A spare for the demo room",
+      "summary": "A sketch shows why the team had to file the corners of the boards.",
+      "phase": "design",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-3a83e24949de"
+      ],
+      "anchor": "filing-the-corners-of-the-boards",
+      "link_label": "The sketch"
+    },
+    {
+      "id": "node-11",
+      "date": "2001-04-11",
+      "date_label": "April 11, 2001",
+      "date_basis": "document-date",
+      "title": "The lens and the lightpipe",
+      "summary": "The new set of model files includes both optical parts.",
+      "phase": "design",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-3a83e24949de"
+      ],
+      "anchor": "one-more-for-the-demo-room",
+      "link_label": "The front panel"
+    }
+  ],
+  "clusters": [],
+  "verification": {
+    "reviewed_on": "2026-12-16",
+    "prominent_event_count": 11,
+    "research_chronology_evidence": "EV-3a83e24949de",
+    "method": "Dates on original correspondence, drawings and design files. No shipping date inferred."
+  }
+}

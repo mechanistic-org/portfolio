@@ -72,7 +72,7 @@ const data = items.map((item: any) => ({
 	{group.study && <SpringStudy study={group.study} id={id} depth={(group.headingDepth || 3) + 1} />}
 	{
 		group.assembly ? (
-			<AssemblyView turn={id === "cortez-turn"} cover={id === "cinema-layout"} item={firstImage} title={title} {...group.assembly} />
+			<AssemblyView turn={id === "cortez-turn" || id === "cambria-turn"} cover={id === "cinema-layout" || id === "lc-cover"} mercury={id === "lc-cover"} item={firstImage} title={title} {...group.assembly} />
 		) : items.length > 0 && (
 			<GalleryContainer
 				class:list={["gallery-content", { "sequence-photographs": !!sequenceVideo }]}

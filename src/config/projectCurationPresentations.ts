@@ -3569,5 +3569,146 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
         "before": null
       }
     ]
+  },
+  "newscorp-stb": {
+    "sections": {
+      "brief": "what-could-we-keep",
+      "display": "where-the-display-went",
+      "metal": "one-opening-in-the-metal"
+    },
+    "media": {},
+    "scenes": [],
+    "inlineGalleries": [
+      {
+        "galleryId": "receiver-open",
+        "before": "display",
+        "assembly": {
+          "frames": 49
+        }
+      },
+      {
+        "galleryId": "card-path",
+        "before": "metal",
+        "countLabel": "renderings"
+      }
+    ]
+  },
+  "media-nodes": {
+    "sections": {
+      "fit": "filing-the-corners-of-the-boards",
+      "height": "laying-the-network-card-flat",
+      "lid": "under-the-glass",
+      "titan": "moving-the-card-slot",
+      "plug": "room-for-the-plug",
+      "build": "three-enclosures-and-a-little-one",
+      "spare": "one-more-for-the-demo-room"
+    },
+    "media": {},
+    "scenes": [],
+    "inlineGalleries": [
+      {
+        "galleryId": "corners",
+        "before": "height",
+        "countLabel": "drawings"
+      },
+      {
+        "galleryId": "stack",
+        "before": "lid",
+        "countLabel": "images"
+      },
+      {
+        "galleryId": "node-open",
+        "before": "titan",
+        "assembly": {
+          "frames": 49
+        }
+      },
+      {
+        "galleryId": "rear",
+        "before": "plug",
+        "countLabel": "images"
+      },
+      {
+        "galleryId": "pair",
+        "before": "spare",
+        "countLabel": "images"
+      }
+    ]
+  },
+  "remote": {
+    "sections": {
+      "hand": "the-shape-underneath",
+      "master": "one-set-of-surfaces",
+      "transfer": "the-buttons-and-the-keyboard",
+      "parts": "from-the-master-to-the-parts"
+    },
+    "media": {},
+    "scenes": [],
+    "inlineGalleries": [
+      {
+        "galleryId": "cambria-turn",
+        "before": "master",
+        "assembly": {
+          "frames": 49
+        }
+      },
+      {
+        "galleryId": "nav-keys",
+        "before": "transfer",
+        "countLabel": "images"
+      },
+      {
+        "galleryId": "layout",
+        "before": "parts",
+        "countLabel": "images"
+      }
+    ]
+  },
+  "mercury-lc": {
+    "sections": {
+      "package": "what-had-to-fit-in-110-mm",
+      "quote": "what-would-a-curved-top-cost",
+      "drive": "two-holes-did-double-duty",
+      "depth": "the-box-got-deeper",
+      "air": "air-under-the-board",
+      "front": "behind-the-buttons",
+      "review": "a-second-receiver-with-the-same-boards"
+    },
+    "media": {},
+    "scenes": [],
+    "inlineGalleries": [
+      {
+        "galleryId": "lc-cover",
+        "before": "quote",
+        "assembly": {
+          "frames": 49
+        }
+      },
+      {
+        "galleryId": "lc-chassis",
+        "before": "drive",
+        "countLabel": "renderings"
+      },
+      {
+        "galleryId": "lc-stack",
+        "before": "depth",
+        "countLabel": "renderings"
+      },
+      {
+        "galleryId": "lc-bracket",
+        "before": "air",
+        "countLabel": "renderings"
+      },
+      {
+        "galleryId": "lc-controls",
+        "before": "review",
+        "countLabel": "renderings"
+      },
+      {
+        "galleryId": "lc-bezel",
+        "before": "review",
+        "countLabel": "renderings"
+      }
+    ]
   }
 };

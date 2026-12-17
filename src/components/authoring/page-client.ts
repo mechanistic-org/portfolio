@@ -123,7 +123,7 @@ export function initializeAuthoringPage() {
 			index: 0,
 		};
 		groups.push(group);
-		if (element.hasAttribute("data-interactive-gallery")) return;
+		if (element.hasAttribute("data-interactive-gallery") || element.hasAttribute("data-webtv-study")) return;
 		const assembly = element.querySelector<HTMLElement>("[data-assembly-frames]");
 		if (assembly) {
 			const view = initializeAssemblyView(assembly);

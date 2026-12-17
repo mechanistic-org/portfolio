@@ -1,0 +1,150 @@
+---
+import { marked } from "marked";
+import { mediaUrl } from "./media-url";
+import { bezelOutline } from "./mercury-bezel";
+
+const { group } = Astro.props;
+const stack = group.id === "lc-stack";
+const labels = stack ? ["Base", "Add board", "Add bracket"] : ["Switches", "Buttons", "Bezel"];
+const data = group.items.map((item: any) => ({
+	...item,
+	captionHtml: marked.parseInline(item.caption || item.alt || ""),
+}));
+---
+
+<figure
+	class:list={["layers", { stack }]}
+	id={"media-" + group.id}
+	data-mlc
+	data-gallery={group.id}
+	data-title={group.title}
+	data-items={JSON.stringify(data)}
+	data-interactive-gallery
+>
+	<figcaption>
+		<small>{stack ? "Drive mounting" : "Front panel"}</small>
+		<strong>{group.title}</strong>
+	</figcaption>
+	<div class="choices" role="group" aria-label={group.title}>
+		{labels.map((label, i) => (
+			<button type="button" data-layer={i} aria-pressed={i === 0}>
+				<span>{i + 1}</span>{label}
+			</button>
+		))}
+	</div>
+	<div class="views">
+		{group.items.map((im: any, i: number) => (
+			<img src={mediaUrl(im, "display")} alt={im.alt} aria-hidden={i !== 0} loading="lazy"
+				width={stack ? 1584 : 1776} height={stack ? 1188 : 464} />
+		))}
+		{stack ? (
+			<svg viewBox="0 0 704 528" aria-hidden="true">
+				<g stroke="#102032" stroke-width="5" fill="none">
+					<path d="M92.11 121V49 M611.89 121V49 M92.11 65H611.89" />
+					<circle cx="92.11" cy="135.87" r="15"/><circle cx="611.89" cy="135.87" r="15"/>
+				</g>
+				<g stroke="#c4edff" stroke-width="2.4" fill="none">
+					<path d="M92.11 121V49 M611.89 121V49 M92.11 65H611.89" />
+					<circle cx="92.11" cy="135.87" r="15"/><circle cx="611.89" cy="135.87" r="15"/>
+				</g>
+				<path fill="#c4edff" d="M93 65l17-6v12zM611 65l-17-6v12z" />
+				<rect x="259" y="39" width="186" height="52" rx="9" fill="#0c1825"/>
+				<text x="352" y="75" text-anchor="middle" font-family="Barlow,sans-serif" font-size="31" font-weight="600" fill="white">162.43 mm</text>
+			</svg>
+		) : (
+			<svg viewBox="0 0 222 58" aria-hidden="true">
+				<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+					<path d={bezelOutline} stroke="#241706" stroke-width=".98" opacity=".76" />
+					<path d={bezelOutline} stroke="#ffd17b" stroke-width=".48" />
+				</g>
+			</svg>
+		)}
+	</div>
+	<div class="legend">
+		<button type="button" aria-pressed="true" data-overlay>
+			<svg viewBox="0 0 18 18" aria-hidden="true" width="18" height="18"><path d="M3 9l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.5" /></svg>
+			{stack ? "Hole centers" : "Bezel drawing"}
+		</button>
+		{stack ? <span>162.43 mm apart in the CAD model</span> : (
+			<button type="button" data-zoom aria-pressed="false">
+				<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+					<circle cx="7" cy="7" r="5" /><path d="M11 11l5 5M4 7h6"/><path class="plus" d="M7 4v6"/>
+				</svg>
+				<span>Zoom in</span>
+			</button>
+		)}
+	</div>
+	{!stack && <div class="credit">The gold lines trace the openings in the December 2001 bezel drawing.</div>}
+	<div class="explanation" aria-live="polite">
+		{!stack && <p class="inset-note">Follow the four switches around the center one. Change layers to see where each button reaches its switch.</p>}
+		{group.items.map((im: any, i: number) => <p hidden={i !== 0}>{im.caption}</p>)}
+	</div>
+</figure>
+
+<script>
+	for (const panel of document.querySelectorAll("[data-mlc]")) {
+		const choices = panel.querySelectorAll<HTMLButtonElement>("[data-layer]");
+		const images = panel.querySelectorAll(".views img");
+		const notes = panel.querySelectorAll<HTMLElement>(".explanation p:not(.inset-note)");
+		choices.forEach((button, i) => {
+			button.addEventListener("click", () => {
+				choices.forEach((b, k) => {
+					b.setAttribute("aria-pressed", String(k === i));
+					images[k].setAttribute("aria-hidden", String(k !== i));
+					notes[k].hidden = k !== i;
+				});
+			});
+		});
+		const zoom = panel.querySelector("button[data-zoom]");
+		zoom?.addEventListener("click", () => {
+			const close = panel.toggleAttribute("data-closeup");
+			zoom.setAttribute("aria-pressed", String(close));
+			zoom.querySelector("span")!.textContent = close ? "Full width" : "Zoom in";
+		});
+		const overlay = panel.querySelector("button[data-overlay]")!;
+		overlay.addEventListener("click", () => {
+			const on = overlay.getAttribute("aria-pressed") === "true";
+			overlay.setAttribute("aria-pressed", String(!on));
+			panel.toggleAttribute("data-plain", on);
+		});
+	}
+</script>
+
+<style>
+	.layers { margin: 2rem auto 3.4rem; color: #eff3f7; --accent: #ffd17b }
+	.stack { max-width: 53rem; --accent: #b0deff }
+	strong, small { display: block }
+	strong { font: 600 clamp(1.6rem, 3vw, 2.12rem)/1.14 "Barlow Condensed",sans-serif }
+	small { font: 600 .79rem/1.3 "Share Tech Mono",monospace; text-transform: uppercase; letter-spacing: .12em; color: #acb7c5; margin-bottom: .45rem }
+	.choices { margin: 1.1rem 0 .7rem; display: grid; grid-template-columns: repeat(3,1fr); gap:.3rem; background:#101419; padding:.25rem; border:1px solid #364352; border-radius:.5rem }
+	button { min-height: 44px; border: 0; cursor:pointer; background: transparent; border-radius:.3rem; color:#d9e4ed; font:600 1rem/1.15 "Barlow", sans-serif; padding:.4rem .25rem; display:flex; align-items:center; justify-content:center; gap:.6rem }
+	.choices span { font: .84rem "Share Tech Mono",monospace; opacity:.8 }
+	button:hover { background:#243344 }
+	.choices button[aria-pressed="true"] { background:#a3d5ff; color:#0d1925 }
+	button:focus-visible { outline:2px solid white; outline-offset:2px }
+	.views { background:#16222e; position:relative; aspect-ratio:222/58; border-radius:.4rem; overflow:hidden }
+	.stack .views { aspect-ratio:4/3 }
+	.views img, .views svg { position:absolute; inset:0; width:100%; height:100%; display:block }
+	.views img[aria-hidden="true"], [data-plain] .views svg, [hidden] { display:none }
+	.legend { display:flex; align-items:center; flex-wrap:wrap; gap:0 1rem; margin:.35rem 0 .65rem; color:#aebbc7; font:400 .95rem/1.35 "Barlow",sans-serif }
+	.legend button { color:var(--accent); padding-inline:.25rem .4rem; gap:.5rem }
+	[data-overlay] svg { border-radius:.21rem; border:1.5px solid var(--accent) }
+	[data-overlay][aria-pressed="true"] svg { background:var(--accent); color:#0d1925 }
+	[data-overlay][aria-pressed="false"] path { visibility:hidden }
+	[data-closeup] .views { aspect-ratio: 1.45 }
+	[data-closeup] .views img, [data-closeup] .views svg { width:300%; height:auto; max-width:none; left:-104.05%; top:50%; transform:translateY(-50%) }
+	.legend [data-zoom] { margin-left:auto; color:#b0deff }
+	[data-closeup] .plus { display:none }
+	.credit { color:#b7c4d1; margin:0 0 .5rem; font:400 .98rem/1.4 "Barlow",sans-serif }
+	.layers:not([data-closeup]) .inset-note, [data-closeup] .explanation p:not(.inset-note) { display:none }
+	.explanation { min-height:3.2em; max-width:72ch }
+	.explanation p { margin:0; font:400 1.1rem/1.55 "Barlow",sans-serif; color:#dce3ec }
+	@media (max-width:44rem) {
+		.choices span { display:none }
+		.choices { gap:.1rem }
+		.choices button { font-size:.93rem }
+		.legend { gap:.1rem .65rem }
+		.legend span { font-size:.87rem }
+		.explanation { min-height:6.2em }
+	}
+</style>

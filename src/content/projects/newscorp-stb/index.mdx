@@ -1,45 +1,90 @@
 ---
-description: "News Corp set-top box program (1997): consumer television hardware against hard cost ceilings and passive-cooling requirements."
+title: Newscorp STB
+slug: newscorp-stb
+tier: lite
 category: home_entertainment
-client: []
-cyberspace:
-  enable: true
-  layout: linear
-  stickies:
-    - align: center
-      data: null
-      id: intro
-      text: >-
-        <strong>YEAR:</strong> 1997<br/><strong>ROLE:</strong> Mechanistic
-        (Consulting)
-      title: Newscorp STB
-      type: media
-date: 1997-02-01T00:00:00.000Z
-documents: []
+client:
+- frogdesign
+date: '1997-02-01 00:00:00+00:00'
+endDate: '1997-10-01 00:00:00+00:00'
+description: I worked out how several versions of a satellite receiver could share one sheet-metal chassis. The smart card changed the parts in front of it.
 draft: false
 employer: mechanistic
-endDate: 1997-10-01T00:00:00.000Z
-gallery: []
 industry: consumer_electronics
-presentation_mode: standard
-production: production
-productionScale: one_off
 tags:
-  - Thermal
-theme: hyperspace
-title: Newscorp STB
-tools: []
+- mechanical
+- dfm
+tools:
+- pro_engineer
+theme: article
+heroImage: /assets/newscorp-stb/edition-20261216/receiver.webp
+synopsis:
+  version: 1
+  subtitle: One chassis for several countries
+  paragraphs:
+  - id: brief
+    text: Newscorp wanted to introduce a satellite receiver in several countries at once. The power supply, smart card and front panel could all change from one market to the next.
+  - id: role
+    text: I worked with frogdesign on the mechanical layout and detailed the parts in Pro/ENGINEER. We wanted to know how much of the receiver we could build the same way for every market.
+cyberspace:
+  stickies:
+  - id: receiver-open
+    type: gallery
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/newscorp-stb/edition-20261216/open-01.webp
+        alt: Green receiver with a vented cover, a curved front panel and a narrow card slot.
+        caption: Lift the cover and pull the front panel forward. The green strip between the panel and the metal chassis is the control board. These views omit the receiver electronics. The CAD shows only part of the vent pattern. Colors and movement are illustrative.
+    title: The parts in front of the chassis
+    deck: []
+  - id: card-path
+    type: gallery
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/newscorp-stb/edition-20261216/board-slot.webp
+        alt: The four-digit display sits just above the cutout.
+        caption: The four-digit display sits just above the cutout. Switch between the two boards and watch the display move while the switches stay put.
+      - src: /assets/newscorp-stb/edition-20261216/board-plain.webp
+        alt: With the cutout gone, the display sits 8.5 mm lower.
+        caption: With the cutout gone, the display sits 8.5 mm lower. The outside dimensions of the board stay the same.
+      - src: /assets/newscorp-stb/edition-20261216/layers-slot.webp
+        alt: The card passes through the dark window, the green board and the metal just behind it.
+        caption: The card passes through the dark window, the green board and the metal just behind it. I’ve spread the parts apart so you can see all three openings.
+      - src: /assets/newscorp-stb/edition-20261216/layers-plain.webp
+        alt: The window is closed and the board is solid across the middle.
+        caption: The window is closed and the board is solid across the middle. The same opening is still there in the sheet metal at the back.
+      - src: /assets/newscorp-stb/edition-20261216/front-slot.webp
+        alt: The slot runs across the center of the dark window..
+        caption: The slot runs across the center of the dark window.
+      - src: /assets/newscorp-stb/edition-20261216/front-plain.webp
+        alt: The window fills the same recess between the two groups of buttons..
+        caption: The window fills the same recess between the two groups of buttons.
+      - src: /assets/newscorp-stb/edition-20261216/bezel-slot.webp
+        alt: The slot in the molding lines up with the one in the window.
+        caption: The slot in the molding lines up with the one in the window. The rectangular opening for the display is above it.
+      - src: /assets/newscorp-stb/edition-20261216/bezel-plain.webp
+        alt: The opening for the display drops into the middle of the bezel..
+        caption: The opening for the display drops into the middle of the bezel.
+    title: Follow the card slot
+    deck: []
 ---
 
-## The Challenge
-> **Context:** The internet on your TV. Before Smart TVs existed.
+## What could we keep?
 
-Receiver 1 "Galaxy" was the launch vehicle for the WebTV service.
-*   **Cost:** We had to ship a full computer with a modem for under $200.
-*   **Thermals:** Passive cooling only. No fans allowed in the living room.
+We made a matrix of the features each market needed. I laid out the different combinations in CAD to see how far each change reached into the box.
 
-### Project Artifacts
-#### Specs
+Take the smart card. On one receiver you slid it through the front. On another there was no slot. We needed two front panels. Did we need two metal boxes?
 
-*   **Modem:** 33.6k
-*   **Video:** Composite / S-Video
+## Where the display went
+
+The card went straight through the space I needed for the four-digit display. Both versions had a control board 280 mm long and 35 mm high. On the version with the slot, the display sat 8.5 mm higher. That left a path through the window, the molded bezel and the board behind the buttons.
+
+## One opening in the metal
+
+The trick was to leave the slot in the metal on both versions. On the receiver without a card, the front panel covered it. Newscorp could specify a different front assembly for each market and keep the same sheet-metal part.
+
+The two assembly drawings are dated February 18, 1997. By the end of the month we were down to details like how straight the long edge of the molded bezel had to be. The drawing allowed 0.1 mm in any 25 mm, with a limit of 0.15 mm over the whole edge. That second number mattered where the bezel met the cover. Both parts curved inward at the ends, and the joint ran the width of the receiver.

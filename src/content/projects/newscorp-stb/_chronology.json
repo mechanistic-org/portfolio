@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "project": "newscorp-stb",
+  "title": "The February drawings",
+  "start": "1997-02-18",
+  "end": "1997-02-28",
+  "phases": [
+    {
+      "id": "layout",
+      "label": "Drawings for review",
+      "start": "1997-02-18",
+      "end": "1997-02-28"
+    }
+  ],
+  "events": [
+    {
+      "id": "receiver-1",
+      "date": "1997-02-18",
+      "date_label": "February 18, 1997",
+      "date_basis": "document-date",
+      "title": "Two receivers, one chassis",
+      "summary": "The drawings show the receiver with and without a card. Both use the same sheet-metal enclosure.",
+      "phase": "layout",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-201c62746f3e"
+      ],
+      "anchor": "what-could-we-keep",
+      "link_label": "Common parts"
+    },
+    {
+      "id": "receiver-2",
+      "date": "1997-02-26",
+      "date_label": "February 26, 1997",
+      "date_basis": "document-date",
+      "title": "The joint across the front",
+      "summary": "The bezel and cover drawings specify 2.5 mm ABS walls and limit the variation along the full length of each straight edge.",
+      "phase": "layout",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-201c62746f3e"
+      ],
+      "anchor": "one-opening-in-the-metal",
+      "link_label": "The long edge"
+    },
+    {
+      "id": "receiver-3",
+      "date": "1997-02-28",
+      "date_label": "February 28, 1997",
+      "date_basis": "document-date",
+      "title": "Room for the display",
+      "summary": "The preliminary control board drawing for the card version calls out nine switches, six indicator LEDs, an infrared receiver and a four-digit display.",
+      "phase": "layout",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-201c62746f3e"
+      ],
+      "anchor": "where-the-display-went",
+      "link_label": "The control board"
+    }
+  ],
+  "clusters": [],
+  "verification": {
+    "reviewed_on": "2026-12-16",
+    "prominent_event_count": 3,
+    "research_chronology_evidence": "EV-201c62746f3e",
+    "method": "Original drawing dates. No tooling or shipment date inferred."
+  }
+}

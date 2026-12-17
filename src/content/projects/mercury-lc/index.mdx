@@ -1,48 +1,197 @@
 ---
-description: "'Mercury LC' receiver program (2001-02): WebTV-lineage set-top hardware against sub-$200 cost ceilings and fanless living-room thermal constraints."
-category: home_entertainment
-client: []
-cyberspace:
-  enable: true
-  layout: linear
-  stickies:
-    - align: center
-      data: null
-      id: intro
-      text: >-
-        <strong>YEAR:</strong> 2001<br/><strong>ROLE:</strong> Mechanistic
-        (Consulting)
-      title: Mercury LC
-      type: media
-date: 2001-07-01T00:00:00.000Z
-documents: []
-draft: true
-employer: mechanistic
-endDate: 2002-01-01T00:00:00.000Z
-gallery: []
-industry: consumer_electronics
-presentation_mode: standard
-production: production
-productionScale: one_off
-tags:
-  - Thermal
-theme: hyperspace
 title: Mercury LC
-tools: []
+slug: mercury-lc
+tier: lite
+category: home_entertainment
+client:
+- microsoft
+- webtv
+date: '2001-08-06 00:00:00+00:00'
+endDate: '2002-01-08 00:00:00+00:00'
+description: I designed the sheet-metal enclosure and hard drive bracket for WebTV’s Mercury LC receiver and worked out how the controls fit behind the front panel.
+draft: false
+employer: mechanistic
+industry: consumer_electronics
+tags:
+- mechanical
+- packaging
+tools:
+- pro_engineer
+theme: article
+heroImage: /assets/mercury-lc/edition-20261216/open.webp
+synopsis:
+  version: 1
+  subtitle: Where to put the hard drive
+  paragraphs:
+  - id: brief
+    text: When Frank Salinas sent me WebTV’s layout, he warned me the main board was going to be bigger than the one in the drawing. We had 260 mm from front to back. The board would take up 150 mm. I still had to find room for a hard drive.
+  - id: role
+    text: I worked out the mechanical layout of the Mercury LC receiver, designed the chassis and drive mount, and modeled the front panel in Pro/ENGINEER. New Deal Design did the industrial design.
+cast:
+- name: Frank Salinas
+  role: Sent me the mechanical layout and kept the board control drawings current as the components moved.
+  org: WebTV
+  roster: key
+  consent: unset
+- name: Roy Askeland
+  role: Asked us to compare the cost of the two covers and reviewed the mechanical design with me.
+  org: WebTV
+  roster: key
+  consent: unset
+- name: Mike Hiett
+  role: Got the sheet metal designs to D&D and Parkview for pricing.
+  org: WebTV
+  roster: key
+  consent: unset
+- name: Chris Lenart
+  role: Worked with me on the exchange of mechanical models for industrial design.
+  org: New Deal Design
+  roster: key
+  consent: unset
+- name: Ernest Thurlow
+  role: Modeled the airflow and recommended changes to the vents.
+  org: Applied Thermal Technologies
+  roster: key
+  consent: unset
+- name: Leslie Leland
+  role: Asked me to adapt the Mercury LC boards for the MiniMerc demonstration.
+  org: Microsoft
+  roster: key
+  consent: unset
+cyberspace:
+  stickies:
+  - id: lc-cover
+    type: gallery
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/mercury-lc/edition-20261216/lift-01.webp
+        alt: The assembled receiver with the front panel facing us.
+        caption: Lift the cover to see the layout. I’ve colored the drive bracket gold so you can follow it. These views come from my CAD files. The finishes and movement are illustrative. The drive body and fan are absent from this model.
+    title: Inside Mercury LC
+    deck: []
+  - id: lc-chassis
+    type: gallery
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/mercury-lc/edition-20261216/back.webp
+        alt: The rear panel with the cover off and the connectors in place.
+        caption: From the back you can see how the connector bodies sit against the sheet metal. The power inlet is at the far right.
+      - src: /assets/mercury-lc/edition-20261216/base.webp
+        alt: Bare chassis from the rear, showing formed mounting points and openings.
+        caption: The same base without the electronics. Frank sent me a model of the development chassis in September so I could check the cutouts.
+    title: Fitting the rear panel
+    deck: []
+  - id: lc-stack
+    type: gallery
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/mercury-lc/edition-20261216/layer0.webp
+        alt: Bare base with four raised circular mounting points around the vent.
+        caption: Start with the two mounting points at the top. Add the board, then the bracket. Watch what happens to the other two mounting points near the front.
+      - src: /assets/mercury-lc/edition-20261216/layer1.webp
+        alt: Main board with two holes aligned over the mounting points.
+        caption: The board extends another 6.5 mm past the center of each hole. The holes in the board are 3.5 mm in diameter.
+      - src: /assets/mercury-lc/edition-20261216/layer2.webp
+        alt: The bracket feet share two holes with the main board.
+        caption: The two rear feet use the same centers as the board. The front feet land directly on the raised pads in the base.
+    title: Three parts on the same centers
+    deck: []
+  - id: lc-bracket
+    type: gallery
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/mercury-lc/edition-20261216/bracket.webp
+        alt: Folded metal bracket with two broad raised ribs and fasteners on the sides.
+        caption: Look just below the two ribs. Each shoulder screw passes through a black grommet in the side of the bracket.
+      - src: /assets/mercury-lc/edition-20261216/under.webp
+        alt: View into the underside of the bracket with the connector end of the drive visible.
+        caption: From underneath you can see the grommets and the drive connectors. The disk itself would occupy the space between the sides.
+    title: The drive support
+    deck: []
+  - id: lc-controls
+    type: gallery
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/mercury-lc/edition-20261216/control0.webp
+        alt: Front view of the narrow circuit board with the receiver, lights and switches.
+        caption: The infrared receiver is at the left, then three indicator lights. The five navigation switches form a cross.
+      - src: /assets/mercury-lc/edition-20261216/control1.webp
+        alt: The button assembly in front of the switch board.
+        caption: The button assembly sits between the board and the bezel. The switch locations determine where the buttons have to reach.
+      - src: /assets/mercury-lc/edition-20261216/control2.webp
+        alt: The central recess and controls seen through the front panel.
+        caption: The center button and the little round opening to its right are 72 mm apart. Those same two centers appear in the drawing.
+    title: From the switches out to the bezel
+    deck: []
+  - id: lc-bezel
+    type: gallery
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/mercury-lc/edition-20261216/face-layers.webp
+        alt: Separated bezel, buttons and front circuit board in their correct order.
+        caption: The full width of the bezel, the strip of buttons and the circuit board behind them. I’ve pulled the parts apart for this view.
+    title: The three layers of the front panel
+    deck: []
 ---
 
-## The Challenge
+## What had to fit in 110 mm
 
-> **Context:** The internet on your TV. Before Smart TVs existed.
+In August 2001 we were aiming for a sheet metal box 430 mm wide and 70 mm high, plus the feet and the front panel. At 320 mm wide, the main board could run across the back with the connectors right up against the rear panel and the power supply down one side.
 
-Receiver 1 "Galaxy" was the launch vehicle for the WebTV service.
+That left 110 mm in front of the board. I turned the drive sideways. Between the drive and the front panel I still needed room for a second board carrying the switches and indicator lights.
 
-- **Cost:** We had to ship a full computer with a modem for under $200.
-- **Thermals:** Passive cooling only. No fans allowed in the living room.
+## What would a curved top cost?
 
-### Project Artifacts
+Before I detailed the enclosure, Roy Askeland wanted to know what it would cost to put a slight crown in the top. I modeled two sets of sheet metal for quotation. Each had its own base and cover. Version A had the crown. Version B was flat.
 
-#### Specs
+I borrowed a few features from the [Galaxy](/projects/webtv-galaxy/) chassis. That gave the shops enough detail to price the difference while we could still change the design. Mike Hiett got the files to D&D and Parkview.
 
-- **Modem:** 33.6k
-- **Video:** Composite / S-Video
+The flat cover is the one you can lift off here. The base had to carry the boards, locate the drive bracket and clear every connector along the back.
+
+## Two holes did double duty
+
+In August I’d offered to design a removable drive for Mercury LC. I figured on about 60 hours for that option. In October the job in front of me was to get the receiver down to 265 mm deep. The drive connectors faced in toward the middle of the box.
+
+I let the bracket straddle the edge of the board. The two front feet sat directly on the steel base. At the back, I could use two holes in the board and the mounting points underneath them.
+
+## The box got deeper
+
+On November 13 I wrote to Roy, “The database is 25mm deeper.” We’d been through several layouts by then. My note didn’t say which one I was measuring from.
+
+The flat cover in this CAD model measures 298 mm front to back. The bracket still straddles the board. I put two stiffening ribs across the top. The screws that hold the drive pass through grommets in the sides.
+
+## Air under the board
+
+Take the bracket off and you can see a patch of round holes in the base under the drive. A much larger pattern runs alongside it.
+
+Ernest Thurlow at Applied Thermal Technologies studied what happened if the fan pulled air out through the bottom. He recommended bringing the side vent down low enough to let air in underneath the board. He also wanted air on both sides of the access card.
+
+By November I’d worked through most of the changes from our mechanical review. The open area of the vents was still on my list. I also had to decide where to ground the power supply, whether to put a stud in the base or use a screw and a Keps nut, and how far the spring fingers should deflect as the cover went on.
+
+## Behind the buttons
+
+In August I sent Chris Lenart at New Deal a wireframe so he could see the curve of the sides. I hadn’t started the front surfaces yet. By October I’d finished the outside surfaces of New Deal’s bezel and was waiting for design approval to start hollowing it out and detailing the inside.
+
+Meanwhile, the circuit board behind it kept changing. In September Frank sent me an overlay. The yellow LED, the infrared receiver and the Down switch were all out of position. The board had grown at the power switch end. Frank moved the two mounting holes there to keep them 5 mm from the edges.
+
+Look at the little group of five buttons in the middle. The bezel has a round opening for the center button. The other four openings taper toward it. I could move an opening in the plastic. Moving a switch meant changing the board. In November I was still working out how to hold the board in place and how big an opening to give the infrared receiver.
+
+## A second receiver with the same boards
+
+At the end of October Leslie Leland asked me to use the Mercury LC boards in a smaller receiver for an executive demo. On [MiniMerc](/projects/minimerc/) I got the power supply out of the way by giving it a box of its own.
+
+I was working on both at once. On Sunday, November 11, I sent Leslie a status report on MiniMerc and Roy a separate one on Mercury LC.
+
+On January 8, 2002, I posted the revised Mercury LC assembly. Roy and I were due to go over it at two that afternoon.
