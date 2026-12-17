@@ -24,322 +24,464 @@
       "date": "2003-08-06",
       "date_label": "August 6, 2003",
       "date_basis": "Dated source action or document record; its stated status remains unchanged.",
-      "title": "Define the boundary of PC Jr reuse",
-      "summary": "Design questions and model work in progress. Credit: Erik Norris; Neal Breitbarth.",
+      "title": "Starting from D-Control",
+      "summary": "I reviewed the larger console and started recreating the board geometry.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-bda4137bcc85"
-      ]
+      ],
+      "anchor": "what-we-could-keep",
+      "link_label": "What we could keep"
     },
     {
       "id": "dc356-20030818",
       "date": "2003-08-18",
       "date_label": "August 18-21, 2003",
       "date_basis": "Displayed dated interval retained; individual source actions and states remain separate.",
-      "title": "Send meter and fader-encoder dimensional definitions",
-      "summary": "Mechanical interface transmission, not circuit design. Credit: Erik Norris; Doug Tornio.",
+      "title": "The first board drawings",
+      "summary": "I sent the mechanical definitions for the meter and fader encoder boards.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-bda4137bcc85"
       ],
-      "end_date": "2003-08-21"
+      "end_date": "2003-08-21",
+      "anchor": "getting-the-boards-and-the-panels-to-agree",
+      "link_label": "Getting the boards and the panels to agree"
     },
     {
       "id": "dc356-20030826",
       "date": "2003-08",
       "date_label": "August-September 2003",
       "date_basis": "Month-range source label; no exact endpoint days inferred.",
-      "title": "Debate expansion-unit interconnects",
-      "summary": "Competing technical, cost and expansion arguments; two communications boards became a costing assumption pending sign-off. Credit: Marc Schuman; Stan Cotey; Robin Parnaby; Eli Manjarrez; hardware team.",
+      "title": "A separate communications board",
+      "summary": "Marc, Stan and Robin weighed the interconnects, cost, expansion and firmware work.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-bda4137bcc85"
       ],
-      "end_date": "2003-09"
+      "end_date": "2003-09",
+      "anchor": "what-we-could-keep",
+      "link_label": "What we could keep"
     },
     {
       "id": "dc356-20030904",
       "date": "2003-09-04",
       "date_label": "September 4-5, 2003",
       "date_basis": "Displayed dated interval retained; individual source actions and states remain separate.",
-      "title": "Prototype a mechanical assembly browser",
-      "summary": "Static/3D review tool with reported 3D performance limits and an individual-part workaround; no adoption measure. Credit: Erik Norris; feedback from Eli Manjarrez.",
+      "title": "A model browser for the team",
+      "summary": "I put the main assembly on a website with a parts list, model tree, stills and optional 3D views.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-bda4137bcc85"
       ],
-      "end_date": "2003-09-05"
+      "end_date": "2003-09-05",
+      "anchor": "inside-the-eight-fader-main-unit",
+      "link_label": "Inside the eight-fader main unit"
     },
     {
       "id": "dc356-20031003",
       "date": "2003-10-03",
       "date_label": "October 3, 2003",
       "date_basis": "Dated source action or document record; its stated status remains unchanged.",
-      "title": "Record PC2 Jr main and fader layouts",
-      "summary": "Rev 6 provisional assemblies; placeholder part identities. The drawings carry unexpanded N/B initials.",
+      "title": "Laying out the two units",
+      "summary": "The Revision 6 layouts show the main and fader units side by side in the same design process.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-bda4137bcc85"
-      ]
+      ],
+      "anchor": "what-we-could-keep",
+      "link_label": "What we could keep"
     },
     {
       "id": "dc356-20031024",
       "date": "2003-10-24",
       "date_label": "October 24-27, 2003",
       "date_basis": "Displayed dated interval retained; individual source actions and states remain separate.",
-      "title": "Coordinate connector clearance",
-      "summary": "Plastic redesign and open board/reference decisions; final connector implementation unestablished. Credit: Erik Norris and the electrical team.",
+      "title": "Clearance for a possible connector move",
+      "summary": "I revised the plastic to leave room for a shift of up to 0.450 inch.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-bda4137bcc85"
       ],
-      "end_date": "2003-10-27"
+      "end_date": "2003-10-27",
+      "anchor": "getting-the-boards-and-the-panels-to-agree",
+      "link_label": "Getting the boards and the panels to agree"
+    },
+    {
+      "id": "dc-2004-01-29",
+      "date": "2004-01-29",
+      "date_label": "January 29, 2004",
+      "date_basis": "Date of the original message",
+      "title": "Revision 5 reached the layout engineer",
+      "summary": "I checked the DXF and the layout engineer acknowledged receipt of the revised Main Top drawing.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-2721da48d288"
+      ],
+      "anchor": "getting-the-boards-and-the-panels-to-agree",
+      "link_label": "Getting the boards and the panels to agree"
+    },
+    {
+      "id": "dc-2004-02-03",
+      "date": "2004-02-03",
+      "date_label": "February 3, 2004",
+      "date_basis": "Date of the original message",
+      "title": "Which stand parts would fit?",
+      "summary": "I proposed keeping the larger stand components and revising the brackets and pan supports.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-2721da48d288"
+      ],
+      "anchor": "what-we-could-keep",
+      "link_label": "What we could keep"
     },
     {
       "id": "d-command-prep-01",
       "date": "2004-05",
       "date_label": "May 2004",
       "date_basis": "Month-level source label; no exact day inferred.",
-      "title": "Choose bottom-mounted transport board",
-      "summary": "team decision Credit: Marc; Neal; Gannon; Bob; Erik.",
+      "title": "Mounting the board from below",
+      "summary": "The team chose a new layout for the transport board to avoid tooling another plastic cover.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-bda4137bcc85"
-      ]
+      ],
+      "anchor": "a-new-board-layout-saved-a-mold",
+      "link_label": "A new board layout saved a mold"
     },
     {
       "id": "d-command-prep-02",
       "date": "2004-06",
       "date_label": "June 2004",
       "date_basis": "Month-level source label; no exact day inferred.",
-      "title": "Reuse rails and extrusion blanks",
-      "summary": "prototype definitions Credit: Erik.",
+      "title": "Reusing the rails",
+      "summary": "Some profiles could carry over unchanged. I specified different machining for others.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-bda4137bcc85"
-      ]
+      ],
+      "anchor": "what-we-could-keep",
+      "link_label": "What we could keep"
     },
     {
       "id": "d-command-prep-03",
       "date": "2004-06",
       "date_label": "June 2004",
       "date_basis": "Month-level source label; no exact day inferred.",
-      "title": "Remove unused meter-board extension",
-      "summary": "clearance response Credit: Marc Schuman; Erik.",
+      "title": "Shortening the meter board",
+      "summary": "Marc asked about dropping the unused extension. We could keep the mounting pattern.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-bda4137bcc85"
-      ]
+      ],
+      "anchor": "what-we-could-keep",
+      "link_label": "What we could keep"
+    },
+    {
+      "id": "dc-2004-08-11",
+      "date": "2004-08-11",
+      "date_label": "August 11, 2004",
+      "date_basis": "Date of the original message",
+      "title": "A preference for top access",
+      "summary": "I asked Marc to avoid a U-channel supply so the assembler could drive the screws from above.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-2721da48d288"
+      ],
+      "anchor": "a-new-board-layout-saved-a-mold",
+      "link_label": "A new board layout saved a mold"
     },
     {
       "id": "d-command-prep-04",
       "date": "2004-08",
       "date_label": "August 2004",
       "date_basis": "Month-level source label; no exact day inferred.",
-      "title": "Run preliminary thermal trial",
-      "summary": "preliminary test Credit: Marc Schuman; Gannon Kashiwa.",
+      "title": "A fanless fader unit",
+      "summary": "Marc and Gannon ran the faders on the bench and measured how hot the unit got with the LEDs on.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-bda4137bcc85"
-      ]
+      ],
+      "anchor": "running-the-faders-with-no-fan",
+      "link_label": "Running the faders with no fan"
     },
     {
       "id": "d-command-prep-05",
       "date": "2004-09",
       "date_label": "September 2004",
       "date_basis": "Month-level source label; no exact day inferred.",
-      "title": "Select smooth side treatment",
-      "summary": "shared design choice Credit: Eli Manjarrez; Stan; Erik.",
+      "title": "Smooth side covers",
+      "summary": "Eli documented the choice Stan and I made with him to leave off the gills.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-bda4137bcc85"
-      ]
+      ],
+      "anchor": "a-little-rubber-part-at-the-meter-bridge",
+      "link_label": "A little rubber part at the meter bridge"
+    },
+    {
+      "id": "dc-2004-11-17",
+      "date": "2004-11-17",
+      "date_label": "November 17, 2004",
+      "date_basis": "Date of the original message",
+      "title": "Keeping the flange depth",
+      "summary": "I picked the cored version and asked for ribs between the lip and the locating features.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-2721da48d288"
+      ],
+      "anchor": "a-little-rubber-part-at-the-meter-bridge",
+      "link_label": "A little rubber part at the meter bridge"
     },
     {
       "id": "d-command-prep-06",
       "date": "2004-12",
       "date_label": "December 2004",
       "date_basis": "Month-level source label; no exact day inferred.",
-      "title": "Accept coated samples for texturing",
-      "summary": "sample test/scoped approval Credit: Erik; supplier.",
+      "title": "Trying the revised coating",
+      "summary": "I checked resistance and button travel on the three samples and approved texturing.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-bda4137bcc85"
-      ]
+      ],
+      "anchor": "conductive-paint-and-sticky-buttons",
+      "link_label": "Conductive paint and sticky buttons"
+    },
+    {
+      "id": "dc-2004-12-20",
+      "date": "2004-12-20",
+      "date_label": "December 20, 2004",
+      "date_basis": "Date of the original message",
+      "title": "Moving the gate",
+      "summary": "I marked up the molder’s picture to show two possible locations with room for the trimmed sprue.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-2721da48d288"
+      ],
+      "anchor": "a-little-rubber-part-at-the-meter-bridge",
+      "link_label": "A little rubber part at the meter bridge"
     },
     {
       "id": "d-command-prep-07",
       "date": "2005-01",
       "date_label": "January–February 2005",
       "date_basis": "Month-range source label; no exact endpoint days inferred.",
-      "title": "Review part/assembly drawings",
-      "summary": "drawing review Credit: Erik; team BOM/SAP/redlines.",
+      "title": "Circulating the drawings",
+      "summary": "I sent out the main and fader assemblies for review. The team was checking parts lists and revisions too.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-bda4137bcc85"
       ],
-      "end_date": "2005-02"
+      "end_date": "2005-02",
+      "anchor": "which-drawing-did-the-shop-have",
+      "link_label": "Which drawing did the shop have?"
+    },
+    {
+      "id": "dc-2005-02-17",
+      "date": "2005-02-17",
+      "date_label": "February 17, 2005",
+      "date_basis": "Date of the original message",
+      "title": "Checking the endcap samples",
+      "summary": "I was satisfied with the mechanical fit. Someone still had to approve the color and finish.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-2721da48d288"
+      ],
+      "anchor": "a-little-rubber-part-at-the-meter-bridge",
+      "link_label": "A little rubber part at the meter bridge"
     },
     {
       "id": "d-command-prep-08",
       "date": "2005-03",
       "date_label": "Pre-production, March 2005",
       "date_basis": "Month-level source label; no exact day inferred.",
-      "title": "Address AC-withdrawal failure",
-      "summary": "test failure/corrective path Credit: Phong Do; Ken Lee; UL.",
+      "title": "The unplugging test",
+      "summary": "Phong Do and Ken Lee worked with UL on how quickly the voltage fell after unplugging the unit.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-bda4137bcc85"
-      ]
+      ],
+      "anchor": "after-the-first-shipment",
+      "link_label": "After the first shipment"
     },
     {
       "id": "d-command-prep-09",
       "date": "2005-04-19",
       "date_label": "April 19, 2005",
       "date_basis": "Dated source action or document record; its stated status remains unchanged.",
-      "title": "UL Notice of Approval",
-      "summary": "approval Credit: UL; compliance team.",
+      "title": "UL approval",
+      "summary": "UL issued its Notice of Approval for D-Command.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-bda4137bcc85"
-      ]
+      ],
+      "anchor": "after-the-first-shipment",
+      "link_label": "After the first shipment"
     },
     {
       "id": "d-command-prep-10",
       "date": "2005-04-28",
       "date_label": "April 28, 2005",
       "date_basis": "Dated source action or document record; its stated status remains unchanged.",
-      "title": "First customer ship",
-      "summary": "product shipment milestone Credit: Cross-functional team.",
+      "title": "The first customer shipment",
+      "summary": "The first console shipped nine days after approval.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-bda4137bcc85"
-      ]
+      ],
+      "anchor": "after-the-first-shipment",
+      "link_label": "After the first shipment"
     },
     {
       "id": "d-command-prep-11",
       "date": "2005-05",
       "date_label": "May 2005",
       "date_basis": "Month-level source label; no exact day inferred.",
-      "title": "Hand off continuing improvements",
-      "summary": "handoff with open work Credit: Manufacturing; Erik consulting support.",
+      "title": "The production handoff",
+      "summary": "Manufacturing took responsibility for selecting the remaining assembly improvements. I stayed available to help.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-bda4137bcc85"
-      ]
+      ],
+      "anchor": "after-the-first-shipment",
+      "link_label": "After the first shipment"
     },
     {
       "id": "dc356-screw-quotation",
       "date": "2005-05-26",
       "date_label": "2005-05-26",
       "date_basis": "Dated source action or document record; its stated status remains unchanged.",
-      "title": "Recorded context",
-      "summary": "quotation/review drawing date, not manufacture or closure Credit: Erik Norris prepared; EN revision approval initials.",
-      "phase": "optional",
-      "category": "documented",
-      "prominence": "prominent",
-      "source_ids": [
-        "EV-bda4137bcc85"
-      ]
-    },
-    {
-      "id": "dc356-sidecap-marking",
-      "date": "2005-05-26",
-      "date_label": "May 26-June 2, 2005",
-      "date_basis": "Displayed dated interval retained; individual source actions and states remain separate.",
-      "title": "Change sidecap marking instructions",
-      "summary": "Draft followed by recorded ECO approvals and supplier transmission; exhaust-stock disposition, with actual receipt unestablished. Credit: Erik Norris; Terri Merrell; approval functions; supplier.",
+      "title": "A screw for quotation",
+      "summary": "I drew an undercut flat-head screw for the supplier to quote.",
       "phase": "optional",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-bda4137bcc85"
       ],
-      "end_date": "2005-06-02"
+      "anchor": "after-the-first-shipment",
+      "link_label": "After the first shipment"
+    },
+    {
+      "id": "dc356-sidecap-marking",
+      "date": "2005-05-26",
+      "date_label": "May 26-June 2, 2005",
+      "date_basis": "Displayed dated interval retained; individual source actions and states remain separate.",
+      "title": "Marking side caps in ink",
+      "summary": "I prepared a change to print the part number, revision and date code instead of molding them in.",
+      "phase": "optional",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-bda4137bcc85"
+      ],
+      "end_date": "2005-06-02",
+      "anchor": "after-the-first-shipment",
+      "link_label": "After the first shipment"
     },
     {
       "id": "dc356-engineering-test",
       "date": "2005-07-06",
       "date_label": "July 6, 2005",
       "date_basis": "Dated source action or document record; its stated status remains unchanged.",
-      "title": "Submit engineering-test parts for quotation",
-      "summary": "Proposed evaluation before possible production ECOs; supplier quoting begun, with build, test and adoption outcomes unestablished. Credit: Erik Norris; Neal Breitbarth; Terri Merrell; Mass Precision.",
+      "title": "Quoting the engineering parts",
+      "summary": "Ed Stegall reported that Mass Precision had started on the quote for the proposed test parts.",
       "phase": "optional",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-bda4137bcc85"
-      ]
+      ],
+      "anchor": "after-the-first-shipment",
+      "link_label": "After the first shipment"
     },
     {
       "id": "dc356-pan-artwork",
       "date": "2005-07-08",
       "date_label": "July 8, 2005",
       "date_basis": "Dated source action or document record; its stated status remains unchanged.",
-      "title": "Clarify main-pan artwork and send the revised definition",
-      "summary": "Artwork-only clarification and exact transmission; supplier build outcome unestablished. Credit: Erik Norris; Fidel Saucedo; purchasing and document-control contributors.",
+      "title": "New artwork for the same pan",
+      "summary": "I confirmed for Fidel Saucedo that the metalwork was unchanged and sent him the new artwork.",
       "phase": "optional",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-bda4137bcc85"
-      ]
+      ],
+      "anchor": "after-the-first-shipment",
+      "link_label": "After the first shipment"
     },
     {
       "id": "dc356-sustaining-2006",
       "date": "2006-06-12",
       "date_label": "2006-06-12",
       "date_basis": "Dated source action or document record; its stated status remains unchanged.",
-      "title": "Advise on a later meter-panel interference question",
-      "summary": "Ping Zhang reported larger standoffs contacting plastic shrouds; the retained message quotes my reply that I saw no problem using normal-wall 4-40 standoffs. Advice on a proposed change; implementation and continuous involvement remain unestablished.",
+      "title": "Room around the meter shrouds",
+      "summary": "Ping Zhang reported interference from larger standoffs. I advised that normal-wall 4-40 standoffs were acceptable.",
       "phase": "optional",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-bda4137bcc85"
-      ]
+      ],
+      "anchor": "after-the-first-shipment",
+      "link_label": "After the first shipment"
     }
   ],
   "clusters": [],
   "verification": {
-    "method": "229-curation-baseline-v1+timeline-visualization-v1",
-    "scope": "Exact current reader wording, date labels, order, states and credit. Dates retain their displayed precision. Source-only material remains private; visualization is not claim approval or publication.",
+    "method": "Project 229 editorial review. Prior IDs and date precision retained. New material follows source dates only.",
+    "scope": "Article, selected media, attributions and event links.",
     "source_chronologies": [
       "EV-bda4137bcc85"
-    ]
+    ],
+    "prominent_event_count": 28,
+    "reviewed_on": "2026-12-17"
   }
 }

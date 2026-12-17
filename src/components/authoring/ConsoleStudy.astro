@@ -1,0 +1,98 @@
+---
+import { mediaUrl } from "./media-url";
+import { marked } from "marked";
+const {group} = Astro.props;
+const stand = group.id === "console-stand";
+const labels = stand ? ["Foot", "Crossbar", "Rails", "Module"] : ["Surface", "Controls", "Boards", "Frame"];
+const items = group.items.map((im:any)=>({...im, captionHtml: marked.parseInline(im.caption || im.alt || "")}));
+---
+<figure class:list={["desk", {stand}]} id={"media-"+group.id} data-console-view data-gallery={group.id} data-title={group.title} data-items={JSON.stringify(items)} data-interactive-gallery>
+ <figcaption>
+  <small>{stand ? "Assembly drawings" : "Interactive cutaway"}</small>
+  <strong>{group.title}</strong>
+ </figcaption>
+ <div class="layers" role="group" aria-label={stand?"Stand assembly views":"Visible layers of the main unit"}>
+  {labels.map((label,i)=><button type="button" data-choice={i} aria-pressed={i===0}><span>0{i+1}</span>{label}</button>)}
+ </div>
+ <button class="plate" aria-label="Zoom in. Move the pointer or use arrow keys to pan." aria-pressed="false" type="button">
+  {items.map((item:any,i:number)=><img loading="lazy" src={mediaUrl(item,"display")} alt={item.alt} aria-hidden={i!==0} width={stand?2120:1920} height={stand?1372:1440}/>)}
+  <span class="magnify" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M6 10h8"/><path class="plus" d="M10 6v8"/></svg></span>
+ </button>
+ <div class="explainer" aria-live="polite">
+  {items.map((item:any,i:number)=><p hidden={i!==0}>{item.caption}</p>)}
+ </div>
+ <div class="key">{stand?"Four views from the original stand assembly drawings.":"Main unit from the engineering model. Some knob caps and the panel graphics are absent. Colors distinguish parts."}</div>
+</figure>
+<script>
+ for (const el of document.querySelectorAll<HTMLElement>("[data-console-view]")) {
+  const keys=Array.from(el.querySelectorAll<HTMLButtonElement>("[data-choice]"));
+  const plate=el.querySelector<HTMLButtonElement>(".plate")!;
+  const photos=el.querySelectorAll<HTMLImageElement>(".plate img");
+  const tips=el.querySelectorAll<HTMLElement>(".explainer p");
+  let active=0, zoomed=false, x=50, y=50;
+  const set=(i:number)=>{
+   active=(i+keys.length)%keys.length;
+   keys.forEach((b,n)=>{
+    b.setAttribute("aria-pressed", String(n===active));
+    photos[n].setAttribute("aria-hidden",String(n!==active));
+    photos[n].loading="eager";
+    tips[n].hidden=n!==active;
+   });
+  };
+  const aim=(a:number,b:number)=>{
+   x=Math.max(0,Math.min(100,a));y=Math.max(0,Math.min(100,b));
+   plate.style.setProperty("--pan",x+"% "+y+"%");
+  };
+  const point=(e:MouseEvent)=>{
+   const r=plate.getBoundingClientRect();
+   aim(100*(e.clientX-r.left)/r.width,100*(e.clientY-r.top)/r.height);
+  };
+  const zoom=(on:boolean)=>{
+   zoomed=on;
+   plate.setAttribute("aria-pressed",String(on));
+   plate.setAttribute("aria-label",on?"Zoom out":"Zoom in. Move the pointer or use arrow keys to pan.");
+  };
+  keys.forEach((b,i)=>b.addEventListener("click",()=>set(i)));
+  plate.addEventListener("click",e=>{ if(e.detail) point(e); else aim(50,50); zoom(!zoomed) });
+  plate.addEventListener("pointermove",e=>{if(zoomed && e.pointerType!=="touch")point(e)});
+  el.addEventListener("keydown",e=>{
+   if(e.key==="Escape")zoom(false);
+   if(!e.key.startsWith("Arrow"))return;
+   e.preventDefault();
+   const dir=e.key==="ArrowLeft"||e.key==="ArrowUp"?-1:1;
+   if(zoomed && e.target===plate) {
+    const horiz=e.key==="ArrowRight"||e.key==="ArrowLeft";
+    aim(x+(horiz?dir*10:0),y+(horiz?0:dir*10));
+   } else {
+    set(active+dir);
+    if(e.target!==plate)keys[active].focus({preventScroll:true});
+   }
+  });
+ }
+</script>
+<style>
+.desk{--light:#a1d6ff;width:100%;max-width:60rem;min-width:0;margin:2.25rem auto 3.3rem;color:#ebeff5}
+figcaption{display:grid;gap:.3rem;margin-bottom:1rem}
+small,.layers span,.key{font:500 .77rem/1.4 "Barlow",sans-serif;letter-spacing:.03em}
+small,.layers span{text-transform:uppercase;color:#9fb4c7;letter-spacing:.12em}
+strong{font:600 clamp(1.48rem,3.1vw,2rem)/1.15 "Barlow Condensed",sans-serif}
+.layers{display:grid;grid-template-columns:repeat(4,1fr);gap:.25rem}
+button{font:600 1rem/1.3 "Barlow",sans-serif;color:inherit;cursor:pointer;background:#191e24;border:1px solid #3b444f;padding:0}
+.layers button{min-height:3.1rem;border-radius:.25rem .25rem 0 0;display:flex;gap:.68em;align-items:center;justify-content:center}
+.layers button:hover{background:#293846}
+.layers button[aria-pressed="true"]{color:#0c1d2d;background:var(--light);border-color:var(--light)}
+.layers button[aria-pressed="true"] span{color:#1c486d}
+button:focus-visible{outline:3px solid #ebbe68;outline-offset:2px;z-index:2}
+.plate{display:block;width:100%;position:relative;aspect-ratio:4/3;overflow:hidden;cursor:zoom-in}
+.stand .plate{aspect-ratio:2120/1372;background:#fff}
+.stand .plate img{filter:brightness(.626) contrast(4)}
+.plate img{inset:0;position:absolute;display:block;width:100%;height:100%;max-height:none;max-width:none;object-fit:contain;transform-origin:var(--pan,50% 50%)}
+button.plate[aria-pressed="true"]{cursor:zoom-out}
+.plate[aria-pressed="true"] img{transform:scale(2.35)}
+.magnify{display:grid;place-items:center;position:absolute;right:.8rem;top:.8rem;background:#0e151edb;border-radius:50%;width:2.4rem;height:2.4rem}
+.plate[aria-pressed="true"] .plus,[hidden],.plate img[aria-hidden="true"]{display:none}
+.explainer{padding:.86rem 0 .3rem}
+.explainer p{font:400 1.01rem/1.5 "Barlow",sans-serif;margin:0;color:#e2e9f0}
+.key{font-size:.88rem;color:#abbac9;letter-spacing:0}
+@media(max-width:620px){.layers button{flex-direction:column;gap:.08rem;padding:.34rem 0;font-size:.9rem}.layers span{font-size:.63rem}.desk{margin:1.5rem auto 2rem}.magnify{top:.38rem;right:.38rem;width:2rem;height:2rem}}
+</style>

@@ -411,306 +411,94 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
   },
   "d-control": {
     "sections": {
-      "architecture": "one-console-several-configurations",
-      "stand": "the-stand-began-with-feature-tradeoffs",
-      "assembly": "geometry-had-to-survive-assembly",
-      "recovery": "recovering-the-manufacturing-process",
-      "pcb": "prototype-board-containment",
-      "sustaining": "sustaining-work-after-launch",
-      "record": "what-the-record-establishes",
-      "sources": "source-trail",
-      "curation-8": "proposed-development-timeline",
-      "curation-9": "undated-records"
+      "span": "how-the-stand-held-the-console",
+      "configurations": "the-stand-in-seven-configurations",
+      "heel": "where-the-shelf-load-went",
+      "plastic": "six-and-a-half-hours-for-a-tenth-of-an-inch",
+      "align": "leave-the-screws-loose",
+      "pans": "straightening-the-first-fader-pans",
+      "gaps": "how-much-gap-could-we-live-with",
+      "custom": "when-a-studio-wanted-a-different-layout",
+      "boards": "four-logos-on-prototype-boards",
+      "rework": "could-we-save-the-old-side-plates",
+      "field": "on-the-studio-floor-and-in-a-truck"
     },
-    "media": {
-      "early": {
-        "galleryId": "early",
-        "src": "/assets/d-control/bubbles/02_early_id/PCll_Rendering.jpg"
+    "media": {},
+    "scenes": [],
+    "inlineGalleries": [
+      {
+        "galleryId": "console-stand",
+        "before": "heel",
+        "countLabel": "drawings"
       },
-      "stand": {
-        "galleryId": "stand",
-        "src": "/assets/d-control/full-pass-247/stand-and-module.webp"
+      {
+        "galleryId": "early-stand",
+        "before": "plastic",
+        "countLabel": "images"
       },
-      "main": {
-        "galleryId": "main",
-        "src": "/assets/d-control/full-pass-247/main-unit-assembly.webp"
+      {
+        "galleryId": "sheet",
+        "before": "align",
+        "countLabel": "drawings"
       },
-      "gaps": {
-        "galleryId": "gaps",
-        "src": "/assets/d-control/bubbles/03_gap_check/gap differences.jpg"
+      {
+        "galleryId": "fit-check",
+        "before": "pans",
+        "countLabel": "images"
       },
-      "molding": {
-        "galleryId": "molding",
-        "src": "/assets/d-control/bubbles/03_gap_check/moulding error.jpg"
+      {
+        "galleryId": "gap-check",
+        "before": "custom",
+        "countLabel": "images"
       },
-      "fit": {
-        "galleryId": "fit",
-        "src": "/assets/d-control/bubbles/04_stand_fit_check/Picture 037.jpg"
-      },
-      "installed": {
-        "galleryId": "installed",
-        "src": "/assets/d-control/bubbles/05_installations/D_Control_Music.jpg"
-      },
-      "review-foot-cover-0": {
-        "galleryId": "review-foot-cover",
-        "src": "/assets/d-control/curation-20260930/foot-cover-original-id.png"
-      },
-      "review-foot-cover-1": {
-        "galleryId": "review-foot-cover",
-        "src": "/assets/d-control/curation-20260930/foot-cover-extended-heel.png"
-      },
-      "review-a-crossbar-0": {
-        "galleryId": "review-a-crossbar",
-        "src": "/assets/d-control/curation-20260930/a-crossbar-assembly-reva.png"
-      },
-      "review-d-front-support-0": {
-        "galleryId": "review-d-front-support",
-        "src": "/assets/d-control/curation-20260930/d-front-pan-support-rev3.png"
+      {
+        "galleryId": "studios",
+        "before": null,
+        "countLabel": "images"
       }
-    },
-    "scenes": [
-      {
-        "key": "architecture",
-        "eyebrow": "System",
-        "left": {
-          "kind": "context"
-        },
-        "media": [
-          "main"
-        ]
-      },
-      {
-        "key": "stand",
-        "eyebrow": "Design choices",
-        "left": {
-          "kind": "none"
-        },
-        "media": [
-          "stand",
-          "early",
-          "review-foot-cover-0",
-          "review-foot-cover-1",
-          "review-a-crossbar-0",
-          "review-d-front-support-0"
-        ]
-      },
-      {
-        "key": "assembly",
-        "eyebrow": "Alignment",
-        "left": {
-          "kind": "none"
-        },
-        "media": [
-          "gaps",
-          "fit"
-        ]
-      },
-      {
-        "key": "recovery",
-        "eyebrow": "Manufacturing",
-        "left": {
-          "kind": "scar",
-          "section": "recovery"
-        },
-        "media": []
-      },
-      {
-        "key": "pcb",
-        "parent": "recovery",
-        "eyebrow": "Containment",
-        "left": {
-          "kind": "scar",
-          "section": "pcb"
-        },
-        "media": []
-      },
-      {
-        "key": "sustaining",
-        "eyebrow": "After launch",
-        "left": {
-          "kind": "none"
-        },
-        "media": [
-          "molding",
-          "fit"
-        ]
-      },
-      {
-        "key": "record",
-        "eyebrow": "Documented work",
-        "left": {
-          "kind": "context"
-        },
-        "media": [
-          "installed"
-        ]
-      },
-      {
-        "key": "sources",
-        "eyebrow": "Evidence",
-        "left": {
-          "kind": "sources"
-        },
-        "media": []
-      },
-      {
-        "key": "curation-8",
-        "eyebrow": "D-Control",
-        "left": {
-          "kind": "none"
-        },
-        "media": [],
-        "mediaLabel": "Proposed development timeline"
-      },
-      {
-        "key": "curation-9",
-        "eyebrow": "D-Control",
-        "left": {
-          "kind": "none"
-        },
-        "media": [],
-        "mediaLabel": "Undated records"
-      }
-    ],
-    "featured": [],
-    "breakout": {
-      "eyebrow": "D-Control design and production",
-      "description": "Early composition, assembly drawings, fit inspection and an installed system. Each image is captioned for the condition or design stage it documents."
-    }
+    ]
   },
   "d-command": {
     "sections": {
-      "architecture": "a-compact-main-unit-with-room-to-expand",
-      "reuse": "reuse-changed-the-machining-and-the-interfaces",
-      "coating": "a-conductive-skin-that-still-let-the-buttons-move",
-      "thermal": "testing-the-fanless-arrangement",
-      "drawings": "drawings-were-an-integration-responsibility",
-      "handoff": "compliance-and-the-production-handoff",
-      "sources": "source-trail",
-      "curation-7": "proposed-development-timeline",
-      "curation-8": "optional-additional-context"
+      "look": "inside-the-eight-fader-main-unit",
+      "reuse": "what-we-could-keep",
+      "interface": "getting-the-boards-and-the-panels-to-agree",
+      "switch": "a-new-board-layout-saved-a-mold",
+      "panel": "conductive-paint-and-sticky-buttons",
+      "cap": "a-little-rubber-part-at-the-meter-bridge",
+      "thermal": "running-the-faders-with-no-fan",
+      "prints": "which-drawing-did-the-shop-have",
+      "ship": "after-the-first-shipment"
     },
-    "media": {
-      "product": {
-        "galleryId": "product",
-        "src": "/assets/d-command/bubbles/01_intro/D-CommandLarge.jpg"
+    "media": {},
+    "scenes": [],
+    "inlineGalleries": [
+      {
+        "galleryId": "console-stack",
+        "before": "reuse",
+        "countLabel": "renderings"
       },
-      "layout": {
-        "galleryId": "layout",
-        "src": "/assets/d-command/bubbles/02_architecture/danko_main_withlabels.png"
+      {
+        "galleryId": "layouts",
+        "before": "interface",
+        "countLabel": "images"
       },
-      "assembly": {
-        "galleryId": "assembly",
-        "src": "/assets/d-command/full-pass-248/main-unit-open.webp"
+      {
+        "galleryId": "board-locations",
+        "before": "switch",
+        "countLabel": "drawings"
       },
-      "masking": {
-        "galleryId": "masking",
-        "src": "/assets/d-command/full-pass-248/main-panel-masking.webp"
+      {
+        "galleryId": "panels",
+        "before": "cap",
+        "countLabel": "drawings"
       },
-      "review-pcjr-fader-0": {
-        "galleryId": "review-pcjr-fader",
-        "src": "/assets/d-command/curation-20260930/pc2-jr-fader-rev6.png"
+      {
+        "galleryId": "sprue",
+        "before": "thermal",
+        "countLabel": "images"
       }
-    },
-    "scenes": [
-      {
-        "key": "architecture",
-        "eyebrow": "System",
-        "left": {
-          "kind": "context"
-        },
-        "media": [
-          "product",
-          "assembly"
-        ]
-      },
-      {
-        "key": "reuse",
-        "eyebrow": "Interfaces",
-        "left": {
-          "kind": "none"
-        },
-        "media": [
-          "layout",
-          "review-pcjr-fader-0"
-        ]
-      },
-      {
-        "key": "coating",
-        "eyebrow": "Conductive plastic",
-        "left": {
-          "kind": "scar",
-          "section": "coating"
-        },
-        "media": [
-          "masking"
-        ]
-      },
-      {
-        "key": "thermal",
-        "eyebrow": "Airflow",
-        "left": {
-          "kind": "none"
-        },
-        "media": [
-          "assembly"
-        ]
-      },
-      {
-        "key": "drawings",
-        "eyebrow": "Release definition",
-        "left": {
-          "kind": "context"
-        },
-        "media": [
-          "assembly"
-        ]
-      },
-      {
-        "key": "handoff",
-        "eyebrow": "Production transfer",
-        "left": {
-          "kind": "metrics",
-          "keys": [
-            "governance"
-          ]
-        },
-        "media": [
-          "product"
-        ]
-      },
-      {
-        "key": "sources",
-        "eyebrow": "Evidence",
-        "left": {
-          "kind": "sources"
-        },
-        "media": []
-      },
-      {
-        "key": "curation-7",
-        "eyebrow": "D-Command",
-        "left": {
-          "kind": "none"
-        },
-        "media": [],
-        "mediaLabel": "Proposed development timeline"
-      },
-      {
-        "key": "curation-8",
-        "eyebrow": "D-Command",
-        "left": {
-          "kind": "none"
-        },
-        "media": [],
-        "mediaLabel": "Optional additional context"
-      }
-    ],
-    "featured": [],
-    "breakout": {
-      "eyebrow": "D-Command architecture and interfaces",
-      "description": "The product configuration, early layout, main-unit assembly and retained masking detail. Captions identify each design stage and the limits of what the image establishes."
-    }
+    ]
   },
   "dv700": {
     "sections": {

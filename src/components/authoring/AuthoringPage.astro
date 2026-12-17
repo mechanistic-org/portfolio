@@ -7,6 +7,8 @@ import GalaxyChassis from "./GalaxyChassis.astro";
 import ReceiverCompare from "./ReceiverCompare.astro";
 import WebTVStudy from "./WebTVStudy.astro";
 import MercuryLayers from "./MercuryLayers.astro";
+import ConsoleStudy from "./ConsoleStudy.astro";
+import DControlStand from "./DControlStand.astro";
 import CinemaDetail from "./CinemaDetail.astro";
 import NoonStudy from "./NoonStudy.astro";
 import BazookaCapacity from "./BazookaCapacity.astro";
@@ -235,6 +237,10 @@ const hasRail = chapters.length > 0 || browseImageCount > 0 || cast.length > 0 |
 										<summary>See early versions of the production cover and chassis</summary>
 										<MediaGroup group={piece.group} />
 									</details>
+								) : page.project === "d-control" && piece.group.id === "console-stand" ? (
+									<DControlStand><ConsoleStudy group={piece.group} /></DControlStand>
+								) : page.project === "d-command" && piece.group.id === "console-stack" ? (
+									<ConsoleStudy group={piece.group} />
 								) : page.project === "mercury-lc" && ["lc-stack", "lc-controls"].includes(piece.group.id) ? (
 									<MercuryLayers group={piece.group} />
 								) : page.project === "webtv-galaxy" && piece.group.id === "architecture" ? (
@@ -295,7 +301,7 @@ const hasRail = chapters.length > 0 || browseImageCount > 0 || cast.length > 0 |
         }
     }
 	@media (min-width:58.01rem) {
-		:is([data-authoring-project="kserver-2500"], [data-authoring-project="rack-002"], [data-authoring-project="xbox"], [data-authoring-project="newscorp-stb"], [data-authoring-project="media-nodes"], [data-authoring-project="remote"], [data-authoring-project="webtv-elmer"], [data-authoring-project="webtv-galaxy"], [data-authoring-project="mercury-lc"]) .opening-visual {
+		:is([data-authoring-project="kserver-2500"], [data-authoring-project="rack-002"], [data-authoring-project="xbox"], [data-authoring-project="newscorp-stb"], [data-authoring-project="media-nodes"], [data-authoring-project="remote"], [data-authoring-project="webtv-elmer"], [data-authoring-project="webtv-galaxy"], [data-authoring-project="mercury-lc"], [data-authoring-project="d-control"], [data-authoring-project="d-command"]) .opening-visual {
 			left: 51%;
 			right: 0;
 			mask-image: none;
@@ -312,7 +318,7 @@ const hasRail = chapters.length > 0 || browseImageCount > 0 || cast.length > 0 |
 		}
 	}
 	@media (max-width: 58rem) {
-		:is([data-authoring-project="webtv-elmer"], [data-authoring-project="webtv-galaxy"], [data-authoring-project="mercury-lc"]) .opening-visual {
+		:is([data-authoring-project="webtv-elmer"], [data-authoring-project="webtv-galaxy"], [data-authoring-project="mercury-lc"], [data-authoring-project="d-control"], [data-authoring-project="d-command"]) .opening-visual {
 			height: min(62vw, 21rem);
 		}
 	}
