@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdir } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import {
 	assertNoPageProblems,
@@ -8,534 +8,445 @@ import {
 	VIEWPORTS,
 } from "./browser_contract_harness.mjs";
 
-const cacheDirectory = path.join(process.cwd(), "node_modules/.cache/hxo-contract");
+const cacheDirectory = path.join(process.cwd(), "node_modules/.cache/homepage-contract");
 const artifacts = path.join(cacheDirectory, "artifacts");
 await mkdir(artifacts, { recursive: true });
-const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-const node = (id) => `.node-group[data-id="${id}"]`;
+const openings = JSON.parse(
+	await readFile(new URL("../../src/data/homepage/openings.json", import.meta.url), "utf8"),
+);
 const desktop = VIEWPORTS[0];
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const pip = (id) => '#marks [data-project="' + id + '"]';
+const thumb = (id) => "#slide-" + id;
+const glyph = "avegant-glyph";
+const motion = (reduce) => [
+	{ name: "prefers-reduced-motion", value: reduce ? "reduce" : "no-preference" },
+];
 
-async function navigate(page, suffix = "/") {
+async function open(page, hash = "", viewport = desktop, reduce = true) {
 	await page.goto("about:blank");
-	await page.mouse.move(1, 1);
-	const response = await page.goto(`${BASE_URL}${suffix}`, {
-		waitUntil: "networkidle0",
-		timeout: 45000,
-	});
+	await page.setViewport({ ...viewport, deviceScaleFactor: 1 });
+	await page.mouse.move(2, 2);
+	await page.emulateMediaFeatures(motion(reduce));
+	const response = await page.goto(BASE_URL + "/" + hash, { waitUntil: "domcontentloaded" });
 	assert.equal(response.status(), 200);
-	await page.waitForSelector('[data-hxo-hydrated="true"]');
-	await page.waitForSelector('[data-swarm-ready="true"]');
+	await page.waitForSelector("#work[data-ready]", { timeout: 10000 });
 	await page.evaluate(() => document.fonts.ready);
 }
-async function focusNode(page, id) {
-	await page.$eval(node(id), (el) => el.focus());
+async function state(page) {
+	return page.evaluate(() => {
+		const get = (s) => document.querySelector(s);
+		return {
+			selected: get("#marks i.on")?.dataset.project,
+			shown: get("#object-frame")?.dataset.id,
+			tile: get(".slide[aria-selected=true]")?.id,
+			preview: get("#marks .seen")?.dataset.project,
+			highlighted: get(".slide.seen")?.id,
+			shift: get("#reel").style.getPropertyValue("--shift"),
+			hash: location.hash,
+			phase: get("#slideshow").dataset.phase,
+		};
+	});
 }
-async function selected(page, id, phase = "selection") {
-	try {
-		await page.waitForFunction(
-			(expected) =>
-				document.querySelector("[data-viewer-id]")?.dataset.viewerId === expected &&
-				document.querySelector("[data-context-ribbon]")?.dataset.current === expected &&
-				location.hash === `#project=${expected}` &&
-				document
-					.querySelector(`.node-group[data-id="${expected}"] .focus-ring`)
-					?.getAttribute("opacity") === "1",
-			{},
-			id,
-		);
-	} catch (error) {
-		const state = await page.evaluate(() => ({
-			url: location.href,
-			viewer: document.querySelector("[data-viewer-id]")?.dataset.viewerId,
-			timeline: document.querySelector("[data-context-ribbon]")?.dataset.current,
-			focused: [...document.querySelectorAll('.focus-ring[opacity="1"]')].map(
-				(el) => el.parentElement?.dataset.id,
-			),
-			swarmReady: document.querySelector("[data-swarm-ready]")?.dataset.swarmReady,
-			transition: document.documentElement.dataset.astroTransition,
-		}));
-		throw new Error(`${phase}: expected ${id}; ${JSON.stringify(state)}; ${error.message}`);
-	}
-}
-async function route(page, pathname) {
-	// Astro's ClientRouter can emit an early same-document history event.
-	// Wait for the requested destination and its rendered page, not that event.
+async function selected(page, id) {
 	await page.waitForFunction(
-		(expected) =>
-			location.pathname === expected &&
-			!document.documentElement.hasAttribute("data-astro-transition"),
-		{ timeout: 45000 },
-		pathname,
+		(id) =>
+			document.querySelector("#marks .on")?.dataset.project === id &&
+			document.querySelector("#object-frame")?.dataset.id === id,
+		{ timeout: 5000 },
+		id,
 	);
-	if (pathname.startsWith("/projects/")) {
-		const id = pathname.split("/").filter(Boolean).at(-1);
-		await page.waitForSelector(`[data-context-ribbon][data-current="${id}"]`);
-	}
 }
-async function pointAt(page, id) {
-	await page.$eval(node(id), (el) => el.scrollIntoView({ block: "center" }));
-	const point = await page.$eval(`${node(id)} .project-circle`, (el) => {
+async function center(page, selector) {
+	return page.$eval(selector, (el) => {
 		const r = el.getBoundingClientRect();
-		return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+		return [r.left + r.width / 2, r.top + r.height / 2];
 	});
-	await page.mouse.move(point.x, point.y);
 }
-async function snapshot(page) {
-	return page.$$eval(".node-group", (nodes) =>
-		nodes.map((el) => {
-			const point = el.transform.baseVal.consolidate().matrix;
-			const circle = el.querySelector(".project-circle");
-			return {
-				id: el.dataset.id,
-				x: point.e,
-				y: point.f,
-				radius: +circle.getAttribute("r"),
-				stroke: circle.getAttribute("stroke"),
-				width: circle.getAttribute("stroke-width"),
-				opacity: +getComputedStyle(circle).opacity,
-				tier: el.dataset.tier,
-				employer: el.dataset.employer,
-				epoch: el.dataset.lensGroup,
-			};
-		}),
-	);
+async function settle(page) {
+	await page.$eval("#reel", (el) => Promise.all(el.getAnimations().map((a) => a.finished)));
 }
-function unchangedFacts(before, after) {
-	assert.deepEqual(
-		after.map(({ x, y, opacity, ...rest }) => rest),
-		before.map(({ x, y, opacity, ...rest }) => rest),
-	);
-}
-function displacement(before, after) {
-	return Math.max(...before.map((a, i) => Math.hypot(a.x - after[i].x, a.y - after[i].y)));
-}
-async function packing(page, state) {
-	await page.waitForSelector(`svg[data-packing-state="${state}"]`);
-}
-async function motion(page, state) {
-	const selector = "[data-swarm-motion-control]";
-	if ((await page.$eval(selector, (el) => el.dataset.motionState)) !== state)
-		await page.click(selector);
-	await page.waitForSelector(`[data-motion-state="${state}"]`);
-}
-async function containment(page) {
-	const result = await page.evaluate(() => {
-		const svg = document.querySelector(".node-group").ownerSVGElement.getBoundingClientRect();
-		const outside = [...document.querySelectorAll(".project-circle")].filter((el) => {
-			const r = el.getBoundingClientRect();
-			return (
-				r.left < svg.left - 1 ||
-				r.right > svg.right + 1 ||
-				r.top < svg.top - 1 ||
-				r.bottom > svg.bottom + 1
-			);
-		}).length;
-		return { outside, overflow: document.documentElement.scrollWidth > innerWidth + 1 };
-	});
-	assert.deepEqual(result, { outside: 0, overflow: false });
-}
-
-const assertionSpecs = [
+const specs = [
 	[
-		"Map, chronology and native overview retain the eligible roster",
+		"Roster, deep-dive ordering and deferred image requests",
 		async (page) => {
-			await navigate(page);
-			const state = await page.evaluate(() => ({
-				nodes: [...document.querySelectorAll(".node-group")].map((el) => el.dataset.id).sort(),
-				links: [...document.querySelectorAll("[data-career-overview] a, .career-undated a")]
-					.map((el) => el.dataset.project)
-					.sort(),
-				retired: document.querySelectorAll(
-					"[data-lens-control], [data-tour-control], [data-pin-control], #record-band, [data-constellation]",
-				).length,
-				roles: document.querySelectorAll(".employer-zone").length,
-				present: [...document.querySelectorAll(".employer-zone")].some((el) =>
-					el.textContent.includes("2022–Present"),
-				),
-			}));
-			assert.equal(state.nodes.length, 83);
-			assert.deepEqual(state.links, state.nodes);
-			assert.equal(state.retired, 0);
-			assert.equal(state.roles, 11);
-			assert.ok(state.present);
-			await containment(page);
-			return "83 project targets and native links; 11 dated employer periods";
-		},
-	],
-	[
-		"Pointer acquisition groups temporarily, preserves time anchors and holds reading on return",
-		async (page) => {
-			await navigate(page);
-			await pointAt(page, "sc48");
-			await packing(page, "grouping");
-			const baseline = await snapshot(page);
-			await selected(page, "sc48");
-			const timeAnchor = await page.$eval(".career-focus-path circle", (el) =>
-				el.getAttribute("cy"),
-			);
-			await packing(page, "grouped");
-			const grouped = await snapshot(page);
-			unchangedFacts(baseline, grouped);
-			assert.ok(displacement(baseline, grouped) > 10);
-			const i = baseline.findIndex((n) => n.id === "sc48");
-			assert.ok(
-				displacement([baseline[i]], [grouped[i]]) < 2,
-				"hover target moved during acquisition",
-			);
-			assert.equal(
-				await page.$eval(".career-focus-path circle", (el) => el.getAttribute("cy")),
-				timeAnchor,
-			);
-			assert.equal(await page.$$eval('[data-packing-member="true"]', (els) => els.length), 16);
-			await page.mouse.move(1100, 250);
-			await packing(page, "rest");
-			await selected(page, "sc48");
-			assert.ok(displacement(baseline, await snapshot(page)) < 5, "baseline was not restored");
-			const rings = await snapshot(page);
-			assert.equal(rings.filter((n) => n.tier === "deep_dive").length, 30);
-			assert.ok(rings.filter((n) => n.tier === "deep_dive").every((n) => n.width === "3"));
-			assert.ok(rings.every((n) => n.opacity >= 0.95));
-		},
-	],
-	[
-		"Rapid focus changes retarget within the recorded employment period",
-		async (page) => {
-			await navigate(page);
-			await focusNode(page, "sc48");
-			await delay(220);
-			await focusNode(page, "avegant-glyph");
-			await delay(220);
-			await focusNode(page, "bay-wheels");
-			await selected(page, "bay-wheels");
-			await packing(page, "grouped");
-			assert.deepEqual(
-				(
-					await page.$$eval('[data-packing-member="true"]', (els) => els.map((el) => el.dataset.id))
-				).sort(),
-				["bay-wheels", "battery-lock", "iot-module", "pet-scale"].sort(),
-			);
-			await page.focus("[data-viewer-id] a");
-			await packing(page, "rest");
-			await selected(page, "bay-wheels");
-		},
-	],
-	[
-		"Keyboard traversal, activation and Escape preserve visible focus",
-		async (page) => {
-			await navigate(page);
-			await focusNode(page, "avegant-glyph");
-			await page.keyboard.press("Tab");
-			const id = await page.evaluate(() => document.activeElement.dataset.id);
-			assert.ok(id, "Tab must reach the next map project");
-			await page.keyboard.press("Enter");
-			await selected(page, id);
-			assert.equal(
-				await page.$eval(`${node(id)} .focus-ring`, (el) => getComputedStyle(el).strokeWidth),
-				"1.5px",
-			);
-			await page.keyboard.press("Escape");
-			await page.waitForSelector('[data-viewer-id="orientation"]');
-			assert.equal(new URL(page.url()).hash, "");
-			await page.keyboard.press("Space");
-			await selected(page, id);
-		},
-	],
-	[
-		"Timeline selection, native navigation and Back/Forward share one held subject",
-		async (page) => {
-			await navigate(page, "/#project=sc48");
-			await selected(page, "sc48");
-			await page.click('[data-career-overview] a[data-project="avegant-glyph"]');
-			await selected(page, "avegant-glyph", "timeline click");
-			await page.click('[data-viewer-id] a[href="/projects/avegant-glyph/"]');
-			await route(page, "/projects/avegant-glyph/");
-			assert.equal(new URL(page.url()).pathname, "/projects/avegant-glyph/");
-			await page.goBack({ waitUntil: "networkidle0" });
-			await route(page, "/");
-			await selected(page, "avegant-glyph", "Back restoration");
-			await pointAt(page, "sc48");
-			await selected(page, "sc48", "hover after Back");
-			await page.goForward({ waitUntil: "networkidle0" });
-			await route(page, "/projects/avegant-glyph/");
-			assert.equal(new URL(page.url()).pathname, "/projects/avegant-glyph/");
-		},
-	],
-	[
-		"Direct, invalid and retired URL parameters normalize safely",
-		async (page) => {
-			for (const hash of [
-				"#project=avegant-glyph",
-				"#lens=employer&pin=avegant-glyph",
-				"#lens=category&pin=avegant-glyph&tour=field",
-			]) {
-				await navigate(page, `/${hash}`);
-				await selected(page, "avegant-glyph");
-			}
-			await navigate(page, "/#project=switches");
-			await selected(page, "extension-switches");
-			for (const hash of ["#project=missing", "#pin=missing&lens=bogus", "#tour=field"]) {
-				await navigate(page, `/${hash}`);
-				assert.equal(new URL(page.url()).hash, "");
-				await page.waitForSelector('[data-viewer-id="orientation"]');
-			}
-			await navigate(page, "/#career-map");
-			assert.equal(new URL(page.url()).hash, "#career-map");
-			await navigate(page);
-			await page.evaluate(() => {
-				location.hash = "project=sc48";
+			await open(page);
+			const { all, deep, links, slides, photos, loaded, figures } = await page.evaluate(() => {
+				const ids = (sel) => Array.from(document.querySelectorAll(sel), (e) => e.dataset.project);
+				return {
+					all: ids("#marks i"),
+					deep: ids("#marks [data-tier=deep]"),
+					links: Array.from(
+						document.querySelectorAll(".static-projects li a"),
+						(a) => a.pathname.split("/")[2],
+					),
+					slides: Array.from(document.querySelectorAll(".slide"), (s) => s.id.slice(6)),
+					photos: document.querySelectorAll(".thumbnail img").length,
+					loaded: document.querySelectorAll(".thumbnail img[src]").length,
+					figures: document.querySelectorAll("#evidence-view image").length,
+				};
 			});
-			await selected(page, "sc48");
-			await page.goBack();
-			await page.waitForSelector('[data-viewer-id="orientation"]');
-			assert.equal(new URL(page.url()).hash, "");
+			assert.deepEqual(all, links);
+			assert.equal(all.length, new Set(all).size);
+			assert.deepEqual(deep, slides);
+			assert.ok(deep.length > 9 && all.length > deep.length && loaded < photos && figures === 0);
+			assert.equal((await state(page)).selected, glyph);
+			assert.equal(await page.$(".node-group, #record-band,[data-tour-control]"), null);
+			for (const id of ["sc48", "pet-scale"]) {
+				const res = await page.goto(BASE_URL + "/projects/" + id + "/", {
+					waitUntil: "domcontentloaded",
+				});
+				assert.equal(res.status(), 200);
+				await page.waitForSelector('[data-context-ribbon][data-current="' + id + '"]');
+				const links = await page.$$eval(
+					"[data-career-overview] a[data-project], .career-undated a",
+					(els) => els.map((el) => el.dataset.project),
+				);
+				assert.deepEqual(links.sort(), [...all].sort());
+				await page.click(".career-neighborhood > summary");
+				const next = ".career-tracks a:not([aria-current])";
+				const href = await page.$eval(next, (el) => el.getAttribute("href"));
+				await page.click(next);
+				await page.waitForFunction((href) => location.pathname === href, {}, href);
+			}
+			return all.length + " projects, " + deep.length + " deep dives";
 		},
 	],
 	[
-		"Approximation and employment context retain visible qualifications",
+		"Dwell and exit mirror only visible tiles. Clicking recenters a visible selection",
 		async (page) => {
-			await navigate(page, "/#project=fissler-bbq");
-			await selected(page, "fissler-bbq");
-			assert.match(await page.$eval("[data-viewer-id]", (el) => el.textContent), /c\. 1996/);
-			assert.match(
-				await page.$eval(".career-tracks [aria-current]", (el) => el.textContent),
-				/c\. 1996/,
+			await open(page, "", desktop, false);
+			await page.click("#slideshow");
+			const before = await state(page);
+			assert.equal(before.phase, "paused");
+			const next = "room-director";
+			for (const target of [thumb(next), pip(next), pip("c24")]) {
+				const id = target === pip("c24") ? "c24" : next;
+				await page.hover(target);
+				assert.equal((await state(page)).shown, glyph);
+				await page.waitForSelector("#project[data-preview]", { timeout: 3000 });
+				const shown = await state(page);
+				assert.equal(shown.preview, id);
+				assert.equal(shown.shown, id);
+				assert.equal(shown.highlighted, id === next ? "slide-" + next : undefined);
+				assert.equal(shown.selected, glyph);
+				assert.equal(shown.shift, before.shift);
+				assert.equal(shown.hash, before.hash);
+				await page.mouse.move(2, 2);
+				assert.deepEqual(await state(page), before);
+			}
+			await page.click(pip(next));
+			await settle(page);
+			const after = await state(page);
+			assert.equal(after.selected, next);
+			assert.equal(after.hash, "#project=" + next);
+			assert.notEqual(after.shift, before.shift);
+			assert.ok(
+				Math.abs((await center(page, thumb(next)))[0] - (await center(page, "#film"))[0]) < 2,
 			);
-			assert.equal(await page.$eval(node("fissler-bbq"), (el) => el.dataset.lensGroup), "1995");
-			assert.match(
-				await page.$eval('.employer-zone[data-active="true"]', (el) => el.textContent),
-				/1993–1997/,
-			);
-			await navigate(page, "/#project=makeline");
+			await page.click(thumb(glyph));
+			await selected(page, glyph);
+		},
+	],
+	[
+		"Project notes with and without photography stay out of the filmstrip",
+		async (page) => {
+			await open(page);
+			for (const [id, media] of [
+				["mbox-2", "img"],
+				["strato", ".plate"],
+			]) {
+				await page.click(pip(id));
+				await selected(page, id);
+				await page.waitForSelector("#object-frame " + media, { timeout: 5000 });
+				assert.equal(await page.$(thumb(id)), null);
+				assert.equal(await page.$(".slide[aria-selected=true]"), null);
+				assert.equal(await page.$eval("#read-project", (e) => e.pathname), "/projects/" + id + "/");
+				await page.click("#next");
+				assert.ok((await state(page)).tile);
+			}
+		},
+	],
+	[
+		"Six reviewed introductions, loaded figures and article destinations",
+		async (page) => {
+			assert.equal(Object.keys(openings).length, 6);
+			await open(page);
+			for (const [id, opening] of Object.entries(openings)) {
+				await page.click(pip(id));
+				await selected(page, id);
+				const path = "/projects/" + id + "/";
+				assert.equal(await page.$eval("#question", (e) => e.textContent), opening.question);
+				assert.equal(await page.$eval("#summary", (e) => e.textContent), opening.summary);
+				for (const a of ["#object", "#project-link", "#read-project"])
+					assert.equal(await page.$eval(a, (e) => e.pathname), path);
+				await page.waitForFunction(
+					() => document.querySelector("#object-frame img")?.naturalWidth > 0,
+					{ timeout: 10000 },
+				);
+				await page.hover("#evidence");
+				await page.waitForSelector("#evidence-view[data-loaded] svg", { timeout: 10000 });
+				const dest = await page.$eval("#evidence", (a) => a.getAttribute("href"));
+				assert.equal(dest, path + "#" + opening.anchor);
+				assert.equal(await page.$eval("#evidence span", (e) => e.textContent), opening.action);
+				assert.equal(await page.$eval("#evidence-view", (e) => getComputedStyle(e).opacity), "1");
+				await page.screenshot({ path: artifacts + "/" + id + "-detail.png" });
+				const section = await page.evaluate(async (href) => {
+					const response = await fetch(href);
+					const doc = new DOMParser().parseFromString(await response.text(), "text/html");
+					return response.ok && !!doc.getElementById(new URL(href, location.href).hash.slice(1));
+				}, dest);
+				assert.ok(section, "Missing article evidence section for " + id);
+			}
+		},
+	],
+	[
+		"Project aliases and retired URLs restore without erasing ordinary anchors",
+		async (page) => {
+			for (const [hash, id, expected] of [
+				["#lens=category&pin=c24&tour=field", "c24", "#project=c24"],
+				["#project=switches", "extension-switches", "#project=extension-switches"],
+				["#pin=zeus", "webtv-elmer", "#project=webtv-elmer"],
+				["#project=missing", glyph, ""],
+				["#tour=field", glyph, ""],
+				["#career-map", glyph, "#career-map"],
+			]) {
+				await open(page, hash);
+				await selected(page, id);
+				assert.equal((await state(page)).hash, expected);
+			}
+			await open(page, "#project=fissler-bbq");
+			assert.match(await page.$eval("#period", (e) => e.textContent), /c\. 1996/);
+			await page.evaluate(() => {
+				location.hash = "project=makeline";
+			});
 			await selected(page, "makeline");
 			assert.match(
-				await page.$eval("[data-viewer-id]", (el) => el.textContent),
-				/2021–2022.*Hyphen period/i,
+				await page.$eval("#period", (e) => e.textContent),
+				/2021–2022.*employer period/i,
 			);
-			assert.equal(
-				await page.$eval(
-					".career-tracks [aria-current] .career-span",
-					(el) => getComputedStyle(el).borderTopStyle,
-				),
-				"dashed",
-			);
+			await page.goBack();
+			await selected(page, "fissler-bbq");
 		},
 	],
 	[
-		"Pause cancels grouping and suppresses hover deformation",
+		"Keyboard, modal search and ClientRouter history keep one active controller",
 		async (page) => {
-			await navigate(page);
-			await focusNode(page, "sc48");
-			await packing(page, "grouped");
-			await motion(page, "paused");
-			await packing(page, "rest");
-			const before = await snapshot(page);
-			await pointAt(page, "avegant-glyph");
-			await selected(page, "avegant-glyph");
-			await delay(900);
-			const after = await snapshot(page);
-			unchangedFacts(before, after);
-			assert.equal(displacement(before, after), 0);
+			await open(page, "#project=c24");
+			await page.focus("#film");
+			await page.keyboard.press("ArrowRight");
+			const next = (await state(page)).selected;
+			assert.notEqual(next, "c24");
+			await page.keyboard.press("ArrowLeft");
+			await selected(page, "c24");
+			await page.focus("#scale");
+			await page.keyboard.press("End");
+			const last = await page.$eval("#marks i:last-child", (e) => e.dataset.project);
+			await selected(page, last);
+			await page.keyboard.press("Home");
+			assert.equal(await page.$eval("#scale", (e) => e.getAttribute("aria-valuenow")), "1");
+			await page.click(pip("c24"));
+			await page.click("#global-search-trigger");
+			await page.waitForSelector("#pagefind-search-dialog[open] input");
+			await page.type("#pagefind-search-container input", "Glyph");
+			await page.waitForSelector('.pagefind-ui__result-link[href*="avegant-glyph"]');
+			await page.keyboard.press("ArrowRight");
+			await page.keyboard.press("Escape");
+			await page.waitForSelector("#pagefind-search-dialog[open]", { hidden: true });
+			await selected(page, "c24");
+			await page.focus("#film");
+			await page.keyboard.press("Enter");
+			await page.waitForSelector("[data-context-ribbon][data-current=c24]");
+			await page.goBack();
+			await page.waitForSelector("#work[data-ready]");
+			await selected(page, "c24");
+			await page.goForward();
+			await page.waitForSelector("[data-context-ribbon][data-current=c24]");
+			await page.goBack();
+			await selected(page, "c24");
+			await page.focus("#film");
+			await page.keyboard.press("ArrowRight");
+			await selected(page, next);
 		},
 	],
 	[
-		"Browser-emulated reduced motion remains static at three viewports",
+		"Touch swipes, navigation buttons, thumbnail and pip taps select once",
 		async (page) => {
-			try {
-				await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
-				for (const viewport of VIEWPORTS) {
-					await page.setViewport({ ...viewport, deviceScaleFactor: 1 });
-					await navigate(page);
-					await page.waitForSelector('[data-motion-state="paused"]');
-					const before = await snapshot(page);
-					await pointAt(page, "sc48");
-					await selected(page, "sc48");
-					await delay(900);
-					assert.equal(displacement(before, await snapshot(page)), 0);
-					await packing(page, "rest");
-					await containment(page);
-					await page.screenshot({
-						path: path.join(artifacts, `${viewport.name}-reduced.png`),
-						fullPage: true,
+			await open(page, "", { width: 390, height: 844, isMobile: true, hasTouch: true });
+			await page.tap("#next");
+			await selected(page, "room-director");
+			await page.tap("#previous");
+			await selected(page, glyph);
+			await page.tap(thumb("room-director"));
+			await selected(page, "room-director");
+			await page.tap(pip("c24"));
+			await selected(page, "c24");
+
+			// Use several moves. Touch starts with implicit capture on the image
+			// or thumbnail, then the containing surface takes over during a drag.
+			for (const [surface, distance, expected] of [
+				["#object", -110, "sc48"],
+				["#film", 72, "c24"],
+			]) {
+				const [x, y] = await center(page, surface);
+				const touch = await page.touchscreen.touchStart(x, y);
+				for (let i = 1; i <= 8; i++) {
+					await touch.move(x + (distance * i) / 8, y);
+					await wait(20);
+				}
+				await touch.end();
+				await selected(page, expected);
+				assert.equal((await state(page)).hash, "#project=" + expected);
+			}
+		},
+	],
+	[
+		"Desktop dragging and horizontal wheel navigation",
+		async (page) => {
+			await open(page);
+			const [x, y] = await center(page, "#film");
+			await page.mouse.move(x, y);
+			await page.mouse.down();
+			await page.mouse.move(x - 155, y, { steps: 8 });
+			await page.mouse.up();
+			await selected(page, "room-director");
+			await page.mouse.wheel({ deltaX: -110, deltaY: 0 });
+			await selected(page, glyph);
+		},
+	],
+	[
+		"Five-second play, hover hold, idle resume and explicit pause",
+		async (page) => {
+			await open(page, "", desktop, false);
+			assert.equal((await state(page)).phase, "auto");
+			await wait(3200);
+			assert.equal((await state(page)).selected, glyph);
+			await selected(page, "room-director");
+			await page.hover("#object");
+			await page.waitForSelector("#slideshow[data-phase=holding]");
+			await wait(5200);
+			await selected(page, "room-director");
+			await page.mouse.move(2, 2);
+			assert.equal((await state(page)).phase, "waiting");
+			await wait(10100);
+			assert.equal((await state(page)).selected, "room-director");
+			await selected(page, "wall-plates");
+			await page.click("#slideshow");
+			assert.equal((await state(page)).phase, "paused");
+			await page.click("#next");
+			assert.equal((await state(page)).phase, "paused");
+			await page.click("#slideshow");
+			await page.emulateMediaFeatures(motion(true));
+			await page.waitForSelector("#slideshow[data-phase=paused]");
+		},
+	],
+	[
+		"Reduced motion, width, alignment and stable gallery height",
+		async (page) => {
+			for (const viewport of [
+				...VIEWPORTS,
+				{ name: "laptop", width: 1280, height: 720 },
+				{ name: "narrow", width: 320, height: 694 },
+			]) {
+				await open(page, "", viewport);
+				assert.equal((await state(page)).phase, "paused");
+				await page.waitForFunction(
+					() => document.querySelector("#object-frame img")?.naturalWidth > 0,
+				);
+				await page.screenshot({ path: artifacts + "/" + viewport.name + ".png" });
+				const positions = await page.evaluate(() => {
+					const find = (s) => document.querySelector(s);
+					return [...document.querySelectorAll("#marks i")].map((el) => {
+						el.dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 0 }));
+						const notes = find(".notes").getBoundingClientRect();
+						return {
+							id: el.dataset.project,
+							shown: find("#object-frame").dataset.id,
+							overflow: document.documentElement.scrollWidth - innerWidth,
+							clipped: find(".notes-inner").getBoundingClientRect().bottom - notes.bottom,
+							top: find("#film").getBoundingClientRect().top,
+							bottom: find("#scale").getBoundingClientRect().bottom,
+						};
 					});
-				}
-			} finally {
-				await page.emulateMediaFeatures([]);
-				await page.setViewport({ ...desktop, deviceScaleFactor: 1 });
-			}
-		},
-	],
-	[
-		"Responsive motion, map-to-detail access and employer labels stay in bounds",
-		async (page) => {
-			try {
-				for (const viewport of [...VIEWPORTS, { name: "small-phone", width: 320, height: 740 }]) {
-					await page.setViewport({ ...viewport, deviceScaleFactor: 1 });
-					await navigate(page);
-					await delay(1100);
-					await containment(page);
-					await pointAt(page, "avegant-glyph");
-					await selected(page, "avegant-glyph");
-					await packing(page, "grouped");
-					await containment(page);
-					await page.click(node("avegant-glyph"));
-					if (viewport.width < 1024) {
-						await delay(150);
-						const top = await page.$eval(
-							".hxo-console-stage",
-							(el) => el.getBoundingClientRect().top,
-						);
-						assert.ok(Math.abs(top - 64) < 3, `detail pane top ${top}`);
-					}
-					const clipped = await page.$$eval(".employer-zone text", (els) =>
-						els
-							.filter((el) => {
-								const r = el.getBoundingClientRect();
-								return r.left < 0 || r.right > innerWidth + 1;
-							})
-							.map((el) => el.textContent),
-					);
-					assert.deepEqual(clipped, []);
-					await page.screenshot({
-						path: path.join(artifacts, `${viewport.name}-selected.png`),
-						fullPage: true,
-					});
-				}
-			} finally {
-				await page.setViewport({ ...desktop, deviceScaleFactor: 1 });
-			}
-		},
-	],
-	[
-		"Phone touch selects details without hover grouping",
-		async (page) => {
-			try {
-				await page.setViewport({
-					width: 390,
-					height: 844,
-					deviceScaleFactor: 1,
-					isMobile: true,
-					hasTouch: true,
 				});
-				await navigate(page);
-				await page.$eval(node("fissler-bbq"), (el) => el.scrollIntoView({ block: "center" }));
-				await page.tap(node("fissler-bbq"));
-				await selected(page, "fissler-bbq");
-				await delay(900);
-				await packing(page, "rest");
-				await containment(page);
-			} finally {
-				await page.setViewport({
-					...desktop,
-					deviceScaleFactor: 1,
-					isMobile: false,
-					hasTouch: false,
-				});
-			}
-		},
-	],
-	[
-		"No JavaScript retains native links and an immediately reachable archive",
-		async (page) => {
-			try {
-				await page.setJavaScriptEnabled(false);
-				for (const viewport of [desktop, VIEWPORTS[2]]) {
-					await page.setViewport({ ...viewport, deviceScaleFactor: 1 });
-					await page.goto(BASE_URL, { waitUntil: "networkidle0" });
-					assert.equal(
-						await page.$$eval(
-							'[data-career-overview] a[href^="/projects/"], .career-undated a',
-							(els) => els.length,
-						),
-						83,
-					);
-					assert.equal(
-						await page.$eval(".swarm-fallback a", (el) => el.getAttribute("href")),
-						"/projects/",
-					);
-					await Promise.all([
-						page.waitForNavigation({ waitUntil: "networkidle0" }),
-						page.click(".swarm-fallback a"),
-					]);
-					assert.equal(new URL(page.url()).pathname, "/projects/");
-					const glyph = 'a[href="/projects/avegant-glyph/"]';
-					await page.waitForSelector(glyph, { visible: true });
-					await Promise.all([
-						page.waitForNavigation({ waitUntil: "networkidle0" }),
-						page.click(glyph),
-					]);
-					assert.equal(new URL(page.url()).pathname, "/projects/avegant-glyph/");
+				for (const row of positions) {
+					const why = viewport.name + " " + JSON.stringify(row);
+					assert.equal(row.shown, row.id, why);
+					assert.ok(row.overflow <= 1 && row.clipped <= 1, why);
+					assert.ok(Math.abs(row.top - positions[0].top) <= 2, why);
+					if (viewport.width >= 390) assert.ok(row.bottom <= viewport.height + 1, why);
 				}
-			} finally {
-				await page.setJavaScriptEnabled(true);
-				await page.setViewport({ ...desktop, deviceScaleFactor: 1 });
 			}
 		},
 	],
 	[
-		"Failed module loading leaves useful static access",
+		"Native project links and Glyph remain useful without JavaScript",
 		async (page) => {
 			const isolated = await page.browser().newPage();
 			try {
-				await isolated.setRequestInterception(true);
-				isolated.on("request", (request) =>
-					request.resourceType() === "script" ? request.abort() : request.continue(),
+				await isolated.setJavaScriptEnabled(false);
+				await isolated.goto(BASE_URL, { waitUntil: "domcontentloaded" });
+				const ids = await isolated.$$eval(".static-projects li a", (links) =>
+					links.map((a) => a.pathname),
 				);
-				await isolated.goto(BASE_URL, { waitUntil: "networkidle0" });
-				await isolated.waitForSelector(".swarm-fallback a", { visible: true });
+				assert.ok(ids.includes("/projects/strato/") && ids.includes("/projects/c24/"));
+				assert.ok(
+					await isolated.$eval(".static-projects", (e) => e.getBoundingClientRect().height > 0),
+				);
 				assert.equal(
-					await isolated.$$eval("[data-career-overview] a, .career-undated a", (els) => els.length),
-					83,
+					await isolated.$eval("#read-project", (a) => a.pathname),
+					"/projects/avegant-glyph/",
 				);
 				await Promise.all([
-					isolated.waitForNavigation({ waitUntil: "networkidle0" }),
-					isolated.click(".swarm-fallback a"),
+					isolated.waitForNavigation({ waitUntil: "domcontentloaded" }),
+					isolated.click('.static-projects a[href="/projects/c24/"]'),
 				]);
-				assert.equal(new URL(isolated.url()).pathname, "/projects/");
+				assert.equal(new URL(isolated.url()).pathname, "/projects/c24/");
 			} finally {
 				await isolated.close();
 			}
 		},
 	],
 	[
-		"Deep and lite accounts share chronology and native destinations",
+		"A failed project image falls back without losing the article",
 		async (page) => {
-			for (const id of ["sc48", "pet-scale"]) {
-				const response = await page.goto(`${BASE_URL}/projects/${id}/`, {
-					waitUntil: "networkidle0",
-				});
-				assert.equal(response.status(), 200);
-				await page.waitForSelector(`[data-context-ribbon][data-current="${id}"]`);
-				assert.equal(
-					await page.$$eval("[data-career-overview] a, .career-undated a", (els) => els.length),
-					83,
+			const isolated = await page.browser().newPage();
+			try {
+				await isolated.setRequestInterception(true);
+				isolated.on("request", (req) =>
+					req.resourceType() === "image" && req.url().includes("glyph-hero")
+						? req.abort()
+						: req.continue(),
 				);
-				await page.click(".career-neighborhood > summary");
-				const link = ".career-tracks a:not([aria-current])";
-				const href = await page.$eval(link, (el) => el.getAttribute("href"));
-				await page.click(link);
-				await route(page, href);
-				assert.equal(new URL(page.url()).pathname, href);
+				await open(isolated);
+				await isolated.waitForSelector("#object-frame .plate", { timeout: 5000 });
+				assert.equal(
+					await isolated.$eval("#read-project", (a) => a.pathname),
+					"/projects/avegant-glyph/",
+				);
+			} finally {
+				await isolated.close();
 			}
 		},
 	],
 ];
-
 const selectedSpecs = process.env.HOMEPAGE_CONTRACT_FILTER
-	? assertionSpecs.filter(([name]) => name.includes(process.env.HOMEPAGE_CONTRACT_FILTER))
-	: assertionSpecs;
-if (!selectedSpecs.length) throw new Error("No matching homepage assertions");
+	? specs.filter(([name]) => name.includes(process.env.HOMEPAGE_CONTRACT_FILTER))
+	: specs;
+if (!selectedSpecs.length) throw Error("No matching homepage assertions");
 const passed = await runBrowserContract({
-	assertionSpecs: selectedSpecs.map(([name, assertion]) => [
+	assertionSpecs: selectedSpecs.map(([name, test]) => [
 		name,
 		async (page, problems) => {
-			const details = await assertion(page);
-			assertNoPageProblems(problems);
+			const from = problems.length;
+			const details = await test(page);
+			assertNoPageProblems(problems.slice(from));
 			return details;
 		},
 	]),
 	cacheDirectory,
 	expectedAssertions: selectedSpecs.length,
 	initialViewport: desktop,
-	title: "Homepage reading, chronology and native-access contract (#291)",
+	title: "Homepage gallery, career map and navigation (#461)",
 });
 if (!passed) process.exitCode = 1;

@@ -1,0 +1,196 @@
+---
+import { getCollection } from "astro:content";
+import { currentSite } from "@config/site_config";
+import { routeEligibleProjects } from "../../utils/projectRoster";
+import { homeRoster } from "./roster";
+import Evidence from "./Evidence.astro";
+import "../../styles/homepage.css";
+
+const model = homeRoster(routeEligibleProjects(await getCollection("projects"), currentSite));
+const initial = model.rows.find((d) => d.id === "avegant-glyph")!;
+---
+
+<div id="work" class="chronicle" aria-labelledby="erik">
+	<header class="gallery-head">
+		<div class="identity">
+			<h1 id="erik">Erik Norris</h1><span>Product architecture and technical direction</span>
+		</div>
+		<div class="player" role="group" aria-label="Slideshow and gallery controls">
+			<button type="button" id="slideshow" title="Play deep dives in chronological order">
+				<svg viewBox="0 0 20 20" aria-hidden="true" class="playback"
+					><path class="pause-shape" fill="currentColor" d="M5 3h3v14H5zM12 3h3v14h-3z"></path><path
+						fill="currentColor"
+						class="play-shape"
+						d="M5 3 17 10 5 17z"></path></svg
+				><span id="play-command" class="sr-only">Pause</span>
+				<svg id="elapsed" aria-hidden="true" viewBox="0 0 44 44" fill="none"
+					><circle cx="22" cy="22" r="20.5" pathLength="100"></circle></svg
+				>
+			</button>
+			<div class="sequence">
+				<button
+					type="button"
+					id="previous"
+					aria-label="Previous deep dive"
+					title="Previous deep dive (←)"
+					><svg
+						aria-hidden="true"
+						width="21"
+						height="21"
+						viewBox="0 0 20 20"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.5"><path d="M2 10H17M11 3l7 7-7 7"></path></svg
+					></button
+				>
+				<span id="position" aria-hidden="true"
+					><span class="sequence-label">Deep dives</span><span id="step-position"
+						><b id="number"></b>
+						<span>/</span>
+						<span id="total">{model.rows.filter((row) => row.deep).length}</span></span
+					></span
+				>
+				<button type="button" id="next" aria-label="Next deep dive" title="Next deep dive (→)"
+					><svg
+						aria-hidden="true"
+						width="21"
+						height="21"
+						viewBox="0 0 20 20"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.5"><path d="M2 10H17M11 3l7 7-7 7"></path></svg
+					></button
+				>
+			</div>
+		</div>
+	</header>
+	<section class="spot" id="project" aria-label="Selected project" aria-roledescription="slide">
+		<a
+			id="object"
+			draggable="false"
+			href={initial.href}
+			aria-label={`Open ${initial.label} project`}
+			><span id="object-frame" data-id={initial.id} data-type={initial.type}
+				><img src={initial.pic} alt={initial.label} fetchpriority="high" draggable="false" /></span
+			><span id="evidence-view" aria-hidden="true"></span></a
+		>
+		<article class="notes" data-length="short">
+			<div class="notes-inner">
+				<div class="identifier">
+					<span id="maker">{initial.company}</span><span id="period">{initial.period}</span><span
+						id="kind">Deep dive</span
+					>
+				</div>
+				<h2><a id="project-link" href={initial.href}>{initial.label}</a></h2>
+				<p id="question">{initial.question}</p><p id="summary">{initial.text}</p>
+				<div class="read">
+					<span id="peek-action" hidden
+						><svg width="16" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"
+							><path
+								d="M3.5 2.5 17 11H10.7L7 16.8 3.5 2.5Z"
+								stroke="currentColor"
+								stroke-linejoin="round"
+								stroke-width="1.4"></path></svg
+						><span>Click to select</span></span
+					><a id="read-project" href={initial.href}
+						>Open project <svg
+							aria-hidden="true"
+							width="16"
+							height="16"
+							viewBox="0 0 16 16"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.45"><path d="M3 13 13 3M3 3h10v10"></path></svg
+						></a
+					><a id="evidence" href={initial.evidence?.href}
+						><span>{initial.evidence?.txt}</span><svg
+							aria-hidden="true"
+							width="16"
+							height="16"
+							viewBox="0 0 16 16"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.45"><path d="M3 13 13 3M3 3h10v10"></path></svg
+						></a
+					>
+				</div>
+			</div>
+		</article>
+	</section>
+	<section class="strip" aria-label="Deep dives" aria-roledescription="carousel">
+		<div
+			id="film"
+			tabindex="0"
+			role="listbox"
+			aria-label="Deep dives in chronological order. Hover to preview, click to select or use the left and right arrow keys."
+			aria-orientation="horizontal"
+		>
+			<div id="reel" role="presentation"></div>
+		</div>
+	</section>
+	<section class="chronology" id="career-map" aria-labelledby="map-name">
+		<header class="map-header">
+			<h2 id="map-name">Career map</h2><span id="map-count"></span><div
+				class="tier-key"
+				aria-label="Project types"
+			>
+				<span id="deep-total"></span><span id="lite-total"></span>
+			</div><a href="/projects/"
+				>All projects <svg
+					aria-hidden="true"
+					width="16"
+					height="16"
+					viewBox="0 0 16 16"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.45"><path d="M3 13 13 3M3 3h10v10"></path></svg
+				></a
+			>
+		</header>
+		<div
+			id="scale"
+			role="slider"
+			tabindex="0"
+			aria-label="Career timeline"
+			aria-orientation="horizontal"
+			aria-valuemin="1"
+			aria-describedby="pip-tip"
+		>
+			<div id="plot" aria-hidden="true">
+				<div id="tics"></div><div id="marks"></div><div id="range"></div><div id="needle"></div>
+			</div>
+			<div id="dates" aria-hidden="true"></div>
+			<div id="signposts" aria-hidden="true"></div>
+			<span id="rollover" aria-hidden="true" hidden></span>
+		</div>
+		<span id="pip-tip" class="sr-only"
+			>Solid pips are deep dives. Outlined pips are project notes. Hover to preview a project and
+			highlight its visible thumbnail. Select it by clicking or dragging and releasing. Arrow keys
+			step through all projects. Enter opens the selected project.</span
+		>
+	</section>
+	<div id="spoken" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+	<nav class="static-projects" aria-label="All career projects" data-pagefind-ignore>
+		<h2>Explore the work</h2>
+		<ul>
+			{
+				model.rows.map((row) => (
+					<li>
+						<a href={row.href}>{row.label}</a> <small>{row.period}</small>
+					</li>
+				))
+			}
+		</ul>
+		<a href="/projects/">Browse all projects →</a>
+	</nav>
+	<Evidence />
+	<script
+		id="portfolio-data"
+		type="application/json"
+		is:inline
+		set:html={JSON.stringify(model).replace(/</g, "\\u003c")}
+	/>
+</div>
+<script>
+	import "./gallery.js";
+</script>
