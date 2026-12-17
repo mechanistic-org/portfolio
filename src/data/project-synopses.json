@@ -117,6 +117,28 @@
       "sourceSha256": "63130ed37b812ca6f9273376f3cd6bc309e944cbde2790180d1a305be5d2b6c6"
     },
     {
+      "slug": "c24",
+      "title": "C|24",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "title": "C|24",
+        "subtitle": "A lower-profile control surface for Pro Tools",
+        "paragraphs": [
+          {
+            "id": "product",
+            "text": "Digidesign’s C|24 put 24 motorized faders, 16 mic preamps and surround monitoring in front of the mix engineer. The console sat right at the listening position, so it had to run without a fan."
+          },
+          {
+            "id": "role",
+            "text": "I took the mechanical design from the foamcore mock-up through production, turning the industrial design into molded parts and sheet metal. I used Data Control Drawings to line up the switches and connectors on the circuit boards with the cutouts in the panels."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "3fca27eb5c4df430975b6248c9b9820ac75b4dee065e35c3f2ac03c96418ca41"
+    },
+    {
       "slug": "cinema-one",
       "title": "Cinema One",
       "roleId": null,
