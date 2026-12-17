@@ -1,20 +1,20 @@
 ---
-title: Elmer / Zeus (HomeNet)
+title: Elmer and Zeus
 slug: webtv-elmer
 tier: deep_dive
-description: 'Mechanical development of WebTV HomeNet demonstrators: carry Elmer into Zeus through board and connector interfaces, annotated enclosure reviews, supplier release and prototype assembly support.'
+description: I designed the mechanical package for two WebTV demonstration servers. We carried the front of Elmer into the design for Zeus and rebuilt the base around a different set of boards and connectors.
 category: home_entertainment
 date: 2000-09-15 00:00:00+00:00
 draft: false
 duration: September-December 2000 development
 employer: mechanistic
 forensic_metrics:
-  process: September-December 2000 correspondence links layout, bezel work, supplier release and receipt of five Zeus enclosure sets.
-  governance: Mechanistic handled mechanical design and supplier support; WebTV owned product/electrical inputs, with separate industrial-design, model-making and system-integration contributors.
+  process: Five Elmer enclosures in review in October. Five sets of Zeus sheet metal delivered in December.
+  governance: I worked through Mechanistic. WebTV supplied the electrical design and components. PSDA worked on industrial design and Sputnik Models handled model making and finishing.
 forensic_summary:
-  trigger: Existing boards and additional cards had to fit successive HomeNet demonstration enclosures while useful Elmer design work carried into Zeus.
-  intervention: Develop the mechanical layout and Pro/ENGINEER geometry, resolve component and board interfaces, incorporate review instructions and release supplier files.
-  result: Revised top, base and fan-bracket files reached fabrication; five enclosure sets were received in December, with final standoff fit and system qualification still unestablished.
+  trigger: WebTV wanted to keep the Elmer bezel and cover when we changed the electronics for the next show.
+  intervention: I checked the board layout with the electrical engineers, revised the rear openings and released a new base, a revised top and a fan bracket.
+  result: The five sets of parts arrived on December 1. We still had to shorten some of the standoffs.
 industry: consumer_electronics
 listed: true
 production: prototype
@@ -29,176 +29,199 @@ teamSize: Cross-functional
 client:
 - webtv
 job_title: mechanical_engineer
-heroImage: /assets/webtv-elmer/full-pass-254/perf-hero.webp
+heroImage: /assets/webtv-elmer/edition-20261216/elmer-hero.webp
+synopsis:
+  version: 1
+  subtitle: Two WebTV servers, one front panel
+  paragraphs:
+  - id: brief
+    text: WebTV wanted you to be able to record a show in one room and watch it in another. We had two trade shows coming up and the custom chips were still in development. We had to build the demos with boards and cards we could get then.
+  - id: role
+    text: I did the mechanical design for both Elmer and Zeus. I laid out the hardware, detailed the bezel and enclosure in Pro/ENGINEER and worked with the model shop and sheet metal supplier through the prototype builds.
+cast:
+- name: Leslie Leland
+  role: Set the requirements for both shows and marked up the changes to the vents in the Zeus base.
+  org: WebTV
+  roster: key
+  consent: unset
+- name: Leonard Bernal
+  role: Sent the Elmer board outline and asked for the mounting hole locations for the Ethernet card.
+  org: WebTV
+  roster: key
+  consent: unset
+- name: Hedley Davis
+  role: Explained how the team planned to connect an Ethernet card to the Mercury board using a riser and a PCI adapter.
+  org: WebTV
+  roster: key
+  consent: unset
+- name: Erturk Kocalar
+  role: Worked through the board layout with Leonard and me. He later flagged the standoffs that were too long.
+  org: WebTV
+  roster: key
+  consent: unset
+- name: Keva Nelson
+  role: Caught the connector mix-up and sent me the drawing for the stacked D-sub.
+  org: WebTV
+  roster: key
+  consent: unset
+- name: Mark Carbone
+  role: Asked whether the vent holes would leave enough metal in contact with the heat spreader.
+  org: WebTV
+  roster: key
+  consent: unset
+- name: Pete Schmidt
+  role: Worked on the industrial design of the Elmer bezel.
+  org: PSDA
+  roster: key
+  consent: unset
+- name: Val Kasvin
+  role: Worked on the fit of the acrylic face, the infrared lens and the finish of the model.
+  org: Sputnik Models
+  roster: key
+  linkedin: https://www.linkedin.com/in/val-kasvin-4241644
+  consent: editorial-approved
+- name: Ron Draeger
+  role: Rebuilt the Mercury base in CAD and added a dummy board so I could check the spacing.
+  org: Bermo
+  roster: key
+  consent: unset
+- name: Shelly Evans
+  role: Quoted the sheet metal, explained why the cover had changed and coordinated delivery of the Zeus parts.
+  org: EM Solutions
+  roster: key
+  consent: unset
+- name: Frank Salinas
+  role: Tracked down the Mercury sheet metal files at Bermo.
+  org: WebTV
+  roster: stakeholder
+  consent: unset
+- name: Roy Askeland
+  role: Clarified that Mercury used one thermal pad per heat spreader.
+  org: WebTV
+  roster: stakeholder
+  consent: unset
+- name: Nicol Rozal
+  role: Sent the shop the purchase order number for the Elmer fan and card brackets.
+  org: Contributors
+  roster: stakeholder
+  consent: unset
+- name: Toddy Fitch
+  role: Proposed paint colors for the demo enclosures and the network nodes.
+  org: Contributors
+  roster: stakeholder
+  consent: unset
+- name: Canh Nguyen and Kenny
+  role: Helped review the five Elmer enclosures before the Western Cable Show.
+  org: Contributors
+  roster: stakeholder
+  consent: unset
 cyberspace:
-  enable: true
-  layout: linear
   stickies:
-  - id: reference
+  - id: elmer-open
     type: gallery
-    title: Reference parts and exceptions
-    data:
-      columns: 1
-      layout: masonry
-      images:
-      - src: /assets/webtv-elmer/full-pass-254/mercury-interface-worksheet.webp
-        alt: Mercury enclosure worksheet with a Spec? column, crossed-out unused assemblies and red custom-part descriptions.
-        aspectRatio: 3.1159420289855073
-        caption: The Mercury-based worksheet marks unused assemblies and custom parts while tracking component specifications. These rows define a reference and its exceptions, not a final Zeus bill of materials.
-      - src: /assets/webtv-elmer/full-pass-254/power-supply-exception.webp
-        alt: Worksheet continuation crossing out a nylon support because a different power supply does not require it.
-        aspectRatio: 7.446043165467626
-        caption: A continuation of the same worksheet excludes a support because a different power supply does not require it. This note prevents the earlier supply listing from being treated as proof of unchanged reuse.
-    featuredIndices: []
-    deck: []
-  - id: connector
-    type: gallery
-    title: The corrected I/O reference
     data:
       columns: 2
       layout: masonry
       images:
-      - src: /assets/webtv-elmer/full-pass-254/stacked-dsub.webp
-        alt: Supplier front view of a stacked 9-pin-over-25-pin D-sub connector.
-        aspectRatio: 1.356164383561644
-        caption: The 310-01022-100 supplier drawing shows the stacked 9-pin-over-25-pin D-sub. Keva Nelson supplied this corrected specification on November 8 after initially sending the single-connector reference.
-    featuredIndices: []
+      - src: /assets/webtv-elmer/edition-20261216/elmer-01.webp
+        alt: Elmer CAD assembly with a clear panel over the aluminum bezel and a small infrared window at the left.
+        caption: Pull the front apart and follow the infrared receiver back into the box. The board and fan are simplified in this model. I’ve used color to distinguish the parts. The motion shows how they relate.
+    title: What was behind the front panel
     deck: []
-  - id: review
+  - id: face
     type: gallery
-    title: Perforation review on the actual layout
     data:
-      columns: 1
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/webtv-elmer/edition-20261216/elmer-ir.webp
+        alt: Separated view of the clear face, small lens, aluminum bezel and receiver behind it.
+        caption: The large opening in the acrylic fits around the raised oval in the aluminum. The small opening through the oval is for the infrared lens.
+      - src: /assets/webtv-elmer/edition-20261216/bezel.jpg
+        alt: Studio photograph of a curved UltimateTV front with the lens on the left and the logo on the right.
+        caption: An UltimateTV model with the same bezel details. The cover in the photograph is perforated. The Elmer CAD above shows a plain cover.
+      - src: /assets/webtv-elmer/edition-20261216/fasteners.jpg
+        alt: Two recessed screws at the right edge of the clear face beside a rounded aluminum end.
+        caption: Two of the four cap screws. The edge of the clear panel is easiest to see against the turned corner of the bezel.
+    title: The window for the remote
+    deck: []
+  - id: adapter
+    type: gallery
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/webtv-elmer/edition-20261216/zeus-layout.jpg
+        alt: Early CAD view of Zeus, with a blue card over a purple board on the left and the power supply at right.
+        caption: The assembly view I sent with the adapter drawings on November 10. The blue card sits above the purple board. Both need support.
+      - src: /assets/webtv-elmer/full-pass-254/stacked-dsub.webp
+        alt: Supplier drawing of the nine-pin connector stacked over the 25-pin connector.
+        caption: The drawing Keva sent me. The distance between the two connector centerlines is 19 mm.
+    title: Fitting the card and the rear panel
+    deck: []
+  - id: patterns
+    type: gallery
+    data:
+      columns: 2
       layout: masonry
       images:
       - src: /assets/webtv-elmer/full-pass-254/perforation-review.webp
-        alt: Faxed Zeus layout with handwritten REMOVE PERF, ADD PERF, a hatched new-perforation legend and questions about placement.
-        aspectRatio: 1.2429906542056075
-        caption: The November 15 faxed layout, returned by Leslie Leland as Perf.jpg on November 16, marks proposed perforation changes. Her November 17 follow-up specifies removing openings under the main PCB and increasing them between the PCB and power supply. It records review instructions, with final geometry and thermal performance unestablished.
-    featuredIndices: []
+        alt: A marked top view with arrows to remove perforations and hatched bands where more were requested.
+        caption: Leslie sent this back on November 16. The hatching shows where she wanted more holes. The arrows mark areas to clear.
+      - src: /assets/webtv-elmer/edition-20261216/base-pattern.png
+        alt: Plan of the Zeus base with 304 ventilation holes on the left and 133 on the right.
+        caption: November 19. The blue dots show the 437 ventilation holes in the base file. The fax shows a strip of holes near the left edge. In the base file the wide band sits farther in. The gray circles are larger holes, excluded from the count.
+      - src: /assets/webtv-elmer/edition-20261216/cover-pattern.png
+        alt: The horizontal face of the cover with holes following a series of sweeping curves.
+        caption: The cover file still carries the name ELMER_TOP. The 1,518 holes plotted here are on the top face alone. Both plots use the hole centers in my November 19 files, with the back of the box at the top.
+    title: From the fax to the fabrication files
     deck: []
 ---
 
-Elmer and Zeus were demonstration enclosures for WebTV's HomeNet program. They brought existing boards, purchased cards and custom adapters together to demonstrate functions intended for a future home network. The mechanical task was to make that changing arrangement buildable, then carry useful Elmer work into Zeus while redefining the interfaces that had changed.
+## How much of Mercury could we use?
 
-Through Mechanistic, I developed the enclosure and bezel geometry in Pro/ENGINEER, coordinated component and board interfaces, and worked with the prototype and sheet-metal suppliers. WebTV supplied product requirements, electrical design and component inputs. Industrial design, model making and system assembly had their own contributors.
+In September 2000, Leslie Leland at WebTV needed a box for the Western Cable Show. We had a head start on the hardware. WebTV already had a set-top box called Mercury.
 
-The opening image is a November 2000 review layout, with original handwritten perforation changes. It captures the practical work between a component arrangement and a part ready to fabricate. The [complete annotated layout](/assets/webtv-elmer/full-pass-254/perforation-review.webp) retains the review legend and questions.
+I asked for the drawings of everything from the fan to the hard drive bracket. Ron Draeger at Bermo had an older revision of the sheet metal. He rebuilt the base in CAD and put a dummy board in the assembly so I could see the spacing.
 
-## Establishing the interfaces
+I worked through the [Mercury parts list](/assets/webtv-elmer/full-pass-254/mercury-interface-worksheet.webp) to see what I could use. Even a part that looked familiar could fool you. The list included the Mercury power supply. A few lines down, [the support for it was crossed off](/assets/webtv-elmer/full-pass-254/power-supply-exception.webp). We were using a different supply.
 
-In September, I proposed that WebTV have PSDA or another industrial designer develop the bezel concept, while I concentrated on the component database, mechanical design and prototype coordination. My job was to implement the selected design in Pro/ENGINEER. The inputs I requested were concrete: PCB outlines, drive dimensions, fasteners, finish specifications and reference component geometry. I also asked which components ran hot, whether the board had been thermally evaluated and whether a fan was needed.
+I suggested that PSDA work on the industrial design of the front while I laid out the components and got quotes on the sheet metal. Once I had Leonard Bernal’s board outline in Pro/E, I could give PSDA the dimensions they needed.
 
-The starting geometry also had to be recovered. Frank Salinas requested current Mercury sheet-metal files from Bermo; Ron Draeger explained that his files represented older part revisions. I wanted usable reference geometry to prepare quick-turn quotations. Ron later reported recreating the base and preparing an assembly with a dummy board for spacing. That supplier work remained distinct from my adaptation of the Elmer enclosure.
+## Four screws and a new lens
 
-Leonard Bernal supplied an Elmer prototype DXF. On September 19, I reported a clean import and that I had given PSDA the outline dimensions. Getting usable information into the model was an early milestone; it still left finish, component and fabrication decisions to resolve.
+We considered stacking Elmer and Mercury in a double-height box. By October 25 we were back to the original Elmer enclosure. I had added four cap screws to the bezel assembly. [Val Kasvin](https://www.linkedin.com/in/val-kasvin-4241644) at Sputnik Models would fit the aluminum and acrylic together and finish the model.
 
-The [Mercury-based worksheet](/assets/webtv-elmer/full-pass-254/mercury-interface-worksheet.webp) shows this work at component level. It crosses out unused assemblies, identifies custom bezel and sheet-metal work, and includes a column labeled Spec?. A specification entry is not proof that the part was installed. Its power-supply row illustrates the distinction: the list includes a Mercury supply, while a [later row excludes a support because a different supply was being used](/assets/webtv-elmer/full-pass-254/power-supply-exception.webp). This was a reference inventory with exceptions, not a final Zeus bill of materials.
+Then we needed a larger infrared receiver behind the bezel. I worked out the detail for a new lens. Val had to machine the lens material and check the fit. We also wanted to see how far off to one side you could stand and still use the remote.
 
-## Reworking the Elmer hardware
+By the end of October we had five Elmer enclosures in for review. Leslie needed just one bezel for the show. I marked up the changes for the PCI card and the reset switch and passed them on to Val. In early November I gave the sheet metal shop the go-ahead on five fan brackets and five card brackets for Elmer.
 
-By late October, the work had moved into bezel and enclosure revisions. The status correspondence assigns the Pro/ENGINEER bezel assembly to me and physical assembly and finishing to Val Kasvin at Sputnik Models. Export logs from October 26-27 preserve the bezel, glass, lens and foot geometry work under my user name.
+## A different server for the next show
 
-The team also considered a double-height combination of Elmer and Mercury. The October 25 update explicitly dropped that alternative in favor of the existing Elmer box. The correspondence records the decision without establishing a thermal or structural reason for it.
+For the Consumer Electronics Show the server was called Zeus. Pluto was the smaller box at the other end of the network. Leslie wanted to keep the Elmer bezel and, if possible, the cover. The connectors on the back had changed. The rear panel was a bend in the base, so I had to remake the whole part.
 
-On October 31, WebTV reported five Elmer enclosures in review. I was preparing the modification list for the PCI card, reset switch and related interfaces. A larger repeater IR receiver and a new lens required bezel rework. The team planned viewing-angle and distance tests. The November 1 update records lens-fit work and my enclosure-modification handoff to Val, without reporting a completed optical test.
+Hedley Davis explained how the hardware team planned to get an Ethernet card onto a Mercury board. They’d take the USB chip off and put a riser on its pads. An adapter would carry the USB function and provide a PCI connector for the Ethernet card.
 
-## Turning Elmer into Zeus
+The Ethernet jack on that card could stay inside the box. A cable would run from it to a hub. Only the hub’s ports had to come through the back. I had to give the board designers a shape they could use and find a way to support both the riser and the card.
 
-Zeus brought another component arrangement into the same enclosure lineage. Leslie Leland's November 1 explanation distinguishes the demonstrator from the intended product: off-the-shelf hardware would simulate functions planned for future custom chips. Zeus was the server demonstrator, with Pluto identified separately as the node.
+## Where to put the holes
 
-The November 5 proposal made reuse conditional. WebTV wanted to preserve the Elmer bezel assembly and top cover where possible, while the different I/O required a remade base. The mechanical scope included component modeling, additional PCB retention, board placement, I/O changes, prototype release and direct vendor support. Its 100 planned hours describe the proposed work allocation, not measured elapsed effort.
+Leonard needed the location of pin A1 on the PCI connector relative to the center of the USB adapter. He also needed the Ethernet card’s mounting holes. That was how he could put matching holes in the board underneath it.
 
-| Interface | What the record shows |
-| --- | --- |
-| Bezel | Retain the existing design where the new layout allowed it |
-| Top cover | Preserve its lineage, then add a hole and a zinc-plating drawing callout |
-| Base and rear I/O | Revise the part around the new board and connector arrangement |
-| Additional boards | Coordinate mounting holes, connector references and standoff requirements |
-| Fan bracket | Release a new bracket with the top and base files |
+I asked Keva Nelson to check the connector specs for me. One of the part numbers she sent was for a single D-sub. The next day she sent a correction. We needed the stacked version, nine pins over twenty-five.
 
-The reuse objective did not leave every part unchanged. The later supplier correspondence makes that distinction explicit: the top had a minor change, the base had several changes and the fan bracket was new.
+We were still choosing a DC jack as I got ready to release the sheet metal. I told Erturk Kocalar that if we ran out of time we could add the jacks in the lab.
 
-## Connector identity drove the rear boundary
+## Where to leave metal
 
-One small correction shows why the I/O panel needed real component data. In November, I asked Keva Nelson to verify the Mercury connector specifications. Her initial reply supplied a single D-sub reference. The next day she corrected it to the stacked 310-01022-100.
+After I faxed the drawings to WebTV, Mark Carbone called my attention to a patch of holes under the board. Was that where the aluminum heat spreader sat?
 
-The [verified supplier drawing](/assets/webtv-elmer/full-pass-254/stacked-dsub.webp) shows the dual-port 9-pin-over-25-pin arrangement. A superficially similar connector name would have left a different physical envelope at the enclosure boundary.
+If the bottom of the chassis were perfectly flat, Mark was inclined to keep the holes. But the bar would probably touch the sheet in only a few places. Punch a hole in one of those places and you’d lose some of the contact you needed to get heat out of the board.
 
-Board mounting required the same precision. Erturk Kocalar and Leonard needed the Ethernet card's mounting-hole locations and PCI pin A1 relative to the USB-adapter reference. The DC connector was still provisional near the intended sheet-metal release. I noted that jacks could be added in the lab if necessary; the surviving exchange does not establish whether that contingency was used.
+Leslie asked me to take the perforations out from under the main board and add more between the board and the power supply. Four days after that first fax, I sent the shop files for the base, the cover and a new fan bracket.
 
-## Reviewing contact area and perforations
+## Five sets of sheet metal
 
-The thermal discussion centered on a tradeoff in the chassis bottom. Mark Carbone questioned whether a perforated region would leave enough metal in contact with the aluminum heat-spreader bar, especially if the chassis was not flat. Leslie discussed the compliance of the thermal material and asked for more openings in the gap between the PCB and power supply. Roy Askeland cautioned against closing holes with the information available and clarified that Mercury used one gap pad per heat spreader.
+Leslie asked the shop why they were quoting a change to the cover. She thought we’d kept it the same. We’d come close. It needed one more hole and a note on the drawing calling for zinc plating.
 
-The [annotated layout](/assets/webtv-elmer/full-pass-254/perforation-review.webp) connects those comments to the actual drawing. It marks areas to remove and add perforations, retains questions about placement, and identifies the hatched regions as new perforations. The fax strip dates the underlying drawing to November 15. Leslie sent this exact image on November 16, saying the existing sinks and slugs would not require sheet-metal changes. Her November 17 follow-up states that she had asked me to remove perforations under the main PCB and increase them between the PCB and power supply.
-
-This is a documented review and revision instruction. The record does not establish a newly added second thermal pad, final fan direction or a passed thermal test. Those distinctions keep the drawing useful: it shows what the team was deciding without turning the markup into an as-built thermal report.
-
-## From geometry to fabricated parts
-
-Three November 19 export logs identify the top, base and fan bracket released from Pro/ENGINEER under my user name. The top export itself spans the program names: ELMER_TOP becomes a Zeus-top file.
-
-On November 20, Shelly Evans acknowledged receiving the files. The November 22 reply explains that the Zeus top added a hole and a zinc-plating callout. WebTV ordered five enclosure sets. On December 1, the supplier announced delivery of five tops, bases and fan brackets, then confirmed delivery. Erturk acknowledged receiving the enclosures in his December 4 reply.
-
-The supported endpoint is physical enclosure receipt and subsequent assembly support. Five received enclosure sets do not establish five operating systems. The correspondence also asks whether the parts were plated; the reviewed reply does not settle their delivered finish.
-
-## Assembly still had open details
-
-Documentation had its own division of responsibility. The November 22 exchange separated a board-level BOM correction from the still-planned mechanical and system BOM. Leslie would assemble quantities and descriptions with me, Erturk offered component and standoff information, and Keva would assign sheet-metal part numbers and standardize and route the BOM in Agile. The board ECO was not a release of the entire mechanical assembly.
-
-With the sheet metal received, Leslie circulated a preliminary Zeus BOM for a lab review. It combined the Mercury main and power-supply boards with adapter, PCI, Ethernet, drive and fan assemblies. Cable modifications, connector screws and inherited mounting references remained part of that review.
-
-On December 5, I confirmed that Zeus used 4-40 hardware throughout. Erturk's reply still called for shorter standoffs because some earlier ones were too long. The thread records the intended fastener standard and the remaining fit issue separately. It does not close the final standoff arrangement or establish an audited as-built standard.
-
-## People and responsibilities
-
-| Contributor | Responsibility evidenced here |
-| --- | --- |
-| Erik Norris / Mechanistic | Mechanical layout, Pro/ENGINEER bezel and enclosure geometry, interface definition, supplier release and assembly support |
-| Leslie Leland / WebTV | Requirements, product coordination, review instructions and supplier coordination |
-| PSDA | Industrial-design interface; received the early enclosure outline |
-| Leonard Bernal / WebTV | PCB outline and board-layout inputs |
-| Erturk Kocalar / WebTV | Board and system integration, enclosure receipt and assembly review |
-| Keva Nelson / WebTV | Component documentation and connector-specification correction |
-| Mark Carbone and Roy Askeland / WebTV | Heat-spreader, contact-area and thermal-interface review |
-| Val Kasvin / Sputnik Models | Physical model making, assembly, finishing and assigned rework |
-| Shelly Evans / supplier | Sheet-metal quotation, file acknowledgment and delivery coordination |
-
-Elmer and Zeus remain one project lineage here. The record shows a sustained mechanical contribution from supplied interfaces and selected industrial design to revised geometry, supplier handoff and received parts. Final standoff closure, thermal and IR qualification, and operation of complete systems remain unestablished in the reviewed material.
-
-## Source trail
-
-- The November 5 Zeus proposal defines the reuse objective, mechanical scope, responsibility split and planned work.
-- The native Portal Node worksheet preserves its column labels, formatting and component exceptions.
-- September-December correspondence records the component, layout, prototype, thermal-review, fabrication and assembly sequence.
-- The exact Perf.jpg attachment links the handwritten review layout to Leslie's November 16 message.
-- Native export logs and the supplier's dated acknowledgment connect the top, base and fan-bracket geometry to fabrication.
-
-## Proposed development timeline
-
-Dates describe the selected records; plans, photographed states, tests and outcomes retain their separate meanings.
-
-- **2000-09-14/2000-09-26 - Recover Mercury reference geometry.** Frank sought current Mercury enclosure files. Ron Draeger explained the parts were out of revision, then reported recreating a base and preparing a reference assembly. Erik sought usable geometry for quick-turn quotation. Credit: Frank Salinas; Ron Draeger / Bermo; Erik quotation preparation.
-
-- **2000-09-19 - Interface import and ID handoff.** Erik reported a clean import of Leonard's outline and passed dimensions to PSDA. Usable interface data preceded hardware validation. Credit: Leonard DXF; Erik integration; PSDA ID.
-
-- **2000-10-25 - Double-height option dropped.** The team dropped the double-height Elmer/Mercury alternative in favor of the existing Elmer box; the reason was not recorded. Credit: Leslie correspondence.
-
-- **2000-10-31 - Five enclosures in review.** Five Elmer enclosures were in review while PCI, reset-switch and IR-lens changes were being organized. Credit: Leslie report; Erik mechanical changes.
-
-- **2000-11-05 - Zeus adaptation scoped.** The Zeus proposal aimed to retain useful Elmer work while adapting the base, I/O and internal mounting. Its 100 hours were planned effort. Credit: Mechanistic mechanical scope; WebTV program.
-
-- **2000-11-08 - Stacked connector corrected.** Keva corrected the connector reference to the stacked D-sub, defining the actual envelope needed at the rear panel. Credit: Keva correction; Erik request.
-
-- **2000-11-15/2000-11-17 - Perforation review episode.** The drawing and correspondence balanced heat-spreader contact with perforation placement. They record review instructions, not a thermal test pass. Credit: Leslie markup/transmission; Erik recipient; Roy/Mark thermal discussion.
-
-- **2000-11-19/2000-11-20 - Geometry export and supplier receipt.** Erik exported the top, base and fan bracket; the supplier acknowledged receipt. The files preserve the Elmer-to-Zeus part lineage. Credit: Erik export; supplier acknowledgement.
-
-- **2000-11-21/2000-11-22 - Separate board and mechanical BOM responsibilities.** The ECO addressed a board-BOM import error. Leslie planned a mechanical BOM session with Erik and Erturk; Keva required quantities, approved-vendor information and descriptions before standardizing and releasing that separate BOM. Credit: Keva Nelson; Leslie Leland; Erturk Kocalar; Erik mechanical inputs.
-
-- **2000-11-22 - Top change clarified.** The supplier correspondence distinguished the changed top, revised base and new bracket. A zinc-plating callout does not verify delivered finish. Credit: Engineering/supplier correspondence.
-
-- **2000-12-01/2000-12-04 - Enclosure delivery acknowledged.** The supplier confirmed delivery and Erturk acknowledged five enclosure sets. That receipt does not establish five operating systems. Credit: Supplier/Leslie coordination; Erturk receipt.
-
-- **2000-12-05 - Fastener standard and open fit.** Erik confirmed 4-40 hardware while Erturk still needed shorter standoffs. Final fit and system qualification remain unknown. Credit: Erik confirmation; Erturk fit issue.
+The five sets of Zeus parts arrived on December 1. A few days later Erturk and I were still sorting out the hardware. We were using 4-40 screws throughout. Some of the standoffs were too long.
