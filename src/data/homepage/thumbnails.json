@@ -1,0 +1,122 @@
+{
+	"320-slot-optical-carousel": {
+		"hero": "/assets/320-slot-optical-carousel/full-pass-256/sla-carousel.webp",
+		"src": "/assets/homepage/thumbs/320-slot-optical-carousel-5d85f871954aeb80.webp"
+	},
+	"avegant-glyph": {
+		"hero": "https://assets.eriknorris.com/avegant-glyph/release-2026-10-02/glyph-hero-1600.webp",
+		"src": "/assets/homepage/thumbs/avegant-glyph-8f232fcefe503ec0.webp"
+	},
+	"backsplash": {
+		"hero": "/assets/backsplash/backsplash-hero-01-xl.webp",
+		"src": "/assets/homepage/thumbs/backsplash-1e20763f80f53341.webp"
+	},
+	"bazooka": {
+		"hero": "/assets/bazooka/edition-20261216/bazooka-pair.png",
+		"src": "/assets/homepage/thumbs/bazooka-abf520b694939c57.webp"
+	},
+	"c24": {
+		"hero": "/assets/c24/c24-hero-01-xl.webp",
+		"src": "/assets/homepage/thumbs/c24-e102680d508a4d17.webp"
+	},
+	"cinema-one": {
+		"hero": "https://assets.eriknorris.com/cinema-one/edition-20261216/cinema-one-hero-01-xl.webp",
+		"src": "/assets/homepage/thumbs/cinema-one-67b4fcfe84a419ed.webp"
+	},
+	"d-command": {
+		"hero": "/assets/d-command/d-command-hero-01-xl.webp",
+		"src": "/assets/homepage/thumbs/d-command-41b881004e3c58dd.webp"
+	},
+	"d-control": {
+		"hero": "/assets/d-control/d-control-hero-01-xl.webp",
+		"src": "/assets/homepage/thumbs/d-control-8faab3dfb11a18e0.webp"
+	},
+	"dispensers": {
+		"hero": "/assets/dispensers/full-pass-264/six-chute-prototype.jpg",
+		"src": "/assets/homepage/thumbs/dispensers-9620369a0c7dc5f8.webp"
+	},
+	"dv700": {
+		"hero": "/assets/dv700/full-pass-261/dv700-operation.jpg",
+		"src": "/assets/homepage/thumbs/dv700-3f0ad6bd1ec3f56f.webp"
+	},
+	"extension-switches": {
+		"hero": "/assets/extension-switches/edition-20261216/face.png",
+		"src": "/assets/homepage/thumbs/extension-switches-22bfe7dc81e9daa0.webp"
+	},
+	"fissler-bbq": {
+		"hero": "/assets/fissler-bbq/selected-general/fissler-context-02-xl.webp",
+		"src": "/assets/homepage/thumbs/fissler-bbq-d8538888dcb7abe8.webp"
+	},
+	"kplayer-300": {
+		"hero": "/assets/kplayer-300/product-and-installation/kplayer-300-detail-02-xl.webp",
+		"src": "/assets/homepage/thumbs/kplayer-300-24ab390c7f883e4e.webp"
+	},
+	"kplayer-6000": {
+		"hero": "/assets/kplayer-6000/full-pass-257/apollo-player.webp",
+		"src": "/assets/homepage/thumbs/kplayer-6000-9fd4a946611af4c4.webp"
+	},
+	"kserver-1500": {
+		"hero": "/assets/kserver-1500/full-pass-258/server-closed.jpg",
+		"src": "/assets/homepage/thumbs/kserver-1500-b2a0d0d9f42fce76.webp"
+	},
+	"kserver-5000": {
+		"hero": "/assets/kserver-5000/full-pass-259/server-closed.webp",
+		"src": "/assets/homepage/thumbs/kserver-5000-90013475d5a75cb8.webp"
+	},
+	"ksystem-120": {
+		"hero": "/assets/ksystem-120/ksystem-120-hero-01-xl.webp",
+		"src": "/assets/homepage/thumbs/ksystem-120-20848c3692e04b33.webp"
+	},
+	"m700": {
+		"hero": "/assets/m700/full-pass-260/breadboard-system.jpg",
+		"src": "/assets/homepage/thumbs/m700-73aec40285a068ff.webp"
+	},
+	"makeline": {
+		"hero": "/assets/makeline/full-pass-265/makeline-row.jpg",
+		"src": "/assets/homepage/thumbs/makeline-fcbdafa4fac933f5.webp"
+	},
+	"morpheus": {
+		"hero": "/assets/morpheus/full-pass-262/mechanical-exploded-view.png",
+		"src": "/assets/homepage/thumbs/morpheus-6aaf129441e22b8f.webp"
+	},
+	"motorola-mp3": {
+		"hero": "/assets/motorola-mp3/hero-alpha-20260909/motorola-mp3-hero-01-xl.webp",
+		"src": "/assets/homepage/thumbs/motorola-mp3-fec5b531020ac289.webp"
+	},
+	"portion-cup": {
+		"hero": "/assets/portion-cup/edition-20261215/bank.webp",
+		"src": "/assets/homepage/thumbs/portion-cup-eeaf75b4233f3c3e.webp"
+	},
+	"room-director": {
+		"hero": "/assets/room-director/edition-20261216/face.png",
+		"src": "/assets/homepage/thumbs/room-director-98254b6ea8e4b106.webp"
+	},
+	"sc48": {
+		"hero": "/assets/sc48/hero/sc48-hero-01-xl.webp",
+		"src": "/assets/homepage/thumbs/sc48-d3cc3102eaddef7a.webp"
+	},
+	"sundance": {
+		"hero": "/assets/sundance/full-pass-245/encore-product-family.webp",
+		"src": "/assets/homepage/thumbs/sundance-4910ea239de31ca9.webp"
+	},
+	"wall-plates": {
+		"hero": "/assets/wall-plates/edition-20261216/family.webp",
+		"src": "/assets/homepage/thumbs/wall-plates-57865614b0d95784.webp"
+	},
+	"webtv-cortez": {
+		"hero": "/assets/webtv-cortez/webtv-cortez-hero-01-xl.webp",
+		"src": "/assets/homepage/thumbs/webtv-cortez-b0dc7ce5b4793b4a.webp"
+	},
+	"webtv-elmer": {
+		"hero": "/assets/webtv-elmer/edition-20261216/elmer-hero.webp",
+		"src": "/assets/homepage/thumbs/webtv-elmer-2ad79aa6202c3668.webp"
+	},
+	"webtv-galaxy": {
+		"hero": "/assets/webtv-galaxy/edition-20261216/open-chassis.webp",
+		"src": "/assets/homepage/thumbs/webtv-galaxy-6e239546c7e93402.webp"
+	},
+	"xbox": {
+		"hero": "/assets/xbox/edition-20261216/opening.webp",
+		"src": "/assets/homepage/thumbs/xbox-568787bed53edc65.webp"
+	}
+}

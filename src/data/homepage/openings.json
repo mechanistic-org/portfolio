@@ -1,38 +1,44 @@
 {
 	"avegant-glyph": {
+		"hero": "project",
 		"question": "How tightly should a headset squeeze your head?",
 		"summary": "I could wear Glyph for only a few minutes before it hurt. I had to ease the pressure and keep the headband’s display in place.",
 		"action": "Compare clamp forces",
 		"anchor": "measuring-the-assembled-clamp-force"
 	},
+	"backsplash": {
+		"hero": "project",
+		"question": "See those black panels along the counter?",
+		"summary": "I had to fit each cabinet’s power and controls behind its displays and still leave room for air to carry the heat away.",
+		"action": "Open the panel",
+		"anchor": "power-and-controls-in-the-cabinet"
+	},
 	"c24": {
+		"hero": "project",
 		"question": "The side panels twisted in the paint oven.",
 		"summary": "I took the mechanical design from foamcore to production. Our supplier reduced the warping by curing the panels upright.",
 		"action": "See the factory photos",
 		"anchor": "1-paint-curing-and-side-cap-fit"
 	},
-	"makeline": {
-		"question": "There’s a second prep line under this counter.",
-		"summary": "While the crew works up top, bowls move from dispenser to dispenser below. We designed the line in sections to fit each kitchen and its menu.",
-		"action": "Inside one cabinet",
-		"anchor": "fit-the-food-path-and-the-service-spaces"
-	},
 	"dispensers": {
+		"hero": "project",
 		"question": "How do you turn off the shredded cheese?",
 		"summary": "I sketched augers and paddles to feed the chute. A curved door at the bottom could guide the food into the bowl and shut off the flow.",
 		"action": "See the chute tests",
 		"anchor": "make-the-path-visible"
 	},
+	"makeline": {
+		"hero": "project",
+		"question": "There’s a second prep line under this counter.",
+		"summary": "While the crew works up top, bowls move from dispenser to dispenser below. We designed the line in sections to fit each kitchen and its menu.",
+		"action": "Inside one cabinet",
+		"anchor": "fit-the-food-path-and-the-service-spaces"
+	},
 	"portion-cup": {
+		"hero": "project",
 		"question": "What keeps the second cup from falling?",
 		"summary": "I used three screws to lower the stack. Just before the bottom cup drops, the next turn of each screw catches the rim of the cup above it.",
 		"action": "See the release",
 		"anchor": "catching-the-next-rim"
-	},
-	"backsplash": {
-		"question": "See those black panels along the counter?",
-		"summary": "I had to fit each cabinet’s power and controls behind its displays and still leave room for air to carry the heat away.",
-		"action": "Open the panel",
-		"anchor": "power-and-controls-in-the-cabinet"
 	}
 }

@@ -1,8 +1,43 @@
 ---
 import { getAssetUrl } from "../../utils/assets";
+import { galleryAsset, openings } from "./roster";
 ---
 
 {/* Inert until a visitor points to or focuses the article's evidence link. */}
+{
+	Object.entries(openings).map(([id, entry]) => {
+		const figure = entry.figure;
+		if (!figure) return null;
+		const two = figure.panels.length === 2;
+		const width = two ? 316 : 640;
+		return (
+			<template id={"detail-" + id}>
+				<svg viewBox="0 0 640 332" role="img" aria-label={figure.alt}>
+					{figure.panels.map((panel, i) => (
+						<g transform={"translate(" + i * 324 + " 0)"}>
+							<image
+								href={galleryAsset(panel.src)}
+								width={width}
+								height="285"
+								preserveAspectRatio="xMidYMid meet"
+							/>
+							<text
+								x={width / 2}
+								y="314"
+								text-anchor="middle"
+								fill="#dfe7ed"
+								font-family="var(--font-mono)"
+								font-size="16"
+							>
+								{panel.caption}
+							</text>
+						</g>
+					))}
+				</svg>
+			</template>
+		);
+	})
+}
 <template id="detail-avegant-glyph">
 	<svg
 		viewBox="0 0 550 244"

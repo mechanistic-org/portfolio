@@ -89,11 +89,17 @@ function mountGallery(main) {
 		a.draggable = false;
 		a.decoding = "async";
 		a.onerror = () => {
-			if (a.isConnected) plate();
+			if (!a.isConnected) return;
+			// A missing derivative should not hide a working project image.
+			if (small && d.thumb && a.getAttribute("src") === d.thumb) {
+				a.src = d.pic;
+				return;
+			}
+			plate();
 		};
 		box.appendChild(a);
 		if (small) {
-			a.dataset.src = d.pic;
+			a.dataset.src = d.thumb || d.pic;
 			thumbnails.observe(a);
 		} else {
 			a.fetchPriority = "high";
