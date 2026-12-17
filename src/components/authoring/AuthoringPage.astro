@@ -2,6 +2,8 @@
 import BaseLayout from "@layouts/BaseLayout.astro";
 import SC48Review from "./SC48Review.astro";
 import SC48Traces from "./SC48Traces.astro";
+import GalaxyVents from "./GalaxyVents.astro";
+import GalaxyChassis from "./GalaxyChassis.astro";
 import CinemaDetail from "./CinemaDetail.astro";
 import NoonStudy from "./NoonStudy.astro";
 import BazookaCapacity from "./BazookaCapacity.astro";
@@ -196,7 +198,9 @@ const hasRail = chapters.length > 0 || browseImageCount > 0 || cast.length > 0 |
 				<slot name="lead" />
 				{
 					timeline.pieces.map((piece: any) =>
-						piece.timeline ? null : piece.study === "cartridge-section" ? (
+						piece.timeline ? null : piece.study === "galaxy-vents" ? (
+							<GalaxyVents />
+						) : piece.study === "cartridge-section" ? (
 							<CartridgeSection />
 						) : piece.study === "waldo-snap" ? (
 							<WaldoFit />
@@ -223,6 +227,8 @@ const hasRail = chapters.length > 0 || browseImageCount > 0 || cast.length > 0 |
 										<summary>See early versions of the production cover and chassis</summary>
 										<MediaGroup group={piece.group} />
 									</details>
+								) : page.project === "webtv-galaxy" && piece.group.id === "architecture" ? (
+									<GalaxyChassis group={piece.group} />
 								) : page.project === "cinema-one" && ["cinema-slot", "cinema-fixture"].includes(piece.group.id) ? (
                                     <CinemaDetail group={piece.group} />
                                 ) : <MediaGroup group={piece.group} />}
@@ -279,7 +285,7 @@ const hasRail = chapters.length > 0 || browseImageCount > 0 || cast.length > 0 |
         }
     }
 	@media (min-width:58.01rem) {
-		:is([data-authoring-project="kserver-2500"], [data-authoring-project="rack-002"], [data-authoring-project="xbox"], [data-authoring-project="webtv-elmer"]) .opening-visual {
+		:is([data-authoring-project="kserver-2500"], [data-authoring-project="rack-002"], [data-authoring-project="xbox"], [data-authoring-project="webtv-elmer"], [data-authoring-project="webtv-galaxy"]) .opening-visual {
 			left: 51%;
 			right: 0;
 			mask-image: none;
@@ -296,7 +302,7 @@ const hasRail = chapters.length > 0 || browseImageCount > 0 || cast.length > 0 |
 		}
 	}
 	@media (max-width: 58rem) {
-		[data-authoring-project="webtv-elmer"] .opening-visual {
+		:is([data-authoring-project="webtv-elmer"], [data-authoring-project="webtv-galaxy"]) .opening-visual {
 			height: min(62vw, 21rem);
 		}
 	}

@@ -31,7 +31,7 @@ export interface SceneSpec {
 	mediaLabel?: string;
 	portalStudy?: boolean;
 }
-export type InlineStudy = "waldo-snap" | "waldo-retention" | "cartridge-section";
+export type InlineStudy = "waldo-snap" | "waldo-retention" | "cartridge-section" | "galaxy-vents";
 export interface ProjectPresentation {
 	/** Interactive sections have no asset or image-count entry. */
 	inlineStudies?: { id: InlineStudy; before: string }[];

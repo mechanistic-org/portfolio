@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "project": "webtv-galaxy",
-  "title": "Development timeline",
+  "title": "From the layout to the prototype",
   "start": "2000-09",
   "end": "2001-09-17",
   "phases": [
@@ -16,177 +16,203 @@
     {
       "id": "GAL-01",
       "date": "2000-09",
-      "date_label": "2000-09",
-      "title": "Home-network planning context",
-      "summary": "WebTV planned a gateway within HomeNet, with nodes and input peripherals as separate devices. This planning record precedes the development chassis. Credit: WebTV planning.",
+      "date_label": "September 2000",
+      "title": "A gateway for the house",
+      "summary": "WebTV’s HomeNet plan put a TV receiver and recorder at the center of a network of devices.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-13e29b2f51b4"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "document-month",
+      "anchor": "inside-the-box",
+      "link_label": "The layout"
     },
     {
       "id": "GAL-R30-00",
       "date": "2001-03-05",
-      "date_label": "2001-03-05/2001-03-13",
-      "title": "Plan the opening mechanical reviews",
-      "summary": "Roy asked Erik to begin Galaxy component-concept discussions. A week later, Erik proposed reviewing case-closure concepts while Roy said he would bring more specific thermal constraints. These messages establish planned reviews, not proof that the meetings occurred. Credit: Roy Askeland; Erik.",
+      "date_label": "March 5, 2001",
+      "title": "Starting the layout",
+      "summary": "Roy asked me to start discussing the components. The following week I suggested we review ways of closing the case.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-13e29b2f51b4"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology.",
-      "end_date": "2001-03-13"
+      "date_basis": "document-date",
+      "end_date": "2001-03-13",
+      "anchor": "inside-the-box",
+      "link_label": "The enclosure"
     },
     {
       "id": "GAL-02",
       "date": "2001-04-23",
-      "date_label": "2001-04-23",
-      "title": "Thermal model",
-      "summary": "The 150 W, 45°C-ambient simulation linked component placement to airflow and called attention to the smart-card location. Its results are analytical, not prototype measurements. Credit: Avijit.",
+      "date_label": "April 23, 2001",
+      "title": "Heat at the card reader",
+      "summary": "Avijit Goswami modeled the airflow and suggested a spot nearer the inlet for the card reader.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-13e29b2f51b4"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "document-date",
+      "anchor": "where-to-put-the-card-reader",
+      "link_label": "The thermal model"
     },
     {
       "id": "GAL-R30-01",
       "date": "2001-05",
-      "date_label": "2001-05",
-      "title": "Separate drive support from air partition",
-      "summary": "The mechanical review kept a separate air partition after rejecting the drive bracket as the combined support and partition. Smart-card placement also remained a packaging decision. Credit: WebTV mechanical review; Erik mechanical follow-up.",
+      "date_label": "May 2001",
+      "title": "Two jobs for two parts",
+      "summary": "At our mechanical review we split the drive support and the air partition into separate parts. I took on the bracket changes and the reader layout.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-13e29b2f51b4"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "document-month",
+      "anchor": "giving-the-drives-their-own-bracket",
+      "link_label": "The drive bracket"
     },
     {
       "id": "GAL-R30-02",
       "date": "2001-05",
-      "date_label": "2001-05",
-      "title": "Review a manufacturable CPU shield",
-      "summary": "NT Vision proposed stiffness features, folded sides and staged blanking for the perforated shield. These were supplier recommendations while internal requirements and gauges remained open. Credit: Pauline Soh / NT Vision; Frank Salinas review.",
+      "date_label": "May 2001",
+      "title": "Punching 174 holes",
+      "summary": "Pauline Soh at NT Vision estimated at least three blanking stations for the shield pattern she reviewed.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-13e29b2f51b4"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "document-month",
+      "anchor": "how-big-was-a-vent-hole",
+      "link_label": "The openings"
     },
     {
       "id": "GAL-R30-03",
       "date": "2001-06-20",
-      "date_label": "2001-06-20",
-      "title": "Challenge the chassis forming plan",
-      "summary": "D&D warned that the drawn standoff layout could warp the base and proposed alternate forms or ribs. Frank also identified the openings those alternatives could expose. Credit: Chuck Pokonosky / D&D; Frank Salinas.",
+      "date_label": "June 20, 2001",
+      "title": "Forming the base",
+      "summary": "Chuck Pokonosky warned us that drawing so many mounting points could warp the sheet.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-13e29b2f51b4"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "document-date",
+      "anchor": "what-the-prototype-shop-needed",
+      "link_label": "The standoffs"
     },
     {
       "id": "GAL-03",
       "date": "2001-06-28",
-      "date_label": "2001-06-28",
-      "title": "Prototype file release reported",
-      "summary": "The July status reported prototype files released on June28, with Mike Hiett coordinating the EMS effort. File release does not establish a finished system. Credit: Erik status; Mike Hiett EMS coordination.",
+      "date_label": "June 28, 2001",
+      "title": "Prototype release",
+      "summary": "We released the files. Mike Hiett coordinated the prototype work with EMS.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-13e29b2f51b4"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "document-date",
+      "anchor": "what-the-prototype-shop-needed",
+      "link_label": "The build"
     },
     {
       "id": "GAL-04",
       "date": "2001-07-07",
-      "date_label": "2001-07-07",
-      "title": "Flexible partition received",
-      "summary": "Flexible-partition prototypes were reported received while PCB prototypes were still expected. Credit: Erik report, supplier build separate.",
+      "date_label": "July 7, 2001",
+      "title": "The first parts back",
+      "summary": "We had samples of the flexible partition. We were waiting for the prototype boards.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-13e29b2f51b4"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "document-date",
+      "anchor": "what-the-prototype-shop-needed",
+      "link_label": "The flexible partition"
     },
     {
       "id": "GAL-05",
       "date": "2001-07-10",
-      "date_label": "2001-07-10",
-      "title": "Base prototype deviations reviewed",
-      "summary": "The prototype-base drawing recorded standoff substitutions and related opening changes, without a final inspection outcome. Credit: Supplier prototype and engineering review.",
+      "date_label": "July 10, 2001",
+      "title": "Allowances on the base",
+      "summary": "The marked drawing shows which domes could change and which openings would have to move.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-13e29b2f51b4"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "document-date",
+      "anchor": "what-the-prototype-shop-needed",
+      "link_label": "The base drawing"
     },
     {
       "id": "GAL-06",
       "date": "2001-07-27",
-      "date_label": "2001-07-27",
-      "title": "CPU assembly access constrained",
-      "summary": "Fasteners beside the fixed partition prevented dropping in a complete CPU module. The review directed assembly in parts and kept shielding details open. Credit: Shared mechanical review.",
+      "date_label": "July 27, 2001",
+      "title": "Assembly order",
+      "summary": "The fixed partition blocked access to the CPU fasteners. We had to assemble the puck in place.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-13e29b2f51b4"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "document-date",
+      "anchor": "the-cpu-package-had-to-be-assembled-in-place",
+      "link_label": "The fasteners"
     },
     {
       "id": "GAL-07",
       "date": "2001-08-07",
-      "date_label": "2001-08-07",
-      "title": "Database and pending revisions",
-      "summary": "Erik reported the current database and continued CPU-top revisions. The vent dimension conventions remain unresolved across the August and September records. Credit: Erik correspondence.",
+      "date_label": "August 7, 2001",
+      "title": "Updating the CAD",
+      "summary": "I reported the changes I’d made after prototyping and review. The CPU top was still changing.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-13e29b2f51b4"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "document-date",
+      "anchor": "how-big-was-a-vent-hole",
+      "link_label": "The CPU cover"
     },
     {
       "id": "GAL-08",
       "date": "2001-09-17",
-      "date_label": "2001-09-17",
-      "title": "Last recorded CPU review request",
-      "summary": "Erik described the work as nearly wrapped up and requested another CPU-assembly review. The review result and program outcome remain unknown. Credit: Erik Norris, contemporary Lincicum.",
+      "date_label": "September 17, 2001",
+      "title": "A last request",
+      "summary": "I told Roy my work on Galaxy was nearly done and asked to go over the CPU assembly with him once more.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-13e29b2f51b4"
       ],
-      "date_basis": "Exact reader date label; source-specific date precision, state and actors retained in the registered research chronology."
+      "date_basis": "document-date",
+      "anchor": "one-more-look-at-the-puck",
+      "link_label": "The September request"
     }
   ],
   "clusters": [],
   "verification": {
     "method": "229-curation-baseline-v1+timeline-visualization-v1",
     "source_chronology": "EV-13e29b2f51b4",
-    "scope": "Exact producer reader selection; richer material findings and omitted events retained in registered chronology. No new dates or claims inferred by rendering."
+    "scope": "Twelve retained events. Date precision and primary source references preserved. First-person text and return links revised for review.",
+    "reviewed_on": "2026-12-16",
+    "research_chronology_evidence": "EV-13e29b2f51b4"
   }
 }

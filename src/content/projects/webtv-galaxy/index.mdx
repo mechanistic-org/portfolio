@@ -7,17 +7,17 @@ client:
 - microsoft
 - webtv
 date: 2001-01-01 12:00:00+00:00
-description: A triple-tuner home-network gateway whose dual drives, CPU shield and chassis had to work together for airflow, assembly and prototype manufacture.
+description: I designed the chassis and internal sheet metal for WebTV’s home network gateway, from the first layouts through prototype builds and revisions.
 draft: false
 employer: mechanistic
 forensic_metrics:
-  process: 'April 23, 2001 thermal model: 150 W total load, 45°C ambient, 300 mm enclosure depth and 28.3 CFM.'
-  governance: Mechanical design and Pro/ENGINEER under WebTV direction. Avijit Goswami supplied thermal analysis; Mike Hiett coordinated the EMS prototype effort.
+  process: Avijit Goswami’s April simulation predicted 28.3 CFM at 150 W and 45°C ambient.
+  governance: I did the mechanical design through Mechanistic. Roy Askeland coordinated my work for WebTV. Frank Salinas handled hardware systems and Mike Hiett managed the prototype build with EMS.
 forensic_summary:
-  trigger: Three tuners, dual drives and a shielded CPU subsystem shared a constrained HomeNet gateway enclosure.
-  intervention: Develop the chassis and mechanical documentation around airflow, mounting, assembly access and supplier feedback; iterate the package through prototype release.
-  result: Prototype files released June 28, 2001. CPU revisions continued in August; the September 17 status described Galaxy as nearly wrapped up with one more CPU assembly review requested.
-heroImage: /assets/webtv-galaxy/full-pass-252/architecture.webp
+  trigger: The drive bracket had to hold two disks in the path of incoming air. A card reader at the back needed some of that air too.
+  intervention: We gave the drives their own bracket and used a separate partition to guide the air. I revised the sheet metal as we learned how the parts went together.
+  result: We released the prototype files on June 28, 2001. The flexible partitions arrived before the boards. I was still revising the CPU assembly that summer.
+heroImage: /assets/webtv-galaxy/edition-20261216/open-chassis.webp
 industry: consumer_electronics
 job_title: mechanical_engineer
 production: prototype
@@ -31,176 +31,190 @@ tools:
 teamSize: Cross-functional
 duration: 2000-2001 development
 scars:
-- label: A subassembly that could not drop in
-  value: Assembly sequence became a constraint
-  description: The July 27 DEV review placed CPU fasteners too close to a fixed partition for a preassembled subsystem to drop into place.
+- label: The CPU enclosure
+  value: Assembly in place
+  description: The fasteners sat too close to the fixed partition to install the complete assembly.
   severity: major
   phase: design
   anchor: the-cpu-package-had-to-be-assembled-in-place
-  trigger: A self-contained CPU enclosure combined shielding and directed airflow.
-  intervention: Review the fasteners and fixed partition together; the recorded direction was to build the subsystem in parts.
-  result: The assembly constraint became explicit alongside the remaining flange and seal actions.
+  trigger: A fan and a two-piece shield surrounded the CPU board.
+  intervention: We had to put those parts together inside the chassis.
+  result: The order of assembly changed. We still had to settle the flange contact around the board.
   evidence:
   - LK-cd36e41e
   - LK-1dfe9d11
+synopsis:
+  version: 1
+  subtitle: Two hard drives, three tuners and a way through for the air
+  paragraphs:
+  - id: brief
+    text: WebTV wanted one box to receive satellite television, record it and share it around the house. In the space under the TV we had to cool a computer as well as two hard drives.
+  - id: role
+    text: I worked with WebTV’s hardware team on the mechanical layout. I designed the chassis, drive support and internal partitions in Pro/ENGINEER, worked out the CPU enclosure with Frank Salinas and released the files for prototypes.
+cast:
+- name: Frank Salinas
+  role: Kept the chassis change list with me. We worked together on how to mount the CPU assembly.
+  org: WebTV
+  roster: key
+  consent: unset
+- name: Roy Askeland
+  role: Brought me in to review the component layout and later asked for a new vent pattern in the CPU cover.
+  org: WebTV
+  roster: key
+  consent: unset
+- name: Mike Hiett
+  role: Managed the prototype build with EM Solutions and placed the order for the revised CPU covers.
+  org: WebTV
+  roster: key
+  consent: unset
+- name: Avijit Goswami
+  role: Modeled the airflow and suggested moving the card reader closer to the air inlet.
+  org: Applied Thermal Technologies
+  roster: key
+  consent: unset
+- name: Chuck Pokonosky
+  role: Warned that forming the standoffs could warp the base and suggested ribs to stiffen it.
+  org: D&D Manufacturing
+  roster: key
+  consent: unset
+- name: Pauline Soh
+  role: Estimated that punching the 174 hexagonal holes would take at least three stations in the die.
+  org: NT Vision
+  roster: key
+  consent: unset
+- name: Shelly Evans
+  role: Quoted the revised CPU cover and told us how soon the shop could make it.
+  org: EM Solutions
+  roster: key
+  consent: unset
+- name: Dave Egner
+  role: Roy and Dave were asked to work out how to support the power supply at the end opposite the AC connector.
+  org: WebTV
+  roster: stakeholder
+  consent: unset
+- name: Joan Strickland
+  role: Confirmed the part numbers for the CPU and dual-drive assemblies.
+  org: WebTV
+  roster: stakeholder
+  consent: unset
 cyberspace:
-  enable: true
-  layout: linear
   stickies:
   - id: architecture
     type: gallery
-    title: Gateway form and architecture
     data:
       columns: 2
       layout: masonry
       images:
+      - src: /assets/webtv-galaxy/edition-20261216/metalwork.webp
+        alt: The metal chassis with the drive bracket empty, the CPU cover in place and the outer walls transparent.
+        caption: The front wall is transparent here. The drive bracket is empty and the perforated CPU cover sits just to its left.
       - src: /assets/webtv-galaxy/full-pass-252/architecture.webp
-        alt: Open chassis with dual hard drives, the CPU enclosure, rear electronics and folded partitions.
-        aspectRatio: 1.5540246555474981
-        caption: Galaxy architecture packet, page 2. The CAD view shows the packaging relationships in the development assembly. White margins trimmed; it is a design model.
-      - src: /assets/webtv-galaxy/full-pass-252/early-appearance.webp
-        alt: Silver UltimateTV-branded enclosure with a dark front window and central circular control.
-        aspectRatio: 2.6315789473684212
-        caption: Early industrial-design packet, page 1. This appearance view records the exterior direction; its exact revision relationship to the 2001 DEV chassis is unestablished.
-    featuredIndices: []
+        alt: Open chassis with the drives in the bracket at right and the tuner boards behind it.
+        caption: The front wall hides the fasteners. The two drives fill the bracket and the three upright green tuner boards sit behind the blue partition.
+    title: Inside Galaxy
     deck: []
   - id: thermal
     type: gallery
-    title: The modeled airflow path
     data:
       columns: 2
       layout: masonry
       images:
       - src: /assets/webtv-galaxy/full-pass-252/thermal-temperature.webp
-        alt: Temperature contour plot through the modeled Galaxy enclosure, retaining its original scale.
-        aspectRatio: 0.6035653650254669
-        caption: Thermal consultant packet, page 3, accompanying Avijit Goswami’s April 23, 2001 report. Original model contour and temperature scale retained. This is simulation evidence.
+        alt: Temperature contour plot through the modeled enclosure with the original scale.
+        caption: Avijit Goswami’s temperature model, April 23, 2001. At 45°C ambient he predicted 52.8°C on the drive case and 55°C in the air at the card reader.
       - src: /assets/webtv-galaxy/full-pass-252/thermal-velocity.webp
-        alt: Velocity vectors through the enclosure, retaining the original scale and component outlines.
-        aspectRatio: 0.5932415519399249
-        caption: Thermal consultant packet, page 4. Original velocity vectors show the modeled flow field. Read with the April 23 model assumptions, not as a measured prototype airflow map.
-    featuredIndices: []
+        alt: Velocity vectors through the model with the original scale and component outlines.
+        caption: The arrows show the direction and speed of the air in the model. Avijit calculated 28.3 cubic feet per minute through the enclosure.
+    title: Air through the chassis
     deck: []
-  - id: cpu
+  - id: galaxy-open
     type: gallery
-    title: CPU packaging and assembly
     data:
       columns: 2
       layout: masonry
       images:
-      - src: /assets/webtv-galaxy/full-pass-252/cpu-top.webp
-        alt: Fan mounted above a perforated CPU shield in the Galaxy CAD assembly.
-        aspectRatio: 1.372826786864134
-        caption: CPU packet, page 1. Fan, perforated top and mounting features show the combined cooling and shielding problem. The view does not identify a final vent revision.
-      - src: /assets/webtv-galaxy/full-pass-252/cpu-underside.webp
-        alt: Underside of the CPU enclosure showing the lower shield and its openings.
-        aspectRatio: 1.465869106263195
-        caption: 'CPU packet, page 3. The underside view complements the July DEV assembly issue: fasteners near the fixed partition required assembly in parts.'
-    featuredIndices: []
+      - src: /assets/webtv-galaxy/edition-20261216/galaxy-01.webp
+        alt: Rear view of the metal enclosure with three tuner inputs and the power inlet at the right.
+        caption: Lift the cover. Follow the three round tuner inputs to the three upright boards just inside. Across the partition are the drive bracket on the left and the fan over the processor on the right. This view looks in from the back. The colors and movement are illustrative.
+    title: From the back panel to the drives
     deck: []
   - id: manufacture
     type: gallery
-    title: Prototype base revisions
     data:
       columns: 2
       layout: masonry
       images:
       - src: /assets/webtv-galaxy/full-pass-252/base-prototype-deviations.webp
-        alt: Chassis base drawing with red standoff substitutions and green dome-height allowances.
-        aspectRatio: 1.3071895424836601
-        caption: Base_Proto_Deviations, metal-parts packet page 1; transmitted in the July 10, 2001 correspondence. Red notes propose 6 mm standoffs in place of selected domes; green notes allow 7 mm domes with corresponding panel-opening changes. Original annotations retained; these are prototype deviations.
-    featuredIndices: []
+        alt: Base drawing with rows of mounting points circled in red and green.
+        caption: For the prototype, the red marks call for 6 mm standoffs in place of drawn domes. The green marks allow 7 mm domes and call for changes to the openings in the sheet metal.
+    title: Changing the height of the board
+    deck: []
+  - id: cpu
+    type: gallery
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/webtv-galaxy/full-pass-252/cpu-top.webp
+        alt: Square fan mounted above the perforated upper shield, with the green board visible along its base.
+        caption: The upper shield carries the fan. Look down the corners of the enclosure to see where we had to reach the screws.
+      - src: /assets/webtv-galaxy/full-pass-252/cpu-underside.webp
+        alt: The lower shield sits inside the edges of the green board, between the mounting screws.
+        caption: Turn the assembly over and the screws stand clear of the lower shield. It was the wall beside them in the chassis that got in the way.
+    title: The CPU assembly from both sides
     deck: []
 ---
 
-Galaxy brought the heat, storage and connectors of a small computer into a television gateway. WebTV's HomeNet plan called for three satellite tuners, two hard drives for DVR storage and HDTV output. Inside the enclosure, the mechanical problem was to make the drive mounts, CPU shield, partitions and rear electronics work as one package.
+## Inside the box
 
-I provided mechanical design and Pro/ENGINEER documentation through Mechanistic, working under WebTV's direction. The work moved through layout studies, supplier feedback, prototype files and detailed DEV revisions. Roy Askeland coordinated the assignment; Frank Salinas supplied hardware-system requirements and review, Avijit Goswami performed the thermal analysis, and Mike Hiett managed the prototype effort with EMS.
+We’d already built [demonstration hardware](/projects/webtv-elmer/) for WebTV’s home network. Galaxy was the gateway. It would record a program and send it to a smaller box in another room.
 
-## A gateway for a planned home network
+Take the lid off the development chassis and you can see why I spent so much time on the partitions. The power supply ran down one side. The processor and the two hard drives sat up front, with three tuner boards standing on edge behind them.
 
-The September 2000 HomeNet material placed Galaxy at the center of a proposed network of entertainment devices. Early appearance studies explored an UltimateTV-branded enclosure with a broad front window and a central control. That exterior study and the later development chassis represent different parts of the record; the assembly views show the internal engineering more directly.
+One early layout gave us 430 mm across, 270 mm front to back and 110 mm in height, before we added the front panel and controls. By April we were looking at airflow in a box 300 mm deep.
 
-The mechanical discussions were already taking shape in March 2001. Roy asked me to begin component-concept discussions on March 5. On March 13, I proposed reviewing Galaxy case-closure concepts, and Roy said he would bring more specific thermal constraints. The messages show how the assignment was being framed before the later simulation and detailed review records. They do not establish that the proposed meetings occurred.
+We needed a good electrical connection along the seam of a box we’d be opening over and over. We chose little spring contacts along the edges where the cover met the base. I also had to join the side flanges to the front and back and fasten a sheet-metal partition alongside the power supply.
 
-By spring 2001, the package had to accommodate two drives, a main board, a separate CPU board and shield, tuner boards, a smart-card reader and a power supply. Rear-panel connectors tied the electronics to chassis openings. Board heights, cable exits and mounting details were still being resolved while the mechanical model developed.
+## Where to put the card reader
 
-The parts list was still a planning tool. In May, the hardware team distinguished newly assigned part numbers from the updated preliminary BOM and noted that hardware quantities were still being gathered before entry into Agile. The later reviewed sheets likewise retained tentative and to be determined entries. Those records explain interface definition; they are not a final as-built configuration.
+Cooling air came in over the drives. Some of it had to get past the drives to the tuners, the card reader and the power supply.
 
-The [open-chassis view](/assets/webtv-galaxy/full-pass-252/architecture.webp) makes the main relationship visible: storage and the CPU occupy the front of the package, with partitions separating them from the rear electronics and power supply. A change to one mounting detail could affect both assembly access and the route available to air.
+[Avijit Goswami](https://www.electronics-cooling.com/author/dravijitgoswami/) modeled the box dissipating 150 watts in a room at 45°C. He called out one spot in particular. The air around the card reader was already up to 55°C. He suggested moving it closer to the inlet.
 
-## Heat set the route through the enclosure
+In May we were considering two places for it. We could lay the reader flat under the drives or stand it up at the back of the box. We expected the second arrangement to cost less and be simpler to build. My job was to fit the reader there and leave a path for the air.
 
-Avijit Goswami's April 23, 2001 simulation evaluated a 150 W total load at 45°C ambient in an enclosure that had grown to 300 mm deep. Air entered across the hard-drive area and exhausted through the tuner, smart-card and power-supply regions. The CPU model included an extruded-fin heatsink, an intermediate aluminum spreader and an assumed grease or phase-change interface.
+## Giving the drives their own bracket
 
-The model reported 28.3 CFM through the box, a 52.8°C drive case and 55.0°C air near the smart-card reader. Its CPU result was 84.0°C, labeled “junction/case” in the report. These are analytical results with specific component and airflow assumptions. The [temperature contour](/assets/webtv-galaxy/full-pass-252/thermal-temperature.webp) and [velocity plot](/assets/webtv-galaxy/full-pass-252/thermal-velocity.webp) preserve the original fields and scales.
+We’d been trying to use one face of the drive bracket to steer the air. Once we had to get air around to the reader, we gave that job to a separate flexible partition. Now I could work on how to hold the drives without having to make the bracket into a duct.
 
-The analyst singled out the smart-card location for further attention and recommended moving it closer to the inlet. That made component placement part of the cooling problem. The proposed location change remained a review action in the available record; the model alone did not establish the performance of a finished prototype.
+My list for the next revision was short. Lose the strip of metal down the middle and the screws that went through it. Put the tapped holes on tabs at the front of the bracket. Leave the grommets and their metal sleeves on the front panel when the bracket came out.
 
-## Drive support and air partitioning needed different parts
+## What the prototype shop needed
 
-The May mechanical review considered making the hard-drive bracket serve as an air partition. The notes rejected that combined function over a 1 g concern and retained a separate partition to direct airflow. Mounting the drives and steering air therefore became distinct design jobs.
+Frank Salinas and I kept a running list of changes. I’d work through it in Pro/ENGINEER, give him the updated model and we’d go over it together.
 
-The same review addressed bracket attachment, formed stiffening, grommets and ferrules. It also compared a vertical, rear-access smart-card arrangement with a horizontal reader beneath the drives. The vertical option was recorded as the lower-cost, lower-complexity direction, with mechanical follow-up assigned to me.
+Even the little raised mounting points in the floor of the box were up for discussion. Chuck Pokonosky at D&D thought drawing that many of them in the sheet could warp the base. He suggested other ways of forming them, or adding ribs. Frank pointed out that some of those forms would leave holes in the bottom.
 
-These choices connected the thermal layout to parts that could be mounted and serviced. They also left details to work through: the partition's clips and holes, its fit around adjacent hardware, and the routes for power and drive cables.
+We released the prototype files on June 28. Mike Hiett managed the build with EMS. By July 7 we had samples of the flexible partition. We were still waiting for the boards.
+
+The prototype shop had some latitude on how to support a board. It had very little latitude on where the connectors came out the back. Raise the board a millimeter and the holes for the connectors had to move with it.
 
 ## The CPU package had to be assembled in place
 
-The CPU enclosure combined directed airflow with EMI shielding. Its perforated top admitted air beneath the fan, while the lower shield and connection to the main board made the underside important too. The [top assembly](/assets/webtv-galaxy/full-pass-252/cpu-top.webp) and [underside view](/assets/webtv-galaxy/full-pass-252/cpu-underside.webp) show both sides of that problem.
+We called it the puck. The fan sat on top of a perforated metal cover. Under that were the processor board and a second, thinner shield. We wanted about 8 mm under the board for that shield. Frank and I were working out how to attach the assembly and keep electrical contact all the way around it.
 
-The July 27 DEV2.1 review exposed a practical constraint: CPU fasteners lay close to a fixed partition, so the subsystem could not be dropped into the chassis as a preassembled unit. The recorded direction was to build it in parts. The review also called for flanges around the enclosure and a better seal, leaving shielding details to resolve alongside assembly order.
+On its own it looked like something you could build on the bench and drop into the box. In the chassis the screws were right up against the fixed partition. By the July 27 review we knew we had to put the puck together a piece at a time, inside the box.
 
-Vent geometry continued to change. In August I sent a revised CPU top for review and then requested prototype pieces. A September hotlist still carried vent, fan-gasket and mounting changes. The records use different dimension conventions for the hexagonal openings, so they do not establish one final vent specification or a completed emissions result.
+The same wall got in the way of the power supply wiring. We were threading the harness through a hole in it. One idea was to cut a U down from the top so you could lift the wires straight out.
 
-## Tooling feedback changed the geometry under discussion
+## How big was a vent hole?
 
-WebTV asked NT Vision to assess the CPU shield early, while its internal requirements were still developing. The May exchange proposed embosses and ribs for stiffness, folded sides in place of the initial box form, and multiple blanking stages for the dense hexagonal hole pattern. Pauline Soh's response specified at least three blanking stations for the 174-hole pattern then under review. This was a tooling proposal, with final gauges and geometry still open.
+The fan needed open area in the cover. The cover also had to carry the fan and shield the electronics. Back in May, Pauline Soh at NT Vision had looked at a pattern of 174 hexagonal holes. She figured it would take at least three stations in the die to punch them.
 
-The chassis base raised a related forming question. In June, Chuck Pokonosky at D&D Manufacturing warned that the quantity and placement of drawn standoffs could warp the base. He proposed alternative standoff forms or strengthening ribs. Frank welcomed the rib discussion while flagging the exposure of internal areas that the alternative forms could create.
+On August 5 I sent Frank a version of the top with openings 12.5 mm across the flats. The September change list called for 12.5 mm across the points. You could put the same number on two drawings and get quite different parts.
 
-The [prototype-deviation drawing](/assets/webtv-galaxy/full-pass-252/base-prototype-deviations.webp), transmitted in July, makes the consequences concrete. Selected domes were to be replaced with 6 mm standoffs; other dome locations were allowed 7 mm height with corresponding changes to panel openings. A local manufacturing accommodation could move the board and force an adjustment at the enclosure boundary. These proposals document the work toward a buildable package; they do not establish a production stamping yield.
+## One more look at the puck
 
-## From prototype files to the last recorded review
+I requested samples of a revised top in August and kept folding changes from the build back into the model. The September list still called for us to fit a 5 mm gasket under the fan and adjust the isolation mounts for the extra thickness.
 
-My July 7 status reported that prototype files had been released on June 28, with Mike Hiett managing the EMS effort. Flexible-partition prototypes had arrived; PCB prototypes were still expected. The July DEV list then recorded concrete assembly and fit problems, including the CPU fasteners, power-supply installation, connector alignment and partition details.
-
-Revisions continued into August. On September 17 I described Galaxy as nearly wrapped up and asked to review the current CPU assembly once more. That is the clearest late status in the reviewed correspondence. It extends the story beyond the initial model and release package while leaving the final review outcome open.
-
-Galaxy's contribution was a mechanical development package carried through a coupled set of cooling, assembly and fabrication constraints. The record supports that work and its prototype milestones. Product shipment, full qualification and the eventual program decision remain unestablished here; later Xbox work has its own engineering history.
-
-## Source trail
-
-- The April 2001 mechanical-design proposal and September 2000 HomeNet planning material establish the assignment and intended gateway.
-- The April 23 thermal report supplies the model assumptions, results and analyst recommendation.
-- May mechanical notes, the July 27 DEV review and the September hotlist record alternatives, assembly constraints and continuing revisions.
-- Original architecture, CPU and base-deviation figures show the parts under discussion.
-- Dated WebTV correspondence records supplier feedback, the June prototype-file release, August CPU revisions and September status.
-
-## Proposed development timeline
-
-Dates describe the selected records; plans, photographed states, tests and outcomes retain their separate meanings.
-
-- **2000-09 - Home-network planning context.** WebTV planned a gateway within HomeNet, with nodes and input peripherals as separate devices. This planning record precedes the development chassis. Credit: WebTV planning.
-
-- **2001-03-05/2001-03-13 - Plan the opening mechanical reviews.** Roy asked Erik to begin Galaxy component-concept discussions. A week later, Erik proposed reviewing case-closure concepts while Roy said he would bring more specific thermal constraints. These messages establish planned reviews, not proof that the meetings occurred. Credit: Roy Askeland; Erik.
-
-- **2001-04-23 - Thermal model.** The 150 W, 45°C-ambient simulation linked component placement to airflow and called attention to the smart-card location. Its results are analytical, not prototype measurements. Credit: Avijit.
-
-- **2001-05 - Separate drive support from air partition.** The mechanical review kept a separate air partition after rejecting the drive bracket as the combined support and partition. Smart-card placement also remained a packaging decision. Credit: WebTV mechanical review; Erik mechanical follow-up.
-
-- **2001-05 - Review a manufacturable CPU shield.** NT Vision proposed stiffness features, folded sides and staged blanking for the perforated shield. These were supplier recommendations while internal requirements and gauges remained open. Credit: Pauline Soh / NT Vision; Frank Salinas review.
-
-- **2001-06-20 - Challenge the chassis forming plan.** D&D warned that the drawn standoff layout could warp the base and proposed alternate forms or ribs. Frank also identified the openings those alternatives could expose. Credit: Chuck Pokonosky / D&D; Frank Salinas.
-
-- **2001-06-28 - Prototype file release reported.** The July status reported prototype files released on June28, with Mike Hiett coordinating the EMS effort. File release does not establish a finished system. Credit: Erik status; Mike Hiett EMS coordination.
-
-- **2001-07-07 - Flexible partition received.** Flexible-partition prototypes were reported received while PCB prototypes were still expected. Credit: Erik report, supplier build separate.
-
-- **2001-07-10 - Base prototype deviations reviewed.** The prototype-base drawing recorded standoff substitutions and related opening changes, without a final inspection outcome. Credit: Supplier prototype and engineering review.
-
-- **2001-07-27 - CPU assembly access constrained.** Fasteners beside the fixed partition prevented dropping in a complete CPU module. The review directed assembly in parts and kept shielding details open. Credit: Shared mechanical review.
-
-- **2001-08-07 - Database and pending revisions.** Erik reported the current database and continued CPU-top revisions. The vent dimension conventions remain unresolved across the August and September records. Credit: Erik correspondence.
-
-- **2001-09-17 - Last recorded CPU review request.** Erik described the work as nearly wrapped up and requested another CPU-assembly review. The review result and program outcome remain unknown. Credit: Erik Norris, contemporary Lincicum.
+On September 17 I told Roy Askeland at WebTV I was just about finished. I asked him for one more look at the CPU assembly.

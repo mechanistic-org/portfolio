@@ -2200,131 +2200,51 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
   },
   "webtv-galaxy": {
     "sections": {
-      "architecture": "a-gateway-for-a-planned-home-network",
-      "thermal": "heat-set-the-route-through-the-enclosure",
-      "partition": "drive-support-and-air-partitioning-needed-different-parts",
+      "layout": "inside-the-box",
+      "heat": "where-to-put-the-card-reader",
+      "bracket": "giving-the-drives-their-own-bracket",
+      "build": "what-the-prototype-shop-needed",
       "cpu": "the-cpu-package-had-to-be-assembled-in-place",
-      "manufacture": "tooling-feedback-changed-the-geometry-under-discussion",
-      "outcome": "from-prototype-files-to-the-last-recorded-review",
-      "sources": "source-trail",
-      "curation-7": "proposed-development-timeline"
+      "vents": "how-big-was-a-vent-hole",
+      "end": "one-more-look-at-the-puck"
     },
-    "media": {
-      "architecture": {
-        "galleryId": "architecture",
-        "src": "/assets/webtv-galaxy/full-pass-252/architecture.webp"
-      },
-      "early-appearance": {
-        "galleryId": "architecture",
-        "src": "/assets/webtv-galaxy/full-pass-252/early-appearance.webp"
-      },
-      "thermal-temperature": {
-        "galleryId": "thermal",
-        "src": "/assets/webtv-galaxy/full-pass-252/thermal-temperature.webp"
-      },
-      "thermal-velocity": {
-        "galleryId": "thermal",
-        "src": "/assets/webtv-galaxy/full-pass-252/thermal-velocity.webp"
-      },
-      "cpu-top": {
-        "galleryId": "cpu",
-        "src": "/assets/webtv-galaxy/full-pass-252/cpu-top.webp"
-      },
-      "cpu-underside": {
-        "galleryId": "cpu",
-        "src": "/assets/webtv-galaxy/full-pass-252/cpu-underside.webp"
-      },
-      "base-prototype-deviations": {
-        "galleryId": "manufacture",
-        "src": "/assets/webtv-galaxy/full-pass-252/base-prototype-deviations.webp"
-      }
-    },
-    "scenes": [
+    "media": {},
+    "scenes": [],
+    "inlineStudies": [
       {
-        "key": "architecture",
-        "eyebrow": "System architecture",
-        "left": {
-          "kind": "context"
-        },
-        "media": [
-          "architecture",
-          "early-appearance"
-        ]
-      },
-      {
-        "key": "thermal",
-        "eyebrow": "Thermal analysis",
-        "left": {
-          "kind": "none"
-        },
-        "media": [
-          "thermal-temperature",
-          "thermal-velocity"
-        ]
-      },
-      {
-        "key": "partition",
-        "eyebrow": "Separate functions",
-        "left": {
-          "kind": "none"
-        },
-        "media": [
-          "architecture"
-        ]
-      },
-      {
-        "key": "cpu",
-        "eyebrow": "Assembly sequence",
-        "left": {
-          "kind": "scar",
-          "section": "cpu"
-        },
-        "media": [
-          "cpu-top",
-          "cpu-underside"
-        ]
-      },
-      {
-        "key": "manufacture",
-        "eyebrow": "Supplier feedback",
-        "left": {
-          "kind": "none"
-        },
-        "media": [
-          "base-prototype-deviations"
-        ]
-      },
-      {
-        "key": "outcome",
-        "eyebrow": "Prototype milestones",
-        "left": {
-          "kind": "none"
-        },
-        "media": []
-      },
-      {
-        "key": "sources",
-        "eyebrow": "Evidence",
-        "left": {
-          "kind": "sources"
-        },
-        "media": []
-      },
-      {
-        "key": "curation-7",
-        "eyebrow": "WebTV Galaxy",
-        "left": {
-          "kind": "none"
-        },
-        "media": [],
-        "mediaLabel": "Proposed development timeline"
+        "id": "galaxy-vents",
+        "before": "end"
       }
     ],
-    "featured": [],
-    "breakout": {
-      "eyebrow": "Inside the development package",
-      "description": "The assembly views, thermal plots and annotated base drawing explain the mechanical decisions. An early appearance study preserves the exterior direction separately from the development chassis."
-    }
+    "inlineGalleries": [
+      {
+        "galleryId": "galaxy-open",
+        "before": "build",
+        "assembly": {
+          "frames": 49
+        }
+      },
+      {
+        "galleryId": "architecture",
+        "before": "heat",
+        "countLabel": "renderings"
+      },
+      {
+        "galleryId": "thermal",
+        "before": "bracket",
+        "countLabel": "images"
+      },
+      {
+        "galleryId": "manufacture",
+        "before": "cpu",
+        "countLabel": "drawings"
+      },
+      {
+        "galleryId": "cpu",
+        "before": "vents",
+        "countLabel": "renderings"
+      }
+    ]
   },
   "webtv-cortez": {
     "sections": {
