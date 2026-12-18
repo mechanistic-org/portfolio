@@ -583,16 +583,16 @@
         "paragraphs": [
           {
             "id": "brief",
-            "text": "You had to be able to pull off the front panel, replace one of four hard drives and put the panel back on. The server had to stay in the rack and the other three drives had to stay put."
+            "text": "Pull off the front panel. Change one drive. Leave the other three in place. The tricky part was lining up a drive with a connector you couldn’t see."
           },
           {
             "id": "role",
-            "text": "As a senior mechanical design engineer at Kaleidescape, I worked on the chassis, the removable front and the drive rails. I coordinated those parts with our hardware team, Function Engineering and the shops making the tools. We had to get each drive past the formed edges of its bay and make sure it latched without losing the connection at the back."
+            "text": "As a senior mechanical design engineer at Kaleidescape, I worked on the chassis, removable front and drive rails. I laid out the connectors with our hardware team and worked with Function Engineering on the fit at both ends of the drive."
           }
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "e47226789f010b3022ffd2ff7041411e5ff920dd374b970a074bd486b15673c7"
+      "sourceSha256": "417e16ac55454d3b194e89094d97c12f7f31faed904169087929f5eac0f1271e"
     },
     {
       "slug": "wall-plates",

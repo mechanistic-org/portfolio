@@ -127,8 +127,8 @@
 	"sundance": {
 		"hero": "project",
 		"fit": "photo",
-		"question": "How do you guide a hard drive into a connector you can’t see?",
-		"summary": "You can reach all four drives from the front. I worked on the rails that line up each drive and isolate it from the chassis.",
+		"question": "How do you change one drive without disturbing the other three?",
+		"summary": "Two rails line up the drive with a connector you can’t see. I changed the rails so the drive could rest on rubber.",
 		"action": "Watch a drive slide out",
 		"anchor": "k-change",
 		"figure": {

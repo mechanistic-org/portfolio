@@ -56,7 +56,13 @@ export function buildProjectReader(
 	const groups = (resolved?.galleries ?? galleries).map((gallery) => {
 		const placement = placements?.find((p) => p.galleryId === gallery.id);
 		const group = readerGroup(gallery, placement?.assembly);
-		return placement?.countLabel ? { ...group, countLabel: placement.countLabel } : group;
+		if (placement?.overview && (placement.assembly || ![2, 3].includes(group.items.length)))
+			throw new Error("An inline overview needs two or three still images");
+		return {
+			...group,
+			...(placement?.countLabel ? { countLabel: placement.countLabel } : {}),
+			...(placement?.overview ? { overview: true } : {}),
+		};
 	});
 	if (
 		placements &&
