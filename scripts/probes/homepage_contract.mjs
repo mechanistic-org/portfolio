@@ -157,7 +157,8 @@ const specs = [
 			await open(page);
 			for (const [id, media] of [
 				["mbox-2", "img"],
-				["strato", ".plate"],
+				["strato", "img"],
+				["kvault-10", ".plate"],
 			]) {
 				await page.click(pip(id));
 				await selected(page, id);
