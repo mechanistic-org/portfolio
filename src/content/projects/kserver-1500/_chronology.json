@@ -2,223 +2,268 @@
   "schema_version": "1.0",
   "project": "kserver-1500",
   "title": "Development timeline",
-  "start": "2008-09",
+  "start": "2008-09-05",
   "end": "2015-02-23",
   "phases": [
     {
       "id": "main",
       "label": "Development sequence",
-      "start": "2008-09",
+      "start": "2008-09-05",
       "end": "2015-02-23"
     }
   ],
   "events": [
     {
       "id": "RC02",
-      "date": "2008-09",
-      "date_label": "September 2008",
-      "date_basis": "Month-level source label; no exact day inferred.",
-      "title": "Earlier redlines establish inherited history",
-      "summary": "The 501-1007 Rev-D and 520-1033 Rev-B redlines were already attached in September 2008. Limit: Not new 2014/15 bracket work; Jan 2015 says changes predate Erik.",
+      "date": "2008-09-05",
+      "date_label": "September 5, 2008",
+      "date_basis": "Date Rob Wudrick sent the drawings.",
+      "title": "Production was ahead of the drawings",
+      "summary": "Rob Wudrick asked Gabe Cohn to put changes the shop was already making onto the base and cover drawings. The same cover drawing turned up again in 2014.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-3b1eecf3fd9f"
-      ]
+        "EV-3b1eecf3fd9f",
+        "EV-a116c59608f8"
+      ],
+      "anchor": "what-the-next-shop-would-need",
+      "link_label": "What the next shop would need"
     },
     {
       "id": "RC06",
       "date": "2008-09-16",
       "date_label": "September 16–17, 2008",
-      "date_basis": "Displayed dated interval retained; individual source actions and states remain separate.",
-      "title": "Scope a cartridge rear-bezel tooling change",
-      "summary": "Reported interference after the stamped-metal change prompts CAD, tooling and clearance questions. Credit: Andy Tripp observation; Michael Clader manufacturing direction; Erik mechanical scoping. Limit: Proposed reduction and tool repair are unverified; no completed redesign, tool purchase or closed field fix, and no merged backplane root cause.",
+      "date_basis": "Assignment and follow-up dates.",
+      "title": "A cartridge caught on the cage",
+      "summary": "Michael Clader asked me to reduce the plastic trim. I needed the assembly model and the amount of clearance to work out what we could save of the mold.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-3b1eecf3fd9f"
+        "EV-3b1eecf3fd9f",
+        "EV-a116c59608f8"
       ],
-      "end_date": "2008-09-17"
+      "end_date": "2008-09-17",
+      "anchor": "ten-thousandths-of-an-inch",
+      "link_label": "Ten thousandths of an inch"
     },
     {
       "id": "RC10",
-      "date": "2014-04",
-      "date_label": "April 2014",
-      "date_basis": "Month-level source label; no exact day inferred.",
-      "title": "Plain Deskstar testing reported",
-      "summary": "April 25 report describes successful cumulative 327-hour 4TB Deskstar testing in 1U/3U while reserving product suitability judgment. Limit: Plain Deskstar 0F14681 is distinct from later Deskstar NAS; no broader reliability guarantee.",
+      "date": "2014-04-25",
+      "date_label": "April 25, 2014",
+      "date_basis": "Date of the test report.",
+      "title": "327 hours of disk stress",
+      "summary": "Andrzej Kocan reported no errors or retries on the 4 TB HGST Deskstar across both servers. He wanted more time with the larger group of upright drives in the 3U.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-3b1eecf3fd9f"
-      ]
+        "EV-3b1eecf3fd9f",
+        "EV-a116c59608f8"
+      ],
+      "anchor": "four-drives-in-one-rack-unit",
+      "link_label": "Four drives in one rack unit"
     },
     {
       "id": "RC12",
       "date": "2014-07-10",
       "date_label": "July 10, 2014",
-      "date_basis": "Dated source action or document record; its stated status remains unchanged.",
-      "title": "Look for inherited chassis CAD after Arena file corruption",
-      "summary": "Rob asks for Burke's 1U chassis files; Erik agrees to look. Limit: Requested retrieval is distinct from the later sent-model state and from repaired Arena files or completed redline incorporation.",
+      "date_basis": "Date of the file request.",
+      "title": "Looking for a second copy",
+      "summary": "The Pro/ENGINEER part files in Arena were corrupt. Rob asked me for the 1U chassis files and I offered to look for them.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-3b1eecf3fd9f"
-      ]
+        "EV-3b1eecf3fd9f",
+        "EV-a116c59608f8"
+      ],
+      "anchor": "the-rack-ear",
+      "link_label": "The rack ear"
     },
     {
       "id": "RC13",
       "date": "2014-07-16",
       "date_label": "July 16, 2014",
-      "date_basis": "Dated source action or document record; its stated status remains unchanged.",
-      "title": "Lid/rack-ear model correction requested",
-      "summary": "On 2014-07-16 Rob asked Erik to reconcile the lid/rack-ear alignment detail in a 3D model with as-built hardware. Limit: Request and existing model supply are evidenced; completion and original feature authorship are not.",
+      "date_basis": "Date of the model and hardware comparison.",
+      "title": "The rack ear detail",
+      "summary": "Rob compared the model I sent with the actual lid. He asked me to revise the model and planned to update the drawings for Sanmina.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-3b1eecf3fd9f"
-      ]
+        "EV-3b1eecf3fd9f",
+        "EV-a116c59608f8"
+      ],
+      "anchor": "media-ks15-rack-ear",
+      "link_label": "Compare the model and the lid"
     },
     {
       "id": "RC15",
       "date": "2014-10-14",
       "date_label": "October 14, 2014",
-      "date_basis": "Dated source action or document record; its stated status remains unchanged.",
-      "title": "NAS drive release reported for prior week",
-      "summary": "October 14 report says HGST 4TB DeskstarNAS 371-1041-00 was released under ECO-001442. Limit: Report for week ending October 10; not September release proof, not Erik test ownership.",
+      "date_basis": "Report date for the week ending October 10.",
+      "title": "A different 4 TB drive",
+      "summary": "Andrzej reported the production release of the HGST 4 TB Deskstar NAS for the KDISK-4000-L. The April tests used the earlier Deskstar.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-3b1eecf3fd9f"
-      ]
+        "EV-3b1eecf3fd9f",
+        "EV-a116c59608f8"
+      ],
+      "anchor": "four-drives-in-one-rack-unit",
+      "link_label": "Four drives in one rack unit"
     },
     {
       "id": "KS15-05",
       "date": "2014-12-22",
       "date_label": "December 22, 2014",
-      "date_basis": "Dated source action or document record; its stated status remains unchanged.",
-      "title": "Separate the WD drive alternatives",
-      "summary": "Meeting minutes record WD Red 4TB qualification complete for the 1U, approve buying WD Red 6TB drives for a four-drive 1U long-term test, and report Red Pro too hot for qualification. Limit: The 6TB WD Red test is planned; do not transfer the separate 3U no-shipment plan or long-term-test requirement to the 1U 4TB result, or merge WD with later HGST 6TB testing.",
+      "date_basis": "Hardware meeting date.",
+      "title": "Four drives for a longer test",
+      "summary": "The team had qualified the 4 TB WD Red for the 1U and planned to buy four 6 TB Reds for longer testing. The Red Pro ran too hot.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-afdbe7945c2d"
-      ]
-    },
-    {
-      "id": "RC19",
-      "date": "2015-01",
-      "date_label": "January 2015",
-      "date_basis": "Month-level source label; no exact day inferred.",
-      "title": "Legacy supplier retained",
-      "summary": "January 2015 team kept legacy server sheet metal at Prompt while the documentation and future redesign remained open. Limit: Kevin agreed; Rob recommended; Elton communicated; no sole-Erik supplier strategy.",
-      "phase": "main",
-      "category": "documented",
-      "prominence": "prominent",
-      "source_ids": [
-        "EV-3b1eecf3fd9f"
-      ]
+        "EV-afdbe7945c2d",
+        "EV-a116c59608f8"
+      ],
+      "anchor": "four-drives-in-one-rack-unit",
+      "link_label": "Four drives in one rack unit"
     },
     {
       "id": "RC18",
-      "date": "2015-01",
-      "date_label": "January 2015",
-      "date_basis": "Month-level source label; no exact day inferred.",
-      "title": "Compute alternatives under evaluation",
-      "summary": "January 2015 notes weigh SATA count, power, eCos/UEFI compatibility; Nathan searches while Andrzej qualifies PSUs. Limit: No executed Celeron pivot or final selected board; Greg favors Baytrail for low power while notes prefer Celeron for compatibility. The metal adapter bracket belongs to the replacement PSU, not the motherboard. Compute section describes compatibility, connectivity and power consumption; no demonstrated motherboard physical-fit problem is asserted.",
+      "date": "2015-01-05",
+      "date_label": "January 5, 2015",
+      "date_basis": "Hardware meeting date.",
+      "title": "A June inventory forecast",
+      "summary": "The team expected to run out of servers in June. Nathan Forster took on the search for a motherboard with enough disk ports and a way to boot our software.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-3b1eecf3fd9f"
-      ]
+        "EV-3b1eecf3fd9f",
+        "EV-a116c59608f8"
+      ],
+      "anchor": "a-board-with-four-ports",
+      "link_label": "A board with four ports"
     },
     {
       "id": "KS15-06",
       "date": "2015-01-05",
       "date_label": "January 5, 2015",
-      "date_basis": "Dated source action or document record; its stated status remains unchanged.",
-      "title": "Report WD Red 6TB qualification and prepare long-term testing",
-      "summary": "The meeting record says upgrade-drive qualification is complete, Andrzej and Isaiah are setting up reliability testing, and release is planned by the end of the week for the Extranet price list. Limit: Reported qualification is distinct from completed long-term testing, actual release or shipment; this is WD Red, not the later HGST 6TB thermal result.",
+      "date_basis": "Hardware meeting date.",
+      "title": "The 6 TB Red upgrade",
+      "summary": "Nathan reported qualification complete for the WD Red upgrade drives. Andrzej and Isaiah Erb were setting up the longer reliability test.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-afdbe7945c2d"
-      ]
+        "EV-afdbe7945c2d",
+        "EV-a116c59608f8"
+      ],
+      "anchor": "four-drives-in-one-rack-unit",
+      "link_label": "Four drives in one rack unit"
+    },
+    {
+      "id": "RC19",
+      "date": "2015-01-07",
+      "date_label": "January 7, 2015",
+      "date_basis": "Date of revision review and confirmation.",
+      "title": "Keep the metalwork at Prompt",
+      "summary": "I had no changes waiting. Rob had older redlines missing from the 3D files. Elton Armstrong confirmed Kevin Smyth agreed to leave the work at Prompt.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-3b1eecf3fd9f",
+        "EV-a116c59608f8"
+      ],
+      "anchor": "what-the-next-shop-would-need",
+      "link_label": "What the next shop would need"
     },
     {
       "id": "RC21",
       "date": "2015-02-02",
       "date_label": "February 2, 2015",
-      "date_basis": "Dated source action or document record; its stated status remains unchanged.",
-      "title": "Additional chipset commitment",
-      "summary": "February 2 notes record commitment to 300 additional 1U chipsets; PSU replacement and reuse of old chassis remain conditional. Limit: Not receipt, completed build, shipment, revenue protection, or Erik purchasing execution.",
+      "date_basis": "Hardware meeting date.",
+      "title": "Another 300 chipsets",
+      "summary": "Mark McKenzie reported a commitment for 300 more 1U chipsets. The team expected modified AAEON boards that week and identified the bracket a new supply would need in the old chassis.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-3b1eecf3fd9f"
-      ]
+        "EV-3b1eecf3fd9f",
+        "EV-a116c59608f8"
+      ],
+      "anchor": "a-board-with-four-ports",
+      "link_label": "A board with four ports"
     },
     {
       "id": "kserver-1500-304b60e2e1ab",
-      "date": "2015-02",
-      "date_label": "February 2015",
-      "date_basis": "Month-level source label; no exact day inferred.",
-      "title": "PSU fit and connector candidates screened",
-      "summary": "Andrzej reported FSP150-50LM touch-fit, FSP150-5G01 EOL, Skynet connector mismatch and differing Aras/Sparkle fan noise. Limit: Quiet Sparkle fan is not completed system qualification. FSP150-5G01 was candidate EOL, not established incumbent.",
+      "date": "2015-02-17",
+      "date_label": "February 17, 2015",
+      "date_basis": "Report date for the week ending February 13.",
+      "title": "One supply touched the lid",
+      "summary": "The FSP150-50LM just touched the lid. The Skynet sample had four pins too few. Of two supplies with fans, Andrzej found the Aras too loud and the Sparkle quiet.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-3b1eecf3fd9f"
-      ]
+        "EV-3b1eecf3fd9f",
+        "EV-a116c59608f8"
+      ],
+      "anchor": "a-power-supply-that-touched-the-lid",
+      "link_label": "A power supply that touched the lid"
     },
     {
       "id": "kserver-1500-7c456af2655b",
       "date": "2015-02-17",
       "date_label": "February 17 and 23, 2015",
-      "date_basis": "Separate dated reports, not a continuous test interval.",
-      "title": "6TB NAS thermal excess reported",
-      "summary": "February 17/23 reports identify 6TB Deskstar NAS thermal excess in 1U under Andrzej and Isaiah. Limit: Reported 5-6 C too hot; not formal final cancellation or fleet failure prevented. February 23 reports the later disk-stress result at about 5 C too hot; the article advances beyond the earlier planned test.",
+      "date_basis": "Report dates for the weeks ending February 13 and 20.",
+      "title": "The 6 TB Deskstar NAS ran hot",
+      "summary": "Andrzej reported the HGST drive ran five to six degrees Celsius too hot in Isaiah’s thermal tests in the 1U. The disk stress test came in about five degrees too hot.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-3b1eecf3fd9f"
+        "EV-3b1eecf3fd9f",
+        "EV-a116c59608f8"
       ],
-      "end_date": "2015-02-23"
+      "end_date": "2015-02-23",
+      "anchor": "four-drives-in-one-rack-unit",
+      "link_label": "Four drives in one rack unit"
     },
     {
       "id": "RC24",
       "date": "2015-02-23",
       "date_label": "February 23, 2015",
-      "date_basis": "Dated source action or document record; its stated status remains unchanged.",
-      "title": "PSU electrical questions remain open",
-      "summary": "February 23 records Skynet cross-regulation issue and possibly insufficient 12 V rating while qualification remains incomplete. Limit: Retain possibly; no final rejection or successor release inferred.",
+      "date_basis": "Report date for the week ending February 20.",
+      "title": "The Skynet supply under load",
+      "summary": "Andrzej found a cross-regulation problem on the SNP-TX12. He also questioned how much current the 12-volt output could deliver.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-3b1eecf3fd9f"
-      ]
+        "EV-3b1eecf3fd9f",
+        "EV-a116c59608f8"
+      ],
+      "anchor": "a-power-supply-that-touched-the-lid",
+      "link_label": "A power supply that touched the lid"
     }
   ],
   "clusters": [],
   "verification": {
-    "method": "229-curation-baseline-v1+timeline-visualization-v1",
-    "scope": "Exact current reader wording, date labels, order, states and credit. Dates retain their displayed precision. Source-only material remains private; visualization is not claim approval or publication.",
+    "method": "Original event IDs checked against dated messages and attachments. Test dates use the date of the report where the exact day of work is unknown.",
+    "scope": "Erik approved the 14 displayed events for publication on December 18, 2026.",
     "source_chronologies": [
       "EV-3b1eecf3fd9f",
-      "EV-afdbe7945c2d"
-    ]
+      "EV-afdbe7945c2d",
+      "EV-a116c59608f8"
+    ],
+    "reviewed_on": "2026-12-18",
+    "prominent_event_count": 14
   }
 }
