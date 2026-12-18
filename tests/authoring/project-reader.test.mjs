@@ -137,3 +137,24 @@ test("a lite enclosure study can sit between sections without a gallery or a pha
 	assert.match(result.pieces[split - 1].html, /id="one"/);
 	assert.match(result.pieces[split + 1].html, /id="two"/);
 });
+
+test("a gallery overview is opt-in and preserves ordered images", () => {
+	const input = structuredClone(entry);
+	const images = input.data.cyberspace.stickies[0].data.images;
+	images.push(gallery("second").data.images[0]);
+	const options = {
+		...config,
+		inlineGalleries: [
+			{ galleryId: "a", before: "result", overview: true, countLabel: "images" },
+			{ galleryId: "b", before: null },
+		],
+	};
+	const groups = buildProjectReader(input, html, headings, options).pieces
+		.filter(p => p.group).map(p => p.group);
+	assert.equal(groups[0].overview, true);
+	assert.equal(groups[0].countLabel, "images");
+	assert.deepEqual(groups[0].items.map(i => i.src), images.map(i => i.src));
+	assert.equal(groups[1].overview, undefined);
+	options.inlineGalleries[1].overview = true;
+	assert.throws(() => buildProjectReader(input, html, headings, options), /two or three/);
+});

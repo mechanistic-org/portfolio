@@ -25,6 +25,7 @@ const data = items.map((item: any) => ({
 	id={`media-${id}`}
 	data-assembly-size={group.assembly ? (group.assembly.compact ? "compact" : "wide") : undefined}
 	data-gallery={items.length ? id : undefined}
+	data-overview={group.overview ? items.length : undefined}
 	data-items={JSON.stringify(data)}
 	data-title={title || "Photograph"}
 	data-compare={JSON.stringify(

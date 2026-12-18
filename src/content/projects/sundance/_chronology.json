@@ -37,6 +37,22 @@
       "link_label": "A place to put your fingers"
     },
     {
+      "id": "sundance-2014-08-28",
+      "date": "2014-08-28",
+      "date_label": "August 28, 2014",
+      "date_basis": "Dated project correspondence and revision records. The date covers the stated action only.",
+      "title": "Two connectors on the main board",
+      "summary": "Greg Curry asked for the CAD files to locate SATA power and data.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-376493d72516"
+      ],
+      "anchor": "where-the-connectors-had-to-land",
+      "link_label": "Where the connectors had to land"
+    },
+    {
       "id": "sundance-911d218c4d9c",
       "date": "2014-08-30",
       "date_label": "August 30, 2014",
@@ -101,6 +117,56 @@
       "link_label": "What came off with the front"
     },
     {
+      "id": "sundance-2014-09-16",
+      "date": "2014-09-16",
+      "date_label": "September 16–18, 2014",
+      "date_basis": "Dated project correspondence and revision records. The date covers the stated action only.",
+      "title": "Using the tools at MASS",
+      "summary": "I agreed to pressed-in hardware for the prototypes. Mike Subocz clarified the hole pattern and I sent revised files.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-376493d72516"
+      ],
+      "anchor": "getting-parts-we-could-build-with",
+      "link_label": "Getting parts we could build with",
+      "end_date": "2014-09-18"
+    },
+    {
+      "id": "sundance-2014-09-23",
+      "date": "2014-09-23",
+      "date_label": "September 23, 2014",
+      "date_basis": "Dated project correspondence and revision records. The date covers the stated action only.",
+      "title": "Leaving off the gussets",
+      "summary": "I asked MASS to omit the gussets from the prototype rack ears. Cheryl Taylor confirmed that estimating was removing the tool charge.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-376493d72516"
+      ],
+      "anchor": "getting-parts-we-could-build-with",
+      "link_label": "Getting parts we could build with"
+    },
+    {
+      "id": "sundance-3463335f14a3",
+      "date": "2014-10",
+      "date_label": "October–November 2014; February 2015 follow-up",
+      "date_basis": "Month-range source label; no exact endpoint days inferred. Recorded, reported, planned and follow-up qualifiers in the date label remain separate.",
+      "title": "A tool for two materials",
+      "summary": "The shop reviewed where the first shot might move during the second.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-a6f632e42109"
+      ],
+      "end_date": "2014-11",
+      "anchor": "getting-parts-we-could-build-with",
+      "link_label": "Getting parts we could build with"
+    },
+    {
       "id": "sundance-e16d3771253d",
       "date": "2014-10-08",
       "date_label": "October 8-22, 2014",
@@ -118,19 +184,35 @@
       "link_label": "What came off with the front"
     },
     {
-      "id": "sundance-3463335f14a3",
-      "date": "2014-10",
-      "date_label": "October–November 2014; February 2015 follow-up",
-      "date_basis": "Month-range source label; no exact endpoint days inferred. Recorded, reported, planned and follow-up qualifiers in the date label remain separate.",
-      "title": "A tool for two materials",
-      "summary": "The shop reviewed where the first shot might move during the second.",
+      "id": "sundance-2014-10-16",
+      "date": "2014-10-16",
+      "date_label": "October 16–20, 2014",
+      "date_basis": "Dated project correspondence and revision records. The date covers the stated action only.",
+      "title": "Ordering the molds",
+      "summary": "Amiee Rooney asked for approvals. Mark McKenzie approved the down payment to Yomura.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-a6f632e42109"
+        "EV-376493d72516"
       ],
-      "end_date": "2014-11",
+      "anchor": "getting-parts-we-could-build-with",
+      "link_label": "Getting parts we could build with",
+      "end_date": "2014-10-20"
+    },
+    {
+      "id": "sundance-2014-11-06",
+      "date": "2014-11-06",
+      "date_label": "November 6, 2014",
+      "date_basis": "Dated project correspondence and revision records. The date covers the stated action only.",
+      "title": "The tooling orders arrived",
+      "summary": "Roger Lee confirmed receipt at Yomura. I had asked him to order the mold components while I finished the files.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-376493d72516"
+      ],
       "anchor": "getting-parts-we-could-build-with",
       "link_label": "Getting parts we could build with"
     },
@@ -188,12 +270,13 @@
       "date_label": "January 2015",
       "date_basis": "Month-level source label; no exact day inferred.",
       "title": "Eliminating hard contact",
-      "summary": "I was to isolate the drive with elastomer and switch back to shoulder screws.",
+      "summary": "I changed the rail to keep hard plastic off the drive. Nathan had found a lower-priced source for the shoulder screws.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-a6f632e42109"
+        "EV-a6f632e42109",
+        "EV-376493d72516"
       ],
       "anchor": "a-hard-rail-with-a-soft-lining",
       "link_label": "A hard rail with a soft lining"
@@ -215,20 +298,137 @@
       "link_label": "A place to put your fingers"
     },
     {
+      "id": "sundance-2015-01-13",
+      "date": "2015-01-13",
+      "date_label": "January 13–14, 2015",
+      "date_basis": "Dated project correspondence and revision records. The date covers the stated action only.",
+      "title": "Two versions of the rail",
+      "summary": "Colin Davis made the grip shallower. I’d changed the rail to keep hard plastic off the drive. We exchanged models and I asked him how much force would release the hook.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-376493d72516"
+      ],
+      "anchor": "a-hard-rail-with-a-soft-lining",
+      "link_label": "A hard rail with a soft lining",
+      "end_date": "2015-01-14"
+    },
+    {
+      "id": "sundance-2015-01-14",
+      "date": "2015-01-14",
+      "date_label": "January 14–16, 2015",
+      "date_basis": "Dated project correspondence and revision records. The date covers the stated action only.",
+      "title": "Checking the force against a print",
+      "summary": "Colin tested a printed rail. I sent him a modified shape. He corrected the way the grip could move in the analysis and ran both shapes again.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-376493d72516"
+      ],
+      "anchor": "how-hard-would-you-have-to-squeeze",
+      "link_label": "How hard would you have to squeeze?",
+      "end_date": "2015-01-16"
+    },
+    {
       "id": "sundance-bad81c5ab2ff",
       "date": "2015-01-15",
       "date_label": "January 15, 2015",
       "date_basis": "Dated source action or document record; its stated status remains unchanged.",
       "title": "Would the snap clear the catch?",
-      "summary": "Function Engineering checked the rail against the connector stop and the bezel.",
+      "summary": "T. DeArk calculated the gap at the catch with the drive against the connector stop. C. Davis checked the calculation.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-a6f632e42109",
+        "EV-376493d72516"
+      ],
+      "anchor": "a-click-at-one-end-and-a-connection-at-the-other",
+      "link_label": "A click at one end and a connection at the other"
+    },
+    {
+      "id": "sundance-2015-01-16",
+      "date": "2015-01-16",
+      "date_label": "January 16–22, 2015",
+      "date_basis": "Dated project correspondence and revision records. The date covers the stated action only.",
+      "title": "Back into the assembly",
+      "summary": "Trey DeArk sent the frame and door models. I returned the assembly and drawings. Function tried a printed blanking plate and updated the models.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-376493d72516"
+      ],
+      "anchor": "a-little-more-room-at-the-front",
+      "link_label": "A little more room at the front",
+      "end_date": "2015-01-22"
+    },
+    {
+      "id": "sundance-2015-01-20",
+      "date": "2015-01-20",
+      "date_label": "January 20, 2015",
+      "date_basis": "Dated project correspondence and revision records. The date covers the stated action only.",
+      "title": "Pricing the original features",
+      "summary": "Nathan sent AFT the earlier drawings so the estimate would include features simplified for the first prototypes.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-376493d72516"
+      ],
+      "anchor": "where-the-rails-scraped",
+      "link_label": "Where the rails scraped"
+    },
+    {
+      "id": "sundance-2015-01-27",
+      "date": "2015-01-27",
+      "date_label": "January 27–28, 2015",
+      "date_basis": "Dated project correspondence and revision records. The date covers the stated action only.",
+      "title": "A shorter stop rib",
+      "summary": "Nathan flagged a possible hard contact with the drive. The rib height on the blanking plate drawing went from 17.4 to 14.4 mm.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-376493d72516"
+      ],
+      "anchor": "a-little-more-room-at-the-front",
+      "link_label": "A little more room at the front",
+      "end_date": "2015-01-28"
+    },
+    {
+      "id": "sundance-2015-01-28",
+      "date": "2015-01-28",
+      "date_label": "January 28, 2015",
+      "date_basis": "Dated project correspondence and revision records. The date covers the stated action only.",
+      "title": "The rear connector holes",
+      "summary": "I moved the holes for the SATA connector 0.85 mm on the frame drawing. The spacing stayed the same.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-376493d72516"
+      ],
+      "anchor": "a-little-more-room-at-the-front",
+      "link_label": "A little more room at the front"
+    },
+    {
+      "id": "sundance-5242cadee32b",
+      "date": "2015-02",
+      "date_label": "February 2015",
+      "date_basis": "Month-level source label; no exact day inferred.",
+      "title": "The rail scraped the formed shelf",
+      "summary": "The AFT review compared the entry opening with measurements taken at the bends.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-a6f632e42109"
       ],
-      "anchor": "a-click-at-one-end-and-a-connection-at-the-other",
-      "link_label": "A click at one end and a connection at the other"
+      "anchor": "where-the-rails-scraped",
+      "link_label": "Where the rails scraped"
     },
     {
       "id": "sundance-7fea7e4bbc7c",
@@ -264,20 +464,52 @@
       "link_label": "Getting parts we could build with"
     },
     {
-      "id": "sundance-5242cadee32b",
-      "date": "2015-02",
-      "date_label": "February 2015",
-      "date_basis": "Month-level source label; no exact day inferred.",
-      "title": "The rail scraped the formed shelf",
-      "summary": "The AFT review compared the entry opening with measurements taken at the bends.",
+      "id": "sundance-2015-02-13",
+      "date": "2015-02-13",
+      "date_label": "February 13, 2015",
+      "date_basis": "Dated project correspondence and revision records. The date covers the stated action only.",
+      "title": "A tab that had to move",
+      "summary": "Tim Menns showed why it took two passes to finish the corner of a guide.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-a6f632e42109"
+        "EV-376493d72516"
       ],
-      "anchor": "where-the-rails-scraped",
-      "link_label": "Where the rails scraped"
+      "anchor": "a-second-pass-through-the-tool",
+      "link_label": "A second pass through the tool"
+    },
+    {
+      "id": "sundance-2015-02-18",
+      "date": "2015-02-18",
+      "date_label": "February 18, 2015",
+      "date_basis": "Dated project correspondence and revision records. The date covers the stated action only.",
+      "title": "Too late for this run",
+      "summary": "I shortened the form and added a chamfer in CAD. Tim first thought they could use the change on the rest of the 35-piece run. The shop had already finished it.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-376493d72516"
+      ],
+      "anchor": "a-second-pass-through-the-tool",
+      "link_label": "A second pass through the tool"
+    },
+    {
+      "id": "sundance-2015-02-24",
+      "date": "2015-02-24",
+      "date_label": "February 24, 2015",
+      "date_basis": "Dated project correspondence and revision records. The date covers the stated action only.",
+      "title": "Another mold review",
+      "summary": "Roger agreed to wait for our reply while we worked out changes to the industrial design.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-376493d72516"
+      ],
+      "anchor": "getting-parts-we-could-build-with",
+      "link_label": "Getting parts we could build with"
     },
     {
       "id": "sundance-a496edca0d50",
@@ -285,12 +517,13 @@
       "date_label": "February 26, 2015",
       "date_basis": "Dated source action or document record; its stated status remains unchanged.",
       "title": "Leave off the paint",
-      "summary": "Jason confirmed my request for unpainted cast parts without graphics.",
+      "summary": "Jason Prior confirmed he’d instructed the shop to ship the parts without paint or graphics.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-a6f632e42109"
+        "EV-a6f632e42109",
+        "EV-376493d72516"
       ],
       "anchor": "getting-parts-we-could-build-with",
       "link_label": "Getting parts we could build with"
@@ -338,7 +571,8 @@
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-a6f632e42109"
+        "EV-a6f632e42109",
+        "EV-7bb9ebe182e8"
       ],
       "anchor": "what-went-into-production",
       "link_label": "What went into production"
@@ -354,7 +588,8 @@
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-a6f632e42109"
+        "EV-a6f632e42109",
+        "EV-7bb9ebe182e8"
       ],
       "anchor": "what-went-into-production",
       "link_label": "What went into production"
@@ -363,11 +598,12 @@
   "clusters": [],
   "verification": {
     "method": "Original event IDs and date precision preserved. New dates from the identified sources.",
-    "scope": "Article, selected media, attributions and event links.",
+    "scope": "Erik approved the 35 displayed events for publication on December 18, 2026.",
     "source_chronologies": [
-      "EV-a6f632e42109"
+      "EV-a6f632e42109",
+      "EV-376493d72516"
     ],
-    "prominent_event_count": 21,
-    "reviewed_on": "2026-12-17"
+    "prominent_event_count": 35,
+    "reviewed_on": "2026-12-18"
   }
 }

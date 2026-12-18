@@ -775,7 +775,9 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
       "face": "what-came-off-with-the-front",
       "rail": "a-hard-rail-with-a-soft-lining",
       "snap": "a-click-at-one-end-and-a-connection-at-the-other",
+      "frontGap": "a-little-more-room-at-the-front",
       "metal": "where-the-rails-scraped",
+      "tool": "a-second-pass-through-the-tool",
       "shop": "getting-parts-we-could-build-with",
       "land": "what-went-into-production"
     },
@@ -784,7 +786,9 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
     "inlineGalleries": [
       {
         "galleryId": "s-assembly",
-        "before": "board"
+        "before": "board",
+        "countLabel": "images",
+        "overview": true
       },
       {
         "galleryId": "s-dcd",
@@ -793,21 +797,35 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
       },
       {
         "galleryId": "s-front",
-        "before": "rail",
+        "before": "shop",
         "countLabel": "drawings"
-      },
-      {
-        "galleryId": "s-latch",
-        "before": "metal",
-        "countLabel": "drawings"
-      },
-      {
-        "galleryId": "s-bay",
-        "before": "shop"
       },
       {
         "galleryId": "s-parts",
-        "before": "land"
+        "before": "rail",
+        "overview": true
+      },
+      {
+        "galleryId": "s-latch",
+        "before": "frontGap",
+        "countLabel": "drawings"
+      },
+      {
+        "galleryId": "s-revisions",
+        "before": "metal",
+        "countLabel": "drawings",
+        "overview": true
+      },
+      {
+        "galleryId": "s-bay",
+        "before": "tool",
+        "overview": true
+      },
+      {
+        "galleryId": "s-guide",
+        "before": "land",
+        "countLabel": "images",
+        "overview": true
       }
     ]
   },

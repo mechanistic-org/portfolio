@@ -39,6 +39,8 @@ export interface ProjectPresentation {
 	inlineGalleries?: {
 		galleryId: string;
 		countLabel?: "renderings" | "images" | "drawings";
+		/** Show a short comparison together on first reading. */
+		overview?: boolean;
 		/** null deliberately places a gallery after the final paragraph. */
 		before: string | null;
 		/** A single -01.webp image can introduce a local sequence of rendered views. */

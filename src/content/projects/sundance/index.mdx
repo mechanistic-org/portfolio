@@ -15,8 +15,8 @@ forensic_metrics:
   governance: Snap/SATA retention and formed-part fit corrections entered production after tolerance analysis and validation.
 forensic_summary:
   trigger: Four removable drives had to share a shallow 2RU enclosure with cooling, isolation and reliable connector engagement.
-  intervention: Integrated the front-drive mechanism, revised the rail contact path and worked through the retention stack and supplier fit issues.
-  result: Both the snap/SATA retention and flange/rail-fit corrections were carried through tolerance analysis and validation into production.
+  intervention: I revised the rails to keep hard plastic off the drive, worked through the fit at the connector with Function Engineering and took the formed parts back to the shop for review.
+  result: We took two corrections into production after tolerance analysis and validation. One addressed the latch and SATA connection. The other addressed the formed flange and rail fit.
 industry: consumer_electronics
 production: production
 tags:
@@ -42,14 +42,20 @@ cyberspace:
   stickies:
   - id: s-assembly
     type: gallery
-    title: The drive and its two rails
+    title: What holds the drive in place?
     data:
-      columns: 2
+      columns: 3
       layout: masonry
       images:
+      - src: /assets/sundance/edition-20261218/rail-out.png
+        alt: A drive slides out with two shoulder screws visible on its orange rail. The slots at the front are empty.
+        caption: '**Screw-retained drive** The front screws are out. The two shoulder screws on this side hold the rail to the drive.'
       - src: /assets/sundance/edition-20261217/orange-rail.webp
-        alt: A hard drive and a bright orange side rail on the bench.
-        caption: A drive from the February fit review. You can see the two screws that locate the rail on this side.
+        alt: Three dark fastener heads along the orange rail on the side of a hard drive.
+        caption: '**February fit sample** Look along this rail. You can count three black heads on the side.'
+      - src: /assets/sundance/full-pass-245/front-retention.png
+        alt: Section of the rail snap at the inside edge of the bezel.
+        caption: '**January snap study** A hook on the rail would spring past the lip inside the bezel to hold the drive in.'
   - id: s-dcd
     type: gallery
     title: The board dimensions I gave the hardware team
@@ -76,32 +82,6 @@ cyberspace:
       - src: /assets/sundance/edition-20261217/insulator.webp
         alt: The installation drawing identifies edges, openings and vent holes that the insulation must clear.
         caption: The lower edge of the slot located the first piece. A wrinkle in the film or a piece covering a vent was cause to reject it.
-  - id: s-latch
-    type: gallery
-    title: The two ends of the same drive
-    data:
-      columns: 2
-      layout: masonry
-      images:
-      - src: /assets/sundance/full-pass-245/front-retention.png
-        alt: Section of the rail snap at the inside edge of the bezel.
-        caption: At the front, the hook on the rail has to clear the catch before it can spring back.
-      - src: /assets/sundance/full-pass-245/connector-section.png
-        alt: Section through the SATA connection at the rear of the drive.
-        caption: At the back, the connector sets a hard stop. These two sections go with the January calculation.
-  - id: s-bay
-    type: gallery
-    title: Inside the drive bay
-    data:
-      columns: 2
-      layout: masonry
-      images:
-      - src: /assets/sundance/edition-20261217/shelves.webp
-        alt: Formed shelf along the perforated side wall of the sheet-metal drive cage.
-        caption: Look along the shelf just under the perforations. That edge was scraping the rail.
-      - src: /assets/sundance/edition-20261217/samples.webp
-        alt: Three sheet-metal chassis viewed from the front.
-        caption: The front openings gave us four places to check the fit on each chassis.
   - id: s-parts
     type: gallery
     title: The November prototypes
@@ -111,85 +91,275 @@ cyberspace:
       images:
       - src: /assets/sundance/edition-20261217/ribs.webp
         alt: The back of a molded part with arrows identifying three broken ribs and empty bosses.
-        caption: One part arrived with three ribs broken off. The M3 inserts were missing as well.
+        caption: '**Broken ribs** Three ribs broke off this part. The M3 inserts were missing too.'
       - src: /assets/sundance/edition-20261217/inserts.webp
         alt: Two arrows point to holes for missing threaded inserts.
-        caption: These bosses should have had 4-40 inserts.
+        caption: '**Empty bosses** The arrows show where the 4-40 inserts belonged.'
+  - id: s-latch
+    type: gallery
+    title: Where the drive stops
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/sundance/full-pass-245/connector-section.png
+        alt: Section through the SATA connection at the rear of the drive.
+        caption: The SATA connector limits how far you can push the drive. That stop sets the starting point for the calculation at the catch.
+  - id: s-revisions
+    type: gallery
+    title: Two changes on January 28
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/sundance/edition-20261218/stop-rib.png
+        alt: Side views of the blanking plate with the rib height circled in revisions 2 and 3.
+        caption: '**Blanking plate** I shortened the rib by 3 mm on the drawing. The views use different scales. Read the circled heights, 17.4 and 14.4 mm.'
+      - src: /assets/sundance/edition-20261218/rear-holes.png
+        alt: Rear views of the drive frame with two mounting dimensions called out in red and green.
+        caption: '**Drive frame** I moved both connector holes 0.85 mm on the drawing. Their centers stayed 51.50 mm apart.'
+  - id: s-bay
+    type: gallery
+    title: Where we measured
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/sundance/edition-20261217/shelves.webp
+        alt: Formed shelf along the perforated side wall of the sheet-metal drive cage.
+        caption: '**At the shelf** The edge just below the perforations scraped the orange plastic.'
+      - src: /assets/sundance/edition-20261217/samples.webp
+        alt: Three sheet-metal chassis viewed from the front.
+        caption: '**At the opening** Nathan measured all four entries on each of these three chassis.'
+  - id: s-guide
+    type: gallery
+    title: The sample, the tool and my proposed change
+    data:
+      columns: 3
+      layout: masonry
+      images:
+      - src: /assets/sundance/edition-20261218/guide-step.png
+        alt: A blue arrow points to a small step where the metal stops following the curve.
+        caption: '**The step** At the blue arrow the metal stops short of wrapping around the corner.'
+      - src: /assets/sundance/edition-20261218/tool-tab.png
+        alt: Two arrows on a photograph of the forming tool mark the two positions for a removable tab.
+        caption: '**The second pass** Tim’s photo shows the tab at lower right. The operator moved it to the upper arrow and ran the part again.'
+      - src: /assets/sundance/edition-20261218/guide-change.png
+        alt: Two CAD views with red and green arrows at the lower ends of the formed guide.
+        caption: '**My proposal** I stopped the form sooner and cut the corner at an angle. The green arrow shows the change in CAD.'
 heroImage: /assets/sundance/full-pass-245/encore-product-family.webp
 synopsis:
   version: 1
   subtitle: Changing a drive without pulling the server out of the rack
   paragraphs:
   - id: brief
-    text: You had to be able to pull off the front panel, replace one of four hard drives and put the panel back on. The server had to stay in the rack and the other three drives had to stay put.
+    text: Pull off the front panel. Change one drive. Leave the other three in place. The tricky part was lining up a drive with a connector you couldn’t see.
   - id: role
-    text: As a senior mechanical design engineer at Kaleidescape, I worked on the chassis, the removable front and the drive rails. I coordinated those parts with our hardware team, Function Engineering and the shops making the tools. We had to get each drive past the formed edges of its bay and make sure it latched without losing the connection at the back.
+    text: As a senior mechanical design engineer at Kaleidescape, I worked on the chassis, removable front and drive rails. I laid out the connectors with our hardware team and worked with Function Engineering on the fit at both ends of the drive.
+cast:
+- name: Nathan Forster
+  role: Caught the risk of the drive touching a rib and checked the bay where the rail actually entered.
+  org: Kaleidescape
+  roster: key
+  linkedin: https://www.linkedin.com/in/nathan-forster-a83ab21
+  consent: editorial-approved
+- name: Mark McKenzie
+  role: Made the case for keeping the finger scoops and agreed to drop paint from the engineering parts.
+  org: Kaleidescape
+  roster: key
+  linkedin: https://www.linkedin.com/in/mark-mckenzie-b101ba
+  consent: editorial-approved
+- name: Greg Curry
+  role: Asked for the mechanical layout to locate the SATA connectors on the board.
+  org: Kaleidescape
+  roster: key
+  consent: unset
+- name: Colin Davis
+  role: Tested the printed rail, corrected the model of the grip as it bent and checked the tolerance analysis.
+  org: Function Engineering
+  roster: key
+  linkedin: https://www.linkedin.com/in/colinadavis
+  consent: editorial-approved
+- name: Trey DeArk
+  role: Prepared the tolerance analysis and sent the revised bezel frame and door models.
+  org: Function Engineering
+  roster: key
+  consent: unset
+- name: Jeff Neaves
+  role: Analyzed the snaps that held the front panel together.
+  org: Function Engineering
+  roster: key
+  consent: unset
+- name: Tim Menns
+  role: Showed why the end of the guide took two passes to form and reviewed the change to the corner.
+  org: Advanced Fabrication Technology
+  roster: key
+  consent: unset
+- name: Mike Subocz
+  role: Matched the perforation pattern to the tools in the shop.
+  org: MASS Precision
+  roster: key
+  linkedin: https://www.linkedin.com/in/mike-subocz-b747613
+  consent: editorial-approved
+- name: Kenny Arro
+  role: Brought up the difficulty of forming and tapping the dimple and asked about pressed-in hardware.
+  org: MASS Precision
+  roster: key
+  consent: unset
+- name: Cheryl Taylor
+  role: Separated tooling time from delivery time and confirmed the change to the rack ear estimate.
+  org: MASS Precision
+  roster: key
+  linkedin: https://www.linkedin.com/in/cheryl-taylor-830b8117
+  consent: editorial-approved
+- name: Roger Lee
+  role: Coordinated the mold reviews for the rail and bezel.
+  org: Yomura
+  roster: key
+  consent: unset
+- name: Kevin Smyth
+  role: Requested the AFT estimate and asked us to compare the first parts with the MASS prototypes.
+  org: Kaleidescape
+  roster: stakeholder
+  linkedin: https://www.linkedin.com/in/kevin-smyth-5581225
+  consent: editorial-approved
+- name: Amiee Rooney
+  role: Requested the approvals for the Yomura tooling order.
+  org: Kaleidescape
+  roster: stakeholder
+  consent: unset
+- name: Swapnil Patel
+  role: Corrected the calculation for background noise in the theater test.
+  org: Kaleidescape
+  roster: stakeholder
+  consent: unset
+- name: Peter Imler
+  role: Agreed to have the packing problem reviewed before the cosmetic shipment.
+  org: Solid Concepts
+  roster: stakeholder
+  linkedin: https://www.linkedin.com/in/peter-imler-6a4a1459
+  consent: editorial-approved
+- name: Jason Prior
+  role: Instructed the shop to ship the cast parts without paint or graphics.
+  org: Stratasys Direct Manufacturing
+  roster: stakeholder
+  consent: unset
 ---
 
 ## A place to put your fingers
 
-We had two rows of 3½-inch drives, two fans and a custom circuit board to fit in a box about ten inches deep. We tried the height of our Cinema One. That crowded the drives together and left us fighting for space around the button. We went to two rack units.
+Two rows of 3½-inch drives, two fans and a circuit board had to fit in a box about ten inches deep. At the height of our Cinema One, the drives crowded the front button. We went to two rack units.
 
-With a hinged door we would have needed room to swing it open. A detachable panel left the whole front clear. The scoops at the ends gave you a grip and let air in.
+A hinged door needed room to swing. A panel you could pull straight off left all four drives within reach.
 
-We were still debating those scoops in January. Would they make people think about a drive failing? Mark McKenzie liked the way the panel felt when he took it off. He also pointed out what would happen if you needed a special tool and couldn't find it. It would be easy to scratch the panel trying to get it off.
+In January we were still debating the finger scoops. Would they remind people that a disk could fail? [Mark McKenzie](https://www.linkedin.com/in/mark-mckenzie-b101ba) liked the feel of the panel coming off. He also knew what would happen if someone lost the special tool to remove it. They’d scratch the front trying to pry it loose.
+
+The scoops gave you a grip and let air in.
 
 ## Where the connectors had to land
 
-Before I could use the connector models to lay out the back of the box, I had to check them against the suppliers’ drawings. Some of the models were for a different version of the connector. A reset switch could look fine on the board and still be hard to reach through the back panel.
+Greg Curry needed my CAD files to place the SATA power and signal connectors on the main board. I checked the models against the suppliers’ drawings. Some showed the wrong version of the connector.
 
-I used a Design Control Document to give the electrical engineers a set of dimensions to review. It showed where the connectors sat relative to the edges of the board, how far they stuck out and where I needed room for the mounting hardware.
+My Design Control Document located each connector from the board edges and showed how far it had to stick through the panel. A reset switch that fit on the board could still be hard to reach.
 
-The September 2 revisions changed the reset switch dimension from 1.30 to 1.05 mm and moved the SATA power and data connectors 20 mm to the right. I signed off on the next two revisions, which added the height limit for components and changed the reference part for the Ethernet connector.
+On September 2 the reset switch dimension went from 1.30 to 1.05 mm. Both SATA connectors moved 20 mm to the right. I signed off on the next two revisions, covering component height and the reference part for the Ethernet connector.
 
 ## What came off with the front
 
-The front carried the board that lit the Kaleidescape logo. Behind the board was a sheet-metal plate. Between them we had two pieces of insulating film. One had to fit around a slot and two holes. The other had to stay clear of the air inlets.
+The board that lit the Kaleidescape logo came off with the panel. Two pieces of film insulated it from a sheet-metal backplate. One fit around a slot and two holes. The other had to clear the air inlets.
 
-I went through the construction with Nissha. We needed bosses for threaded inserts so we could screw the backplate down. If we left too much plastic around a boss, it would shrink as it cooled and leave a dimple on the side you saw.
+I worked with Nissha on the bosses for the threaded inserts. Too much plastic around a boss would leave a dimple on the face as it cooled.
 
-There were snaps in the front panel itself, too. Jeff Neaves modeled what happened when they flexed a millimeter during assembly. He suggested widening the opening in front of the middle snaps to 20 mm if we could spare the room. Those snaps only had to go together once.
-
-## A hard rail with a soft lining
-
-The rails on the drives had a different job. You could pull a drive out and slide it back in. The rails had to guide it straight to a connector you couldn't see. We also wanted to keep the vibration of four spinning disks out of the metal enclosure.
-
-The first prototype quotes brought up a good question. Were we getting the soft material as well as the hard plastic? Nathan Forster could check the shape with printed parts. He used stock rubber grommets on the prints.
-
-My job in January was to change the rails so the drive sat entirely on elastomer, with no hard plastic touching it, and to go back to shoulder screws. Two rails and four screws per drive made eight rails and sixteen screws in the box.
-
-I was responsible for changing the openings and air inlets in the bezel and for the corresponding changes to the blanking plate and drive frame. Function Engineering worked on the lead-ins and the features that held the drive in place.
-
-## A click at one end and a connection at the other
-
-When you pushed a drive home, the snap on the rail had to get past a catch just inside the bezel. At the other end of the drive, the SATA connector limited how far you could push.
-
-In January, T. DeArk at Function Engineering followed the dimensions from the catch through the chassis and the drive cage to the connector stop, then back through the drive and the rail. C. Davis checked the work.
-
-On the nominal dimensions we had half a millimeter to spare. Put the parts at the wrong ends of their tolerances and we could come up 0.36 mm short.
-
-We needed more room at the catch. We also had to check the wipe at the connector, the distance the electrical contacts slide against each other as they engage. Giving the drive more room to move at the front could cost us contact at the back.
-
-## Where the rails scraped
-
-When AFT measured the drive bay at the bends, the width was in tolerance. Nathan Forster pointed out that the rail had to fit at the entrance to the bay. On one chassis the widths there ranged from 117.6 to 118.6 mm against a nominal 118.
-
-The rail itself checked out. As you slid the drive in, though, it scraped on the long shelves formed into the sides of the cage. The width across the bends told us very little about what was happening at the edges of those shelves.
-
-We had another problem right at the front. On some parts the flange bent inward far enough that the bezel hooks couldn't engage. We went back to AFT with specific changes to the forming and the relief around the flange.
+Jeff Neaves at Function Engineering modeled the snaps inside the panel as they flexed a millimeter. He suggested widening the opening in front of the middle snaps to 20 mm if we had room. **Those snaps only had to go together once.**
 
 ## Getting parts we could build with
 
-In November the prototype parts arrived loose in bags. Some inserts were missing and three ribs had broken off one part. I had already worked around the missing inserts. I told Solid Concepts we could use that batch and asked them to take care of the problems before they shipped the cosmetic parts.
+**The first chassis.** In September I went to MASS Precision to see what we could make with the tools on hand. Kenny Arro suggested pressed-in hardware in place of a formed and tapped dimple. I agreed for the prototypes.
 
-The production rail took two shots to mold. A thin wall from the first shot could move under the pressure of the second. The hook had to come out in the right place after the part cooled. The shop quoted 45 days for that tool, the longest lead time on the list.
+[Mike Subocz](https://www.linkedin.com/in/mike-subocz-b747613) sent a perforation pattern two holes wide and ten long. Did I have to repeat the whole block? Mike said I could use any number of holes at that spacing.
 
-In February the paint on the cast prototypes was costing us too much time. Nathan reported that Hunter was having to file and scrape the parts just to put them together. I called Stratasys Direct and asked them to leave the paint and graphics off the next engineering parts. Jason Prior confirmed the change on February 26.
+I asked MASS to leave the gussets off the prototype rack ears, the brackets that bolt the chassis to the rack. [Cheryl Taylor](https://www.linkedin.com/in/cheryl-taylor-830b8117) confirmed the tool charge would come off the quote. The parts would still take close to four weeks.
+
+**The rail mold.** Yomura quoted 45 days, the longest lead time on my list. The hard plastic would go in first. The second shot of rubber could push a thin wall out of place and move the hook.
+
+Amiee Rooney asked for tooling approval. Mark approved the down payment. I asked Roger Lee to order the mold components while I finished the drawings. Yomura had the orders in November. We were still reviewing the molds in February as the industrial design changed.
+
+**The cast parts.** Three ribs had broken off one part in the November shipment from Solid Concepts. Some threaded inserts were missing. I’d worked around the inserts, so I told [Peter Imler](https://www.linkedin.com/in/peter-imler-6a4a1459) we could use the batch and asked him to address the packing before the cosmetic shipment.
+
+In Waterloo, [Nathan Forster](https://www.linkedin.com/in/nathan-forster-a83ab21) ran into the same problem I had. The painted parts took a lot of filing and scraping to fit. I called Stratasys Direct. Mark agreed to drop the paint. On February 26 Jason Prior confirmed he’d told the shop to ship without paint or graphics.
+
+## A hard rail with a soft lining
+
+[Colin Davis](https://www.linkedin.com/in/colinadavis) at Function Engineering and I had been working on the rail in parallel. We wanted to keep the vibration of four spinning disks out of the chassis.
+
+Nathan used stock rubber grommets on printed rails to check the shape. For the molded part I pulled the hard plastic away from the drive so it would sit on the rubber.
+
+On January 13 I sent Colin the assembly and my models for both shots. He sent his rail before he’d worked my latest changes into it.
+
+**We’d both spotted the hard contact.** In a marked-up section he’d drawn the same clearance I’d just added.
+
+Colin suggested shoulder screws. I’d used them before, and Nathan had found a less expensive source. In the movie, four shoulder screws attach the two rails to each drive.
+
+I sent Colin a fresh model the next morning. Function worked on the lead-ins and latch while I revised the bezel openings, air inlets, drive frame and blanking plate.
+
+## How hard would you have to squeeze?
+
+In the January snap study you squeezed a tab to release the drive. Colin’s example loaded from the back of a rack. Loading from the front left less room for fingers. He made the grip shallower. I asked how hard you’d have to squeeze.
+
+**The print.** Colin printed the rail in ABS. He could press the tab all the way to the drive with much less force than his analysis predicted.
+
+**The model.** I sent him a version with his changes roughed in. When Colin reran the analysis he found he’d forced the tip to travel in a straight line. As the rail bent, the tip needed to move sideways too.
+
+**The notch.** He freed the tip and ran the original shape again. That change alone brought the prediction much closer to the bench test. A notch let more of the revised rail bend and reduced the predicted force further.
+
+## A click at one end and a connection at the other
+
+The catch was at the front. The stop was at the back.
+
+Trey DeArk followed the dimensions from the catch through the chassis and drive cage to the SATA connector, then back through the drive and rail. Colin checked his calculation.
+
+At nominal dimensions we had **half a millimeter to spare**. Put the parts at the wrong ends of their tolerances and we could come up **0.36 mm short**.
+
+Giving the hook more travel meant checking the wipe at the back. How far would the electrical contacts still slide against each other as they engaged?
+
+## A little more room at the front
+
+Trey sent the revised bezel frame and door models on January 16. The following Monday I sent the assembly and drawings back to Function. I wanted to check the fit of the rubber around the shoulder screws.
+
+Nathan spotted a way vibration could bypass the rubber. A drive longer than the one in our model could touch a rib on the back of the blanking plate.
+
+On January 28 I shortened the rib on the drawing. That morning I also sent the shop a correction to the drive frame. I’d put the two rear mounting holes for the SATA connector in the wrong place.
+
+## Where the rails scraped
+
+**The rail checked out. So did the width at the bends.** The orange plastic still scraped the long shelves in the sheet metal.
+
+When [Kevin Smyth](https://www.linkedin.com/in/kevin-smyth-5581225) wanted a tooling estimate, Nathan sent Advanced Fabrication Technology (AFT) the earlier drawings. They showed the vents and formed guides I’d simplified for the first prototypes.
+
+I sent Nathan my notes on the first parts. He checked three chassis. AFT had measured at the bends. Nathan measured where you slid the drive in.
+
+On one chassis the four openings ranged from **117.6 to 118.6 mm** against **118.1 mm** in CAD. At the front, the flange also turned in far enough to keep the bezel hooks from catching.
+
+## A second pass through the tool
+
+Tim Menns at AFT sent me two samples of the drive guide. One had a step at the corner. The other took two passes through the tool.
+
+Could we live with the step, or could I change the corner? I sent him a model with a shorter form and a chamfer.
+
+On February 18 I got two replies, 46 minutes apart.
+
+**9:09 a.m.** Tim wrote back that it would work. AFT would use the change on the rest of the 35-piece run.
+
+**9:55 a.m.** The shop had already run the parts. My change would have to wait.
 
 ## What went into production
 
-We took both fixes through tolerance analysis and validation and into production. One let the rail latch while keeping the SATA connection. The other got the drive past the formed shelves and the bezel hooks over the flange.
+We took two fit corrections through tolerance analysis and validation and into production.
+
+**The latch and connector.** The rail could latch while the SATA contacts stayed engaged.
+
+**The formed parts.** The drive cleared the shelves and the bezel hooks caught over the flange.
 
 By early March I was arranging to hand over the CAD files on an external drive.
 
-We called the whole program Sundance. It included the Strato and Alto players. We settled on the product names late. When Kaleidescape [announced the Encore line](https://www.kaleidescape.com/news/EncoreLineAnnouncementPage/) that October, it called the server Terra. The four-drive assembly here is the one we worked on during development.
+We called the whole program Sundance. The product names came late. When Kaleidescape [announced the Encore line](https://www.kaleidescape.com/news/EncoreLineAnnouncementPage/) that October, the players were Strato and Alto. The server was Terra. The four-drive assembly here is the one we worked on during development.

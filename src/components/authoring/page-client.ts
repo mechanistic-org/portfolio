@@ -201,28 +201,35 @@ export function initializeAuthoringPage() {
 				open(group, Number(link.dataset.gridOpen), link);
 			}),
 		);
-		controls
-			.querySelector<HTMLButtonElement>('[data-mode="all"]')!
-			.addEventListener("click", (event) => {
-				grid.hidden = !grid.hidden;
-				(event.currentTarget as HTMLElement).setAttribute("aria-expanded", String(!grid.hidden));
-				(event.currentTarget as HTMLElement).textContent = grid.hidden
-					? `View all ${group.items.length}`
-					: "Hide overview";
-			});
-		controls
-			.querySelector<HTMLButtonElement>('[data-mode="compare"]')!
-			.addEventListener("click", (event) => {
-				video?.pause();
-				comparison.hidden = !comparison.hidden;
-				stage.hidden = !comparison.hidden;
-				thumbs.hidden = !comparison.hidden;
-				controls.querySelector<HTMLElement>(".gallery-paging")!.hidden = !comparison.hidden;
-				(event.currentTarget as HTMLElement).textContent = comparison.hidden
-					? "Compare two"
-					: "Single view";
-				if (!comparison.hidden) compare();
-			});
+		const startTogether = element.hasAttribute("data-overview");
+		const allButton = controls.querySelector<HTMLButtonElement>('[data-mode="all"]')!;
+		const compareButton = controls.querySelector<HTMLButtonElement>('[data-mode="compare"]')!;
+		const paging = controls.querySelector<HTMLElement>(".gallery-paging")!;
+		function showOverview(visible: boolean) {
+			grid.hidden = !visible;
+			allButton.setAttribute("aria-expanded", String(visible));
+			allButton.textContent = visible
+				? (startTogether ? "Single view" : "Hide overview")
+				: "View all " + group.items.length;
+			if (!startTogether) return;
+			// A short visual sequence occupies the same space as the viewer.
+			comparison.hidden = true;
+			compareButton.textContent = "Compare two";
+			paging.hidden = thumbs.hidden = stage.hidden = visible;
+		}
+		allButton.addEventListener("click", () => showOverview(grid.hidden));
+		if (startTogether) {
+			stage.before(controls);
+			showOverview(true);
+		}
+		compareButton.addEventListener("click", () => {
+			video?.pause();
+			if (startTogether && !grid.hidden) showOverview(false);
+			comparison.hidden = !comparison.hidden;
+			paging.hidden = thumbs.hidden = stage.hidden = !comparison.hidden;
+			compareButton.textContent = comparison.hidden ? "Compare two" : "Single view";
+			if (!comparison.hidden) compare();
+		});
 		comparison.querySelectorAll<HTMLSelectElement>("select").forEach((select) =>
 			select.addEventListener("change", () => {
 				choices[Number(select.dataset.compareSide)] = Number(select.value);
