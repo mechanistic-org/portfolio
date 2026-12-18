@@ -117,6 +117,22 @@
       "link_label": "What I wanted to see on a first article"
     },
     {
+      "id": "ksystem-120-2008-08-14",
+      "date": "2008-08-14",
+      "date_label": "August 14, 2008",
+      "date_basis": "Dated correspondence. The dates mark the discussion, not a production change.",
+      "title": "Making room for the tool",
+      "summary": "Leanne Santos proposed a wider bridge on the chassis so she could use a tool that cleared the next feature.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-808128dd4896"
+      ],
+      "anchor": "getting-the-board-out-again",
+      "link_label": "Getting the board out again"
+    },
+    {
       "id": "AC01",
       "date": "2008-10-01",
       "date_label": "October 1–6, 2008",
@@ -310,6 +326,23 @@
       "link_label": "Light through the curved front"
     },
     {
+      "id": "ksystem-120-2009-02-28",
+      "date": "2009-02-28",
+      "date_label": "February 28–March 2, 2009",
+      "date_basis": "Dated correspondence. The dates mark the discussion, not a production change.",
+      "title": "What the inspection report meant",
+      "summary": "I asked about a reported approval for the covers. Cristina Soto explained that the dimensions still needed review.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-808128dd4896"
+      ],
+      "anchor": "what-i-wanted-to-see-on-a-first-article",
+      "link_label": "What I wanted to see on a first article",
+      "end_date": "2009-03-02"
+    },
+    {
       "id": "ksystem-120-0177d7d66a65",
       "date": "2009-03",
       "date_label": "March 2009",
@@ -344,15 +377,16 @@
     {
       "id": "ksystem-120-23712e313cd8",
       "date": "2009-03-10",
-      "date_label": "March 10-24, 2009",
+      "date_label": "March 10–24, 2009",
       "date_basis": "Displayed dated interval retained; individual source actions and states remain separate.",
-      "title": "Checking stock at the supplier",
-      "summary": "I flagged the hole locations, dimples and DVD tray flange.",
+      "title": "Checking the parts in stock",
+      "summary": "I reported the rack holes, shallow dimples and bent control board. Later I asked the shop to check parts from stock. Cristina reported uneven mounting surfaces on some brackets.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-84d26b1132f0"
+        "EV-84d26b1132f0",
+        "EV-808128dd4896"
       ],
       "end_date": "2009-03-24",
       "anchor": "after-the-launch",
@@ -375,6 +409,38 @@
       "link_label": "Light through the curved front"
     },
     {
+      "id": "ksystem-120-2009-03-24",
+      "date": "2009-03-24",
+      "date_label": "March 24, 2009",
+      "date_basis": "Dated correspondence. The dates mark the discussion, not a production change.",
+      "title": "A change to the cutting sequence",
+      "summary": "I asked Sanmina to cut the edge of the cover after forming the dimples. Cristina reported that the shop had changed the program.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-808128dd4896"
+      ],
+      "anchor": "when-to-cut-the-edge",
+      "link_label": "When to cut the edge"
+    },
+    {
+      "id": "ksystem-120-2009-03-26",
+      "date": "2009-03-26",
+      "date_label": "March 26, 2009",
+      "date_basis": "Dated correspondence. The dates mark the discussion, not a production change.",
+      "title": "The double bend",
+      "summary": "Michael Clader pointed out the two bends that set the height of the mounting flange on the DVD bracket.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-808128dd4896"
+      ],
+      "anchor": "after-the-launch",
+      "link_label": "After the launch"
+    },
+    {
       "id": "ksystem-120-78145dc926e6",
       "date": "2009-05-07",
       "date_label": "May 7-11, 2009",
@@ -388,8 +454,8 @@
         "EV-84d26b1132f0"
       ],
       "end_date": "2009-05-11",
-      "anchor": "after-the-launch",
-      "link_label": "After the launch"
+      "anchor": "when-to-cut-the-edge",
+      "link_label": "When to cut the edge"
     },
     {
       "id": "ksystem-120-d70903066f43",
@@ -404,8 +470,8 @@
       "source_ids": [
         "EV-84d26b1132f0"
       ],
-      "anchor": "after-the-launch",
-      "link_label": "After the launch"
+      "anchor": "when-to-cut-the-edge",
+      "link_label": "When to cut the edge"
     },
     {
       "id": "ksystem-120-f527823ef8ba",
@@ -427,12 +493,13 @@
   "clusters": [],
   "verification": {
     "method": "Original event IDs and date precision preserved. New dates from the identified sources.",
-    "scope": "Article, selected media, attributions and event links.",
+    "scope": "Erik approved the 29 displayed events for publication on December 18, 2026.",
     "source_chronologies": [
       "EV-84d26b1132f0",
-      "EV-e5f147950699"
+      "EV-e5f147950699",
+      "EV-808128dd4896"
     ],
-    "prominent_event_count": 25,
-    "reviewed_on": "2026-12-17"
+    "prominent_event_count": 29,
+    "reviewed_on": "2026-12-18"
   }
 }
