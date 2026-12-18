@@ -956,371 +956,120 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
   },
   "kserver-1500": {
     "sections": {
-      "product": "a-server-built-around-removable-storage",
-      "mechanical": "keeping-the-drawing-and-the-built-part-aligned",
-      "power": "a-replacement-power-supply-is-a-system-decision",
-      "compute": "choosing-the-next-motherboard",
-      "storage": "qualifying-drives-in-the-enclosure",
-      "outcome": "what-the-record-establishes",
-      "curation-6": "proposed-development-timeline"
+      "rack": "the-rack-ear",
+      "shop": "what-the-next-shop-would-need",
+      "trim": "ten-thousandths-of-an-inch",
+      "drives": "four-drives-in-one-rack-unit",
+      "board": "a-board-with-four-ports",
+      "power": "a-power-supply-that-touched-the-lid"
     },
-    "media": {
-      "H258-F01": {
+    "media": {},
+    "scenes": [],
+    "inlineGalleries": [
+      {
         "galleryId": "full_pass_258_h258-f01",
-        "src": "/assets/kserver-1500/full-pass-258/server-closed.jpg"
+        "before": "rack",
+        "countLabel": "images"
       },
-      "H258-F02": {
+      {
+        "galleryId": "ks15-rack-ear",
+        "before": "shop",
+        "countLabel": "images"
+      },
+      {
         "galleryId": "full_pass_258_h258-f02",
-        "src": "/assets/kserver-1500/full-pass-258/server-cartridges.jpg"
+        "before": "trim",
+        "countLabel": "images"
       },
-      "H258-F03": {
+      {
         "galleryId": "full_pass_258_h258-f03",
-        "src": "/assets/kserver-1500/full-pass-258/disk-cartridge.jpg"
+        "before": "drives",
+        "countLabel": "images"
       }
-    },
-    "scenes": [
-      {
-        "key": "product",
-        "parent": "product",
-        "eyebrow": "Product and service access",
-        "left": {
-          "kind": "none"
-        },
-        "media": [
-          "H258-F02"
-        ]
-      },
-      {
-        "key": "mechanical",
-        "parent": "mechanical",
-        "eyebrow": "Mechanical sustaining",
-        "left": {
-          "kind": "none"
-        },
-        "media": []
-      },
-      {
-        "key": "power",
-        "parent": "power",
-        "eyebrow": "Power-supply evaluation",
-        "left": {
-          "kind": "none"
-        },
-        "media": []
-      },
-      {
-        "key": "compute",
-        "parent": "compute",
-        "eyebrow": "Compute alternatives",
-        "left": {
-          "kind": "none"
-        },
-        "media": []
-      },
-      {
-        "key": "storage",
-        "parent": "storage",
-        "eyebrow": "Storage qualification",
-        "left": {
-          "kind": "none"
-        },
-        "media": [
-          "H258-F03"
-        ]
-      },
-      {
-        "key": "outcome",
-        "parent": "outcome",
-        "eyebrow": "Documented outcomes",
-        "left": {
-          "kind": "none"
-        },
-        "media": []
-      },
-      {
-        "key": "curation-6",
-        "eyebrow": "KSERVER-1500 1U Server",
-        "left": {
-          "kind": "none"
-        },
-        "media": [],
-        "mediaLabel": "Proposed development timeline"
-      }
-    ],
-    "featured": [],
-    "breakout": {
-      "eyebrow": "Product form, removable storage and sustaining decisions",
-      "description": "Archive product photographs show the enclosed server, its front-access storage and the removable disk cartridge."
-    }
+    ]
   },
   "kserver-5000": {
     "sections": {
-      "package": "fourteen-drives-behind-the-front-door",
-      "cooling": "a-cooler-choice-constrained-by-the-schedule",
-      "adapter": "making-the-power-supply-adapter-explicit",
-      "inspection": "checking-the-requirement-behind-an-apparent-defect",
-      "validation": "qualification-remained-a-team-effort",
-      "continuity": "keeping-drawings-aligned-with-production",
-      "curation-6": "proposed-development-timeline"
+      "package": "behind-the-front-door",
+      "door": "three-parts-on-one-drawing",
+      "front": "four-cartons-of-front-panels",
+      "cooling": "a-heatsink-held-down-by-gravity",
+      "drives": "clean-test-logs-and-a-warning",
+      "adapter": "the-two-missing-holes",
+      "fit": "what-still-had-to-fit"
     },
-    "media": {
-      "f01": {
+    "media": {},
+    "scenes": [],
+    "inlineGalleries": [
+      {
         "galleryId": "full_pass_259_f01",
-        "src": "/assets/kserver-5000/full-pass-259/fourteen-drive-access.webp"
+        "before": "door"
       },
-      "f02": {
+      {
         "galleryId": "full_pass_259_f02",
-        "src": "/assets/kserver-5000/full-pass-259/door-hinge.webp"
+        "before": "front"
       },
-      "f03": {
-        "galleryId": "full_pass_259_f03",
-        "src": "/assets/kserver-5000/full-pass-259/internal-fan-layout.webp"
-      },
-      "f04": {
+      {
         "galleryId": "full_pass_259_f04",
-        "src": "/assets/kserver-5000/full-pass-259/glow-section.webp"
+        "before": "cooling"
       },
-      "f05": {
+      {
+        "galleryId": "full_pass_259_f03",
+        "before": "drives"
+      },
+      {
         "galleryId": "full_pass_259_f05",
-        "src": "/assets/kserver-5000/full-pass-259/fabrication-half-shears.webp"
+        "before": "fit"
       }
-    },
-    "scenes": [
-      {
-        "key": "package",
-        "eyebrow": "Product package and inherited architecture",
-        "left": {
-          "kind": "none"
-        },
-        "media": [
-          "f01",
-          "f02",
-          "f04"
-        ]
-      },
-      {
-        "key": "cooling",
-        "eyebrow": "Cooling alternatives and evaluation",
-        "left": {
-          "kind": "none"
-        },
-        "media": [
-          "f03"
-        ]
-      },
-      {
-        "key": "adapter",
-        "eyebrow": "Model and fabrication drawing",
-        "left": {
-          "kind": "none"
-        },
-        "media": [
-          "f05"
-        ]
-      },
-      {
-        "key": "inspection",
-        "eyebrow": "Manufacturing clarification and open verification",
-        "left": {
-          "kind": "none"
-        },
-        "media": []
-      },
-      {
-        "key": "validation",
-        "eyebrow": "Electrical and drive-test boundaries",
-        "left": {
-          "kind": "none"
-        },
-        "media": []
-      },
-      {
-        "key": "continuity",
-        "eyebrow": "Supplier and drawing continuity",
-        "left": {
-          "kind": "none"
-        },
-        "media": []
-      },
-      {
-        "key": "curation-6",
-        "eyebrow": "KSERVER-5000",
-        "left": {
-          "kind": "none"
-        },
-        "media": [],
-        "mediaLabel": "Proposed development timeline"
-      }
-    ],
-    "featured": [],
-    "breakout": {
-      "eyebrow": "A familiar face, a dense package and a fabrication detail",
-      "description": "Product photographs, an inherited assembly view and two drawing details connect the server package to its service and manufacturing interfaces."
-    }
+    ]
   },
   "kplayer-300": {
     "sections": {
-      "designing-the-complete-player": "designing-the-complete-player",
-      "openings-without-exposing-the-interior": "openings-without-exposing-the-interior",
-      "a-continuous-shield-inside-a-plastic-enclosure": "a-continuous-shield-inside-a-plastic-enclosure",
-      "tuning-the-blue-glow-and-isolating-the-fans": "tuning-the-blue-glow-and-isolating-the-fans",
-      "reviewing-the-enclosure-as-a-system": "reviewing-the-enclosure-as-a-system",
-      "power-supplies-and-the-rear-shield-interface": "power-supplies-and-the-rear-shield-interface",
-      "changing-the-mounting-hardware": "changing-the-mounting-hardware",
-      "testing-the-required-installation": "testing-the-required-installation",
-      "from-kplayer-300-to-m300": "from-kplayer-300-to-m300",
-      "curation-9": "proposed-development-timeline",
-      "curation-10": "undated-records"
+      "product": "designing-the-complete-player",
+      "lid": "air-through-the-lid",
+      "light": "the-blue-light-across-the-front",
+      "mold": "getting-the-feet-out-of-the-mold",
+      "plate": "two-openings-in-the-same-shield",
+      "wall": "behind-the-display",
+      "shelf": "two-players-on-one-shelf",
+      "cool": "cooling-the-players-in-a-rack",
+      "height": "the-height-of-five-shelves",
+      "next": "from-kplayer-300-to-m300"
     },
-    "media": {
-      "KP269-F01": {
+    "media": {},
+    "scenes": [],
+    "inlineGalleries": [
+      {
         "galleryId": "kplayer-architecture",
-        "src": "/assets/kplayer-300/reviewed-design/kplayer-300-exploded-01-xl.webp"
+        "before": "lid",
+        "countLabel": "images"
       },
-      "KP269-F02": {
+      {
         "galleryId": "kplayer-bezel",
-        "src": "/assets/kplayer-300/product-and-installation/kplayer-300-detail-01-xl.webp"
+        "before": "mold",
+        "countLabel": "images"
       },
-      "KP269-F03": {
+      {
         "galleryId": "kplayer-product",
-        "src": "/assets/kplayer-300/product-and-installation/kplayer-300-detail-02-xl.webp"
+        "before": "plate",
+        "countLabel": "images"
       },
-      "KP269-F04": {
-        "galleryId": "kplayer-product",
-        "src": "/assets/kplayer-300/product-and-installation/kplayer-300-detail-03-xl.webp"
-      },
-      "KP269-F05": {
+      {
         "galleryId": "kplayer-installation",
-        "src": "/assets/kplayer-300/product-and-installation/kplayer-300-context-05-xl.webp"
+        "before": "cool",
+        "countLabel": "images"
       },
-      "KP269-F06": {
-        "galleryId": "kplayer-installation",
-        "src": "/assets/kplayer-300/product-and-installation/kplayer-300-context-06-xl.webp"
+      {
+        "galleryId": "kplayer-stack",
+        "before": "next",
+        "countLabel": "drawings"
       },
-      "KP269-F07": {
-        "galleryId": "kplayer-installation",
-        "src": "/assets/kplayer-300/product-and-installation/kplayer-300-context-07-xl.webp"
-      },
-      "KP269-F08": {
+      {
         "galleryId": "kplayer-system",
-        "src": "/assets/kplayer-300/product-and-installation/kplayer-300-context-04-md.webp"
+        "before": null,
+        "countLabel": "images"
       }
-    },
-    "scenes": [
-      {
-        "key": "designing-the-complete-player",
-        "eyebrow": "Product development",
-        "left": {
-          "kind": "context"
-        },
-        "media": [
-          "KP269-F03"
-        ]
-      },
-      {
-        "key": "openings-without-exposing-the-interior",
-        "eyebrow": "Product development",
-        "left": {
-          "kind": "none"
-        },
-        "media": [
-          "KP269-F01"
-        ]
-      },
-      {
-        "key": "a-continuous-shield-inside-a-plastic-enclosure",
-        "eyebrow": "Product development",
-        "left": {
-          "kind": "none"
-        },
-        "media": [
-          "KP269-F01"
-        ]
-      },
-      {
-        "key": "tuning-the-blue-glow-and-isolating-the-fans",
-        "eyebrow": "Product development",
-        "left": {
-          "kind": "none"
-        },
-        "media": [
-          "KP269-F02"
-        ]
-      },
-      {
-        "key": "reviewing-the-enclosure-as-a-system",
-        "eyebrow": "Product development",
-        "left": {
-          "kind": "none"
-        },
-        "media": []
-      },
-      {
-        "key": "power-supplies-and-the-rear-shield-interface",
-        "eyebrow": "Product development",
-        "left": {
-          "kind": "none"
-        },
-        "media": [
-          "KP269-F04"
-        ]
-      },
-      {
-        "key": "changing-the-mounting-hardware",
-        "eyebrow": "Product development",
-        "left": {
-          "kind": "none"
-        },
-        "media": [
-          "KP269-F05"
-        ]
-      },
-      {
-        "key": "testing-the-required-installation",
-        "eyebrow": "Product development",
-        "left": {
-          "kind": "none"
-        },
-        "media": [
-          "KP269-F06",
-          "KP269-F07"
-        ]
-      },
-      {
-        "key": "from-kplayer-300-to-m300",
-        "eyebrow": "Product development",
-        "left": {
-          "kind": "none"
-        },
-        "media": [
-          "KP269-F03",
-          "KP269-F08"
-        ]
-      },
-      {
-        "key": "curation-9",
-        "eyebrow": "KPLAYER-300",
-        "left": {
-          "kind": "none"
-        },
-        "media": [],
-        "mediaLabel": "Proposed development timeline"
-      },
-      {
-        "key": "curation-10",
-        "eyebrow": "KPLAYER-300",
-        "left": {
-          "kind": "none"
-        },
-        "media": [],
-        "mediaLabel": "Undated records"
-      }
-    ],
-    "featured": [],
-    "breakout": {
-      "eyebrow": "Project views",
-      "description": "Mechanical architecture, product details and installation views."
-    }
+    ]
   },
   "makeline": {
     "sections": {

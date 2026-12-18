@@ -47,6 +47,23 @@
 		"action": "See the chute tests",
 		"anchor": "make-the-path-visible"
 	},
+	"kplayer-300": {
+		"hero": "/assets/kplayer-300/product-and-installation/kplayer-300-context-07-xl.webp",
+		"fit": "product",
+		"question": "Would five shelves run a tenth of an inch too tall?",
+		"summary": "A dealer read 1.77 inches on a drawing. A rack space is 1.75. I drew the stack in section to show how the players nested.",
+		"action": "See the five shelves",
+		"anchor": "the-height-of-five-shelves",
+		"figure": {
+			"alt": "The cutaway shows why the curved top of each player clears the shelf above it.",
+			"panels": [
+				{
+					"src": "/assets/kplayer-300/edition-20261218/stack.png",
+					"caption": "KSHELF-300 · 1.75 inches per shelf"
+				}
+			]
+		}
+	},
 	"kplayer-6000": {
 		"hero": "project",
 		"question": "Why did the door stick when it was centered?",
@@ -63,6 +80,44 @@
 				{
 					"src": "/assets/kplayer-6000/edition-20261218/spring-iso.png",
 					"caption": "The new spring · May 28"
+				}
+			]
+		}
+	},
+	"kserver-1500": {
+		"hero": "project",
+		"label": "KSERVER-1500",
+		"question": "Could a new shop build this lid from the CAD file?",
+		"summary": "I sent Rob Wudrick the model. He sent back a photo of a detail the shop was already making differently.",
+		"action": "Compare the model and the lid",
+		"anchor": "media-ks15-rack-ear",
+		"figure": {
+			"alt": "The raised rectangle to the left of the slot is solid in the model and open behind on the lid.",
+			"panels": [
+				{
+					"src": "/assets/kserver-1500/edition-20261218/model.png",
+					"caption": "The model I sent Rob"
+				},
+				{
+					"src": "/assets/kserver-1500/edition-20261218/hardware.jpg",
+					"caption": "The lid the shop made"
+				}
+			]
+		}
+	},
+	"kserver-5000": {
+		"hero": "project",
+		"label": "KSERVER-5000",
+		"question": "Why did a hundred adapters fail inspection for two missing holes?",
+		"summary": "I drew those two circles to show the shop how to line up the plates for welding. The screws went somewhere else.",
+		"action": "Read the drawing",
+		"anchor": "the-two-missing-holes",
+		"figure": {
+			"alt": "An assembly drawing shows how two plates fit together around the power inlet.",
+			"panels": [
+				{
+					"src": "/assets/kserver-5000/full-pass-259/fabrication-half-shears.webp",
+					"caption": "The two alignment features sit diagonally across from each other."
 				}
 			]
 		}

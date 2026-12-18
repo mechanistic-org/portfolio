@@ -24,6 +24,114 @@ forensic_summary:
   trigger: A compact player had to accommodate rack-shelf and behind-display installation while meeting Kaleidescape’s visual identity.
   intervention: Designed the enclosure, shielding, illumination, electronics placement, cooling and mounting systems; developed packaging through PSU, EMI and thermal iterations.
   result: KPLAYER-300 entered production and evolved into M300 with largely retained physical design and a changed media-processing architecture.
+synopsis:
+  version: 1
+  subtitle: Two players in one rack space
+  paragraphs:
+  - id: brief
+    text: I designed and engineered Kaleidescape’s KPLAYER-300, known internally as Mercury. The compact player had to work in a rack shelf and behind a display, which we expected to be one of its most common installations.
+  - id: role
+    text: My work ran from the shape of the case and the layout of the circuit board to the hardware that held the player on the wall. The M300 shown here came next. The two players looked almost identical.
+cast:
+- name: Greg Curry
+  role: Found the broken electrical paths in the coating, traced noise to the Ethernet connection and checked the glow settings.
+  org: Kaleidescape
+  roster: key
+  consent: unset
+- name: Adrian Fung
+  role: Worked with Greg at the lab to isolate the Ethernet jack and pass the conducted emissions test.
+  org: Kaleidescape
+  roster: key
+  consent: unset
+- name: Sean Paul
+  role: Compared the front lighting on Mercury and Apollo and recommended keeping the resistor values.
+  org: Kaleidescape
+  roster: key
+  consent: unset
+- name: Michael Clader
+  role: Checked the conductive coating at Proworks and handled the records for the replacement fasteners.
+  org: Kaleidescape
+  roster: key
+  consent: unset
+- name: Sandra Twist
+  role: Inspected the first shipment of molded parts with Michael.
+  org: Kaleidescape
+  roster: key
+  consent: unset
+- name: Nathan Forster
+  role: Tested the players in a crowded rack and compared shelf vent patterns.
+  org: Kaleidescape
+  roster: key
+  linkedin: https://www.linkedin.com/in/nathan-forster-a83ab21
+  consent: editorial-approved
+- name: Ali Hussaini
+  role: Spotted how the air moving through the test chamber could skew the cooling results.
+  org: Kaleidescape
+  roster: key
+  consent: unset
+- name: Rob Wudrick
+  role: Coordinated lab hardware, recorded the shelf design decisions and reported the parts list release.
+  org: Kaleidescape
+  roster: key
+  linkedin: https://www.linkedin.com/in/robwudrick
+  consent: editorial-approved
+- name: John Lio
+  role: Found the rack screw interference and raised the clearance question above the stack.
+  org: Kaleidescape
+  roster: key
+  consent: unset
+- name: Linus Wong
+  role: Brought back the dealer’s question and asked me to show several shelves together.
+  org: Kaleidescape
+  roster: key
+  consent: unset
+- name: Gabe Cohn
+  role: Revised the rear shield and updated the coating drawings.
+  org: Argyle Design
+  roster: key
+  consent: unset
+- name: Weddy Wang
+  role: Worked through the molding and coating problems and checked which fasteners the supplier could make.
+  org: Steman
+  roster: key
+  consent: unset
+- name: Ken Eddleman
+  role: Explained how the shop shortened a rib to clear the forming die.
+  org: Prompt Precision
+  roster: key
+  consent: unset
+- name: Cheryl Taylor
+  role: Sent me the quotes for the June rack shelf prototypes.
+  org: MASS Precision
+  roster: stakeholder
+  linkedin: https://www.linkedin.com/in/cheryl-taylor-830b8117
+  consent: editorial-approved
+- name: Pratish Shah
+  role: Reviewed the bracket views and recommended mounting the player with the cables at the top.
+  org: Kaleidescape
+  roster: stakeholder
+  consent: unset
+- name: Steven Baird
+  role: Drafted the installation instructions with the illuminated end at the bottom.
+  org: Kaleidescape
+  roster: stakeholder
+  consent: unset
+- name: James Kleist
+  role: Asked for safety testing in both vertical orientations.
+  org: Kaleidescape
+  roster: stakeholder
+  linkedin: https://www.linkedin.com/in/jameskleist
+  consent: editorial-approved
+- name: Amiee Rooney
+  role: Asked the supplier to keep making the original bracket during the changeover.
+  org: Kaleidescape
+  roster: stakeholder
+  consent: unset
+- name: Ivan Maltz
+  role: Approved the build of 25 prototype shelves.
+  org: Kaleidescape
+  roster: stakeholder
+  consent: unset
 cyberspace:
   enable: true
   layout: linear
@@ -82,6 +190,17 @@ cyberspace:
         src: /assets/kplayer-300/product-and-installation/kplayer-300-context-07-xl.webp
     title: Mounting and rack installation
     deck: []
+  - id: kplayer-stack
+    type: gallery
+    data:
+      columns: 1
+      layout: masonry
+      images:
+      - alt: Five KSHELF-300 shelves. In section on the left, the curved top of each player fits under the raised middle of the shelf above. On the right the rack ears line up.
+        caption: KSHELF-300, August 22, 2008. At left, 1.72 + 0.03 inches. At right, 1.71 + 0.04. Both give the same 1.75 inches between shelves.
+        src: /assets/kplayer-300/edition-20261218/stack.png
+    title: Five shelves in section
+    deck: []
   - id: kplayer-system
     type: gallery
     data:
@@ -97,84 +216,80 @@ cyberspace:
 
 ## Designing the complete player
 
-I designed and engineered Kaleidescape’s KPLAYER-300, known internally as Mercury. The compact player had to work in a rack shelf and behind a display, which we expected to be one of its most common installations.
+I shaped the enclosure and did the mechanical layout and placement of the main circuit board, right down to where each connector came through the back. I designed the shielding, the vents, the custom fans and their mounts, the feet and the mounting hardware. At the front I had to get an even blue glow across a curved face.
 
-My work spanned the enclosure surfacing and blinded vent pattern, the EMI liners and Acheson coating on the plastics, the glow board's LED spacing and offset, and the main PCB's mechanical layout and placement. I also designed the custom feet, fans, cooling system, fan grommets and mounting hardware.
+The exploded view shows how closely those jobs were tied together. Follow the slots in the top through the metal liner. Now look at the two fans just behind the light board.
 
-The mechanical interface drawings brought the enclosure and electronics together: board mounting points, connector openings, component clearances and the glow board's physical envelope. Separate parts handled the translucent front screen, the IR window and the fan mounting bracket. These details had to work together within the compact housing.
+## Air through the lid
 
-## Openings without exposing the interior
+I designed the vents as a labyrinth. Air could get through, but you couldn’t look straight in and see the electronics.
 
-The enclosure used a blinded, labyrinth vent pattern. It provided ventilation while concealing the interior, making the openings part of the player's appearance as well as its cooling system. The Acheson coating on the plastic parts tied the metallic liners together into an integral Faraday-cage shield.
+The plastic case also had to serve as an electrical shield. I used Acheson conductive paint to tie the metal liners together. In May 2008, during an emissions test, Greg Curry pressed down on the middle of the rear edge of the lid. The remaining emissions dropped enough to pass while he held it down.
 
-## A continuous shield inside a plastic enclosure
+Greg found loose fits at the fan bracket and rear panel. Paint inside four rows of vents had no electrical connection to the rest of the coating. We moved resistance checks into the inner rows. I clarified for Weddy Wang at Steman where we wanted small ribs in the base to squeeze against the metal. They belonged in the fan groove alone.
 
-That continuity depended on the interfaces. On June 9, 2008, Greg Curry reported inconsistent coating in the grooves and loose fits around the fan bracket and rear panel. On July 7, he separately found inner vent surfaces electrically disconnected from the surrounding coating. The drawings needed to communicate both the coating and the places where the supplier should measure resistance. The masking illustrations called for conductive coating through the front and rear mating grooves while keeping it out of view through the exterior vents.
+I asked for a change from a nickel coating to a copper formulation. By October Greg was still asking whether Steman had agreed to the extra test points. The top and base drawings I have at revision 4 specify different coatings.
 
-I worked with Greg and Argyle to turn those observations into drawing changes. During the July plastics review, we considered crush ribs to improve contact at both the fan and rear-panel grooves. The subsequent clarification limited the base change to the fan groove. Greg also redirected the resistance checks into the inner vent rows, where the earlier sample checks had missed disconnected coating.
+## The blue light across the front
 
-The coating process continued to evolve. Early drawings specified Acheson Electrodag 550; in July I requested 599-Y2000 and Gabe returned updated drawings. The accompanying data sheets describe different nickel and copper coating systems. The retained revision 4 top and base drawings still differ on that callout, so they do not establish one final coating specification for every production part.
+I adjusted the spacing of the LEDs on the glow board and their distance from the translucent screen. Sean Paul photographed Mercury alongside our larger [Apollo player](/projects/kplayer-6000/) at a series of brightness settings. He recommended keeping the resistors we had. Greg agreed we could keep the default setting too.
 
-## Tuning the blue glow and isolating the fans
+Just behind that board, I isolated the fans on elastomer grommets to cut down on vibration and noise.
 
-The same enclosure had to meet Kaleidescape's blue-glow identity. I tuned the LED spacing and offset, while the hardware team evaluated LEDs and electrical drive settings. In a June 12 comparison with Apollo, Sean Paul recommended retaining the current resistor values and default setting, and Greg agreed. The elastomeric fan grommets addressed another part of the experience by isolating vibration and reducing noise.
+## Getting the feet out of the mold
 
-## Reviewing the enclosure as a system
+I specified a softer blue material for the feet. The parts stuck in the mold. Weddy suggested adding two pins. I called them ejector pins and he corrected me. They were pullers. The undercut on each pin would hold the foot on the core side as the mold opened. Then it could be ejected.
 
-The mechanical change sheets brought cosmetic and functional issues into the same review: highlight-line alignment, texture, vent fill, short bosses, panel fit, coating coverage and fan-grommet compression. I coordinated updated drawings with Argyle and the manufacturing team so that the supplier's parts, inspection instructions and released files could be compared against the same design intent.
+A small dimple in the center of the lid cost Steman 400 tops. Steman made another 400 after the tooling change. The first 200 sets Weddy sent to Proworks had the new ribs on the tops and the earlier bases without them. Michael Clader and Sandra Twist inspected the parts there. Michael checked the coating and gave Steman the go-ahead to coat and paint the next batch.
 
-The build also depended on approvals outside the drawing set. The June schedule was explicitly tentative. A July 1 shortage list still carried mechanical-part approvals, unreleased labels and packaging details, alongside permission to obtain quotes and place orders for mounting brackets. Those entries tracked different stages of preparation; an approved order did not establish that a part had arrived.
+The front and rear views here show the M300, the player that followed Mercury.
 
-The feet exposed another manufacturing tradeoff. An earlier foot drawing specified Santoprene 211-64; in July I confirmed the softer 201-64 material and blue color, then worked through adhesive size and primer application with the supplier. The softer parts stuck in the mold. Weddy proposed small pullers to retain them on the core side during molding, and corrected our initial description of those features as ejector pins.
+## Two openings in the same shield
 
-Production preparation did not advance as one clean revision. On July 22, Weddy reported scrapping 400 top shells because of a small central dimple and sending a 200-set plastics lot to Proworks with modified tops and unmodified bases. The next day, Michael Clader reported inspecting that shipment with Sandra Twist and approved further coating and painting. Those were supplier-part decisions, separate from finished-player delivery.
+We had trouble with the first power supplies. I had to allow for different bodies, connectors and cable routes as we tried alternatives. In June, with the Ault supply connected, Mercury failed a test for electrical noise on the Ethernet cable.
 
-## Power supplies and the rear-shield interface
+Greg traced the noise from the external supply through the shield to the Ethernet jack. He and Adrian Fung isolated the jack from the metal backplate at the lab. That configuration passed.
 
-Initial power-supply problems forced us to evaluate several types, with different bodies, connections and cable routes to accommodate. A measured sample did not always match its supplied dimensions. Ault was the team's stated choice in early June, while alternate supplies and their mounting brackets remained part of the development work.
+Greg wanted at least half a millimeter of clearance around the jack, even with the parts at the limits of their tolerances. Gabe Cohn at Argyle sent the revised shield files. I overlaid the old outline in white and the new one in red. The tabs were gone. I reported a millimeter of clearance all around.
 
-During EMI testing in June, Greg Curry and Adrian Fung reported a LAN-conducted emissions pass after isolating the Ethernet connector from the metal rear plate. Gabe Cohn supplied revised shield CAD, and I compared the old and new geometry as the clearance requirement moved into the mechanical design. The reported pass applied to the configuration under test.
+Two days later Greg asked me to put a dimple in that same plate. At the socket for the external infrared receiver, he wanted the metal to touch the nut.
 
-The broader test program continued after that fix. June meeting minutes still described immunity and CSA work in progress. July 2 minutes reported EMC completion for Mercury with the Ault supply while alternate supplies remained under evaluation. By July 16, the minutes reported CSA completion and receipt of its reports. The July 23 update repeated that status and recorded a verbal EMC pass with the written report still due. These were contemporaneous progress reports; the underlying reports would be needed to identify the exact certified configuration.
+## Behind the display
 
-## Changing the mounting hardware
+Which way up would you hang it? Steven Baird drafted the instructions with the glow at the bottom and the cables at the top. Pratish Shah favored that orientation. [James Kleist](https://www.linkedin.com/in/jameskleist) figured some installers would turn it around and asked for safety testing both ways. I gave [Rob Wudrick](https://www.linkedin.com/in/robwudrick) the fastener sizes for the lab brackets. Our July meeting minutes recorded that the CSA reports had come in.
 
-The mounting hardware also evolved. An existing screw protruded too far, while shortening its thread raised manufacturing concerns. I developed replacement options and updated the design files and KPLAYER-300 BOM. July and August drawings show an inner-screw arrangement followed by a custom clinch stud, even where the revision label stayed the same. Michael Clader handled record locking and ECO follow-up, and Amiee Rooney asked to keep the existing hardware available while the replacement went through prototype review.
+One of our shoulder screws stuck out too far. I worked up an alternative in two pieces and changed the bill of materials on July 30. Michael locked the new part records. A few days later Weddy confirmed what I’d heard from suppliers here. They’d scrap too many parts trying to make the original screw with a thread only a tenth of an inch long. Amiee Rooney asked Steman to keep the old bracket available while we tried samples.
 
-## Testing the required installation
+When the samples arrived I asked Weddy to replace the inner screw with a stud pressed into the bracket. The shoulder piece could then screw onto the stud. In December Michael asked whether we’d missed the stud on the bracket. I sent him the part numbers for the mating pair.
 
-Installation introduced questions beyond whether the bracket fit. The team planned safety testing in both vertical orientations even though the documented installation would show the cables upward. I clarified fastener sizes for the brackets sent to the lab. Later supplier and assembly questions required the intended mating parts and release reference to be made explicit.
+Kaleidescape’s later Mini Player instructions show two ways to hang the player. You could slide it onto pegs on a wall bracket and lift it off again. For a permanent installation you secured the bracket to the player with a retaining screw first, then fastened the assembly to the wall.
 
-The rack shelf had its own development schedule. In June I prepared a 10-inch-deep prototype design with single- and double-player arrangements. July prototype drawings used thicker sheet metal and formed ribs, and the team approved a 25-unit prototype build. A deeper arrangement with one power brick and a Y-cable remained a separate, hypothetical option. It was not the configuration being built for the current shelf.
+## Two players on one shelf
 
-The thermal setup mattered as much as the shelf geometry. Nathan Forster credited Ali Hussaini with observing that airflow in the thermal chamber could cool the players more than a real rack would. Nathan then proposed testing a populated rack outside the chamber.
+I drew a ten-inch-deep shelf for one or two players. [Cheryl Taylor](https://www.linkedin.com/in/cheryl-taylor-830b8117) at MASS Precision sent me the prototype quotes. We also considered a deeper shelf with a single power brick feeding both players through a Y cable. That was a separate proposal.
 
-The case and shelf posed different thermal questions. Data Greg circulated on August 11 compared two modified case configurations: both had extra side vents, while one also had ribs removed and two rows of bottom vents added. The combined change lowered the recorded sensor temperature, but the comparison did not isolate the effect of bottom vents. Greg was also concerned that the raised shelf would obstruct those openings.
+For the next prototypes I went to thicker sheet metal with formed ribs. Ivan Maltz approved the 25-unit build. Ken Eddleman at Prompt Precision told me the forming die hit the rib nearest the bend. The shop had shortened that rib by about three eighths of an inch. I told Ken that was fine.
 
-Nathan prepared shelf prototypes with taped cardboard patterns to examine vent alignment. Later in August, he reported adequate thermal margin and no component-temperature difference between the shelf arrangements he tested. That supported considering a simpler shelf; it did not make the player's own case vents unnecessary.
+John Lio caught a different interference unpacking equipment for the CEDIA show. The screws we used to fasten rack ears on other products stuck into the space where the players had to go. John also found debris in the lettering on top of the unbagged players and sent Michael one with a brighter glow on one side.
 
-The August shelf review also addressed handling: reversing the slide direction to resist accidental movement, adding a securing screw, stiffening the rear edge and aligning the rack ears. Rob Wudrick's August 22 notice reported the KSHELF-300 BOM released in Arena. Supplier questions afterward still required the welded assembly and its component drawings to be clarified.
+On the prototype, you pulled the player toward you to seat it. A push on the front could undo that. At the August design review we agreed to reverse the motion so a push would seat the player. We also agreed to make room for a retaining screw underneath and stiffen the back edge. Rob reported the KSHELF-300 parts list released on August 22.
 
-The installation drawings had to communicate the complete stack. After a dealer interpreted the height as accumulating with each shelf, Linus Wong requested a stacked view and I supplied a revised drawing candidate. The review covered clearance above the top shelf as well as the individual dimensions.
+## Cooling the players in a rack
+
+Greg pointed out that solid sheet metal sat right under the vents at the back of the player. He sent me results for two modified cases. The cooler one had extra openings in the bottom and ribs removed. We couldn’t tell how much of the change came from the openings alone.
+
+Ali Hussaini pointed out that the test chamber itself forced air through the player. [Nathan Forster](https://www.linkedin.com/in/nathan-forster-a83ab21) proposed putting the players in a rack above two running servers, outside the chamber.
+
+Nathan used cardboard patterns on modified shelves to line up two rows of vents with the ones in the player. He ran the comparison twice. In the rack he got the same component temperatures with and without the shelf vents. He reported good thermal margins and suggested leaving the slots out of the shelf. He still wanted the vents in the player for tabletop use.
+
+## The height of five shelves
+
+Linus Wong heard from a dealer who read the height as 1.77 inches. One rack space is 1.75 inches. At two hundredths over on each shelf, five shelves would end up a tenth of an inch too tall.
+
+I sent Linus a drawing of the stack. Look at the left side of the section below. The top of each player curves up into the space under the shelf above it. The side of the tray is 1.72 inches tall, with a 0.03-inch gap to the next one. At the mounting ear on the right, the figures are 1.71 and 0.04. Either way, the shelves repeat every 1.75 inches.
+
+There was still one place where it mattered how high the player stood. John asked me to show the clearance above the top one, where the next piece of equipment could have a flat bottom.
 
 ## From KPLAYER-300 to M300
 
-KPLAYER-300 quickly evolved into the M300 during production. The physical products were virtually identical; the processor architecture changed to support Blu-ray playback. The mechanical design carried forward as the media platform evolved.
-
-## Proposed development timeline
-
-- **May-June 2008: Samples and interfaces.** Coating trials, power-supply measurements and mechanical change sheets exposed fit and inspection issues around the compact enclosure.
-- **June 12, 2008: Glow comparison.** Sean Paul and Greg Curry compared the Mercury and Apollo illumination and recommended retaining the current resistor values and default setting.
-- **June 2008: Rear-shield correction.** Greg Curry and Adrian Fung reported a LAN emissions pass after isolating the Ethernet connector; Gabe supplied revised CAD and I compared the geometry.
-- **July 7-10, 2008: Plastics review and revisions.** The team reviewed cosmetics, fit and shielding continuity. Subsequent instructions narrowed the base crush-rib change to the fan groove and refined resistance-test locations.
-- **July 16, 2008: Test-program reporting.** The NPI minutes reported CSA completion and reports received, while build tasks and evaluation of alternate power supplies continued.
-- **July 2008: Supplier parts and build preparation.** Softer feet needed molding changes. A received plastics lot was inspected and accepted while player builds, documentation and test reporting continued.
-- **July-August 2008: Mounting and shelf prototypes.** I developed mounting alternatives and shelf prototypes with manufacturing colleagues; drawings changed sheet thickness, formed ribs and fasteners.
-- **August 11-19, 2008: Case and shelf vent studies.** Greg circulated data on combined case modifications; Nathan prepared vent-alignment prototypes and later reported no component-temperature difference between the tested shelf arrangements.
-- **August 20-22, 2008: Shelf handling and release.** The design review approved retention and stiffness changes, and Rob Wudrick reported the KSHELF-300 BOM release.
-- **August-November 2008: Installation communication.** A stacked drawing clarified how the shelves related to one another and the clearance above the stack.
-- **October-December 2008: Configuration follow-through.** Working plastic revisions and later mounting inquiries still required explicit release and mating-part references.
-
-### Undated records
-
-- **During production, date unresolved: M300 continuity.** The physical design continued into M300 as the media-processing architecture changed.
+During production we quickly turned the KPLAYER-300 into the M300. Physically the players were almost identical. The processor architecture changed so the M300 could play Blu-ray movies.

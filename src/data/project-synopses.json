@@ -271,6 +271,27 @@
       "sourceSha256": "a5d35e4748b460dfa3d8fac3e4eed77d46416e4bcdfaa49e6e47b5cb7314982a"
     },
     {
+      "slug": "kplayer-300",
+      "title": "KPLAYER-300",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "subtitle": "Two players in one rack space",
+        "paragraphs": [
+          {
+            "id": "brief",
+            "text": "I designed and engineered Kaleidescape’s KPLAYER-300, known internally as Mercury. The compact player had to work in a rack shelf and behind a display, which we expected to be one of its most common installations."
+          },
+          {
+            "id": "role",
+            "text": "My work ran from the shape of the case and the layout of the circuit board to the hardware that held the player on the wall. The M300 shown here came next. The two players looked almost identical."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "ff528646227b4d03e0a009338841e977362512b9f81af80cd2881d6e9e646a1a"
+    },
+    {
       "slug": "kplayer-6000",
       "title": "KPLAYER-6000",
       "roleId": null,
@@ -292,6 +313,28 @@
       "sourceSha256": "87b615da20418d999e986b88b08874f0a1e04f3006914e378c2e5da926382626"
     },
     {
+      "slug": "kserver-1500",
+      "title": "KSERVER-1500 1U Server",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "subtitle": "What the sheet metal shop knew",
+        "paragraphs": [
+          {
+            "id": "brief",
+            "text": "Four disk cartridges fit side by side behind the front panel of Kaleidescape’s 1U movie server. You could replace a failed drive while somebody in another room kept watching a movie."
+          },
+          {
+            "id": "role",
+            "text": "I worked on keeping that server in production. When the plastic on a disk cartridge cracked, I asked who had the mold and whether I could get the CAD files. Years later we were considering a new sheet metal shop. The model I had of the lid didn’t match the part we were buying."
+          }
+        ],
+        "title": "KSERVER-1500"
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "6a5e2d30e401c9544a1543aadef40e76d866582f7c836373d4ad44bff625b046"
+    },
+    {
       "slug": "kserver-2500",
       "title": "KSERVER-2500",
       "roleId": null,
@@ -311,6 +354,27 @@
       },
       "linkedinProjects": [],
       "sourceSha256": "b9b4c7c6eb09b7e1cd418bc1f066513eea2449538021462f5ce0b9eb1aab7d7e"
+    },
+    {
+      "slug": "kserver-5000",
+      "title": "KSERVER-5000",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "subtitle": "Keeping a fourteen-drive movie server in production",
+        "paragraphs": [
+          {
+            "id": "brief",
+            "text": "Kaleidescape’s KSERVER-5000 took up three rack units. You could get to all fourteen disk cartridges by pulling down the curved front door."
+          },
+          {
+            "id": "role",
+            "text": "The server was already in production when I joined Kaleidescape. I worked on the mechanical side as components changed. I looked at how to mount a new processor cooler, modeled the adapter for a replacement power supply and helped the factory interpret my drawing when a hundred parts failed inspection."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "4d2e99d772aee93b3f30ab58dab8b9e038a5800e3f9d1009acc5ae07917475d0"
     },
     {
       "slug": "ksystem-120",

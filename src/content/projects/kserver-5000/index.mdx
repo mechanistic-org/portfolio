@@ -2,7 +2,7 @@
 title: KSERVER-5000
 slug: kserver-5000
 tier: deep_dive
-description: 'Mechanical sustaining for Kaleidescape''s 3U movie server: cooler alternatives, power-supply adapter documentation and production interpretation within an inherited fourteen-drive platform.'
+description: I modeled the power supply adapter for Kaleidescape’s fourteen-drive movie server and explained why two holes on the drawing mattered only while the shop was making it.
 category: home_entertainment
 client: []
 date: '2008-07-21 00:00:00+00:00'
@@ -20,161 +20,227 @@ listed: true
 heroImage: /assets/kserver-5000/full-pass-259/server-closed.webp
 theme: article
 forensic_metrics:
-  process: A manufacturing discrepancy distinguished fabrication alignment features from finished-part dimensions and mounting requirements.
-  governance: PSU adapter drawing revision and supplier clarification, with installation verification and document closure kept explicit.
+  process: Two half-shears positioned the sheet metal for welding. Two threaded nuts located the mounting screws.
+  governance: I asked Sanmina to try one adapter in the server. The shop needed the new power supply to do that check.
 forensic_summary:
-  trigger: A mature fourteen-drive server needed component changes to remain compatible with its existing mechanical package and production documentation.
-  intervention: Review a CPU-cooler alternative, create the PSU adapter 3D model and reformatted drawing, and clarify the adapter's half-shears during a supplier discrepancy.
-  result: The record establishes the drawing revision and manufacturing clarification. Final adapter fit, document closure and shipment outcome remain unverified.
+  trigger: Sanmina reported two holes missing from 100 power supply adapters.
+  intervention: I explained the purpose of the two features and asked the team to check the dimensions, the nut locations and the fit.
+  result: Sanmina requested a drawing change. I have no confirmation of the fit check, the drawing change or the fate of the batch.
 cyberspace:
   enable: true
   layout: linear
   stickies:
   - id: full_pass_259_f01
     type: gallery
-    title: Drive access
+    title: Fourteen cartridges
     data:
       columns: 1
       layout: grid
       images:
       - src: /assets/kserver-5000/full-pass-259/fourteen-drive-access.webp
         alt: Open KSERVER-5000 front door below a row of fourteen disk cartridges.
-        caption: Front door lowered to expose fourteen disk cartridges. The chassis remains assembled during drive access.
+        caption: The whole row is accessible with the front door down. The little windows near the bottom of each cartridge let you see the indicator lights.
         aspectRatio: 1.3333333333333333
     featuredIndices: []
     deck: []
   - id: full_pass_259_f02
     type: gallery
-    title: Door linkage
+    title: The right end of the door
     data:
       columns: 1
       layout: grid
       images:
       - src: /assets/kserver-5000/full-pass-259/door-hinge.webp
         alt: Close view of the linkage joining the open front door to the server chassis.
-        caption: The linkage joining the front door to the chassis, beside the cartridge bank and perforated inner door.
+        caption: The linkage joins the door to the chassis alongside the last cartridge. The perforated sheet at the bottom of the photograph is the inner door.
         aspectRatio: 1.3333333333333333
     featuredIndices: []
     deck: []
   - id: full_pass_259_f04
     type: gallery
-    title: Layered front panel
+    title: Behind the curved screen
     data:
       columns: 1
       layout: grid
       images:
       - src: /assets/kserver-5000/full-pass-259/glow-section.webp
         alt: Section drawing of the front panel with screen, glow PCB, inner panel and chassis labeled.
-        caption: Section through the layered front panel, with screen, glow PCB, inner panel and chassis identified. The drawing shows how the front face and internal parts relate.
+        caption: The screen curves out in front of the flat lighting board, labeled Glow PCB. The perforated inner panel is behind the board.
         aspectRatio: 0.8758620689655172
     featuredIndices: []
     deck: []
   - id: full_pass_259_f03
     type: gallery
-    title: Internal arrangement
+    title: Cooling the server
     data:
       columns: 1
       layout: grid
       images:
       - src: /assets/kserver-5000/full-pass-259/internal-fan-layout.webp
         alt: Archived CAD view of motherboard components and two groups of cooling fans.
-        caption: Archived assembly view showing the motherboard and two groups of chassis fans. It records the inherited internal arrangement; it is not a view of the proposed passive CPU cooler or a thermal test result.
+        caption: Two groups of fans sit side by side in this early assembly model. The processor cooler Nathan tried later was a separate experiment.
         aspectRatio: 1.2941176470588236
     featuredIndices: []
     deck: []
   - id: full_pass_259_f05
     type: gallery
-    title: PSU adapter fabrication
+    title: The instruction to the shop
     data:
       columns: 1
       layout: grid
       images:
       - src: /assets/kserver-5000/full-pass-259/fabrication-half-shears.webp
-        alt: Adapter assembly drawing with a callout to align with half-shears and weld around the perimeter.
-        caption: The PSU adapter drawing calls for half-shears to align the pieces before welding around the perimeter. Erik's May 2014 clarification treated these as fabrication aids and separately requested verification of dimensions, PEM locations and installation fit.
+        alt: Power inlet adapter drawing with two small circles on opposite corners of the inner plate and a note to align with half-shears and weld around the perimeter.
+        caption: Look at the smaller rectangle of sheet metal. One small circle is at the upper right and the other at the lower left. The note calls for half-shears to line up the pieces before welding.
         aspectRatio: 1.1161616161616161
     featuredIndices: []
     deck: []
+synopsis:
+  version: 1
+  subtitle: Keeping a fourteen-drive movie server in production
+  paragraphs:
+  - id: brief
+    text: Kaleidescape’s KSERVER-5000 took up three rack units. You could get to all fourteen disk cartridges by pulling down the curved front door.
+  - id: role
+    text: The server was already in production when I joined Kaleidescape. I worked on the mechanical side as components changed. I looked at how to mount a new processor cooler, modeled the adapter for a replacement power supply and helped the factory interpret my drawing when a hundred parts failed inspection.
+cast:
+- name: Rob Wudrick
+  role: Drew the first version of the power inlet adapter and located the changes to the three door parts.
+  org: Kaleidescape
+  roster: key
+  linkedin: https://www.linkedin.com/in/robwudrick
+  consent: editorial-approved
+- name: Yamil Ramirez
+  role: Flagged the risk to the build, explained what was missing for a fit check and asked us to revise the drawing.
+  org: Sanmina
+  roster: key
+  consent: unset
+- name: Fernando Martínez
+  role: Reported the two missing holes and sent the inspection results to the sheet metal shop.
+  org: Sanmina
+  roster: key
+  consent: unset
+- name: John Lio
+  role: Brought the inspection problem to Rob and me.
+  org: Kaleidescape
+  roster: key
+  consent: unset
+- name: Nathan Forster
+  role: Evaluated the heatsinks, compared fan noise and followed up on the finish of the front panels.
+  org: Kaleidescape
+  roster: key
+  linkedin: https://www.linkedin.com/in/nathan-forster-a83ab21
+  consent: editorial-approved
+- name: Argyle Design
+  role: The original parts list credits Argyle with the drive cage, guides, inner door and fan trays.
+  org: Argyle Design
+  roster: key
+  consent: unset
+- name: Elton Armstrong
+  role: Compared drawing revisions with Prompt and confirmed the decision to keep the metalwork there.
+  org: Kaleidescape
+  roster: stakeholder
+  consent: unset
+- name: Weddy Wang
+  role: Reported on four cartons of panels at Steman and added the front panel defect to the inspection list.
+  org: Steman
+  roster: stakeholder
+  consent: unset
+- name: Richard Lane
+  role: Set the schedule for choosing a cooler and asked us to look at stock parts first.
+  org: Kaleidescape
+  roster: stakeholder
+  linkedin: https://www.linkedin.com/in/richard-lane-5525751
+  consent: editorial-approved
+- name: Andrzej Kocan
+  role: Called for longer drive tests, reported the emissions results and released replacement LEDs.
+  org: Kaleidescape
+  roster: stakeholder
+  consent: unset
+- name: Matthew Frazer
+  role: Compared the disk diagnostics and tested the blue LEDs at low current.
+  org: Kaleidescape
+  roster: stakeholder
+  consent: unset
+- name: Mark McKenzie
+  role: Authorized the change to Deskstar drives and recorded the plans for the factory move.
+  org: Kaleidescape
+  roster: stakeholder
+  linkedin: https://www.linkedin.com/in/mark-mckenzie-b101ba
+  consent: editorial-approved
+- name: Swapnil Patel
+  role: Tracked the drives in four test servers and reported the warnings that persisted alongside clean test logs.
+  org: Kaleidescape
+  roster: stakeholder
+  consent: unset
 ---
 
-Kaleidescape's KSERVER-5000 put fourteen disk cartridges behind a curved front door in a 3U movie server. Opening the door exposed the cartridges without removing the top cover. The product combined a recognizable domestic face with the cooling, access and manufacturing constraints of a densely packed storage chassis.
+## Behind the front door
 
-My documented contribution was mechanical sustaining: reviewing a cooler alternative, creating the 3D model and reformatted drawing for a replacement power-supply adapter, and helping manufacturing interpret that adapter's fabrication details. The work joined an existing platform. Rob Wudrick and Argyle's earlier engineering remained part of its design history.
+A blinking blue light told you which of those fourteen cartridges was the hot spare.
 
-## Fourteen drives behind the front door
+Say a drive failed while you were watching a movie. You could keep watching while the server rebuilt the contents of the failed drive on the spare. It would finish importing a movie already in progress, but you couldn’t start another import until the rebuild was over.
 
-The photographs show the package's two different faces. Closed, the broad front panel concealed the cartridge bank. Open, its perforated inner panel lowered below a row of fourteen vertical drives, carried by linkages at either side. The hinge detail makes the connection between the moving door and the chassis visible. An archived section drawing separates the screen, glow PCB, inner panel and chassis into distinct layers. These were service and assembly interfaces as well as elements of the product's appearance.
+Now you had a working server with no spare. To get the spare back, you had to replace the failed cartridge with one at least as large as the biggest drive in the box.
 
-This architecture was already established before my arrival at Kaleidescape. The base assembly's BOM names Rob Wudrick, while the drive cage, guides, hinge plates, inner door and fan-tray records carry Argyle ownership and 2006 dates. My work on later changes operated within that inherited arrangement. The selected examples here come from 2008, 2014 and early 2015.
+## Three parts on one drawing
 
-## A cooler choice constrained by the schedule
+The 2006 entries in the parts list predate my work on the server by two years. They credit [Rob Wudrick](https://www.linkedin.com/in/robwudrick) with the base assembly and Argyle Design with the drive cage, guides, inner door and fan trays.
 
-In July 2008, hardware engineer Nathan Forster had found a passive aluminum CPU heatsink with acceptable performance in his evaluation. Its sample was resting on the CPU under gravity. He asked me to create an internal extrusion drawing and a suitable attachment method; the surrounding case could not be reused because it obstructed airflow. I asked for the drawings so we could discuss the work.
+Look at the perforated panel on the inside of the door. It has a hinge mount at each end. The panel and the two mounts each had a part number and a drawing. Together they made up assembly 520-1041.
 
-The remaining work extended beyond drawing an extrusion. It needed mounting design, prototypes, qualification and a production order. Richard Lane directed the team toward an off-the-shelf cooler: selecting a solution in August and implementing it in September left insufficient time for a custom extrusion. A proprietary design could be reconsidered after the available alternatives had been evaluated.
+When we were considering a new sheet metal shop, Elton Armstrong asked whether I had any changes pending. I had none, so I brought Rob into the discussion.
 
-The team continued with active-cooler evaluation. In August, Forster compared the server with the replacement CPU fan switched off and on using an external supply. Rob Wudrick and Andrzej Kocan also assessed the audible change. Their observations described the additional fan sound blending into the existing server noise. That test belonged to the active replacement cooler; the earlier passive extrusion remained a separate proposal.
+The list from Prompt Precision, our supplier, showed the panel at revision 6 and the two mounts at revision 5. We had all three at revision A. Rob knew where to find the changes. Someone had marked them in red on the assembly drawing before I joined. They’d never made it back into the three individual models.
 
-## Making the power-supply adapter explicit
+Prompt had been making what we needed all along. Rob recommended leaving the metalwork there. Elton confirmed we would.
 
-A later power-supply change required an adapter at the rear of the server. Drawing 501-1211-00 identifies it as the IEC320 filler for the Sparkle FSP650. Its revision history records Rob Wudrick's initial rough 2D drawing in February 2014, followed by my creation of the 3D model and reformatted print on March 6.
+## Four cartons of front panels
 
-The assembly view describes how the sheet-metal pieces come together: align them with half-shears, then weld around the perimeter. A separate view calls for the PEM nuts. These details serve different purposes. The half-shears locate pieces during fabrication; the completed adapter still has to provide the correct dimensions and mounting locations.
+The front of that same door had a curved screen with a circuit board behind it to light it up. When we were moving assembly to a new factory, [Nathan Forster](https://www.linkedin.com/in/nathan-forster-a83ab21) reported a problem with the finish on eight of the 32 front panels we had on hand.
 
-## Checking the requirement behind an apparent defect
+Had we really been getting a bad part in every four? Nathan couldn’t tell how long those panels had been sitting there. Someone might have put the bad ones aside over several production runs.
 
-That distinction became consequential during incoming inspection in May 2014. Sanmina reported a batch of 100 adapters with two apparently missing holes. Manufacturing escalated the discrepancy as a risk to KSERVER-5000 production.
+Weddy Wang at Steman reported checking four cartons, 30 pieces in each. None showed the defect. Weddy added it to the inspection list for the next run.
 
-I explained that the 0.125-inch features were half-shears used for alignment during fabrication. They had no further function once fabrication was complete. My proposed disposition depended on the finished part's physical dimensions and PEM locations being correct, and I asked the team to install a part to confirm the fit.
+## A heatsink held down by gravity
 
-The clarification established what needed to be checked, but it did not complete the check. The power supply had not yet arrived, so Sanmina could not assemble the sample that day. Yamil Ramirez also requested an ECO or DCO update so future inspections would not reject the same condition. My later status reports and exchange with Wudrick still carried the documentation question, including whether the earlier adapter needed similar treatment. The retained record does not establish the final fit or shipment outcome.
+One of the first things Nathan asked me to do on this server was figure out how to fasten a heatsink to the processor. He’d found a passive cooler that worked on the bench. The aluminum extrusion was just sitting on the chip.
 
-## Qualification remained a team effort
+We wanted the extrusion by itself. The case around it blocked the airflow. I asked Nathan for the drawings. We’d have to design a mount, get samples made and test the assembly. [Richard Lane](https://www.linkedin.com/in/richard-lane-5525751) wanted a choice in August and parts in use by September. He asked us to concentrate on coolers we could buy off the shelf.
 
-The electrical qualification had its own evidence and ownership. On May 2, Andrzej Kocan reported that the server with the FSP650EGN-KS supply had passed radiated and conducted emissions pre-scan at Ultratech. That result supported the hardware team's PSU work; it did not answer the later mechanical installation question.
+Nathan also tried a cooler with its own fan. How much louder would it make the server? He ran the new fan from a separate power supply so he could switch it on while the rest of the fans were running. Andrzej Kocan heard it spin up in the empty server. Rob listened with the drives running too, and found the difference even harder to hear.
 
-Drive changes brought another set of constraints. Kocan's April evaluation distinguished the fourteen vertical drives in the 3U server from the smaller horizontal arrangement in the 1U product, and called for longer testing of the proposed drives.
+## Clean test logs and a warning
 
-The intervening reports show why a drive test and the interpretation of its health counters were separate questions. In early June, Matthew Frazer reported clean stress-test logs alongside changes in SMART values gathered by a third-party tool. Nathan Forster asked what those changes meant, and Kocan offered to seek clarification from the tool supplier and HGST. The team added HGST's HiTest to its checks. By mid-June, HiTest reported passes while the separate Landscape monitor still carried an earlier SMART warning.
+The drives stood on edge, fourteen of them side by side. When we considered using a less expensive 4 TB drive, Andrzej wanted to know how it would stand up to vibration from its neighbors. He and Matthew Frazer set up a long test.
 
-On June 25, Mark McKenzie authorized release of the Deskstar/3U change and reported that operations had stopped buying the previous drives, with rollout planned for early July. The following morning, Wudrick identified ECO-001427 as moving through the system. Testing continued: Patel's October report included a fourth 3U server testing Deskstar NAS drives. These were distinct steps in the component transition, without the reports establishing a delivered rollout or resolving every monitoring discrepancy.
+The read and write tests ran clean. Some of the drives’ own health counters were changing. Nathan asked what the numbers meant. Matthew and Andrzej tried the drive maker’s diagnostic program, HiTest. The disks passed. Our monitoring software, Landscape, still showed a warning.
 
-In December, Swapnil Patel's long-term test summary reported clean read/write stress logs alongside SMART errors seen through a separate monitoring system. The mixed observations required investigation rather than a blanket reliability claim.
+[Mark McKenzie](https://www.linkedin.com/in/mark-mckenzie-b101ba) gave the go-ahead in June for the HGST Deskstar change. By October the team had released the Deskstar NAS drive as well. Swapnil Patel was tracking four servers, including one with the NAS drives. In December the test logs were still clean and Landscape had flagged new errors. We still didn’t know what to make of the warnings.
 
-The drive work continued beyond the initial Deskstar ECO. September minutes recorded completed 3U voltage-ripple testing for Deskstar NAS, followed by a staged ECO and an older 3U chassis added to long-term testing. Kocan's report for the week ending October 10 recorded release of the HGST 4TB Deskstar NAS component under ECO-001442. The December 22 hardware meeting drew a separate boundary around Western Digital alternatives: it recorded WD Red 4TB qualification complete for the 3U but no plan to ship 3U servers with those drives, with long-term testing still to be done. WD Red Pro ran too hot for qualification in the 1U and 3U.
+Even the blue lights needed replacements. Matthew tried a LiteOn LED that worked at a current so low the supplier wouldn’t recommend running it there. An Osram sample looked good on the drive backplane but might have been too dim on the pogo pin board.
 
-## Substituting the drive indicators
+## The two missing holes
 
-The sustaining work also reached the drive indicators. In June 2014, Andrzej Kocan and Matthew Frazer evaluated replacement blue LEDs after the existing part became difficult to source. Avago samples were too bright. Frazer found that the LiteOn samples worked at very low current, although LiteOn did not endorse that operating condition; an Osram part performed well on the backplane but might be too weak on the pogo board. By the week ending June 27, Kocan reported OSRAM and LiteOn LEDs released for the drive indicators and 3U power button under ECO-1428.
+In 2014 we needed a new power supply. The Sparkle unit was almost a drop-in replacement. We needed an adapter around the power inlet at the back of the server.
 
-## Keeping drawings aligned with production
+Rob made a rough 2D drawing. I built the 3D model and redrew the print. In April the team reported that the sample plates looked good.
 
-The contract-manufacturer transition required preserving known parts and processes. By September 29, the hardware minutes called for moving server assembly to the new manufacturer while keeping 1U/3U metalwork at Prompt and the existing SATA-board fabricators. The plan separated the assembly transfer from changes to parts that had taken time to get right.
+In May, Fernando Martínez at Sanmina reported that incoming inspection had rejected a whole batch of adapters, 100 pieces. Two holes were missing. Yamil Ramirez warned that the month’s build was at risk. John Lio sent the report to Rob and me.
 
-The sustaining record also shows how an established supplier can hold details that the current CAD package has not absorbed. In January 2015, a drawing update effort found legacy redlines on server sheet metal. I reported no additional changes queued against the listed parts. Wudrick explained that the redlines predated me and were still absent from the current 3D drawings; Elton Armstrong subsequently reported the decision to keep the 1U and 3U metalwork with Prompt.
+On my drawing, the two small circles sit diagonally across from each other, one above the rectangular opening and one below. They’re an eighth of an inch across. The assembly note explains what they were for.
 
-Later team correspondence shows why inspection findings also needed context. In February 2015, Nathan Forster reported cosmetic defects in eight of 32 front-bezel assemblies on hand, but cautioned that the stock's age and transfer history were uncertain. That sample could not establish a production yield. Steman's Weddy Wang reported no matching defect in 120 parts checked from 500 ready to ship to Hunter and added the defect to the inspection list. The exchange records a supplier check and a future inspection step, without establishing a molding cause or a completed shipment.
+## What still had to fit
 
-The recurring engineering task was to make the design intent legible at the interface between model, drawing, supplier and assembled product. The PSU adapter provides the clearest example: a feature used to make the part had been interpreted as a requirement of the finished part. Resolving that interpretation required both a mechanical explanation and an explicit path to fit verification and document control.
+To make a half-shear, the punch pushes a small button of metal partway through the sheet. The button stays attached. On my drawing the two buttons are 0.125 inch across. The mating holes in the other piece are 0.127 inch across. Once the shop welded the pieces together, the buttons had done their job.
 
-## Proposed development timeline
+There was another pair of circles on the drawing. Those were for two self-clinching nuts, the PEMs, pressed into the plate. If the nuts were out of position, the screws wouldn’t line up.
 
-This proposed selection preserves the dates and states in the source record. Plans, tests, drawing releases and delivered outcomes remain distinct; undated records are not assigned calendar coordinates.
+The adapter looked right to me in the photographs. I told Yamil I saw no reason to reject it if the dimensions and the locations of the nuts checked out. I asked him to install one.
 
-- **2006 - Earlier platform architecture.** Inherited base/drive/hinge/fan/front-panel architecture predates Erik and retains Wudrick/Argyle credit. Limit: BOM owner fields identify historical records; not an exhaustive design credit list.
-- **July 2008 - Passive-cooler request and schedule decision.** July 2008 Forster asked Erik for an extrusion drawing and attachment method for a passive heatsink sample resting on the CPU. Lane directed an off-the-shelf focus because August selection/September implementation left insufficient custom-extrusion time. Limit: Request and reply establish engagement, not completed custom cooler. No claim that Erik made this program decision.
-- **August 2008 - Separate active-fan observations.** August active CPU-fan testing compared fan on/off and included Wudrick/Kocan listening observations. Limit: Separate from July passive proposal. No numeric performance table or Erick-run test claim.
-- **March 6, 2014 - 3D adapter and reformatted print.** 501-1211-00 revision 2 records EN creating 3D and reformatting the print on March 6, 2014, after RW initial rough 2D. Limit: Use exact rev2 scope; not a claim of first inventing the adapter or product.
-- **May 2, 2014 - PSU EMC pre-scan reported.** Kocan reported FSP650EGN-KS radiated and conducted EMC pre-scan success on May2. Limit: Pre-scan, not final certification; independent of later mechanical fit.
-- **May 19, 2014 - Adapter discrepancy and fabrication explanation.** May19 incoming inspection rejected 100 adapter parts for apparent missing holes and manufacturing escalated production risk. Erik explained half-shears, conditioned disposition on physical dimensions and PEM locations and requested installation. Limit: 100 parts is a discrepant batch, not server volume or verified scrap/savings. Photo assessment is not completed dimensional/fit verification.
-- **May-June 2014 - Fit and document follow-up remain open.** PSU absence prevented a same-day sample; supplier requested ECO/DCO and later reports still carried documentation questions. Limit: No verified final fit, accepted batch, rescued shipment, closed ECO or yield result.
-- **June 6–13, 2014 - Separate drive-test results from SMART interpretation.** Frazer reports clean stress logs and changed third-party counters; Forster questions their meaning, Kocan offers to seek clarification, and the team adds HGST HiTest. Limit: HiTest passes coexist with an earlier Landscape warning; no verified physical-health percentage, universal reliability or completed vendor response.
-- **June 25–26, 2014 - Authorize the Deskstar/3U change and advance ECO-001427.** McKenzie says release can proceed with an early-July rollout plan; Wudrick reports the ECO moving through the system. Limit: Authorization and in-process ECO are not completed release, delivered rollout or Erik test ownership.
-- **June 27, 2014 - Report release of indicator substitutes.** Kocan reports OSRAM and LiteOn LEDs released under ECO-1428 after Frazer's brightness/current comparisons. Limit: Reported component release; no Erik electrical-test ownership or claim that every sample and operating condition was approved.
-- **September 29, 2014 - Separate the assembly transfer from established part sources.** Hardware minutes plan the server move to the new contract manufacturer while retaining Prompt metalwork and existing SATA-board fabricators. Limit: A transition plan, not proof of a completed move or Erik manufacturing ownership.
-- **Week ending October 10, 2014 - Report Deskstar NAS component release.** Kocan's October 14 report records HGST 4TB Deskstar NAS released under ECO-001442, following September voltage-ripple testing and staged ECO work. Limit: Component release does not establish shipment in a particular server configuration or close long-term reliability testing.
-- **October 15, 2014 - Include Deskstar NAS in the continuing 3U test program.** Patel reports a fourth server testing NAS drives alongside the existing Deskstar/Ultrastar systems. Limit: Distinct drive populations and dated reports; later Landscape discrepancies remain unresolved.
-- **December 2014 - Long-term drive observations are mixed.** December long-term test summary distinguished clean read/write logs from SMART errors seen in Landscape. Limit: No fleet reliability or zero-data-loss conclusion.
-- **December 22, 2014 - Distinguish qualification from the shipment plan.** Meeting minutes record WD Red 4TB qualification for the 3U, no plan to ship 3U servers with it, and long-term testing still needed. WD Red Pro runs too hot for qualification. Limit: Keep these alternatives separate from the Deskstar/NAS populations and their mixed monitoring results.
-- **January 2015 - Legacy supplier/redline decision.** January2015 redlines predated Erik; source 3D did not incorporate them; decision retained Prompt metal supplier. Limit: Erik said no queued changes; do not claim he closed legacy drawing debt.
-- **February 10–11, 2015 - Place later cosmetic findings in their batch context.** Forster reports eight flawed bezels among 32 on hand with uncertain age/history; Wang reports none in 120 parts checked and adds the issue to inspection. Limit: Later team context, not a production-yield figure, verified molding cause, Erik remedial design or completed delivery.
+He couldn’t. The power supply hadn’t arrived.
+
+Andrzej had already reported that the server with the new supply passed an emissions pre-scan. Rob was preparing the paperwork to have the server recertified by CSA. What we still needed at Sanmina was one supply and one plate in the same place.
+
+Yamil wanted the drawing changed so the next batch wouldn’t run into the same problem. I asked Rob whether we should change the drawing for the earlier adapter too. I don’t know how the fit check turned out, whether we revised the drawings or what became of those hundred plates.

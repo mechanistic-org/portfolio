@@ -24,183 +24,289 @@
       "date": "2008-05",
       "date_label": "May-June 2008",
       "date_basis": "Month-range source label; no exact endpoint days inferred.",
-      "title": "Samples and interfaces",
-      "summary": "Coating trials, power-supply measurements and mechanical change sheets exposed fit and inspection issues around the compact enclosure.",
+      "title": "A hand on the lid",
+      "summary": "During an early emissions test, Greg Curry pressed the rear edge of the lid down. The remaining emissions dropped enough to pass while he held it there. In June he found loose fits at the fan bracket and rear panel.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-989f65c84fe3"
+        "EV-989f65c84fe3",
+        "EV-24e51232f480"
       ],
-      "end_date": "2008-06"
+      "end_date": "2008-06",
+      "anchor": "air-through-the-lid",
+      "link_label": "Air through the lid"
     },
     {
       "id": "NV02",
       "date": "2008-06-12",
       "date_label": "June 12, 2008",
       "date_basis": "Dated source action or document record; its stated status remains unchanged.",
-      "title": "Glow comparison",
-      "summary": "Sean Paul and Greg Curry compared the Mercury and Apollo illumination and recommended retaining the current resistor values and default setting.",
+      "title": "Two players side by side",
+      "summary": "Sean Paul compared the light across Mercury and Apollo. He recommended keeping the resistor values. Greg Curry agreed the default setting could stay.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-989f65c84fe3"
-      ]
+        "EV-989f65c84fe3",
+        "EV-24e51232f480"
+      ],
+      "anchor": "the-blue-light-across-the-front",
+      "link_label": "The blue light across the front"
     },
     {
       "id": "T06",
-      "date": "2008-06",
-      "date_label": "June 2008",
-      "date_basis": "Month-level source label; no exact day inferred.",
-      "title": "Rear-shield correction",
-      "summary": "Greg Curry and Adrian Fung reported a LAN emissions pass after isolating the Ethernet connector; Gabe supplied revised CAD and I compared the geometry.",
+      "date": "2008-06-17",
+      "date_label": "June 17–20, 2008",
+      "date_basis": "The June 18 report dates the LAN issue to June 17. The later dates are the shield comparison and the infrared contact request.",
+      "title": "Clearance around the Ethernet jack",
+      "summary": "Greg Curry and Adrian Fung isolated the jack and reported a pass. I compared the new shield from Gabe Cohn with the original. Greg then asked for contact at the infrared socket.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-989f65c84fe3"
-      ]
+        "EV-989f65c84fe3",
+        "EV-24e51232f480"
+      ],
+      "anchor": "two-openings-in-the-same-shield",
+      "link_label": "Two openings in the same shield",
+      "end_date": "2008-06-20"
+    },
+    {
+      "id": "kp300-wall",
+      "date": "2008-06-19",
+      "date_label": "June 19, 2008",
+      "date_basis": "Dated project correspondence.",
+      "title": "Which end goes up?",
+      "summary": "James Kleist asked for both vertical orientations to be tested. The draft instructions showed the cables at the top.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-24e51232f480"
+      ],
+      "anchor": "behind-the-display",
+      "link_label": "Behind the display"
+    },
+    {
+      "id": "kp300-shelf-quote",
+      "date": "2008-06-23",
+      "date_label": "June 23–27, 2008",
+      "date_basis": "Dated project correspondence.",
+      "title": "A ten-inch shelf",
+      "summary": "I sent the single and double layouts to MASS Precision. Cheryl Taylor returned the prototype quotes.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-24e51232f480"
+      ],
+      "anchor": "two-players-on-one-shelf",
+      "link_label": "Two players on one shelf",
+      "end_date": "2008-06-27"
     },
     {
       "id": "T10",
       "date": "2008-07-07",
       "date_label": "July 7-10, 2008",
       "date_basis": "Displayed dated interval retained; individual source actions and states remain separate.",
-      "title": "Plastics review and revisions",
-      "summary": "The team reviewed cosmetics, fit and shielding continuity. Subsequent instructions narrowed the base crush-rib change to the fan groove and refined resistance-test locations.",
+      "title": "Where to check the coating",
+      "summary": "Greg found disconnected paint inside the vents. We moved the resistance checks and I confirmed that only the fan groove in the base should have crush ribs.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-989f65c84fe3"
+        "EV-989f65c84fe3",
+        "EV-24e51232f480"
       ],
-      "end_date": "2008-07-10"
+      "end_date": "2008-07-10",
+      "anchor": "air-through-the-lid",
+      "link_label": "Air through the lid"
     },
     {
       "id": "NV05",
       "date": "2008-07-16",
       "date_label": "July 16, 2008",
       "date_basis": "Dated source action or document record; its stated status remains unchanged.",
-      "title": "Test-program reporting",
-      "summary": "The NPI minutes reported CSA completion and reports received, while build tasks and evaluation of alternate power supplies continued.",
+      "title": "Safety reports",
+      "summary": "The team recorded receipt of the CSA reports. Work on alternative power supplies continued.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-989f65c84fe3"
-      ]
+        "EV-989f65c84fe3",
+        "EV-24e51232f480"
+      ],
+      "anchor": "behind-the-display",
+      "link_label": "Behind the display"
     },
     {
       "id": "T13",
-      "date": "2008-07",
-      "date_label": "July 2008",
-      "date_basis": "Month-level source label; no exact day inferred.",
-      "title": "Supplier parts and build preparation",
-      "summary": "Softer feet needed molding changes. A received plastics lot was inspected and accepted while player builds, documentation and test reporting continued.",
+      "date": "2008-07-22",
+      "date_label": "July 22–23, 2008",
+      "date_basis": "Message dates for the supplier reports and inspection. No finished-player shipment date.",
+      "title": "A dimple in the lid and feet that stuck",
+      "summary": "Weddy Wang explained the pullers for the soft feet. Steman scrapped 400 dimpled tops. Michael Clader and Sandra Twist inspected the next shipment.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-989f65c84fe3"
-      ]
+        "EV-989f65c84fe3",
+        "EV-24e51232f480"
+      ],
+      "anchor": "getting-the-feet-out-of-the-mold",
+      "link_label": "Getting the feet out of the mold",
+      "end_date": "2008-07-23"
     },
     {
       "id": "T14",
-      "date": "2008-07",
-      "date_label": "July-August 2008",
-      "date_basis": "Month-range source label; no exact endpoint days inferred.",
-      "title": "Mounting and shelf prototypes",
-      "summary": "I developed mounting alternatives and shelf prototypes with manufacturing colleagues; drawings changed sheet thickness, formed ribs and fasteners.",
+      "date": "2008-07-24",
+      "date_label": "July 24, 2008",
+      "date_basis": "Reply approving the shortened stiffener on the prototype shelf.",
+      "title": "Clearing the forming die",
+      "summary": "On the new shelf prototype a forming tool hit one of the stiffening ribs. I agreed to the shorter rib.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-989f65c84fe3"
+        "EV-989f65c84fe3",
+        "EV-24e51232f480"
       ],
-      "end_date": "2008-08"
+      "anchor": "two-players-on-one-shelf",
+      "link_label": "Two players on one shelf"
+    },
+    {
+      "id": "kp300-mount",
+      "date": "2008-07-30",
+      "date_label": "July 30–August 25, 2008",
+      "date_basis": "Dated project correspondence.",
+      "title": "A shorter screw or a stud",
+      "summary": "I changed the mounting hardware in the parts list and later asked Steman to put a clinch stud in the bracket.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-24e51232f480"
+      ],
+      "anchor": "behind-the-display",
+      "link_label": "Behind the display",
+      "end_date": "2008-08-25"
+    },
+    {
+      "id": "kp300-cedia",
+      "date": "2008-08-09",
+      "date_label": "August 9, 2008",
+      "date_basis": "John Lio’s inspection report. No shipment, root cause or correction date.",
+      "title": "Unpacking for CEDIA",
+      "summary": "John Lio found that rack ear screws protruded into the space for the players. One player had uneven lighting.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-24e51232f480"
+      ],
+      "anchor": "two-players-on-one-shelf",
+      "link_label": "Two players on one shelf"
     },
     {
       "id": "T19",
       "date": "2008-08-11",
       "date_label": "August 11-19, 2008",
       "date_basis": "Displayed dated interval retained; individual source actions and states remain separate.",
-      "title": "Case and shelf vent studies",
-      "summary": "Greg circulated data on combined case modifications; Nathan prepared vent-alignment prototypes and later reported no component-temperature difference between the tested shelf arrangements.",
+      "title": "Vents in the case and the shelf",
+      "summary": "Greg sent results from two modified cases. Nathan Forster tested the shelf arrangements twice and found the same component temperatures in the rack.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-989f65c84fe3"
+        "EV-989f65c84fe3",
+        "EV-24e51232f480"
       ],
-      "end_date": "2008-08-19"
+      "end_date": "2008-08-19",
+      "anchor": "cooling-the-players-in-a-rack",
+      "link_label": "Cooling the players in a rack"
     },
     {
       "id": "T22",
       "date": "2008-08-20",
       "date_label": "August 20-22, 2008",
       "date_basis": "Displayed dated interval retained; individual source actions and states remain separate.",
-      "title": "Shelf handling and release",
-      "summary": "The design review approved retention and stiffness changes, and Rob Wudrick reported the KSHELF-300 BOM release.",
+      "title": "Push to seat the player",
+      "summary": "The team agreed to reverse the slide direction and make room for a retaining screw. Rob Wudrick reported the release of the shelf parts list.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-989f65c84fe3"
+        "EV-989f65c84fe3",
+        "EV-24e51232f480"
       ],
-      "end_date": "2008-08-22"
+      "end_date": "2008-08-22",
+      "anchor": "two-players-on-one-shelf",
+      "link_label": "Two players on one shelf"
     },
     {
       "id": "T23",
-      "date": "2008-08",
-      "date_label": "August-November 2008",
-      "date_basis": "Month-range source label; no exact endpoint days inferred.",
-      "title": "Installation communication",
-      "summary": "A stacked drawing clarified how the shelves related to one another and the clearance above the stack.",
+      "date": "2008-08-21",
+      "date_label": "August 21–22, 2008",
+      "date_basis": "Dates of the question, reply and follow-up. The separate KSHELF drawing is dated August 22. Later file naming remains a different step.",
+      "title": "The height of the stack",
+      "summary": "Linus Wong relayed the dealer’s question. I sent a stacked drawing for review. John Lio asked about the space above the top player.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-989f65c84fe3"
+        "EV-989f65c84fe3",
+        "EV-24e51232f480"
       ],
-      "end_date": "2008-11"
+      "end_date": "2008-08-22",
+      "anchor": "the-height-of-five-shelves",
+      "link_label": "The height of five shelves"
     },
     {
       "id": "T25",
       "date": "2008-10",
       "date_label": "October-December 2008",
       "date_basis": "Month-range source label; no exact endpoint days inferred.",
-      "title": "Configuration follow-through",
-      "summary": "Working plastic revisions and later mounting inquiries still required explicit release and mating-part references.",
+      "title": "Matching parts to drawings",
+      "summary": "Greg checked whether the supplier had agreed to new resistance checks. In December I identified the bracket that paired with the threaded shoulder piece.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-989f65c84fe3"
+        "EV-989f65c84fe3",
+        "EV-24e51232f480"
       ],
-      "end_date": "2008-12"
+      "end_date": "2008-12",
+      "anchor": "behind-the-display",
+      "link_label": "Behind the display"
     },
     {
       "id": "T28",
       "date": "",
       "date_label": "During production, date unresolved",
       "date_basis": "Date not established; no calendar coordinate assigned.",
-      "title": "M300 continuity",
-      "summary": "The physical design continued into M300 as the media-processing architecture changed.",
+      "title": "From KPLAYER-300 to M300",
+      "summary": "The mechanical design carried over as the processor architecture changed to support Blu-ray playback.",
       "phase": "undated",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-989f65c84fe3"
-      ]
+        "EV-989f65c84fe3",
+        "EV-24e51232f480"
+      ],
+      "anchor": "from-kplayer-300-to-m300",
+      "link_label": "From KPLAYER-300 to M300"
     }
   ],
   "clusters": [],
   "verification": {
     "method": "229-curation-baseline-v1+timeline-visualization-v1",
-    "scope": "Exact current reader wording, date labels, order, states and credit. Dates retain their displayed precision. Source-only material remains private; visualization is not claim approval or publication.",
+    "scope": "Erik approved the 16 displayed events for publication on December 18, 2026.",
     "source_chronologies": [
-      "EV-989f65c84fe3"
-    ]
+      "EV-989f65c84fe3",
+      "EV-24e51232f480"
+    ],
+    "prominent_event_count": 16,
+    "reviewed_on": "2026-12-18"
   }
 }

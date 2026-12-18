@@ -1211,6 +1211,18 @@ body:has(.media-browser[open], .image-viewer[open]) {
  mask-image: linear-gradient(to right, transparent, black 20%);
 }
 .project-opening-with-media .opening-visual img { width: 100%; height: 100%; object-fit: contain; }
+/* Keep the rectangular product photos clear of the 47% text column. */
+@media (width > 58rem) {
+	:is(
+		[data-authoring-project="kplayer-300"],
+		[data-authoring-project="kserver-1500"],
+		[data-authoring-project="kserver-5000"]
+	) .project-opening-with-media .opening-visual {
+		left: 51%;
+		right: 0;
+		mask-image: none;
+	}
+}
 @media (max-width: 58rem) {
  .project-opening-with-media { gap: 1rem; min-height: 0; padding: 1.2rem 0 1.5rem; }
  .project-opening-with-media .opening-heading,
