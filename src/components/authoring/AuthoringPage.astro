@@ -10,6 +10,10 @@ import MercuryLayers from "./MercuryLayers.astro";
 import ConsoleStudy from "./ConsoleStudy.astro";
 import KaleidescapeStudy from "./KaleidescapeStudy.astro";
 import KaleidescapeFit from "./KaleidescapeFit.astro";
+import MegalonPlatform from "./MegalonPlatform.astro";
+import ApolloDoor from "./ApolloDoor.astro";
+import MegalonBench from "./MegalonBench.astro";
+import MorpheusMidplane from "./MorpheusMidplane.astro";
 import DControlStand from "./DControlStand.astro";
 import CinemaDetail from "./CinemaDetail.astro";
 import NoonStudy from "./NoonStudy.astro";
@@ -222,7 +226,25 @@ const hasRail = chapters.length > 0 || browseImageCount > 0 || cast.length > 0 |
 								{page.project === "room-director" && piece.group.id === "drop-evidence" && <NoonStudy mode="drop" />}
 								{page.project === "bazooka" && piece.group.id === "factory" && <BazookaCapacity />}
 								{page.project === "media-nodes" && piece.group.id === "rear" && <WebTVStudy />}
-								{page.project === "remote" && piece.group.id === "nav-keys" ? (
+								{page.project === "morpheus" && piece.group.id === "meg-platform" && <MegalonPlatform />}
+								{page.project === "morpheus" && piece.group.id === "meg-line" && <MegalonBench />}
+								{page.project === "kplayer-6000" && piece.group.id === "ap-door" ? (
+									<>
+										<ApolloDoor />
+										<details class="midplane-drawings">
+											<summary>See the bench photograph, front panel and test sequence</summary>
+											<MediaGroup group={piece.group} />
+										</details>
+									</>
+								) : page.project === "morpheus" && piece.group.id === "mor-board" ? (
+									<>
+										<MorpheusMidplane />
+										<details class="midplane-drawings">
+											<summary>See the two views from my December drawing</summary>
+											<MediaGroup group={piece.group} />
+										</details>
+									</>
+								) : page.project === "remote" && piece.group.id === "nav-keys" ? (
 									<WebTVStudy group={piece.group} />
 								) : page.project === "newscorp-stb" && piece.group.id === "card-path" ? (
 									<ReceiverCompare group={piece.group} />
@@ -304,6 +326,11 @@ const hasRail = chapters.length > 0 || browseImageCount > 0 || cast.length > 0 |
 </BaseLayout>
 
 <style>
+	:global(body:has([data-authoring-project="morpheus"]) #universal-hud),
+	:global(body:has([data-authoring-project="kplayer-6000"]) #universal-hud) {
+		background-color: #0d0d0e;
+		border-bottom-color: #ffffff14;
+	}
     @media (width > 58rem) {
         [data-authoring-project="c24"] .opening-visual,
         [data-authoring-project="webtv-cortez"] .opening-visual {
@@ -313,7 +340,7 @@ const hasRail = chapters.length > 0 || browseImageCount > 0 || cast.length > 0 |
         }
     }
 	@media (min-width:58.01rem) {
-		:is([data-authoring-project="kserver-2500"], [data-authoring-project="rack-002"], [data-authoring-project="xbox"], [data-authoring-project="newscorp-stb"], [data-authoring-project="media-nodes"], [data-authoring-project="remote"], [data-authoring-project="webtv-elmer"], [data-authoring-project="webtv-galaxy"], [data-authoring-project="mercury-lc"], [data-authoring-project="d-control"], [data-authoring-project="d-command"], [data-authoring-project="ksystem-120"], [data-authoring-project="sundance"]) .opening-visual {
+		:is([data-authoring-project="kserver-2500"], [data-authoring-project="rack-002"], [data-authoring-project="xbox"], [data-authoring-project="newscorp-stb"], [data-authoring-project="media-nodes"], [data-authoring-project="remote"], [data-authoring-project="webtv-elmer"], [data-authoring-project="webtv-galaxy"], [data-authoring-project="mercury-lc"], [data-authoring-project="d-control"], [data-authoring-project="d-command"], [data-authoring-project="ksystem-120"], [data-authoring-project="sundance"], [data-authoring-project="morpheus"]) .opening-visual {
 			left: 51%;
 			right: 0;
 			mask-image: none;
@@ -330,7 +357,7 @@ const hasRail = chapters.length > 0 || browseImageCount > 0 || cast.length > 0 |
 		}
 	}
 	@media (max-width: 58rem) {
-		:is([data-authoring-project="webtv-elmer"], [data-authoring-project="webtv-galaxy"], [data-authoring-project="mercury-lc"], [data-authoring-project="d-control"], [data-authoring-project="d-command"], [data-authoring-project="ksystem-120"], [data-authoring-project="sundance"]) .opening-visual {
+		:is([data-authoring-project="webtv-elmer"], [data-authoring-project="webtv-galaxy"], [data-authoring-project="mercury-lc"], [data-authoring-project="d-control"], [data-authoring-project="d-command"], [data-authoring-project="ksystem-120"], [data-authoring-project="sundance"], [data-authoring-project="morpheus"]) .opening-visual {
 			height: min(62vw, 21rem);
 		}
 	}
@@ -347,7 +374,9 @@ const hasRail = chapters.length > 0 || browseImageCount > 0 || cast.length > 0 |
 		[data-authoring-project="sundance"] .project-opening-with-media .opening-visual,
 		[data-authoring-project="sundance"] .opening-visual { height:auto; max-width:36rem; margin:auto; }
 		[data-authoring-project="ksystem-120"] .opening-visual { height:min(41vw,18rem); }
+		[data-authoring-project="kplayer-6000"] .opening-visual { height:min(24vw,10rem); }
 	}
+	[data-authoring-project="kplayer-6000"] :global(#media-ap-door) { scroll-margin-top:8rem; }
 	.sc48-plots {margin:1rem auto 2rem;max-width:53rem}
 	.sc48-plots summary, :global(.article-prose .sc48-notes summary) {padding:.75rem 0;color:var(--authoring-link);cursor:pointer}
 	:global(.article-prose .sc48-notes) {margin-top:1rem;border-top:1px solid var(--border);font-size:1rem}
@@ -364,6 +393,6 @@ const hasRail = chapters.length > 0 || browseImageCount > 0 || cast.length > 0 |
 			right:0;
 		}
 	}
-	.waldo-original { color: #becfdf; margin: -1.35rem auto 2.8rem; max-width: 49rem; }
-	.waldo-original summary { cursor: pointer; padding-block: .65rem; font-size: 1rem; }
+	:is(.waldo-original,.midplane-drawings) { color: #becfdf; margin: -1.35rem auto 2.8rem; max-width: 49rem; }
+	:is(.waldo-original,.midplane-drawings) summary { cursor: pointer; padding-block: .65rem; font-size: 1rem; }
 </style>

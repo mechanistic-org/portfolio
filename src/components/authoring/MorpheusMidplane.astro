@@ -1,0 +1,95 @@
+---
+const steps = [
+  ["In the chassis", "Follow the green board from the main board at the rear, past the Blu-ray drive and over to the drive cage."],
+  ["Pricing outline", "The cutouts made room for other parts. Vince expected us to pay roughly for the whole rectangle, including the hatched areas."]
+];
+---
+<figure id="midplane-cost" class="midplane">
+  <figcaption>The midplane <span>Hydra / Titan · Revision 3</span></figcaption>
+  <div class="compare">
+    <div class="views">
+      <fieldset>
+        <legend>Compare the two outlines</legend>
+        {steps.map(([name], i) => <label><input type="radio" name="mor-display" checked={i === 0}/>{name}</label>)}
+      </fieldset>
+      {steps.map(([,note], i) => <p class:list={[i ? 'cost' : 'fit']}>{note}</p>)}
+    </div>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="300 135 640 636" role="img" aria-labelledby="mid-title">
+  <title id="mid-title">Hydra midplane between the main board, optical drive, and hard drives. The dashed rectangle shows the area used to estimate cost.</title>
+  <defs>
+    <pattern id="mor-fill" patternUnits="userSpaceOnUse" width="11" height="11" patternTransform="rotate(38)">
+      <path d="M0 0V11" stroke="#fdbe71" stroke-width="3" opacity=".65"/>
+    </pattern>
+    <g id="mor-hdd">
+      <rect width="112" height="132" rx="8" fill="#172431" stroke="#7991a7" stroke-width="2"/>
+      <rect x="7" y="7" width="98" height="118" rx="7" fill="#26394a" stroke="#7d97af"/>
+      <circle cx="56" cy="55" r="38" fill="#223242" stroke="#617a8e"/>
+      <circle cx="56" cy="55" r="11" fill="#152433" stroke="#617a8e"/>
+    </g>
+  </defs>
+  <rect x="300" y="135" width="640" height="636" rx="12" fill="#101923"/>
+  <g stroke="#70889c" stroke-width="2" fill="#253443">
+    <path d="M342 190H890L908 480L891 716Q614 766 338 716L322 480Z" fill="none"/>
+    <rect x="357" y="196" width="104" height="191" rx="5"/>
+    <rect x="489" y="196" width="131" height="125" rx="5"/>
+    <rect x="626" y="196" width="248" height="243" rx="5"/>
+    <rect x="368" y="484" width="190" height="215" rx="4"/>
+    <path d="M369 683H557M369 690H557M342 716H891M353 196V716M879 196V716" fill="none"/>
+    <path d="M458 474H524V483H458ZM612 350H630V400H612Z" fill="#a0b5c5"/>
+  </g>
+  <g font-family="system-ui,sans-serif" font-size="23" fill="#dde8f1" text-anchor="middle">
+    <text x="409" y="287">Power</text><text x="409" y="314">supply</text>
+    <text x="554" y="253">Aux.</text><text x="554" y="280">board</text>
+    <text x="750" y="309">Main board</text>
+    <text x="463" y="629">Blu-ray drive</text>
+    <text x="794" y="511">Drive cage</text>
+    <g fill="#a9bbca" font-size="18" letter-spacing="4"><text x="618" y="171">REAR</text><text x="618" y="733">FRONT</text></g>
+  </g>
+  <g class="price">
+    <rect x="447" y="333" width="265" height="255" fill="#462f1f" opacity=".92"/>
+    <rect x="447" y="333" width="265" height="255" fill="url(#mor-fill)"/>
+  </g>
+  <path d="M489 333H605V350H612V398H605V522H712V588H568V481H447V398H489Z" fill="#60c5b4" stroke="#adf3de" stroke-width="2" stroke-linejoin="round"/>
+  <g fill="#153c3d" stroke="#27645d" stroke-width="1.5">
+    <circle cx="500" cy="341" r="4"/><circle cx="595" cy="341" r="4"/><circle cx="456" cy="474" r="4"/><circle cx="578" cy="578" r="4"/><circle cx="608" cy="529" r="4"/><circle cx="702" cy="529" r="4"/>
+    <path d="M611 354H601V390H611M463 469H521V478H463Z"/>
+  </g>
+  <text x="525" y="446" font-family="system-ui,sans-serif" text-anchor="middle" font-size="24" font-weight="650" fill="#0a2c2a">Midplane</text>
+  <g class="assembled">
+    <use href="#mor-hdd" x="654" y="568"/><use href="#mor-hdd" x="770" y="568"/>
+    <path d="M588 556H868M676 562H730M792 562H846" stroke="#b5cbd4" stroke-width="5"/>
+  </g>
+  <g class="price" stroke="#ffc480" fill="none" stroke-width="3">
+    <rect x="447" y="333" width="265" height="255" stroke-dasharray="7 6"/>
+    <path d="M714 438L746 390H853"/>
+    <text x="803" y="376" fill="#ffcc8c" stroke="none" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="550" font-size="22">Full span</text>
+  </g>
+</svg>
+  </div>
+  <small>Redrawn from sheets 3 and 4 of my mechanical brief. The midplane outline was still under review.</small>
+</figure>
+<style>
+  .midplane {scroll-margin-top:8rem;margin:2rem auto;width:min(100%,58rem);background:#101923;color:#eff7ff;border:1px solid #334653;border-radius:.4rem;font-size:1rem;container-type:inline-size;}
+  figcaption{display:flex;justify-content:space-between;gap:.7rem;flex-wrap:wrap;align-items:center;font-size:1.2rem;font-weight:600;border-bottom:1px solid #314552;padding:.85rem 1.15rem;}
+  figcaption span,small{font-size:.87rem;color:#bdd0e1;}
+  small{display:block;padding:1rem 1.25rem;border-top:1px solid #314552;line-height:1.45;}
+  .compare{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(14rem,1fr);align-items:center;}
+  .views{grid-area:1/2;padding:1.15rem;}
+  svg{width:100%;height:auto;display:block;grid-area:1/1;}
+  fieldset{border:0;margin:0;padding:0;min-width:0;display:flex;flex-wrap:wrap;gap:.45rem;}
+  legend{padding:0 0 .8rem;font-weight:600;}
+  label{display:flex;flex:1 0 auto;gap:.6rem;align-items:center;min-height:44px;cursor:pointer;border:1px solid #526478;border-radius:.35rem;padding:.2rem .72rem;font-size:.98rem;}
+  label:hover{border-color:#bfdbec}
+  label:has(:checked){background:#203c42;border-color:#79e1c8;}
+  label:has(:focus-visible){outline:2px solid #fff;outline-offset:3px;}
+  input{margin:0;accent-color:#62e7cb;width:1rem;height:1rem;}
+  .views p{margin:.9rem 0 0;color:#e2eaf2;line-height:1.54;font-size:1rem;min-height:9.25em;}
+  .price,.cost,.compare:has(label:last-child :checked) :is(.fit,.assembled){display:none;}
+  .compare:has(label:last-child :checked) :is(.price,.cost){display:block;}
+  @container(max-width:38rem){
+    .compare{display:flex;flex-direction:column;align-items:stretch;}
+    .views{padding:1rem .8rem 0;}
+    label{justify-content:center;padding:.15rem .45rem;font-size:.92rem;gap:.4rem;}
+    .views p{min-height:6.2em;}
+  }
+</style>

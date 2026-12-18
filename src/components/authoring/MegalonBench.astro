@@ -1,0 +1,32 @@
+---
+const src = "/assets/morpheus/megalon/archive-vid.mp4";
+---
+<figure class="bench" id="ares-prototype">
+  <video controls muted playsinline preload="metadata" width="640" height="480"
+    poster="/assets/morpheus/megalon/archive-poster.jpg" src={src}
+    aria-label="Ares prototype. A hand presses down on the edge of the board, then lets it go." />
+  <figcaption>
+    <small>Ares · May 12, 2009</small>
+    <strong>Watch the far edge</strong>
+    <p>Rob Wudrick’s camera starts at the three jacks. Four seconds in, a finger presses the opposite edge of the board down and lets go.</p>
+    <button type="button" data-replay>Play from 00:03</button>
+    <span>10 seconds · Silent copy</span>
+  </figcaption>
+</figure>
+<script>
+  const clip = document.querySelector<HTMLVideoElement>("#ares-prototype video");
+  document.querySelector("#ares-prototype [data-replay]")?.addEventListener("click", () => {
+    if (clip) { clip.currentTime = 3; void clip.play().catch(() => clip.focus()); }
+  });
+</script>
+<style>
+  .bench{display:grid;grid-template-columns:1.2fr 1fr;max-width:50rem;margin:2rem auto 3rem;align-items:center;overflow:hidden;background:#151a20;border-radius:.6rem;border:1px solid #39434b;color:#e9ecf2;scroll-margin-top:6rem}
+  video{display:block;width:100%;height:auto;background:#050607}
+  figcaption{padding:1.2rem;line-height:1.5;font:400 .98rem/1.5 system-ui}
+  strong,small,span{display:block}
+  strong{font-size:1.3rem;letter-spacing:-.02em}
+  small,span{color:#a8bdc8;font-size:.83rem}
+  button{color:#acffe0;border:1px solid #619384;border-radius:.34rem;padding:.6rem .85rem;background:none;margin-bottom:.6rem;cursor:pointer}
+  button:hover{background:#164836}
+  @media(max-width:70rem){.bench{grid-template-columns:1fr}video{max-height:23rem}}
+</style>

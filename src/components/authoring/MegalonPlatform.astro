@@ -1,0 +1,120 @@
+---
+const root = "/assets/morpheus/megalon/";
+const models = [
+  { id: "ares", short: "M500", name: "Ares · Disc player",
+    note: "The Blu-ray drive sits to the left of the main board. Two fans sit just in front of it." },
+  { id: "mars", short: "M300", name: "Mars · Compact player",
+    note: "With the drive gone, the case closes in around the board. Look at the fins in the middle." },
+  { id: "801-1026-00", short: "Hydra", name: "Hydra · Integrated system",
+    note: "Two fans separate the board from the drive cage. The later study uses a different revision of the board from the one called for in the assembly." },
+  { id: "morpheus", short: "Morpheus", name: "Morpheus · Integrated system",
+    note: "The large board reaches almost to the drive cage. The drive group in this reconstruction comes from Hydra." },
+  { id: "hydra", short: "Hydra", name: "Hydra · Integrated system",
+    note: "The main board has moved to the right. Follow the copper-colored midplane around the disc drive." },
+  { id: "aries", short: "Aries", name: "Aries · Disc player",
+    note: "The low chassis has room for the disc drive at left. Two fans fit in front of the board on the right." },
+];
+---
+<figure id="compare-enclosures" class="meg" data-megalon data-view="plan">
+  <figcaption><span>From the assemblies</span><strong>One board, three enclosures</strong></figcaption>
+  <div class="control" role="group" aria-label="Development stage">
+    <button type="button" data-phase="0" aria-pressed="true">Later models</button>
+    <button type="button" data-phase="1" aria-pressed="false">Early studies</button>
+  </div>
+  <div class="picks" role="group" aria-label="Choose an enclosure">
+    {models.map((v,i)=><button type="button" hidden={i>2} data-index={i} aria-pressed={i===0?"true":"false"}>{v.short}</button>)}
+  </div>
+  <div class="stage">
+    <div class="field">
+      {models.map((v,i)=><div class="layer" data-current={i===0?"true":"false"} data-layer={i} aria-hidden={i!==0?"true":"false"}>
+        <img class="plan" src={root+v.id+"-plan.webp"} loading="lazy" alt={v.name + " with the rear connectors along the top edge."} width="1656" height="1608" />
+        <img class="open" src={root+v.id+"-open.webp"} loading="lazy" alt={v.name+" seen from the front with the cover off."} width="1800" height="1350" />
+      </div>)}
+      <div class="datum"></div>
+    </div>
+    <span class="key">Main board</span>
+  </div>
+  <div class="control view" role="group" aria-label="Change the view">
+    <button type="button" data-angle="plan" aria-pressed="true">From above</button>
+    <button type="button" data-angle="detail" aria-pressed="false">Board detail</button>
+    <button type="button" data-angle="open" aria-pressed="false">From the front</button>
+  </div>
+  <div aria-live="polite" class="observation">
+    {models.map((v,i)=><p hidden={i!==0} data-caption={i}><b>{v.name}</b>{v.note}</p>)}
+  </div>
+  <p class="method" data-late>Switch models in the overhead view. The outline stays on the same board at the same scale. The amber jack takes both Ethernet and USB.</p>
+  <p class="method" data-early hidden>The early layouts have different board outlines. Each overhead view centers on its own assembly. The colors in all six views are illustrative.</p>
+</figure>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>("[data-megalon]")) {
+    const all = (s:string) => Array.from(root.querySelectorAll<HTMLElement>(s));
+    const memory = [0, 3];
+    let phase = 0;
+    let angle = "plan";
+    function set() {
+      const active = String(memory[phase]);
+      root.dataset.view = angle;
+      root.dataset.early = String(phase === 1);
+      for (const el of all("[data-phase]")) el.setAttribute("aria-pressed", String(el.dataset.phase === String(phase)));
+      for (const el of all("[data-index]")) {
+        el.hidden = (Number(el.dataset.index) >= 3) !== Boolean(phase);
+        el.setAttribute("aria-pressed", String(el.dataset.index === active));
+      }
+      for (const el of all("[data-angle]")) {
+        el.hidden = phase === 1 && el.dataset.angle === "detail";
+        el.setAttribute("aria-pressed", String(el.dataset.angle === angle));
+      }
+      for (const el of all("[data-layer]")) {
+        el.dataset.current = String(el.dataset.layer === active);
+        el.setAttribute("aria-hidden", String(el.dataset.layer !== active));
+      }
+      for (const el of all("[data-caption]")) el.hidden = el.dataset.caption !== active;
+      for (const el of all("[data-late]")) el.hidden = phase === 1;
+      for (const el of all("[data-early]")) el.hidden = phase === 0;
+    }
+    for (const el of all("button")) el.addEventListener("click", () => {
+      if (el.dataset.phase) {
+        phase = Number(el.dataset.phase);
+        if (phase && angle === "detail") angle = "plan";
+      }
+      if (el.dataset.index) memory[phase] = Number(el.dataset.index);
+      if (el.dataset.angle) angle = el.dataset.angle;
+      set();
+    });
+    set();
+  }
+</script>
+<style>
+  .meg{color:#e8edf1;max-width:50rem;margin:1.7rem auto 3rem;border:1px solid #39434b;border-radius:.75rem;background:#141b20;overflow:hidden;scroll-margin-top:6rem;container-type:inline-size}
+  .meg [hidden]{display:none!important}
+  figcaption{padding:1.3rem 1.35rem .65rem;display:grid;gap:.28rem}
+  figcaption span,.key{color:#a8c0cc;font:600 .72rem/1.35 system-ui;letter-spacing:.105em;text-transform:uppercase}
+  figcaption strong{color:#fff;font:600 clamp(1.35rem,4.1cqi,1.85rem)/1.2 system-ui;letter-spacing:-.03em}
+  .control,.picks{display:flex;justify-content:center;gap:.25rem}
+  button{font:500 clamp(.81rem,2.45cqi,.98rem)/1.25 system-ui;background:none;color:#b2c5d1;cursor:pointer;border:0;padding:.5rem .86rem;min-height:2.75rem;min-width:0}
+  button:hover{color:white;background:#ffffff0c}
+  button:focus-visible{outline:2px solid #ffc879;outline-offset:-3px}
+  .control button[aria-pressed=true]{color:#fff;box-shadow:inset 0 -2px #66e1bf}
+  .picks{padding:.82rem .75rem 0}
+  .picks button{border:1px solid #42515c;border-radius:.38rem;flex:1;max-width:11rem;font-weight:600}
+  .picks button[aria-pressed=true]{background:#a2edd6;color:#12262a;border-color:#a2edd6}
+  .stage{height:clamp(18rem,72cqi,31rem);position:relative;overflow:hidden;background:radial-gradient(ellipse,#33424d 0%,transparent 72%);margin:.48rem 0 0}
+  .field{height:100%;width:auto;aspect-ratio:1656/1608;max-width:100%;max-height:97.1cqi;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+  .layer,.layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;margin:0;max-width:none;border-radius:0}
+  .layer{opacity:0;transition:opacity .23s ease-in-out}
+  .layer[data-current=true]{opacity:1}
+  .datum{position:absolute;left:32.74%;width:34.52%;top:16.42%;height:35.73%;outline:1.5px solid #86ffce;outline-offset:2px;box-shadow:0 0 0 3px #0d3e3a99;pointer-events:none}
+  .key{position:absolute;bottom:.6rem;left:1rem;padding:.34rem .5rem;background:#10161dee;border-radius:.25rem;color:#b3ffe5;letter-spacing:.06em;font-size:.68rem}
+  .key::before{content:"";display:inline-block;width:.7em;height:.7em;margin-right:.48rem;border:1px solid currentColor}
+  .open,[data-view=open] .plan,[data-view=open] :is(.datum,.key),[data-early=true] :is(.datum,.key){display:none}
+  [data-view=open] .open{display:block}
+  [data-view=open] .field{width:98%;aspect-ratio:auto;max-height:none}
+  [data-view=detail] .field{transform:translate(-50%,-50%) scale(2.32) translateY(15.72%)}
+  .view{border-bottom:1px solid #35414a}
+  .observation,.method{padding:1rem 1.3rem}
+  .observation p,.method{font:400 1rem/1.5 system-ui;margin:0;color:#dde5e9}
+  .observation b{display:block;margin-bottom:.2rem;color:#fff}
+  .method{font-size:.88rem;color:#afc1cc;padding-top:0;padding-bottom:1.3rem}
+  @container(max-width:26rem){button{padding:.45rem .38rem}.picks{padding-inline:.42rem}.stage{height:95cqi}.key{font-size:.59rem;bottom:.23rem;left:.3rem}figcaption,.observation,.method{padding-inline:1rem}}
+  @media(prefers-reduced-motion:reduce){.layer{transition:none}}
+</style>
