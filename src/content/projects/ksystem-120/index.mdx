@@ -59,7 +59,7 @@ cyberspace:
       images:
       - src: /assets/ksystem-120/edition-20261217/fan-tray.webp
         alt: Two base elevations and two fan tray sections with hole heights dimensioned from the bottom.
-        caption: The upper pair shows the parts MASS built. Below them are the drawings current on January 6, 2009.
+        caption: MASS built the upper pair, base revision 7 and tray revision 5. Below, the base hole stayed put. The tray hole moved up 0.135 inch.
   - id: o-cover
     type: gallery
     title: How the cover fit over the base
@@ -99,6 +99,19 @@ cyberspace:
       - src: /assets/ksystem-120/edition-20261217/bench-2.webp
         alt: Green arrows point to the edges of two formed features.
         caption: The concern here was how much metal the shop had exposed while deburring the edges.
+  - id: o-bracket
+    type: gallery
+    title: The screw and the double bend
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/ksystem-120/edition-20261218/screw-out.jpg
+        alt: Side view of the control board and mounting flange with a loose screw on the bench below.
+        caption: The screw is on the bench. Look just above it, between the edge of the board and the flange.
+      - src: /assets/ksystem-120/edition-20261218/double-bend.png
+        alt: Section of the DVD bracket with two arrows marking the mounting surfaces and a red circle around the double bend.
+        caption: The black arrows point to the two mounting surfaces. The red circle marks the double bend.
 synopsis:
   version: 1
   subtitle: Four disk cartridges behind one door
@@ -107,6 +120,59 @@ synopsis:
     text: The Kaleidescape Mini System put a movie server, a DVD/CD drive and playback for several rooms into one box. It could sit on a shelf or fit into two rack spaces. Open the curved front and you could change any of the four disk cartridges.
   - id: role
     text: I was the senior mechanical design engineer on the project we called Orpheus. I worked with Argyle Design and our hardware team to fit it all together, organized the mechanical builds and took the parts into production with our suppliers. I also wrote the procedure for inspecting the first parts off the tools.
+cast:
+- name: Alexey Fridman
+  role: Reported the lid interference on the emissions test unit and linked some of the variation in brightness to differences in LED forward voltage.
+  org: Kaleidescape
+  roster: key
+  consent: unset
+- name: Nathan Forster
+  role: Ran the cooling tests, pointed out a possible shortcut for the air under the drives and proposed fan speeds.
+  org: Kaleidescape
+  roster: key
+  linkedin: https://www.linkedin.com/in/nathan-forster-a83ab21
+  consent: editorial-approved
+- name: Orion Bruckman
+  role: Proposed isolating the fans, showed how to install the audio/video board without hitting the resistor and reported the resistor changes on the front panel.
+  org: Kaleidescape
+  roster: key
+  consent: unset
+- name: Adrian Fung
+  role: Got five damaged boards running by grounding the video chip’s test line.
+  org: Kaleidescape
+  roster: key
+  consent: unset
+- name: Michael Clader
+  role: Flagged the fit of the cover and showed where the double bend on the DVD bracket mattered.
+  org: Kaleidescape
+  roster: key
+  consent: unset
+- name: Gabe Cohn
+  role: Worked out ways to keep fan vibration from reaching the adjacent sheet metal.
+  org: Argyle Design
+  roster: key
+  consent: unset
+- name: Leanne Santos
+  role: Found a tool that could clear the adjacent feature if we made the bridge wider.
+  org: MASS Precision
+  roster: key
+  linkedin: https://www.linkedin.com/in/leanne-santos-82433955
+  consent: editorial-approved
+- name: Cristina Soto
+  role: Clarified the inspection report, relayed the bracket findings and confirmed the change to the cutting program.
+  org: Sanmina
+  roster: key
+  consent: unset
+- name: Andrzej Kocan
+  role: Asked the supplier for a custom mount to fit the ribless fan.
+  org: Kaleidescape
+  roster: stakeholder
+  consent: unset
+- name: John Lio
+  role: Asked how the new fan mounts would affect shielding and survive shipping.
+  org: Kaleidescape
+  roster: stakeholder
+  consent: unset
 ---
 
 ## I needed the boards before they worked
@@ -125,9 +191,11 @@ I asked for the sequence for both assembly and service. I also wanted the wiring
 
 I kept a list of changes by part number. A rack ear screw could run into a circuit board. The mounting holes for the DVD drive were in the wrong place. These were the sorts of things I wanted to find with a set of parts on the bench.
 
+At MASS Precision, [Leanne Santos](https://www.linkedin.com/in/leanne-santos-82433955) found two features on the chassis so close together that the tool for one got in the way of the other. She proposed a wider bridge. Her tool for the wider bridge had a recess that would clear the neighboring feature.
+
 ## Where the air went
 
-Nathan Forster ran early cooling tests with the chassis on a wire shelf and the plastic parts off. He suspected the fans could draw air through the vents underneath the drive cage. That gave the air a shorter way in and left less of it flowing past the drives. Putting the front on could make things worse. The next tests included a prototype bezel and mock side panels.
+[Nathan Forster](https://www.linkedin.com/in/nathan-forster-a83ab21) ran early cooling tests with the chassis on a wire shelf and the plastic parts off. He suspected the fans could draw air through the vents underneath the drive cage. That gave the air a shorter way in and left less of it flowing past the drives. Putting the front on could make things worse. The next tests included a prototype bezel and mock side panels.
 
 We also had to decide who would qualify a less expensive processor heatsink. Kontron had already checked the pressure its clip put on the processor and how well the assembly cooled it. If we changed the cooler, we took on the work of checking both in our enclosure.
 
@@ -137,9 +205,9 @@ Then there was the noise. Orion Bruckman wanted to isolate the fans from the cha
 
 In January, Alexey Fridman reported that the fan bracket was holding up the lid on a unit Meritronics had built for emissions testing. I arranged to get parts back and laid out two pairs of drawings side by side.
 
-MASS had built the parts to the first pair of drawings. The hole in the base was 1.212 inches up from the bottom. The mating hole in the fan tray was at 1.082. Both parts could be right to print and the holes would still miss each other by 0.130 inch.
+MASS had built the parts to the first pair of drawings. Both drawings gave the height of the hole center from the bottom of the part. On the base it was 1.212 inches. On the fan tray it was 1.082. Those two holes were for the same screw. Both parts could be right to print and the holes would still miss each other by 0.130 inch.
 
-By then we had revised both drawings. The hole in the tray had moved up to 1.217 inches. We were now off by five thousandths in the other direction. I could live with that. I put it on the change list and asked whether to fix it then or roll it in with whatever else we found on the trip to Sanmina.
+By then we had revised both drawings. The hole in the tray had moved up to 1.217 inches. We were now off by five thousandths in the other direction. I could live with that. I asked whether to correct it then or roll it in with whatever else we found on the trip to Sanmina.
 
 ## Eight thousandths to spare
 
@@ -173,10 +241,24 @@ Quality, mechanical engineering, manufacturing engineering and purchasing each h
 
 The finish was a good example of where I had some latitude. I could accept a little overspray inside the box. I wanted the threaded contacts we used for grounding left bare, and I asked for a sample so we could agree on what that looked like.
 
+In February, Michael Clader reported trouble getting some of the covers to seat on the chassis. A build report said I’d approved using covers that were out of tolerance. I asked to see the approval.
+
+Cristina Soto at Sanmina cleared it up. What we had was a first article report listing dimensions we still needed to review together. I hadn’t approved using those covers as they were. The shop planned to make a gauge to check the position of the lip welded inside the cover. I offered to help with the gauge and asked for the drawings.
+
 ## After the launch
 
-Kaleidescape announced the Mini System on March 3, 2009, with units available immediately. A week later I was asking the supplier to check the parts they still had in stock.
+Kaleidescape announced the Mini System on March 3, 2009, with units available immediately. A week later I sent Sanmina reports on the base and the DVD bracket. The holes for the rack ears were off, and shallow dimples in the base left the USB and Ethernet connectors out of line.
 
-Some holes were out of position. Shallow dimples left connectors out of alignment. An uneven flange on the DVD tray was bending the controller board when it was fastened down.
+On the DVD bracket, the control board had to sit flat across two mounting surfaces. One flange stood proud. Tightening the screw bent the board. With the screw out, I could see a gap of about two millimeters.
 
-In May we were still working out the order of operations on the chassis. Form a feature too early and the stock could catch on the tall forming tools during the next cut. Sanmina was working through the tooling with Wilson and Amada. Their May schedule still had a step for us to validate the process.
+I asked Sanmina to pull twenty brackets from stock and check them. Cristina reported that the two mounting surfaces were flush on some brackets and uneven on others.
+
+Michael sent back a drawing with the double bend circled. It set the height of the flange. As he pointed out, the assembly crew couldn’t correct that bend.
+
+## When to cut the edge
+
+The cover I got as a paint sample had a wavy edge along one side. The shop had cut the edge first. When they formed the dimples, the metal along that edge moved.
+
+I asked Sanmina to form the dimples first and cut the edge afterward. On March 24 Cristina wrote back that the shop had changed the program.
+
+On the chassis base, forming a feature too early could leave the sheet caught on a tall die during the next cut. In May I asked Sanmina whether the tooling specialists at Wilson and Amada had been in touch. Sanmina’s schedule still had a step for us to validate the process.

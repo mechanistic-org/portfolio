@@ -733,7 +733,8 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
       "board": "five-boards-that-kept-crashing",
       "glow": "light-through-the-curved-front",
       "factory": "what-i-wanted-to-see-on-a-first-article",
-      "release": "after-the-launch"
+      "release": "after-the-launch",
+      "cut": "when-to-cut-the-edge"
     },
     "media": {},
     "scenes": [],
@@ -759,6 +760,11 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
       {
         "galleryId": "o-inspect",
         "before": "release"
+      },
+      {
+        "galleryId": "o-bracket",
+        "before": "cut",
+        "countLabel": "images"
       }
     ]
   },
