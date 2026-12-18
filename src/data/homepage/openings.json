@@ -101,7 +101,7 @@
 		"fit": "product",
 		"question": "Could a server and a player share a board?",
 		"summary": "I checked one layout against three rear panels. In the smallest player, a connector pin landed on a screw that held the case together.",
-		"action": "Compare the three enclosures",
+		"action": "Compare enclosures",
 		"anchor": "compare-enclosures",
 		"figure": {
 			"alt": "Overhead views at the same scale. A green board near the back of Hydra fills most of the M300.",
