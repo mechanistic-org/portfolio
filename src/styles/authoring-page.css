@@ -1216,7 +1216,15 @@ body:has(.media-browser[open], .image-viewer[open]) {
 	:is(
 		[data-authoring-project="kplayer-300"],
 		[data-authoring-project="kserver-1500"],
-		[data-authoring-project="kserver-5000"]
+		[data-authoring-project="kserver-5000"],
+		[data-authoring-project="strato"],
+		[data-authoring-project="strato-terra"],
+		[data-authoring-project="m300"],
+		[data-authoring-project="m500"],
+		[data-authoring-project="jewel"],
+		[data-authoring-project="kplayer-5000"],
+		[data-authoring-project="k-remote"],
+		[data-authoring-project="speed-reader"]
 	) .project-opening-with-media .opening-visual {
 		left: 51%;
 		right: 0;

@@ -271,6 +271,48 @@
       "sourceSha256": "a5d35e4748b460dfa3d8fac3e4eed77d46416e4bcdfaa49e6e47b5cb7314982a"
     },
     {
+      "slug": "jewel",
+      "title": "Jewel",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "subtitle": "Why did a three-color logo need five passes?",
+        "paragraphs": [
+          {
+            "id": "brief",
+            "text": "We called the little badge on the front of the player a jewel. In May 2009 I sent the team this photo of a prototype on Ares."
+          },
+          {
+            "id": "role",
+            "text": "I wrote two inspection specifications for the badge. One covered the plastic before it went to the printer. The other covered the finished printing."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "3735813b097c3d23e98c3d15182281be4572834da977bf88efbbe2f1724ffc70"
+    },
+    {
+      "slug": "k-remote",
+      "title": "K-Remote",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "subtitle": "Which blue goes on white?",
+        "paragraphs": [
+          {
+            "id": "brief",
+            "text": "We were adapting a Philips remote for Kaleidescape. In August 2008 I went over the layout with Tom Dubil at Philips and our hardware team."
+          },
+          {
+            "id": "role",
+            "text": "Tom suggested keeping the two keys under Mute. If we kept them, Philips could use the existing mold for the top half of the case."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "c871fb4935f2af54d9dc562bdd6718575e2de5bd1c713b3177d8d46056011df1"
+    },
+    {
       "slug": "kplayer-300",
       "title": "KPLAYER-300",
       "roleId": null,
@@ -290,6 +332,27 @@
       },
       "linkedinProjects": [],
       "sourceSha256": "ff528646227b4d03e0a009338841e977362512b9f81af80cd2881d6e9e646a1a"
+    },
+    {
+      "slug": "kplayer-5000",
+      "title": "Movie Player 2",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "subtitle": "KPLAYER-5000 · Finding the right CAD files",
+        "paragraphs": [
+          {
+            "id": "brief",
+            "text": "Kaleidescape’s Movie Player 2 could play a movie from a server or a DVD from its own drive."
+          },
+          {
+            "id": "role",
+            "text": "In December 2008 I asked Argyle for the side-panel drawings for the KPLAYER-5000 and KPLAYER-6000. I recognized the ones I got back. They were for our Mini System, Orpheus. Gabe Cohn told me the drawings I needed were in the archive."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "30afb0fd50ca9ab0a5a46c8536fa268fa5dceec2384cf64c83288b26cff56df7"
     },
     {
       "slug": "kplayer-6000",
@@ -396,6 +459,48 @@
       },
       "linkedinProjects": [],
       "sourceSha256": "b3e74490423204b5f691afc2fec884dffe22d1a6fd720615d8f47d5d0ed35277"
+    },
+    {
+      "slug": "m300",
+      "title": "M300",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "subtitle": "How big a fan would fit?",
+        "paragraphs": [
+          {
+            "id": "brief",
+            "text": "We called the M300 movie player Mars. I was fitting new electronics into a case almost identical to the one we’d used for Mercury."
+          },
+          {
+            "id": "role",
+            "text": "The two fans sat just behind the front panel. We wanted the player and the shelf under it to fit in one rack space."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "53845a21a91fc30d3356c518d8d4b4088f4a0167e0625ed7a4b7b152b02d5676"
+    },
+    {
+      "slug": "m500",
+      "title": "M500",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "subtitle": "How far could you push a disc?",
+        "paragraphs": [
+          {
+            "id": "brief",
+            "text": "I worked on the front panel and sheet metal chassis of Ares, the player that became the M500. It could import CDs, DVDs and Blu-ray Discs to a Kaleidescape server."
+          },
+          {
+            "id": "role",
+            "text": "The M500 had a tray behind a door. In April 2009 we were looking at a drive that took the disc through a slot. With an 80 mm disc, your fingertip would hit the panel before the drive could grab the disc."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "4a5c89561f369921d2f11fc4070283e479dd19e7ce5b9cf080335d18e4dffbc4"
     },
     {
       "slug": "media-nodes",
@@ -636,6 +741,69 @@
       },
       "linkedinProjects": [],
       "sourceSha256": "eaeb265483cc1d69204267aa4b15c84552eae30569c7ef4c446d4fd4004af7df"
+    },
+    {
+      "slug": "speed-reader",
+      "title": "Speed Reader",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "subtitle": "Repair it or replace it?",
+        "paragraphs": [
+          {
+            "id": "brief",
+            "text": "An installer could put a stack of CDs or DVDs on the Speed Reader and walk away. The machine fed the discs into two drives, one at a time."
+          },
+          {
+            "id": "role",
+            "text": "I remember a flood of Speed Readers coming back from the field. I helped Bob Bumbaca troubleshoot them and decide which ones to repair and which to scrap and replace. We wanted to get working machines back to customers and clear the backlog on Bob’s floor."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "debea52dab3eb1d0a900d386000e679bb996dad45f6f870f7aa4412d15c2e756"
+    },
+    {
+      "slug": "strato",
+      "title": "Strato and the Ocean study",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "subtitle": "A place for the remote receiver",
+        "paragraphs": [
+          {
+            "id": "brief",
+            "text": "I worked on both ends of a 4K movie player we called Ocean. At the front I had to find a place for the infrared receiver and a way to hold its lens. At the back the plugs had to fit side by side."
+          },
+          {
+            "id": "role",
+            "text": "In July 2014 I compared the three positions marked in red. I liked the recess below the logo. The lens could sit flush and hold the receiver behind it."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "b6ad61d810b1b2164bdac4bda17763e63f62553f6762e4271dfca4a49188d6bd"
+    },
+    {
+      "slug": "strato-terra",
+      "title": "Terra Movie Server",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "subtitle": "Changing one drive without disturbing the other three",
+        "paragraphs": [
+          {
+            "id": "brief",
+            "text": "Terra stored movies for Strato and Alto players. We called the development program Sundance."
+          },
+          {
+            "id": "role",
+            "text": "I worked on the enclosure, removable front panel and drive rails of the four-drive assembly shown here. You could change one disk from the front of the rack. The connector you had to line it up with was out of sight at the back."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "488fd8b5ae88d8f64c7c876ad6778969ea39fa2b340bb5adac9b6722bd9ccfa7"
     },
     {
       "slug": "sundance",

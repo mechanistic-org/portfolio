@@ -91,17 +91,9 @@ const short: Record<string, string> = {
 	profile: "A live sound mixing console in Digidesign’s modular VENUE system.",
 	"rack-003":
 		"A rack-mounted Pro Tools audio interface designed for quiet operation and service access.",
-	"kplayer-5000":
-		"A DVD player for custom installations, with 1080p upscaling in a rack-mounted chassis.",
-	"kplayer-2500": "Drive integration in a 1U DVD player with 480p to 1080p upscaling.",
-	"speed-reader": "A bulk disc loader for importing large DVD libraries.",
-	jewel: "A movie player with a machined aluminum faceplate in Kaleidescape’s Arc design language.",
-	"k-remote":
-		"A cinema remote with motion-activated backlighting and a custom dome array for a quiet click.",
 	"disc-cartridges":
 		"A molded ABS cartridge magazine for loading 50 discs into a Kaleidescape server.",
 	weemote: "A five-button remote for children, with cover art and simple playback controls.",
-	strato: "A movie player designed for 4K HDR playback.",
 	"glyph-2":
 		"Refining the fit, weight and manufacturability of Avegant’s second-generation personal theater.",
 	"bay-wheels":
