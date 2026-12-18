@@ -322,9 +322,24 @@
       "basis": "operator-recollection",
       "approximate": true
     },
+    "jewel": {
+      "start": "2009-01-01T00:00:00.000Z",
+      "end": "2010-01-01T00:00:00.000Z",
+      "basis": "documented-work"
+    },
+    "k-remote": {
+      "start": "2008-01-01T00:00:00.000Z",
+      "end": "2009-01-01T00:00:00.000Z",
+      "basis": "documented-work"
+    },
     "kplayer-300": {
       "start": "2008-01-01T00:00:00.000Z",
       "end": null,
+      "basis": "documented-work"
+    },
+    "kplayer-5000": {
+      "start": "2008-01-01T00:00:00.000Z",
+      "end": "2009-01-01T00:00:00.000Z",
       "basis": "documented-work"
     },
     "kplayer-6000": {
@@ -358,14 +373,14 @@
       "basis": "project-record"
     },
     "m300": {
-      "start": "2010-05-01T00:00:00.000Z",
-      "end": null,
-      "basis": "project-record"
+      "start": "2008-01-01T00:00:00.000Z",
+      "end": "2010-01-01T00:00:00.000Z",
+      "basis": "documented-work"
     },
     "m500": {
-      "start": "2010-05-01T00:00:00.000Z",
-      "end": null,
-      "basis": "project-record"
+      "start": "2009-01-01T00:00:00.000Z",
+      "end": "2010-01-01T00:00:00.000Z",
+      "basis": "documented-work"
     },
     "m700": {
       "start": "2010-04-19T00:00:00.000Z",
@@ -443,6 +458,21 @@
       "start": "2007-02-28T00:00:00.000Z",
       "end": "2008-04-07T00:00:00.000Z",
       "basis": "project-record"
+    },
+    "speed-reader": {
+      "start": "2008-01-01T00:00:00.000Z",
+      "end": null,
+      "basis": "documented-work"
+    },
+    "strato": {
+      "start": "2014-01-01T00:00:00.000Z",
+      "end": "2015-01-01T00:00:00.000Z",
+      "basis": "documented-work"
+    },
+    "strato-terra": {
+      "start": "2014-01-01T00:00:00.000Z",
+      "end": "2015-01-01T00:00:00.000Z",
+      "basis": "documented-work"
     },
     "sundance": {
       "start": "2014-06-10T00:00:00.000Z",
@@ -544,16 +574,6 @@
       "end": "2019-02-01T00:00:00.000Z",
       "basis": "published-record"
     },
-    "jewel": {
-      "start": "2009-06-01T00:00:00.000Z",
-      "end": "2010-04-01T00:00:00.000Z",
-      "basis": "published-record"
-    },
-    "k-remote": {
-      "start": "2009-04-20T00:00:00.000Z",
-      "end": "2009-08-01T00:00:00.000Z",
-      "basis": "published-record"
-    },
     "kavo-dental-unit-1": {
       "start": "1997-07-01T00:00:00.000Z",
       "end": "1997-10-01T00:00:00.000Z",
@@ -562,16 +582,6 @@
     "kavo-dental-unit-2": {
       "start": "1997-07-01T00:00:00.000Z",
       "end": "1997-12-01T00:00:00.000Z",
-      "basis": "published-record"
-    },
-    "kplayer-2500": {
-      "start": "2008-03-02T00:00:00.000Z",
-      "end": "2008-12-02T00:00:00.000Z",
-      "basis": "published-record"
-    },
-    "kplayer-5000": {
-      "start": "2008-03-01T00:00:00.000Z",
-      "end": "2008-12-01T00:00:00.000Z",
       "basis": "published-record"
     },
     "laptv": {
@@ -632,21 +642,6 @@
     "rack-003": {
       "start": "2007-05-01T00:00:00.000Z",
       "end": "2007-10-01T00:00:00.000Z",
-      "basis": "published-record"
-    },
-    "speed-reader": {
-      "start": "2008-05-01T00:00:00.000Z",
-      "end": "2009-02-01T00:00:00.000Z",
-      "basis": "published-record"
-    },
-    "strato": {
-      "start": "2014-06-01T00:00:00.000Z",
-      "end": "2015-02-01T00:00:00.000Z",
-      "basis": "published-record"
-    },
-    "strato-terra": {
-      "start": "2015-01-01T00:00:00.000Z",
-      "end": "2016-01-01T00:00:00.000Z",
       "basis": "published-record"
     },
     "sunbeam-toaster": {

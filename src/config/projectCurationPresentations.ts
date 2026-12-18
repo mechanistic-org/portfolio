@@ -3027,5 +3027,110 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
         "countLabel": "renderings"
       }
     ]
+  },
+  "strato": {
+    "sections": {
+      "section1": "room-for-the-plugs",
+      "section2": "what-happened-to-ocean"
+    },
+    "media": {},
+    "scenes": [],
+    "inlineGalleries": [
+      {
+        "galleryId": "strato-detail-1",
+        "before": "section1",
+        "overview": true,
+        "countLabel": "images"
+      },
+      {
+        "galleryId": "strato-detail-2",
+        "before": "section2",
+        "overview": true,
+        "countLabel": "drawings"
+      }
+    ]
+  },
+  "m300": {
+    "sections": {
+      "section1": "under-the-curved-lid"
+    },
+    "media": {},
+    "scenes": [],
+    "inlineGalleries": [
+      {
+        "galleryId": "m300-detail-1",
+        "before": "section1",
+        "overview": true,
+        "countLabel": "renderings"
+      }
+    ]
+  },
+  "m500": {
+    "sections": {
+      "section1": "the-board-that-lifted"
+    },
+    "media": {},
+    "scenes": [],
+    "inlineGalleries": [
+      {
+        "galleryId": "m500-detail-1",
+        "before": "section1",
+        "overview": true,
+        "countLabel": "images"
+      }
+    ]
+  },
+  "jewel": {
+    "sections": {
+      "section1": "five-passes",
+      "section2": "ten-seconds"
+    },
+    "media": {},
+    "scenes": [],
+    "inlineGalleries": [
+      {
+        "galleryId": "jewel-detail-1",
+        "before": "section1",
+        "overview": true,
+        "countLabel": "images"
+      },
+      {
+        "galleryId": "jewel-detail-2",
+        "before": "section2",
+        "overview": true,
+        "countLabel": "drawings"
+      },
+      {
+        "galleryId": "jewel-detail-3",
+        "before": null,
+        "overview": true,
+        "countLabel": "images"
+      }
+    ]
+  },
+  "k-remote": {
+    "sections": {},
+    "media": {},
+    "scenes": [],
+    "inlineGalleries": [
+      {
+        "galleryId": "k-remote-detail-1",
+        "before": null,
+        "overview": true,
+        "countLabel": "images"
+      }
+    ]
+  },
+  "strato-terra": {
+    "sections": {},
+    "media": {},
+    "scenes": [],
+    "inlineGalleries": [
+      {
+        "galleryId": "terra-rib",
+        "before": null,
+        "countLabel": "images"
+      }
+    ]
   }
 };

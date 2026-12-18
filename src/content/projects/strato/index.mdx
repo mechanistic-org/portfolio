@@ -1,53 +1,71 @@
 ---
-description: "Kaleidescape Strato (2014-15): the first player designed silicon-up for bit-perfect 4K HDR — Secure Video Path hardware DRM that Hollywood would sign off on for early-window downloads."
+title: Strato and the Ocean study
+slug: strato
+tier: lite
 category: home_entertainment
-client: []
+description: I laid out the infrared lens and rear panel for Ocean, a 4K movie player we worked on before Strato came out.
+draft: false
+employer: kaleidescape
+industry: consumer_electronics
+tags:
+- mechanical
+- storage-media
+theme: article
+heroImage: /assets/strato/edition-20261218/positions.webp
+synopsis:
+  version: 1
+  subtitle: A place for the remote receiver
+  paragraphs:
+  - id: brief
+    text: I worked on both ends of a 4K movie player we called Ocean. At the front I had to find a place for the infrared receiver and a way to hold its lens. At the back the plugs had to fit side by side.
+  - id: role
+    text: In July 2014 I compared the three positions marked in red. I liked the recess below the logo. The lens could sit flush and hold the receiver behind it.
 cyberspace:
   enable: true
   layout: linear
   stickies:
-    - align: center
-      data: null
-      id: intro
-      text: '<strong>YEAR:</strong> 2014<br/><strong>ROLE:</strong> Kaleidescape'
-      title: Strato
-      type: media
-date: 2014-06-01T00:00:00.000Z
-documents: []
-draft: false
-employer: kaleidescape
-endDate: 2015-02-01T00:00:00.000Z
-gallery: []
-industry: consumer_electronics
-presentation_mode: standard
-production: production
-productionScale: one_off
-tags:
-  - Thermal
-theme: hyperspace
-title: Strato
-tools: []
+  - id: strato-detail-1
+    type: gallery
+    title: The clip and the hole it needed
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/strato/edition-20261218/clip.webp
+        alt: A small hook projects from the back of the infrared lens.
+        caption: '**My third design** The hook snaps into an opening in the board.'
+      - src: /assets/strato/edition-20261218/routed.webp
+        alt: Pink lines at the foot of the opening compare square corners with the rounded path of the cutter.
+        caption: '**Nathan’s check** The thin pink line follows my drawing. The thicker one shows where the cutter would leave material in the corners.'
+  - id: strato-detail-2
+    type: gallery
+    title: Keep the power plug on the right in view
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/strato/edition-20261218/early.webp
+        alt: The USB plug is next to the round power connector on the right.
+        caption: '**Revision 2** The USB plug crowds the power plug.'
+      - src: /assets/strato/edition-20261218/later.webp
+        alt: HDMI is now beside power. The USB plug is near the middle of the drawing.
+        caption: '**Revision 4** HDMI is next to power. The USB plug moved toward the center.'
 ---
 
-## The Challenge
-> **Context:** Streaming services were promising 4K, but the bitrates were crushed. Kaleidescape wanted to deliver **Bit-Perfect** true 4K HDR to luxury home theaters.
+## Just below the logo
 
-The "Strato" (Project Sundance) was the first player designed from the silicon up for the Kaleidescape Movie Store.
-*   **Security:** We had to implement the "Secure Video Path" hardware DRM required by Hollywood studios to allow early-window 4K downloads.
-*   **Thermal Density:** The SoC ran hot. We needed a silent, fanless cooling solution for the 1U chassis that could sit in a rack or a living room.
+[Rob Wudrick](https://www.linkedin.com/in/robwudrick) tried a thin receiver on the board that lit the logo. He cut down an M300 lens for the test. The remote worked best when the receiver almost touched the floor of the front panel.
 
-## Engineering Approach
-I designed the thermal core and chassis architecture.
-*   **Gravity Casting:** To achieve the premium feel and thermal mass, we used a gravity-cast aluminum faceplate that acted as a front-end heatsink.
-*   **EMI Shielding:** With 4K/60Hz signals, HDMI EMI is a nightmare. I engineered a custom stamped shielding cage that wrapped the mainboard without choking airflow.
+I drew three ways to attach the lens. The first was a press fit. On the second, there was no room for a screw, so I considered a plastic rivet. I liked the third version best. It snapped in. {/* ^[evidence:EV-056e241416d0] */}
 
-## Impact
-Strato remains the gold standard for high-end cinema playback.
-*   **Visuals:** Delivers 100Mbps video locally (vs 15mbps streaming).
+[Nathan Forster](https://www.linkedin.com/in/nathan-forster-a83ab21) spotted a problem with the opening I’d drawn for the clip. My corners were square. The cutter would leave them round. He sent back both outlines and asked if we needed more room.
 
-### Project Artifacts
-#### Specs
+## Room for the plugs
 
-*   **Res:** 4K HDR @ 60fps
-*   **Audio:** Atmos / DTS:X
-*   **Storage:** 6TB - 12TB
+Greg Curry caught the power plug crowding the USB port on my drawing. He shifted a group of connectors to the left. Nathan moved several again to make room for an HDMI cable and a possible Wi-Fi adapter. In October I sent out the fourth revision and the cutouts for the rear label. {/* ^[evidence:EV-056e241416d0] */}
+
+## What happened to Ocean?
+
+By the end of January 2015, Ocean’s schedule was on hold. Kaleidescape [announced Strato](https://www.kaleidescape.com/news/EncoreLineAnnouncementPage/) that October. Ocean and the original Strato with storage shared the K0509 model prefix. The drawings here show Ocean as we laid it out in 2014. {/* ^[evidence:EV-056e241416d0] */}
+
+I also worked on the four-drive server in [Sundance](/projects/sundance/#k-change). {/* ^[evidence:EV-056e241416d0] */}
