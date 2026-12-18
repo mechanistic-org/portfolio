@@ -1061,6 +1061,16 @@ body:has(.chronicle) #universal-hud {
 	.notes[data-fit="compact"] {
 		padding-top: 10px;
 	}
+	/* Wrap a long comparison label within its link so the filmstrip stays put. */
+	.notes[data-fit="compact"] .read {
+		flex-wrap: nowrap;
+	}
+	.notes[data-fit="compact"] #read-project {
+		flex-shrink: 0;
+	}
+	.notes[data-fit="compact"] #evidence span {
+		text-wrap: balance;
+	}
 	.chronicle {
 		--picH: clamp(140px, min(46vw, 21.2svh), 258px);
 	}
