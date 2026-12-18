@@ -47,6 +47,26 @@
 		"action": "See the chute tests",
 		"anchor": "make-the-path-visible"
 	},
+	"kplayer-6000": {
+		"hero": "project",
+		"question": "Why did the door stick when it was centered?",
+		"summary": "Longer pins made Apollo’s door catch every time. I released a drawing for a new spring and asked for three versions to test.",
+		"action": "Compare the door tests",
+		"anchor": "door-bench",
+		"figure": {
+			"alt": "The door assembly on the bench and the spring I drew for it in May 2008.",
+			"panels": [
+				{
+					"src": "/assets/kplayer-6000/edition-20261218/door-test.jpg",
+					"caption": "The longer pins · May 22, 2008"
+				},
+				{
+					"src": "/assets/kplayer-6000/edition-20261218/spring-iso.png",
+					"caption": "The new spring · May 28"
+				}
+			]
+		}
+	},
 	"ksystem-120": {
 		"hero": "project",
 		"label": "Mini System",
@@ -74,6 +94,28 @@
 		"summary": "While the crew works up top, bowls move from dispenser to dispenser below. We designed the line in sections to fit each kitchen and its menu.",
 		"action": "Inside one cabinet",
 		"anchor": "fit-the-food-path-and-the-service-spaces"
+	},
+	"morpheus": {
+		"hero": "project",
+		"label": "Megalon",
+		"fit": "product",
+		"question": "Could a server and a player share a board?",
+		"summary": "I checked one layout against three rear panels. In the smallest player, a connector pin landed on a screw that held the case together.",
+		"action": "Compare the three enclosures",
+		"anchor": "compare-enclosures",
+		"figure": {
+			"alt": "Overhead views at the same scale. A green board near the back of Hydra fills most of the M300.",
+			"panels": [
+				{
+					"src": "/assets/morpheus/megalon/801-1026-00-plan.webp",
+					"caption": "Hydra · Integrated system"
+				},
+				{
+					"src": "/assets/morpheus/megalon/mars-plan.webp",
+					"caption": "M300 · Compact player"
+				}
+			]
+		}
 	},
 	"portion-cup": {
 		"hero": "project",

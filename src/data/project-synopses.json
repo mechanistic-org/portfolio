@@ -271,6 +271,27 @@
       "sourceSha256": "a5d35e4748b460dfa3d8fac3e4eed77d46416e4bcdfaa49e6e47b5cb7314982a"
     },
     {
+      "slug": "kplayer-6000",
+      "title": "KPLAYER-6000",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "subtitle": "Getting Apollo into production",
+        "paragraphs": [
+          {
+            "id": "brief",
+            "text": "Apollo was Kaleidescape’s new 1080p movie player. We were ready to build it, except for a narrow white door that sometimes stayed open after the disc tray went back in."
+          },
+          {
+            "id": "role",
+            "text": "I worked with manufacturing to choose a new spring and released the drawing for it. I also worked with Argyle Design on the sheet metal, checked the product specifications and prepared drawings for installers."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "87b615da20418d999e986b88b08874f0a1e04f3006914e378c2e5da926382626"
+    },
+    {
       "slug": "kserver-2500",
       "title": "KSERVER-2500",
       "roleId": null,
@@ -374,6 +395,27 @@
       },
       "linkedinProjects": [],
       "sourceSha256": "b2d6a8b58e66e7674c63e1e457c8a4dc5db525283ed7880fa40f93a5d1a78309"
+    },
+    {
+      "slug": "morpheus",
+      "title": "Megalon",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "subtitle": "One main board, three enclosures",
+        "paragraphs": [
+          {
+            "id": "brief",
+            "text": "Kaleidescape wanted to use one main board in three products. The smallest player had to fit beside a TV. The largest box held four hard drives and a Blu-ray drive."
+          },
+          {
+            "id": "role",
+            "text": "I wrote the mechanical briefs and laid out all three machines in Pro/ENGINEER. I worked with the hardware engineers to place the connectors, get air through the drives and fit the new board into cases we already had tooling for."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "ebf0fdb68057da88d1e9dbf79c358fc923c9d20d56b1ef50866e26d0b4c97a79"
     },
     {
       "slug": "motorola-mp3",

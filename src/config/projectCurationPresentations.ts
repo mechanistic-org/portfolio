@@ -807,197 +807,128 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
   },
   "morpheus": {
     "sections": {
-      "reuse": "setting-the-reuse-boundary",
-      "interfaces": "making-the-interfaces-work-together",
-      "thermal": "sharing-layouts-with-the-thermal-design",
-      "outcome": "what-the-study-established",
-      "curation-4": "a-later-prototype-definition-record",
-      "curation-5": "proposed-development-timeline",
-      "curation-6": "optional-additional-context"
+      "plugs": "start-with-the-plugs",
+      "platform": "what-the-three-could-share",
+      "keep": "morpheus-and-the-four-drives",
+      "board": "the-price-of-the-cutouts",
+      "reach": "how-far-to-the-front-panel",
+      "rear": "holes-for-the-missing-connectors",
+      "air": "two-fans-sharing-the-same-space",
+      "later": "two-ribs-behind-the-lights",
+      "disc": "ares-and-the-old-mounting-holes",
+      "bench": "the-board-that-sprang-up",
+      "button": "the-triangle-in-the-play-button",
+      "lid": "mars-and-the-curved-lid",
+      "missing": "what-the-model-left-out",
+      "end": "back-to-the-board"
     },
-    "media": {
-      "M262-F01": {
-        "galleryId": "full_pass_262_m262-f01",
-        "src": "/assets/morpheus/full-pass-262/mechanical-exploded-view.png"
+    "media": {},
+    "scenes": [],
+    "inlineGalleries": [
+      {
+        "galleryId": "meg-connectors",
+        "before": "platform",
+        "countLabel": "images"
       },
-      "M262-F02": {
-        "galleryId": "full_pass_262_m262-f02",
-        "src": "/assets/morpheus/full-pass-262/mechanical-requirements.png"
+      {
+        "galleryId": "meg-platform",
+        "before": "keep",
+        "countLabel": "drawings"
       },
-      "M262-F03": {
-        "galleryId": "full_pass_262_m262-f03",
-        "src": "/assets/morpheus/full-pass-262/board-interface-layout.png"
+      {
+        "galleryId": "mor-early",
+        "before": "board",
+        "countLabel": "drawings"
+      },
+      {
+        "galleryId": "mor-board",
+        "before": "reach",
+        "countLabel": "drawings"
+      },
+      {
+        "galleryId": "mor-plugs",
+        "before": "air",
+        "countLabel": "drawings"
+      },
+      {
+        "galleryId": "mor-flow",
+        "before": "later",
+        "countLabel": "images"
+      },
+      {
+        "galleryId": "meg-hydra",
+        "before": "disc",
+        "countLabel": "drawings"
+      },
+      {
+        "galleryId": "meg-floor",
+        "before": "bench",
+        "countLabel": "drawings"
+      },
+      {
+        "galleryId": "meg-line",
+        "before": "button",
+        "countLabel": "images"
+      },
+      {
+        "galleryId": "meg-button",
+        "before": "lid",
+        "countLabel": "drawings"
+      },
+      {
+        "galleryId": "meg-height",
+        "before": "missing",
+        "countLabel": "drawings"
+      },
+      {
+        "galleryId": "meg-edge",
+        "before": "end",
+        "countLabel": "images"
       }
-    },
-    "scenes": [
-      {
-        "key": "reuse",
-        "parent": "reuse",
-        "eyebrow": "Mechanical definition",
-        "left": {
-          "kind": "none"
-        },
-        "media": [
-          "M262-F01",
-          "M262-F02"
-        ]
-      },
-      {
-        "key": "interfaces",
-        "parent": "interfaces",
-        "eyebrow": "Board and enclosure interfaces",
-        "left": {
-          "kind": "none"
-        },
-        "media": [
-          "M262-F03"
-        ]
-      },
-      {
-        "key": "thermal",
-        "parent": "thermal",
-        "eyebrow": "Thermal collaboration",
-        "left": {
-          "kind": "none"
-        },
-        "media": []
-      },
-      {
-        "key": "outcome",
-        "parent": "outcome",
-        "eyebrow": "Documented development state",
-        "left": {
-          "kind": "none"
-        },
-        "media": []
-      },
-      {
-        "key": "curation-4",
-        "eyebrow": "Morpheus",
-        "left": {
-          "kind": "none"
-        },
-        "media": [],
-        "mediaLabel": "A later prototype-definition record"
-      },
-      {
-        "key": "curation-5",
-        "eyebrow": "Morpheus",
-        "left": {
-          "kind": "none"
-        },
-        "media": [],
-        "mediaLabel": "Proposed development timeline"
-      },
-      {
-        "key": "curation-6",
-        "eyebrow": "Morpheus",
-        "left": {
-          "kind": "none"
-        },
-        "media": [],
-        "mediaLabel": "Optional additional context"
-      }
-    ],
-    "featured": [],
-    "breakout": {
-      "eyebrow": "Morpheus mechanical study",
-      "description": "Original brief drawings explain the proposed system, with baseline requirements, stretch choices and interfaces kept distinct from build and qualification outcomes."
-    }
+    ]
   },
   "kplayer-6000": {
     "sections": {
-      "package": "a-new-player-inside-a-familiar-package",
-      "door": "when-better-location-exposed-the-interference",
-      "baffle": "the-air-dam-was-also-an-assembly-interface",
-      "readiness": "checking-the-specifications-and-readiness",
-      "support": "changes-continued-after-the-first-configuration",
-      "legacy": "what-the-platform-made-reusable",
-      "curation-6": "proposed-development-timeline"
+      "door": "the-longer-hinge-pins",
+      "spring": "one-more-turn",
+      "baffle": "the-drawing-had-already-changed",
+      "screw": "the-height-of-a-washer",
+      "build": "fifty-players-a-day",
+      "qual": "emissions-and-immunity",
+      "install": "what-an-installer-needed",
+      "trays": "the-teeth-under-the-tray"
     },
-    "media": {
-      "f01": {
-        "galleryId": "full_pass_257_f01",
-        "src": "/assets/kplayer-6000/full-pass-257/rear-interfaces.webp"
+    "media": {},
+    "scenes": [],
+    "inlineGalleries": [
+      {
+        "galleryId": "ap-door",
+        "before": "spring",
+        "countLabel": "images"
       },
-      "f02": {
-        "galleryId": "full_pass_257_f02",
-        "src": "/assets/kplayer-6000/full-pass-257/front-door.webp"
+      {
+        "galleryId": "ap-spring",
+        "before": "baffle",
+        "countLabel": "drawings"
       },
-      "f03": {
-        "galleryId": "full_pass_257_f03",
-        "src": "/assets/kplayer-6000/full-pass-257/door-diagnostic-sequence.svg"
+      {
+        "galleryId": "ap-cable",
+        "before": "screw"
+      },
+      {
+        "galleryId": "ap-height",
+        "before": "build"
+      },
+      {
+        "galleryId": "ap-rear",
+        "before": "trays",
+        "countLabel": "images"
+      },
+      {
+        "galleryId": "ap-replacements",
+        "before": null
       }
-    },
-    "scenes": [
-      {
-        "key": "package",
-        "eyebrow": "Product intent and envelope",
-        "left": {
-          "kind": "none"
-        },
-        "media": [
-          "f01"
-        ]
-      },
-      {
-        "key": "door",
-        "eyebrow": "Hinge location and spring force",
-        "left": {
-          "kind": "none"
-        },
-        "media": [
-          "f02",
-          "f03"
-        ]
-      },
-      {
-        "key": "baffle",
-        "eyebrow": "Assembly and drawing revision",
-        "left": {
-          "kind": "none"
-        },
-        "media": []
-      },
-      {
-        "key": "readiness",
-        "eyebrow": "Specifications and manufacturing",
-        "left": {
-          "kind": "none"
-        },
-        "media": []
-      },
-      {
-        "key": "support",
-        "eyebrow": "Respin and customer integration",
-        "left": {
-          "kind": "none"
-        },
-        "media": []
-      },
-      {
-        "key": "legacy",
-        "eyebrow": "Reusable tooling",
-        "left": {
-          "kind": "none"
-        },
-        "media": []
-      },
-      {
-        "key": "curation-6",
-        "eyebrow": "KPLAYER-6000",
-        "left": {
-          "kind": "none"
-        },
-        "media": [],
-        "mediaLabel": "Proposed development timeline"
-      }
-    ],
-    "featured": [],
-    "breakout": {
-      "eyebrow": "Product interfaces and the door investigation",
-      "description": "Product views and a source-based sequence diagram connect the finished enclosure to the location, clearance and spring-force decisions."
-    }
+    ]
   },
   "kserver-1500": {
     "sections": {

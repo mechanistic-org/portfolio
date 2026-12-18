@@ -3,19 +3,25 @@
   "project": "morpheus",
   "title": "Development timeline",
   "start": "2008-10",
-  "end": "2009-10-12",
+  "end": "2010-12-09",
   "phases": [
     {
       "id": "main",
-      "label": "Development sequence",
+      "label": "Mechanical briefs",
       "start": "2008-10",
       "end": "2009-01-15"
     },
     {
       "id": "optional",
-      "label": "Optional additional context",
+      "label": "Three parallel designs",
       "start": "2009-02-05",
       "end": "2009-10-12"
+    },
+    {
+      "id": "players",
+      "label": "Player drawings",
+      "start": "2010-05-17",
+      "end": "2010-12-09"
     }
   ],
   "events": [
@@ -24,277 +30,511 @@
       "date": "2008-10",
       "date_label": "October 2008",
       "date_basis": "Month-level source label; no exact day inferred.",
-      "title": "Set reuse/envelope constraints",
-      "summary": "starting constraint/assignments Credit: Erik; hardware team.",
+      "title": "A two rack unit limit",
+      "summary": "We set the enclosure size and considered how the drives might plug into the electronics.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-0eb0afe10c86"
-      ]
+      ],
+      "anchor": "morpheus-and-the-four-drives",
+      "link_label": "Morpheus and the four drives"
+    },
+    {
+      "id": "meg-common",
+      "date": "2008-10-17",
+      "date_label": "October 17, 2008",
+      "date_basis": "Dated engineering correspondence or drawing.",
+      "title": "One layout for three products",
+      "summary": "The first plan used a smaller cut of the Pinata board for Mars.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-f41e33bc0a10"
+      ],
+      "anchor": "what-the-three-could-share",
+      "link_label": "What the three could share"
     },
     {
       "id": "morpheus-prep-02",
       "date": "2008-11",
       "date_label": "November 2008",
       "date_basis": "Month-level source label; no exact day inferred.",
-      "title": "Circulate mechanical brief",
-      "summary": "development brief Credit: Erik; hardware team.",
+      "title": "The November mechanical brief",
+      "summary": "I separated the parts we wanted to reuse from the changes Blu-ray would require.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-0eb0afe10c86"
-      ]
+      ],
+      "anchor": "morpheus-and-the-four-drives",
+      "link_label": "Morpheus and the four drives"
     },
     {
       "id": "morpheus-prep-03",
       "date": "2008-11",
       "date_label": "November 2008",
       "date_basis": "Month-level source label; no exact day inferred.",
-      "title": "Review populations and connector layout",
-      "summary": "layout review/correction Credit: Greg Curry; Vince DiLello; Erik.",
+      "title": "Positions 5 and 6",
+      "summary": "I spotted a discrepancy between the connector list and Greg Curry’s drawing. Greg confirmed the drawing.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-0eb0afe10c86"
-      ]
+      ],
+      "anchor": "holes-for-the-missing-connectors",
+      "link_label": "Holes for the missing connectors"
     },
     {
       "id": "morpheus-prep-04",
       "date": "2008-11",
       "date_label": "November 2008",
       "date_basis": "Month-level source label; no exact day inferred.",
-      "title": "Define direct-sale blanking need",
-      "summary": "variant proposal Credit: Richard Lane; Erik.",
+      "title": "A version without extra audio outputs",
+      "summary": "Richard Lane asked me to cover the unused openings in the back panel.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-0eb0afe10c86"
-      ]
+      ],
+      "anchor": "holes-for-the-missing-connectors",
+      "link_label": "Holes for the missing connectors"
     },
     {
       "id": "morpheus-prep-05",
       "date": "2008-11",
       "date_label": "November 2008",
       "date_basis": "Month-level source label; no exact day inferred.",
-      "title": "Explore isolated fan intake",
-      "summary": "thermal concept Credit: Nathan Forster; Erik coordination.",
+      "title": "One fan stopped",
+      "summary": "Nathan Forster suggested a divider to keep a running fan from drawing air through a stopped fan.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-0eb0afe10c86"
-      ]
+      ],
+      "anchor": "two-fans-sharing-the-same-space",
+      "link_label": "Two fans sharing the same space"
     },
     {
       "id": "morpheus-prep-06",
       "date": "2008-12-01",
       "date_label": "December 1, 2008",
       "date_basis": "Dated source action or document record; its stated status remains unchanged.",
-      "title": "Deliver scaled thermal-layout views",
-      "summary": "documented delivery/feedback Credit: Erik; Nathan.",
+      "title": "Full-size top views",
+      "summary": "I sent Nathan the layouts of Morpheus and Pinata for his baffle studies.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-0eb0afe10c86"
-      ]
+      ],
+      "anchor": "two-fans-sharing-the-same-space",
+      "link_label": "Two fans sharing the same space"
     },
     {
       "id": "morpheus-prep-07",
       "date": "2008-12",
       "date_label": "December 2008",
       "date_basis": "Month-level source label; no exact day inferred.",
-      "title": "Review flexible-midplane limits",
-      "summary": "proposal/constraint Credit: Nathan; Erik.",
+      "title": "Reaching the front panel",
+      "summary": "I was drawing midplane outlines. A flexible connection could accommodate different distances, provided the pins carried enough current.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-0eb0afe10c86"
-      ]
+      ],
+      "anchor": "how-far-to-the-front-panel",
+      "link_label": "How far to the front panel?"
     },
     {
       "id": "morpheus-prep-08",
       "date": "2008-12-03",
       "date_label": "December 3, 2008; recorded December 11",
       "date_basis": "Dated source action or document record; its stated status remains unchanged. Recorded, reported, planned and follow-up qualifiers in the date label remain separate.",
-      "title": "Name Hydra and Titan",
-      "summary": "meeting naming event Credit: Hardware team; Rob Wudrick recorder.",
+      "title": "Hydra and Titan",
+      "summary": "The team named the integrated system Hydra and its direct-sale version Titan.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-0eb0afe10c86"
-      ]
+      ],
+      "anchor": "the-price-of-the-cutouts",
+      "link_label": "The price of the cutouts"
     },
     {
       "id": "morpheus-prep-09",
       "date": "2008-12-10",
       "date_label": "December 10, 2008",
       "date_basis": "Dated source action or document record; its stated status remains unchanged.",
-      "title": "Continue Morpheus/Titan and Hydra layouts",
-      "summary": "naming/layout continuity Credit: Nathan; Erik.",
+      "title": "From Morpheus to Hydra",
+      "summary": "Nathan circulated an early layout for Hydra showing how he would separate the fan intakes.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-0eb0afe10c86"
-      ]
+      ],
+      "anchor": "the-price-of-the-cutouts",
+      "link_label": "The price of the cutouts"
+    },
+    {
+      "id": "meg-curve",
+      "date": "2008-12-18",
+      "date_label": "December 18, 2008",
+      "date_basis": "Dated engineering correspondence or drawing.",
+      "title": "The curve over the sockets",
+      "summary": "The Mars section gave us a height at each position across the back.",
+      "phase": "main",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-f41e33bc0a10"
+      ],
+      "anchor": "mars-and-the-curved-lid",
+      "link_label": "Mars and the curved lid"
     },
     {
       "id": "morpheus-prep-10",
       "date": "2009-01",
       "date_label": "January 2009",
       "date_basis": "Month-level source label; no exact day inferred.",
-      "title": "Continue connector and midplane work",
-      "summary": "ongoing review Credit: Vince; Greg; Erik; Nathan.",
+      "title": "The cable alternative",
+      "summary": "The team considered a smaller board for the power supply and optical drive as it moved away from the large midplane.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-0eb0afe10c86"
-      ]
+      ],
+      "anchor": "how-far-to-the-front-panel",
+      "link_label": "How far to the front panel?"
     },
     {
       "id": "MI01",
       "date": "2009-01-13",
       "date_label": "January 13, 2009",
       "date_basis": "Dated source action or document record; its stated status remains unchanged.",
-      "title": "Define connector placeholders from signal requirements",
-      "summary": "diagram exchange and proposed mechanical handoff Credit: Nathan Forster; Erik; hardware team.",
+      "title": "A connector I could put in the model",
+      "summary": "I asked for a line count and connector family to size the parts before the final signals were set.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-0eb0afe10c86"
-      ]
+      ],
+      "anchor": "how-far-to-the-front-panel",
+      "link_label": "How far to the front panel?"
     },
     {
       "id": "MI02",
       "date": "2009-01-15",
       "date_label": "January 15, 2009; recorded January 16",
       "date_basis": "Dated source action or document record; its stated status remains unchanged. Recorded, reported, planned and follow-up qualifiers in the date label remain separate.",
-      "title": "Plan flexible interconnects and the layout handoff",
-      "summary": "design/sourcing judgment and assigned follow-up Credit: Adrian Fung recorder; Greg Curry; Nathan Forster; Vince Di Lello; Erik.",
+      "title": "Flexible cables looked cheaper",
+      "summary": "The team reviewed samples and pricing with Samtec. Greg would update the connector drawing for Vince and me.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-0eb0afe10c86"
-      ]
+      ],
+      "anchor": "how-far-to-the-front-panel",
+      "link_label": "How far to the front panel?"
     },
     {
       "id": "MI05",
       "date": "2009-02-05",
       "date_label": "February 5–13, 2009",
       "date_basis": "Displayed dated interval retained; individual source actions and states remain separate.",
-      "title": "Compare cable families and share supplier contacts",
-      "summary": "connector proposals and sourcing follow-through; qualification unestablished Credit: Nathan Forster; Adrian Fung recorder; Erik; hardware team.",
+      "title": "Two kinds of connection",
+      "summary": "Nathan compared the links to the controls and drives. I sent him contacts for flexible circuits.",
       "phase": "optional",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-0eb0afe10c86"
       ],
-      "end_date": "2009-02-13"
+      "end_date": "2009-02-13",
+      "anchor": "how-far-to-the-front-panel",
+      "link_label": "How far to the front panel?"
     },
     {
       "id": "MI06",
       "date": "2009-03-10",
       "date_label": "March 10–12, 2009",
       "date_basis": "Displayed dated interval retained; individual source actions and states remain separate.",
-      "title": "Compare shared-board layouts and prototype timing",
-      "summary": "physical mockups, revised proposal and requested mechanical review Credit: Nathan Forster; Richard Lane; Rob Wudrick; Erik review requested.",
+      "title": "A chassis to try the layout in",
+      "summary": "Nathan’s mockups compared reusing the Apollo chassis with making a new one. Richard asked for my mechanical input.",
       "phase": "optional",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-0eb0afe10c86"
       ],
-      "end_date": "2009-03-12"
+      "end_date": "2009-03-12",
+      "anchor": "ares-and-the-old-mounting-holes",
+      "link_label": "Ares and the old mounting holes"
+    },
+    {
+      "id": "meg-apollo",
+      "date": "2009-03-11",
+      "date_label": "March 11, 2009",
+      "date_basis": "Dated engineering correspondence or drawing.",
+      "title": "A board extension for Apollo",
+      "summary": "Nathan proposed leaving a section bare to reach the old mounting points.",
+      "phase": "optional",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-f41e33bc0a10"
+      ],
+      "anchor": "ares-and-the-old-mounting-holes",
+      "link_label": "Ares and the old mounting holes"
+    },
+    {
+      "id": "meg-dimple",
+      "date": "2009-03-31",
+      "date_label": "March 31, 2009",
+      "date_basis": "Dated engineering correspondence or drawing.",
+      "title": "The mounting point and the drive",
+      "summary": "I circulated a drawing of the Ares support that ran into the optical drive.",
+      "phase": "optional",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-f41e33bc0a10"
+      ],
+      "anchor": "ares-and-the-old-mounting-holes",
+      "link_label": "Ares and the old mounting holes"
+    },
+    {
+      "id": "meg-plugs",
+      "date": "2009-04-03",
+      "date_label": "April 3, 2009",
+      "date_basis": "Dated engineering correspondence or drawing.",
+      "title": "Six clashes in the Mars layout",
+      "summary": "I checked the connectors in both players. Greg clarified which parts Mars would use.",
+      "phase": "optional",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-f41e33bc0a10"
+      ],
+      "anchor": "start-with-the-plugs",
+      "link_label": "Start with the plugs"
+    },
+    {
+      "id": "meg-button",
+      "date": "2009-04-24",
+      "date_label": "April 24, 2009",
+      "date_basis": "Dated exchange and supplier quotation. Request followed on April 29 and 30.",
+      "title": "A clean edge around the play symbol",
+      "summary": "I agreed to a two-piece prototype. Alison Pertler quoted a white cap and a translucent lightpipe with a textured triangle.",
+      "phase": "optional",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-2b208fc8e9db"
+      ],
+      "anchor": "the-triangle-in-the-play-button",
+      "link_label": "The triangle in the play button"
+    },
+    {
+      "id": "meg-pcb",
+      "date": "2009-04-27",
+      "date_label": "April 27, 2009",
+      "date_basis": "Dated engineering correspondence or drawing.",
+      "title": "Ares on the assembly line",
+      "summary": "Vince sent a photograph of the first parts on the back of the board.",
+      "phase": "optional",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-f41e33bc0a10"
+      ],
+      "anchor": "the-board-that-sprang-up",
+      "link_label": "The board that sprang up"
+    },
+    {
+      "id": "meg-threads",
+      "date": "2009-05-07",
+      "date_label": "May 7, 2009",
+      "date_basis": "Dated engineering correspondence or drawing.",
+      "title": "Larger threads in the prototype",
+      "summary": "Greg found 6-32 threads. The model called for 4-40.",
+      "phase": "optional",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-f41e33bc0a10"
+      ],
+      "anchor": "the-board-that-sprang-up",
+      "link_label": "The board that sprang up"
+    },
+    {
+      "id": "meg-springs",
+      "date": "2009-05-12",
+      "date_label": "May 12, 2009",
+      "date_basis": "Dated engineering correspondence or drawing.",
+      "title": "The front of the board lifted",
+      "summary": "Rob sent a film of the board. I compared the heights of the two supports.",
+      "phase": "optional",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-f41e33bc0a10"
+      ],
+      "anchor": "the-board-that-sprang-up",
+      "link_label": "The board that sprang up"
+    },
+    {
+      "id": "meg-measurement",
+      "date": "2009-05-26",
+      "date_label": "May 26, 2009",
+      "date_basis": "Dated engineering correspondence or drawing.",
+      "title": "Ares emissions pre-scan",
+      "summary": "Adrian reported that the unit passed in three modes, including Blu-ray playback.",
+      "phase": "optional",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-f41e33bc0a10"
+      ],
+      "anchor": "the-board-that-sprang-up",
+      "link_label": "The board that sprang up"
     },
     {
       "id": "MW06",
       "date": "2009-07",
       "date_label": "July 2009",
       "date_basis": "Month-level source label; no exact day inferred.",
-      "title": "Define Hydra connector and LED positions",
-      "summary": "layout drawings dated July16/21 by filename; sent-cover and completed fit unverified Credit: Drawing author not identified on the sheets.",
-      "phase": "optional",
-      "category": "documented",
-      "prominence": "prominent",
-      "source_ids": [
-        "EV-0eb0afe10c86"
-      ]
-    },
-    {
-      "id": "morpheus-readiness03-H1",
-      "date": "2009-08-28",
-      "date_label": "2009-08-28",
-      "date_basis": "Dated source action or document record; its stated status remains unchanged.",
-      "title": "Record chassis revision for PROTO2",
-      "summary": "drawing_revision_release_to_prototype Credit: EN initials in prepared/checked and approved fields; wider team responsibility unchanged.",
-      "phase": "optional",
-      "category": "documented",
-      "prominence": "prominent",
-      "source_ids": [
-        "EV-0eb0afe10c86"
-      ]
-    },
-    {
-      "id": "MI07",
-      "date": "2009-09-03",
-      "date_label": "September 3–10, 2009",
-      "date_basis": "Displayed dated interval retained; individual source actions and states remain separate.",
-      "title": "Revise the Hydra glow-board outline and attachment",
-      "summary": "drawing revisions and touch-rib clearance requirement; built clearance unverified Credit: EN initials; hardware team.",
+      "title": "Locating the connectors and lights",
+      "summary": "The Hydra drawings located the control and drive connections and the LEDs on the drive plane.",
       "phase": "optional",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-0eb0afe10c86"
       ],
-      "end_date": "2009-09-10"
+      "anchor": "two-ribs-behind-the-lights",
+      "link_label": "Two ribs behind the lights"
+    },
+    {
+      "id": "morpheus-readiness03-H1",
+      "date": "2009-08-28",
+      "date_label": "2009-08-28",
+      "date_basis": "Dated source action or document record; its stated status remains unchanged.",
+      "title": "A revised chassis for the second prototype",
+      "summary": "The chassis drawing changed the grounding stud and board standoffs.",
+      "phase": "optional",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-0eb0afe10c86"
+      ],
+      "anchor": "two-ribs-behind-the-lights",
+      "link_label": "Two ribs behind the lights"
+    },
+    {
+      "id": "MI07",
+      "date": "2009-09-03",
+      "date_label": "September 3–10, 2009",
+      "date_basis": "Displayed dated interval retained; individual source actions and states remain separate.",
+      "title": "Clearance behind the front panel",
+      "summary": "The revised glow board had to clear two molded ribs. The drawing also specified the adhesive.",
+      "phase": "optional",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-0eb0afe10c86"
+      ],
+      "end_date": "2009-09-10",
+      "anchor": "two-ribs-behind-the-lights",
+      "link_label": "Two ribs behind the lights"
     },
     {
       "id": "morpheus-readiness03-H3",
       "date": "2009-10-08",
       "date_label": "2009-10-08",
       "date_basis": "Dated source action or document record; its stated status remains unchanged.",
-      "title": "Record BTC bracket prototype release",
-      "summary": "drawing_revision_release_to_prototype Credit: EN initials in prepared/checked and approved fields; wider team responsibility unchanged.",
+      "title": "A bracket for the BTC drive",
+      "summary": "I approved the bracket drawing for prototype use.",
       "phase": "optional",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-0eb0afe10c86"
-      ]
+      ],
+      "anchor": "two-ribs-behind-the-lights",
+      "link_label": "Two ribs behind the lights"
     },
     {
       "id": "morpheus-readiness03-H2",
       "date": "2009-10-12",
       "date_label": "2009-10-12",
       "date_basis": "Dated source action or document record; its stated status remains unchanged.",
-      "title": "Record BD bracket revision for PROTO2",
-      "summary": "drawing_revision_release_to_prototype Credit: EN initials in prepared/checked and approved fields; wider team responsibility unchanged.",
+      "title": "A Blu-ray bracket for the second prototype",
+      "summary": "I approved a revision to the Blu-ray drive bracket.",
       "phase": "optional",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
         "EV-0eb0afe10c86"
-      ]
+      ],
+      "anchor": "two-ribs-behind-the-lights",
+      "link_label": "Two ribs behind the lights"
+    },
+    {
+      "id": "meg-mars",
+      "date": "2010-05-17",
+      "date_label": "May 17, 2010",
+      "date_basis": "Date in the archived web drawing name, not a release or employment date.",
+      "title": "Mars in the M300 drawing",
+      "summary": "The M300 drawing and the archived player assembly identify the compact design.",
+      "phase": "players",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-f41e33bc0a10"
+      ],
+      "anchor": "back-to-the-board",
+      "link_label": "Back to the board"
+    },
+    {
+      "id": "meg-ares",
+      "date": "2010-12-09",
+      "date_label": "December 9, 2010",
+      "date_basis": "Date in the archived web drawing name, not a release or employment date.",
+      "title": "Ares in the M500 drawing",
+      "summary": "The M500 drawing and the disc player assembly identify the other use of the Ares board.",
+      "phase": "players",
+      "category": "documented",
+      "prominence": "prominent",
+      "source_ids": [
+        "EV-f41e33bc0a10"
+      ],
+      "anchor": "back-to-the-board",
+      "link_label": "Back to the board"
     }
   ],
   "clusters": [],
   "verification": {
-    "method": "229-curation-baseline-v1+timeline-visualization-v1",
-    "scope": "Exact current reader wording, date labels, order, states and credit. Dates retain their displayed precision. Source-only material remains private; visualization is not claim approval or publication.",
+    "method": "All 30 earlier events retained. Added the Ares play button quote as a design decision.",
+    "scope": "Mechanical development and later design records. The dates on the drawings establish neither shipment nor a change in personal responsibility.",
     "source_chronologies": [
-      "EV-0eb0afe10c86"
-    ]
+      "EV-0eb0afe10c86",
+      "EV-f41e33bc0a10",
+      "EV-2b208fc8e9db"
+    ],
+    "prominent_event_count": 31,
+    "reviewed_on": "2026-12-18"
   }
 }
