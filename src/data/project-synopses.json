@@ -279,7 +279,11 @@
           },
           {
             "id": "role",
-            "text": "Around 1996 I was working under contract to Frog on a barbecue for the home. I did the mechanical design, modeled the appliance and the proof of concept in Pro/ENGINEER, built the prototypes and ran the experiments. I wrote the software that controlled the tests and recorded the temperatures."
+            "text": "Around 1996 I was working under contract to Frog on a barbecue for the home. We started from scratch. I designed the meat cage, its edge drive and the quench tray."
+          },
+          {
+            "id": "prototypes",
+            "text": "I modeled the appliance and the proof of concept in Pro/ENGINEER, built the prototypes and ran the experiments. I wrote the software that controlled the tests and recorded the temperatures."
           },
           {
             "id": "finding",
@@ -288,7 +292,7 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "a5d35e4748b460dfa3d8fac3e4eed77d46416e4bcdfaa49e6e47b5cb7314982a"
+      "sourceSha256": "48aa82d7d1b8f9acc2dc8a896eb75874cee61e48039bbfec981b2bbb771dc624"
     },
     {
       "slug": "jewel",
