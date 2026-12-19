@@ -1072,6 +1072,14 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
     ]
   },
   "makeline": {
+    "inlineGalleries": [
+      {"galleryId": "full_pass_265_d265-f01", "before": "architecture"},
+      {"galleryId": "full_pass_265_d265-f02", "before": "planning"},
+      {"galleryId": "full_pass_265_d265-f03", "before": "interfaces"},
+      {"galleryId": "full_pass_265_d265-f04", "before": "interfaces"},
+      {"galleryId": "full_pass_265_d265-f05", "before": "validation"},
+      {"galleryId": "full_pass_265_d265-f06", "before": "outcome"}
+    ],
     "sections": {
       "architecture": "fit-the-food-path-and-the-service-spaces",
       "planning": "define-the-interfaces-before-the-build",
@@ -1216,6 +1224,7 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
   "dispensers": {
     "sections": {
       "alternatives": "move-the-food-then-control-the-release",
+      "drive": "one-motor-or-two",
       "tests": "make-the-path-visible",
       "cleaning": "design-for-removal-and-cleaning",
       "outcomes": "what-the-prototypes-establish",
@@ -1249,6 +1258,14 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
       }
     },
     "models": [],
+    "inlineGalleries": [
+      { "galleryId": "full_pass_264_d264-f01", "before": "alternatives" },
+      { "galleryId": "full_pass_264_d264-f02", "before": "drive" },
+      { "galleryId": "full_pass_264_d264-f03", "before": "tests" },
+      { "galleryId": "full_pass_264_d264-f04", "before": "cleaning" },
+      { "galleryId": "full_pass_264_d264-f05", "before": "cleaning" },
+      { "galleryId": "full_pass_264_d264-f06", "before": "outcomes" }
+    ],
     "scenes": [
       {
         "key": "alternatives",
@@ -1345,11 +1362,12 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
   "backsplash": {
     "sections": {
       "packaging": "power-and-controls-in-the-cabinet",
-      "display": "one-display-assembly-across-the-modules",
-      "grid": "the-mounting-grid-was-an-interface",
-      "geometry": "defining-the-optical-and-board-geometry",
-      "access": "sealing-and-access-around-the-package",
-      "hardware": "the-hardware-record",
+      "display": "one-display-assembly-for-six-layouts",
+      "grid": "would-the-springs-bend-the-grid",
+      "geometry": "could-the-glass-replace-a-mask",
+      "board": "both-sides-of-the-board",
+      "access": "seals-and-switches",
+      "hardware": "on-the-bench",
       "sources": "source-trail",
       "curation-7": "proposed-development-timeline",
       "curation-8": "undated-records"

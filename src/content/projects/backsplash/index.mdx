@@ -93,49 +93,53 @@ cyberspace:
     deck: []
 ---
 
-I owned the entire Backsplash subsystem and its component integration into Hyphen's Makeline. Each cabinet's power supplies, controllers and communications were housed in its Backsplash modules, alongside the display interface.
+I owned the entire Backsplash subsystem and integrated it into Hyphen’s [Makeline](/projects/makeline/). The black panels along the counter housed the displays and each cabinet’s power supplies, controllers and communications hardware.
 
 ## Power and controls in the cabinet
 
-That concentration of equipment made airflow and thermal management critical. The Backsplash modules contained the brains for each cabinet, so their component integration required a complex coordination effort.
+Look at the red cables in the open module. They loop over the terminal blocks and cross the space between boards. I had to fit the wiring and controls behind the displays and leave room for cooling air.
 
-The open-enclosure photographs make the packaging problem visible: control boards, terminal rows and cable routing share the cavity behind the display array. These parts had to come together within the repeated enclosure system.
+## One display assembly for six layouts
 
-## One display assembly across the modules
+I had to plan for a common display assembly across six module configurations. Industrial design would set the spacing and depth. Electrical engineering would choose the LEDs. I also needed CAD and connection details for a smaller board.
 
-The Backsplash task estimate identifies six module configurations and calls for a common display assembly. The enclosure work depended on several interfaces being defined together: LED selections from electrical engineering, display pitch and three-dimensional location from industrial design, and CAD and connection information for an additional small board.
+One drawing compares conflicting window dimensions from 2D and 3D data without settling which to use. It shows a different layout from the ten windows below.
 
-## The mounting grid was an interface
+## Would the springs bend the grid?
 
-The mounting grid located the displays and their board interfaces within that repeated geometry. The task plan called for checking whether the conductive-spring interface between the displays and PCB assemblies would deflect the grid, using spring and FR4 data and samples. Stiffness was an explicit development requirement.
+The gray ribbon cables trace two rows of boards. The proposed spring contacts between boards and displays would load the grid that kept each display aligned with its window.
 
-An annotated comparison of the display-array face places 2D dimensions beside dimensions taken from 3D data and asks which should control. It records an interface disagreement, but not its resolution.
+Checking how far the grid might flex required data and samples for the springs and FR4 board material. The task estimate calls for the check and gives no result.
 
-## Defining the optical and board geometry
+## Could the glass replace a mask?
 
-The industrial-design packet specifies a number 4 brushed stainless-steel body and a dark tinted polycarbonate front. Thickness depended on the electronics package, while corner-radius and material-variant notes remained tentative. The optical intent combined a compact display with a polycarbonate diffuser and an LED grid behind its illuminated surround.
+The light rings were supposed to disappear when the LEDs went out. One proposal was a separate mask printed with black “dead front” ink. Light would shine through the ink when the LEDs came on.
 
-The specified Newhaven NHD-3.12-25664UCW2 is a 256 x 64 OLED module. The ID packet calls it LCD, but the named component's datasheet identifies it as OLED. This terminology correction does not establish a technology change or identify every installed module.
+A supplier presentation asked whether printing the ink directly on the back of the glass could eliminate the masks. It left both options open.
 
-My LIGHT_RING drawing, dated July 21, 2021, defines the surround with a 4 mm band and 1.75 mm and 1.05 mm thickness dimensions. The ID packet's separate 10 mm diffuser-width note remains tentative. These are distinct design records, with a final optical stack still unestablished.
+The industrial design brief called for No. 4 brushed stainless steel and a dark, tinted polycarbonate front. It suggested a 10 mm diffuser width. My July 21, 2021 drawing specifies a 4 mm band on the light ring and thicknesses of 1.75 mm and 1.05 mm. The final front construction remains uncertain.
 
-My DISPLAY_PCB drawing, dated August 25, records edge, cleanliness, hole-control and model-based definition requirements. The drawings document mechanical work within my broader subsystem responsibility. The DISPLAY_PCB drawing's unfilled approval fields leave its formal release unestablished.
+## Both sides of the board
 
-The optical stack also had a part-count question. A supplier discussion proposed a separate mask printed with dead-front black ink so the surrounds would disappear when the LEDs were off and show through when lit. It then asked whether the same printing could go directly on the back of the glass, eliminating the mask parts. The presentation records options and design intent, not a selected or qualified construction.
+The brief calls the display an LCD. Newhaven’s datasheet identifies the specified NHD-3.12-25664UCW2 as a 256 × 64 OLED. It doesn’t tell us which module went into every panel.
 
-## Sealing and access around the package
+A carrier drawing marks where components had to stay clear of the light ring and display on the front. Under the sheet metal on the back, it specifies 5 mm maximum clearance and limits component height to about 4 mm. Those are design limits. A fit test remains unconfirmed.
 
-The task plan also addresses sealing between tray and chassis, a narrower front-frame RTV seal with a bezel or overlay, buttons on the end modules, rear power switches and a fastening mechanism. The rows apply to different module combinations. They connect the internal equipment package to the surrounding cabinet and its accessible surfaces.
+On August 25, 2021, I specified the board’s edge finish, cleanliness and hole tolerances. My mechanical drawing requires the 3D model for the full definition. The approval fields are blank.
 
-## The hardware record
+## Seals and switches
 
-Photographs taken on November 2, 2021 document the display-board bench package, a repeated rear mounting grid with ribbon connections, and a front array with illuminated surrounds. Separate photographs record Backsplash modules in the Makeline assembly and an open internal package.
+The end modules called for buttons. Each module needed a rear power switch. Other tasks included sealing the tray to the chassis, narrowing the front seal, adding a bezel or overlay and choosing how to fasten the modules.
 
-The physical record shows assembled hardware. It leaves final front construction, completed stiffness and sealing checks, quantified thermal performance and a Backsplash-specific production outcome unresolved. The task estimate records planned work rather than confirming each row's implementation, and the subsystem-ownership account does not assign every circuit or firmware to me.
+## On the bench
+
+The grid hides most of each board. On the bench you can see all four corner holes.
+
+The bench, rear and front photographs all date to November 2, 2021. They show the assembled interface. They leave open how well it sealed, how hot it ran and whether this version went into production.
 
 ## Source trail
 
-The account combines my direct subsystem-ownership testimony with the Backsplash task estimate, industrial-design packet, named display datasheet, LIGHT_RING and DISPLAY_PCB mechanical drawings, and the two preserved assembly-photo packets.
+My LIGHT_RING and DISPLAY_PCB drawings document the mechanical side of the job. I was responsible for integrating the electronics. The drawings leave circuit and firmware authorship open.
 
 ## Proposed development timeline
 
