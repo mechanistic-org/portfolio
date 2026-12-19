@@ -9,7 +9,8 @@ interface Props {
 }
 const { group } = Astro.props;
 const [poster] = group.items;
-const base = poster.src.replace(/\.webp$/, "");
+// The asset domain serves the byte ranges that browsers request when seeking.
+const base = poster.src.replace(/^\/assets\//, "https://assets.eriknorris.com/").replace(/\.webp$/, "");
 ---
 
 <section
