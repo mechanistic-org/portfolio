@@ -2341,8 +2341,19 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
     "models": [],
     "inlineGalleries": [
       {
+        "galleryId": "fissler-drive",
+        "before": "experiments"
+      },
+      {
         "galleryId": "fissler-project-views",
         "before": "experiments"
+      },
+      {
+        "galleryId": "fissler-assembly",
+        "before": "tests",
+        "assembly": {
+          "frames": 49
+        }
       },
       {
         "galleryId": "thermal-setup",

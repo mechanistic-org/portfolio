@@ -17,6 +17,7 @@ import MorpheusMidplane from "./MorpheusMidplane.astro";
 import DControlStand from "./DControlStand.astro";
 import CinemaDetail from "./CinemaDetail.astro";
 import NoonStudy from "./NoonStudy.astro";
+import FisslerDrive from "./FisslerDrive.astro";
 import BazookaCapacity from "./BazookaCapacity.astro";
 import MediaGroup from "./MediaGroup.astro";
 import CartridgeSection from "./CartridgeSection.astro";
@@ -228,7 +229,9 @@ const hasRail = chapters.length > 0 || browseImageCount > 0 || cast.length > 0 |
 								{page.project === "media-nodes" && piece.group.id === "rear" && <WebTVStudy />}
 								{page.project === "morpheus" && piece.group.id === "meg-platform" && <MegalonPlatform />}
 								{page.project === "morpheus" && piece.group.id === "meg-line" && <MegalonBench />}
-								{page.project === "kplayer-6000" && piece.group.id === "ap-door" ? (
+								{page.project === "fissler-bbq" && piece.group.id === "fissler-drive" ? (
+									<FisslerDrive group={piece.group} />
+								) : page.project === "kplayer-6000" && piece.group.id === "ap-door" ? (
 									<>
 										<ApolloDoor />
 										<details class="midplane-drawings">
@@ -326,6 +329,11 @@ const hasRail = chapters.length > 0 || browseImageCount > 0 || cast.length > 0 |
 </BaseLayout>
 
 <style>
+	/* Keep the enlarge button clear of the upper housing when the parts separate. */
+	[data-authoring-project="fissler-bbq"] :global(#media-fissler-assembly [data-assembly-expand]) {
+		top: auto;
+		bottom: 12px;
+	}
 	:global(body:has([data-authoring-project="morpheus"]) #universal-hud),
 	:global(body:has([data-authoring-project="kplayer-6000"]) #universal-hud) {
 		background-color: #0d0d0e;

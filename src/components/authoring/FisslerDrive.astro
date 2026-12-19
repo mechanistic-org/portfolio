@@ -1,0 +1,104 @@
+---
+import { marked } from "marked";
+interface Props {
+	group: {
+		id: string;
+		title: string;
+		items: { src: string; alt: string; caption: string }[];
+	};
+}
+const { group } = Astro.props;
+const [poster] = group.items;
+const base = poster.src.replace(/\.webp$/, "");
+---
+
+<section
+	id={`media-${group.id}`} class="media-group single-figure" aria-labelledby="drive-title"
+	data-interactive-gallery data-gallery={group.id} data-title={group.title}
+	data-items={JSON.stringify([{ ...poster, captionHtml: marked.parseInline(poster.caption) }])}
+>
+	<header class="group-heading">
+		<div>
+			<span class="group-kicker">In motion</span>
+			<p class="group-title" id="drive-title">{group.title}</p>
+		</div>
+		<span class="group-total">16 seconds</span>
+	</header>
+	<figure class="sequence-video">
+		<div class="drive-stage">
+			<video
+				controls playsinline muted loop preload="none"
+				poster={poster.src} aria-label={poster.alt} aria-describedby="drive-caption"
+			>
+				<source media="(max-width: 600px)" src={base + "-tall.mp4"} type="video/mp4" />
+				<source src={base + ".mp4"} type="video/mp4" />
+				<a href={base + ".mp4"}>Watch the cage turn</a>
+			</video>
+			<button type="button" class="play-drive" hidden aria-label="Play the cage and pinion animation">
+				<span>
+					<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+						<path d="M2 1v12l10-6Z" fill="currentColor" />
+					</svg>
+					Play animation
+				</span>
+			</button>
+			<a hidden href={base + ".mp4"}>Open the animation as an MP4</a>
+		</div>
+		<script is:inline data-astro-rerun>
+			{
+				const stage = document.querySelector("#media-fissler-drive .drive-stage");
+				const video = stage.querySelector("video");
+				const play = stage.querySelector("button");
+				if (matchMedia(video.querySelector("source").media).matches) {
+					video.poster = video.poster.replace(/\.webp$/, "-tall.webp");
+				}
+				video.controls = false;
+				play.hidden = false;
+				play.addEventListener("click", () => {
+					play.hidden = true;
+					video.controls = true;
+					video.focus({ preventScroll: true });
+					video.play().catch(() => { stage.querySelector("a[hidden]").hidden = false; });
+				});
+			}
+		</script>
+		<figcaption id="drive-caption">{poster.caption}</figcaption>
+	</figure>
+</section>
+
+<style>
+	.drive-stage { position: relative; }
+	.play-drive {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		align-items: end;
+		justify-content: start;
+		width: 100%;
+		padding: clamp(0.75rem, 2vw, 1.5rem);
+		border: 0;
+		background: transparent;
+		color: white;
+		cursor: pointer;
+	}
+	.play-drive[hidden] { display: none; }
+	.play-drive span {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.55rem;
+		padding: 0.7rem 1rem;
+		font: 600 0.94rem/1.35 "Barlow", sans-serif;
+		border-radius: 4px;
+		background: #112c42;
+		box-shadow: 0 2px 8px #0a15212b;
+	}
+	.play-drive:is(:hover, :focus-visible) span { background: #154d77; }
+	.play-drive:focus-visible { outline: 3px solid #9cf; outline-offset: 4px; }
+	.sequence-video video {
+		aspect-ratio: auto 1536 / 722;
+		border-radius: 5px;
+	}
+	@media (max-width: 600px) {
+		.sequence-video video { aspect-ratio: auto 760 / 1220; }
+	}
+</style>
