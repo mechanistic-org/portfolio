@@ -224,6 +224,26 @@
       "sourceSha256": "00b2d5d76a4c29ad938f102f17a1e0129c26ac5f5f8d84d3d6b57e7c53ed8a08"
     },
     {
+      "slug": "dispensers",
+      "title": "Ingredient Dispensers",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "paragraphs": [
+          {
+            "id": "feed",
+            "text": "Could the same dispenser handle shredded cheese and black beans?"
+          },
+          {
+            "id": "release",
+            "text": "At Hyphen I matched ingredients to feed mechanisms in a matrix that covered most of our dispensing needs. I tested combinations and compared how each mechanism handled the food and how much space it took in the cabinet."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "da27d318b32e124744b6546a674af762d0c0077f62747d8ac4acad7ea9e37a36"
+    },
+    {
       "slug": "extension-switches",
       "title": "Extension Switch (Elvis)",
       "roleId": null,

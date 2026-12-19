@@ -29,7 +29,7 @@ cyberspace:
       images:
       - src: /assets/makeline/full-pass-265/makeline-row.jpg
         alt: Front view of a long Makeline with stainless cabinets on casters, glass doors, an upper preparation surface and a control screen.
-        caption: An assembled Makeline in the development space. The upper preparation surface spans the cabinet line, with food modules and the assembly area visible through the doors.
+        caption: The assembled line on October 28, 2021. Behind the glass doors, the food modules sit above the path of the bowls.
         aspectRatio: 1.3325930038867295
     featuredIndices: []
     deck: []
@@ -42,7 +42,7 @@ cyberspace:
       images:
       - src: /assets/makeline/full-pass-265/module-cross-sections.jpg
         alt: Patent figure 8A shows food modules and the bowl positioner in section; figure 8B shows the refrigeration module, electronics and airflow.
-        caption: Figures 8A and 8B from the modular food-assembly patent application show the food path, bowl positioner and service infrastructure. They describe the architecture and its interfaces.
+        caption: Two sections from the patent application. Figure 8A shows the food modules above the bowl positioner. Figure 8B shows the refrigeration equipment, electronics and airflow.
         aspectRatio: 0.7729166666666667
     featuredIndices: []
     deck: []
@@ -55,7 +55,7 @@ cyberspace:
       images:
       - src: /assets/makeline/full-pass-265/integration-plan.jpg
         alt: Whiteboard linking cabinet and subframe concepts, refrigeration and heat, packaging and published interface definitions.
-        caption: The development board connects cabinet and subframe concepts to interface definitions and a functional concept. Its month/day entries are targets; the photograph does not establish the year or completed milestones.
+        caption: The team linked the cabinet and subframe concepts to a common set of interfaces. The dates on the board are targets.
         aspectRatio: 1.3333333333333333
     featuredIndices: []
     deck: []
@@ -68,7 +68,7 @@ cyberspace:
       images:
       - src: /assets/makeline/full-pass-265/motor-pcb-interface.jpg
         alt: Dimensioned motor-PCB outline drawing with mounting holes, an instruction concerning 0.5 mm holes and Erik Norris in the title block.
-        caption: My mechanical outline drawing for MOTOR_PCB_V3, dated May 24, 2021. The sheet defines the board envelope and hole treatment at the mechanical interface.
+        caption: My May 24, 2021 motor board outline. Look for the two notches and the three larger holes.
         aspectRatio: 1.2938005390835579
     featuredIndices: []
     deck: []
@@ -81,7 +81,7 @@ cyberspace:
       images:
       - src: /assets/makeline/full-pass-265/ethercat-bridge-board.jpg
         alt: Photograph of a populated circuit board labeled HYPHEN EtherCAT RS485 Bridge PCBA 10244R1.
-        caption: A Hyphen EtherCAT-to-RS485 bridge board. The physical board records the custom hardware alongside the industrial controls listed in the electrical bill of materials.
+        caption: Hyphen’s EtherCAT-to-RS485 bridge board. This is a separate piece of hardware from the motor board in my drawing.
         aspectRatio: 1.3333333333333333
     featuredIndices: []
     deck: []
@@ -94,47 +94,47 @@ cyberspace:
       images:
       - src: /assets/makeline/full-pass-265/validation-plan.jpg
         alt: Whiteboard listing validation concerns for the backsplash, chassis, denesting, lift, hopper or pan, positioning and system rate.
-        caption: The validation plan brings component performance together with system rate, reliability, safety and fault handling. NSF and UL appear as compliance objectives; this board is a plan, not a test report.
+        caption: The team’s validation plan covers individual mechanisms and the complete line. NSF and UL appear here as goals.
         aspectRatio: 0.75
     featuredIndices: []
     deck: []
 ---
 
-Makeline combines two ways to assemble a meal in the same counter: a conventional preparation surface above and an automated ingredient-and-bowl path below. At Hyphen, the engineering problem was to fit food storage, dispensing, bowl movement and service access into a modular cabinet line.
+At Hyphen we put two prep lines in one counter. A cook could make a meal on top while a bowl moved from one ingredient dispenser to the next underneath.
 
-My contribution included mechanical concept studies and board-interface drawings. The Makeline joined food-handling mechanisms with refrigeration, electrical controls and a cabinet structure, making the connections between those disciplines central to the work.
+I worked on mechanical concepts for the Makeline and drew the outlines and mounting holes for the motor and display boards. We had to leave room for refrigeration and controls alongside the moving bowls, and people still needed to reach inside to clean and service the line.
 
 ## Fit the food path and the service spaces
 
-The modular-system design separates the ingredient modules, the bowl positioner and the thermal or electrical services. A bowl moves beneath the outlets while the preparation surface remains available above it. Standard module interfaces let the line be arranged around the required ingredients and available space.
+A bowl travels under the food modules in Figure 8A. Figure 8B shows where we could fit the refrigeration equipment and electronics. Standard connections let us arrange the sections to suit the kitchen and the menu.
 
-That arrangement also makes access part of the architecture. The patent disclosure places service modules at the operator side and provides an opening into the assembly area. A removable tray beneath the positioner collects food debris. Food handling, motion and cleaning therefore have to share the cabinet without blocking one another.
+The patent application shows how an operator could reach the assembly area from the front. A removable tray under the positioner catches food that misses the bowl.
 
 ## Define the interfaces before the build
 
-The development whiteboard connects cabinet and subsystem concepts to interface documentation, detailed CAD, quotations, parts and prototype assembly. It makes the dependencies visible: defining an individual mechanism is only part of the work; its envelope and connections have to be resolved before the line can come together.
+Before we could order parts for a prototype, we had to agree on where they met. The same problem came up at the scale of a cabinet and at the scale of a circuit board.
 
-The drawings show distinct contributions to the system. Electrical layouts for the cold cabinets and denester backsplash are dated January 2021 and credited to Robert. Worm-gear housing and motor-mount drawings dated July 18, 2021 carry Andrew Mulia’s name.
+Take the motor board. On my May 24, 2021 drawing I dimensioned the 96 × 35 mm outline, located the mounting holes and marked the 0.5 mm holes to leave out. I drew another motor board outline in June and the display board outline in August.
 
-My motor-PCB mechanical drawings are dated May 24 and June 26, 2021; a display-PCB mechanical drawing is dated August 25. These sheets define board envelopes, holes and mounting interfaces so the mechanical packaging can accommodate the electronics.
+The electrical layouts for the cold cabinets and denester backsplash credit Robert. Andrew Mulia drew the worm gear housing and motor mount.
 
 ## Connect the mechanical and electrical work
 
-The electrical bill of materials ties the system together at a different level. It lists a Beckhoff industrial PC, operator panel and EtherCAT devices alongside sensors for bowls, positioners, lift and dispenser functions. A photographed Hyphen EtherCAT-to-RS485 bridge board records custom hardware at that interface.
+The outline tells you where the board fits. The electrical parts list calls for a cable to carry both power and communications to a motor board. The cabinet needs room for that connection, too.
 
-Controls engineering was a named part of that integration. Beckhoff’s May 2022 account features Hyphen controls engineer Bradley Hwang and co-founder and CTO Daniel Fukuba. It describes EtherCAT plug-in modules on custom signal-distribution boards, with TwinCAT control software running on an industrial PC. Bringing communication and power connections onto these boards supported compact, repeatable cabinet assembly.
+The photograph shows a different board, Hyphen’s EtherCAT-to-RS485 bridge. The controls system also used EtherCAT plug-in modules on custom signal distribution boards and ran TwinCAT software on a Beckhoff industrial PC.
+
+In Beckhoff’s May 2022 account, Hyphen controls engineer Bradley Hwang explained how putting power and communication connectors on the same board saved space and made assembly more repeatable. The account also features Daniel Fukuba, Hyphen’s co-founder and CTO.
 
 ## Plan validation across the line
 
-The team separated demonstration goals from pilot goals. One board calls out repeatability, cleanability and sealing; the broader validation plan covers the backsplash, chassis thermal behavior, denesting, lift, hopper and pan functions, positioning and system rate. Reliability, safety, fault handling and installation or repair appear alongside the individual mechanisms.
+The team set separate goals for the demonstration and the pilot. We needed to check repeatability, cleanability and sealing. Even if each mechanism worked on its own, how many bowls could the whole line fill in a given time?
 
-A photograph taken on October 28, 2021 records the assembled cabinet line, including installed modules and the shared preparation surface. The planning records describe what needed to be checked, but do not supply measured results for accuracy, endurance, sanitation time or production qualification.
+On the whiteboard the team listed the backsplash, cabinet temperature and bowl handling alongside system checks for throughput, reliability, safety and fault handling. The October photograph shows an assembled line. The plans leave the results open, including accuracy, endurance, cleaning time and production qualification.
 
 ## Documented contribution
 
-The system-level contribution is also recorded in the modular food-assembly patent application published on May 23, 2024. I am named with Daniel Fukuba, Maneesh Jain, Mark Manfrey, John Vassa and Keegan Schoch. The application describes a shared architecture; it does not allocate every mechanism or subsystem to one person.
-
-This work connected mechanical concepts and board packaging with the modular cabinet architecture. The drawings, physical assemblies and validation plans show the interfaces that had to come together across the food path, service spaces and controls.
+The modular food assembly patent application, published May 23, 2024, names Daniel Fukuba, Maneesh Jain, Mark Manfrey, John Vassa, Keegan Schoch and me as joint inventors. It describes how the parts work together. You can see my part of that work in the mechanical drawings.
 
 ## Proposed development timeline
 
