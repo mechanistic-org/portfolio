@@ -1,0 +1,1059 @@
+/* All projects. The catalogue uses the homepage gallery's faces, palette and
+   media treatments: product heroes on the studio sweep, photographs cropped,
+   documents on paper and tinted plates where a project has no picture yet. */
+body:has(.catalogue) #universal-hud {
+	background: rgba(23, 23, 23, 0.97);
+	border-bottom: 1px solid #ffffff15;
+}
+.catalogue {
+	--ice: #a1cfff;
+	--paper: #f6f6f6;
+	--silver: #bdc1c8;
+	--muted: #a3a8b0;
+	--hair: #ffffff24;
+	--canvas: #171717;
+	--mono: var(--font-mono, "Share Tech Mono", monospace);
+	--display: var(--font-sans, Barlow, sans-serif);
+	--pad: clamp(20px, 4vw, 96px);
+	--nav: 69px;
+	--stuck: 132px;
+	--side: clamp(200px, 14vw, 260px);
+	--gutter: clamp(24px, 3vw, 56px);
+	--gap: clamp(10px, 0.85vw, 16px);
+	--rowgap: clamp(14px, 1.25vw, 22px);
+	--cap: 62px;
+	width: min(calc(100% - var(--pad) * 2), 1650px);
+	margin: 0 auto;
+	padding: calc(var(--nav) + clamp(18px, 3.6svh, 52px)) 0 clamp(64px, 10svh, 140px);
+	color: var(--paper);
+}
+.catalogue a {
+	color: inherit;
+	text-decoration: none;
+}
+.catalogue button {
+	font: inherit;
+	color: inherit;
+	cursor: pointer;
+}
+.catalogue :is(a, button):focus-visible {
+	outline: 2px solid var(--ice);
+	outline-offset: 3px;
+}
+.catalogue [hidden] {
+	display: none !important;
+}
+
+/* Head */
+.catalogue-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px clamp(24px, 3vw, 56px);
+	padding-bottom: clamp(16px, 2.8svh, 34px);
+}
+
+.catalogue-head h1 {
+	font: 600 clamp(36px, 3.35vw, 60px) / 1.04 var(--display);
+	letter-spacing: -0.042em;
+	color: #fafafa;
+	margin: 0;
+}
+.actions,
+.copy-link,
+.companies,
+.companies button,
+.company-select {
+	display: flex;
+	align-items: center;
+}
+.actions {
+	gap: clamp(16px, 2vw, 32px);
+}
+.catalogue .copy-link {
+	gap: 6px;
+	min-height: 36px;
+	color: var(--silver);
+	font-size: 15px;
+}
+.copy-link svg,
+.company-select svg {
+	width: 17px;
+	height: 17px;
+	flex: none;
+}
+.companies {
+	justify-content: space-between;
+	gap: 8px;
+	border-block: 1px solid var(--hair);
+}
+.catalogue .companies button {
+	min-height: clamp(44px, 5.7svh, 62px);
+	gap: 6px;
+	font-size: clamp(14px, 1.13vw, 19px);
+	font-weight: 500;
+	line-height: 1.2;
+	color: var(--silver);
+	border-bottom: 2px solid transparent;
+}
+.companies small {
+	color: color-mix(in srgb, var(--ink, var(--ice)) 68%, white);
+	font: 400 0.86em/1 var(--mono);
+}
+.catalogue .companies button[aria-pressed="true"],
+.catalogue .companies button:hover {
+	color: white;
+	border-color: var(--ink, var(--ice));
+}
+.catalogue .copy-link:hover {
+	color: var(--ice);
+}
+.company-select {
+	display: none;
+	position: relative;
+}
+.company-select select {
+	appearance: none;
+	color-scheme: dark;
+	cursor: pointer;
+	width: 100%;
+	height: 40px;
+	color: var(--paper);
+	font-size: 15px;
+	background: none;
+	padding-right: 20px;
+}
+.company-select svg {
+	position: absolute;
+	right: 0;
+	color: var(--silver);
+	pointer-events: none;
+}
+
+/* Rail: search and the career map stay in reach while the work scrolls past. */
+.rail {
+	position: sticky;
+	top: var(--nav);
+	z-index: 20;
+	display: grid;
+	grid-template-columns: var(--side) minmax(0, 1fr);
+	column-gap: var(--gutter);
+	align-items: center;
+	padding: 12px 0 10px;
+}
+.rail:before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: var(--canvas);
+	box-shadow: 0 0 0 100vmax var(--canvas);
+	clip-path: inset(0 -100vmax);
+}
+.rail:after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 1px;
+	background: #ffffff17;
+}
+.tools {
+	display: grid;
+	gap: 9px;
+	min-width: 0;
+}
+.find {
+	position: relative;
+	display: flex;
+	align-items: center;
+}
+.find svg {
+	position: absolute;
+	left: 11px;
+	width: 17px;
+	height: 17px;
+	color: #9da3ad;
+	pointer-events: none;
+}
+.find input {
+	width: 100%;
+	height: 38px;
+	padding: 0 30px 0 36px;
+	border: 1px solid #ffffff2e;
+	border-radius: 0;
+	background: #ffffff0a;
+	color: var(--paper);
+	font:
+		500 15px/1 Barlow,
+		Inter,
+		system-ui,
+		sans-serif;
+	appearance: none;
+	transition:
+		border-color 0.18s,
+		background 0.18s;
+}
+.find input::placeholder {
+	color: #9a9ea6;
+	opacity: 1;
+}
+.find input:focus {
+	outline: none;
+	border-color: var(--ice);
+	background: #ffffff10;
+	box-shadow: 0 0 0 1px var(--ice);
+}
+.find input::-webkit-search-cancel-button {
+	appearance: none;
+	width: 14px;
+	height: 14px;
+	cursor: pointer;
+	background: center / contain no-repeat
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23bdc1c8' stroke-width='1.6'%3E%3Cpath d='M2 2l10 10M12 2 2 12'/%3E%3C/svg%3E");
+}
+.find kbd {
+	position: absolute;
+	right: 9px;
+	font: 400 12px/1 var(--mono);
+	color: #9da3ad;
+	border: 1px solid #ffffff2e;
+	padding: 3px 6px 2px;
+	pointer-events: none;
+}
+.find input:is(:focus, :not(:placeholder-shown)) ~ kbd {
+	display: none;
+}
+/* While a search is active the count takes the shortcut's place. */
+.find .tally {
+	position: absolute;
+	right: 32px;
+	font: 400 12.5px/1 var(--mono);
+	color: var(--ice);
+	pointer-events: none;
+}
+.find input:placeholder-shown ~ .tally {
+	display: none;
+}
+.find:has(.tally:not(:empty)) input {
+	padding-right: 92px;
+}
+@media (hover: none) {
+	.find kbd {
+		display: none;
+	}
+}
+.tiers {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+.tier {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	min-height: 28px;
+	padding: 0 10px 0 9px;
+	border: 1px solid #ffffff22;
+	background: transparent;
+	font: 400 13px/1 var(--mono);
+	color: var(--silver);
+	white-space: nowrap;
+	transition:
+		border-color 0.18s,
+		background 0.18s,
+		color 0.18s;
+}
+.tier b {
+	font-weight: 400;
+	color: #fff;
+}
+.swatch {
+	width: 9px;
+	height: 9px;
+	box-sizing: border-box;
+	flex: none;
+	background: var(--ice);
+}
+.tier[data-tier="note"] .swatch {
+	background: transparent;
+	border: 1.3px solid var(--ice);
+}
+.tier[aria-pressed="true"] {
+	border-color: #a1cfff5c;
+	background: #a1cfff10;
+	color: #dfe6ef;
+}
+.tier[aria-pressed="false"] {
+	color: #868b94;
+}
+.tier[aria-pressed="false"] :is(.swatch, b) {
+	opacity: 0.45;
+}
+@media (hover: hover) {
+	.tier:hover {
+		border-color: #ffffff5c;
+		color: #fff;
+	}
+}
+
+/* The career map. Solid pips are deep dives and outlined pips are project
+   notes, tinted by company as on the homepage. The frame marks what is on screen. */
+.band {
+	position: relative;
+	height: 62px;
+	min-width: 0;
+	--plot: 36px;
+}
+.map {
+	position: absolute;
+	top: 6px;
+	left: 0;
+	right: 0;
+	height: var(--plot);
+	background: repeating-linear-gradient(to bottom, #ffffff09 0 1px, transparent 1px 25%);
+	border-bottom: 1px solid #ffffff12;
+	touch-action: manipulation;
+}
+.map-tics,
+.map-pips {
+	position: absolute;
+	inset: 0;
+}
+.map-tics i {
+	position: absolute;
+	top: 0;
+	bottom: -4px;
+	border-left: 1px solid #ffffff1f;
+}
+.map-tics i:first-child,
+.map-tics i:last-child {
+	border-color: #ffffff3d;
+}
+.map-pips a {
+	position: absolute;
+	left: var(--x);
+	top: var(--y);
+	display: grid;
+	place-items: center;
+	width: calc(var(--size) + 3px);
+	height: calc(var(--size) + 3px);
+	transform: translate(-50%, -50%);
+}
+.map-pips i {
+	width: var(--size);
+	height: var(--size);
+	pointer-events: none;
+	background: var(--tint);
+	box-shadow: inset 0 0 0 0.5px #ffffff1a;
+	transition:
+		opacity 0.18s,
+		filter 0.18s;
+}
+.map-pips a[data-tier="note"] i {
+	background: #17191c;
+	border: 1.25px solid var(--tint);
+}
+.map-pips a.out i {
+	opacity: 0.22;
+}
+.map-pips.focus a:not(.lit) i {
+	opacity: 0.24;
+}
+.catalogue .map-pips a:focus-visible {
+	outline-offset: 1px;
+}
+.map-pips a.on {
+	z-index: 3;
+}
+.map-pips a.on i {
+	outline: 1.5px solid white;
+	outline-offset: 2px;
+	box-shadow: 0 0 0 3px var(--canvas);
+	opacity: 1;
+	filter: brightness(1.22);
+}
+.map-range {
+	position: absolute;
+	top: -4px;
+	bottom: -3px;
+	left: 0;
+	width: 0;
+	border: 1px solid #bad9ff5c;
+	background: #b3d4ff0d;
+	pointer-events: none;
+	opacity: 0;
+	transition:
+		left 0.32s,
+		width 0.32s,
+		opacity 0.3s;
+}
+.map-range.live {
+	opacity: 1;
+}
+.map-dates {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: calc(6px + var(--plot) + 6px);
+	height: 14px;
+	pointer-events: none;
+}
+.map-dates span {
+	position: absolute;
+	white-space: nowrap;
+	font: 400 12px/1.1 var(--mono);
+	color: #a8abb2;
+	transform: translateX(-50%);
+}
+.map-dates span:first-child {
+	transform: none;
+}
+.map-dates span:last-child {
+	transform: translateX(-100%);
+}
+.map-tip {
+	position: absolute;
+	top: calc(6px + var(--plot) + 4px);
+	z-index: 6;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	max-width: 100%;
+	padding: 5px 9px;
+	white-space: nowrap;
+	font: 400 13px/1.15 var(--mono);
+	color: #fff;
+	background: #24272c;
+	border: 1px solid #ffffff28;
+	box-shadow: 0 3px 8px #0004;
+	pointer-events: none;
+	transform: translateX(-50%);
+}
+.map-tip:before {
+	content: "";
+	width: 9px;
+	height: 9px;
+	box-sizing: border-box;
+	flex: none;
+	background: var(--pip);
+	border: 1.3px solid var(--pip);
+}
+.map-tip[data-tier="note"]:before {
+	background: transparent;
+}
+.map-tip span {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.map-tip small {
+	flex: none;
+	color: #b6bcc5;
+	font-size: 0.92em;
+}
+
+.map-preview {
+	position: absolute;
+	top: calc(100% + 2px);
+	z-index: 8;
+	display: flex;
+	align-items: stretch;
+	pointer-events: none;
+	transform: translateX(-50%);
+	width: min(435px, 100%);
+	background: #202124;
+	border: 1px solid #ffffff35;
+	border-top: 2px solid var(--pip);
+	box-shadow: 0 12px 40px #0008;
+}
+.preview-media {
+	position: relative;
+	flex: 0 0 32%;
+	background: #e7e7e5;
+}
+.preview-media img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+.preview-media[data-type="product"] img {
+	padding: 5%;
+}
+.preview-media[data-type="photo"] img {
+	object-fit: cover;
+}
+.preview-body {
+	padding: 13px 16px 15px;
+	min-width: 0;
+}
+.preview-meta {
+	color: var(--silver);
+	font: 400 12px/1.2 var(--mono);
+}
+.preview-body strong {
+	display: block;
+	font: 600 21px/1.1 var(--display);
+	color: white;
+	margin: 4px 0;
+	letter-spacing: -0.018em;
+}
+.preview-body p {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+	margin: 0;
+	overflow: hidden;
+	font-size: 15px;
+	line-height: 1.3;
+	color: #ddd;
+}
+.empty {
+	margin: 0;
+	padding: clamp(40px, 8svh, 96px) 0;
+	font-size: clamp(17px, 1.3vw, 21px);
+	color: #c3c5c9;
+}
+.empty q {
+	color: var(--paper);
+}
+.empty button {
+	border: 0;
+	padding: 0;
+	background: none;
+	color: var(--ice);
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
+/* Chapters follow the roles of the career chronology. */
+.chapter {
+	display: grid;
+	grid-template-columns: var(--side) minmax(0, 1fr);
+	column-gap: var(--gutter);
+	align-items: start;
+	padding: clamp(24px, 3.4svh, 40px) 0 clamp(40px, 6svh, 76px);
+	scroll-margin-top: var(--stuck);
+}
+.chapter + .chapter,
+.empty + .chapter:not(:first-of-type) {
+	border-top: 1px solid var(--hair);
+}
+.chapter-head {
+	height: 100%;
+}
+.chapter-card {
+	position: sticky;
+	top: calc(var(--stuck) + 24px);
+	display: grid;
+	gap: 6px;
+}
+.chapter-years {
+	font: 400 clamp(13px, 1vw, 16px) / 1.2 var(--mono);
+	color: var(--ice);
+	letter-spacing: 0.02em;
+}
+.chapter-head h2 {
+	font: 600 clamp(27px, 2.25vw, 40px) / 1.04 var(--display);
+	letter-spacing: -0.03em;
+	color: #fafafa;
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+.chapter-role {
+	margin: 2px 0 0;
+	font-size: clamp(15px, 1.05vw, 17px);
+	line-height: 1.35;
+	color: #d5d7dc;
+	text-wrap: balance;
+}
+.chapter-place {
+	margin: 0;
+	font: 400 13px/1.3 var(--mono);
+	color: #9a9ea6;
+}
+.chapter-count {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 14px;
+	margin: 10px 0 0;
+	font: 400 13px/1.3 var(--mono);
+	color: var(--silver);
+}
+.chapter-count span {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+}
+.chapter-count span:before {
+	content: "";
+	width: 8px;
+	height: 8px;
+	box-sizing: border-box;
+	background: var(--ice);
+}
+.chapter-count .count-note:before {
+	background: transparent;
+	border: 1.2px solid var(--ice);
+}
+
+/* The sheet: deep dives take a double frame and lead each chapter; project
+   notes fill in beside and below them. Columns stay even so frames pack. */
+.sheet {
+	container-type: inline-size;
+	min-width: 0;
+}
+.tiles {
+	--cols: 2;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+	grid-auto-flow: row dense;
+	gap: var(--rowgap) var(--gap);
+}
+/* 2, 4 or 8 columns: a deep dive spans two, so every chapter packs into
+   whole rows. Six columns would strand a lone deep dive in Hyphen and NOON. */
+@container (min-width: 400px) {
+	.tiles {
+		--cols: 4;
+	}
+}
+@container (min-width: 920px) {
+	.tiles:not(.short-notes) {
+		--cols: 8;
+	}
+}
+.tile {
+	--w: calc((100cqi - (var(--cols) - 1) * var(--gap)) / var(--cols));
+	--frame: calc(var(--w) * 0.75);
+	position: relative;
+	min-width: 0;
+	height: calc(var(--frame) + var(--cap));
+}
+/* On a phone a deep dive is one wide frame per row. */
+.tile[data-tier="deep"] {
+	grid-column: span 2;
+	height: calc((2 * var(--w) + var(--gap)) * 0.62 + 118px);
+}
+@container (min-width: 400px) {
+	.tile[data-tier="deep"] {
+		grid-row: span 2;
+		height: calc(2 * (var(--frame) + var(--cap)) + var(--rowgap));
+	}
+}
+.tile a {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+}
+.frame {
+	position: relative;
+	display: block;
+	flex: none;
+	height: var(--frame);
+	overflow: hidden;
+	isolation: isolate;
+	background: #272a2d;
+}
+.tile[data-tier="deep"] .frame {
+	flex: 1 1 0;
+	height: auto;
+	min-height: 0;
+}
+.frame img {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	user-select: none;
+	transition: transform 0.38s;
+}
+.frame[data-type="product"] {
+	background: linear-gradient(155deg, #e1e1df, #b0b1b1);
+}
+.frame[data-type="product"] img {
+	padding: 6% 8%;
+	filter: drop-shadow(3px 10px 8px #0002);
+}
+.tile[data-tier="deep"] .frame[data-type="product"] img {
+	padding: 5% 7%;
+}
+.frame[data-type="photo"] img {
+	object-fit: cover;
+}
+/* The crop the Sundance article uses for the family photograph. */
+.frame[data-id="sundance"][data-type="photo"] img {
+	object-position: 50% 53%;
+}
+.frame[data-type="document"] {
+	background: #e8e8e6;
+}
+.frame:after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	box-shadow: inset 0 0 0 1px #ffffff1f;
+	pointer-events: none;
+	transition:
+		box-shadow 0.2s,
+		background 0.2s;
+}
+.plate {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: flex-end;
+	padding: clamp(7px, calc(var(--w) * 0.085), 16px);
+	background: linear-gradient(135deg, color-mix(in srgb, var(--tint) 22%, #1c2025), #22252b);
+	border-top: 2px solid color-mix(in srgb, var(--tint) 85%, white);
+}
+.short-notes .tile {
+	--frame: clamp(96px, calc(var(--w) * 0.57), 154px);
+}
+.plate strong {
+	font: 500 clamp(13px, calc(var(--w) * 0.117), 18px)/1.16 var(--display);
+	letter-spacing: -0.008em;
+	color: #e5ebf2;
+	text-wrap: balance;
+}
+.caption {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	min-width: 0;
+	padding-top: 9px;
+}
+.tile[data-tier="note"] .caption {
+	height: var(--cap);
+	overflow: hidden;
+}
+.name {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	font-weight: 500;
+	font-size: clamp(14px, 1vw, 16px);
+	line-height: 1.2;
+	color: #e4e6ea;
+	transition: color 0.18s;
+}
+.meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 2px 9px;
+	font: 400 12.5px/1.2 var(--mono);
+	color: var(--muted);
+}
+
+.tile[data-tier="deep"] .caption {
+	flex: none;
+	gap: 5px;
+	padding-top: 12px;
+}
+.tile[data-tier="deep"] .meta {
+	order: -1;
+	font-size: 13px;
+	color: var(--silver);
+	letter-spacing: 0.02em;
+}
+.tile[data-tier="deep"] .meta:before {
+	content: "";
+	width: 9px;
+	height: 9px;
+	background: var(--ice);
+}
+.tile[data-tier="deep"] .name {
+	-webkit-line-clamp: 1;
+	font: 600 clamp(19px, 1.45vw, 25px) / 1.12 var(--display);
+	letter-spacing: -0.025em;
+	color: #fafafa;
+}
+/* Two lines are reserved so frames in a row keep one height. */
+.hook {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	min-height: 2lh;
+	overflow: hidden;
+	font-size: clamp(15px, 1.05vw, 17px);
+	line-height: 1.3;
+	color: #c9ccd2;
+	text-wrap: pretty;
+}
+.gist {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 0;
+	height: var(--frame);
+	overflow: hidden;
+	padding: 9px 10px;
+	font-size: clamp(13px, 0.9vw, 14px);
+	line-height: 1.28;
+	color: #f2f4f7;
+	background: #121417eb;
+	box-shadow: inset 0 0 0 1px #a1cfff66;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.2s;
+	text-wrap: pretty;
+}
+.gist span {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 4;
+	overflow: hidden;
+}
+@media (hover: hover) {
+	.tile a:hover .frame img {
+		transform: scale(1.035);
+	}
+	.tile a:hover .name {
+		color: var(--ice);
+	}
+	.tile a:hover .gist {
+		opacity: 1;
+	}
+}
+.tile a:focus-visible .gist {
+	opacity: 1;
+}
+.tile.lit .frame:after {
+	box-shadow: inset 0 0 0 2px var(--ice);
+}
+/* A single note has a chapter to itself. Give its summary the space
+   beside the title, so concurrent work never borrows another role. */
+.single-note .tiles {
+	display: block;
+}
+.single-note .tile {
+	height: auto;
+}
+.single-note .tile a {
+	display: grid;
+	grid-template-columns: minmax(150px, 25%) minmax(0, 1fr);
+	align-items: center;
+	gap: var(--gap);
+	padding: clamp(16px, 2vw, 34px);
+	background: linear-gradient(120deg, color-mix(in srgb, var(--tint) 14%, #1c2025), #202125);
+	border-left: 2px solid var(--tint);
+}
+.single-note .tile.lit a {
+	outline: 2px solid var(--ice);
+}
+.single-note .frame {
+	display: none;
+}
+.single-note .tile .caption {
+	height: auto;
+	padding: 0;
+}
+.single-note .name {
+	font-size: clamp(19px, 1.9vw, 32px);
+	letter-spacing: -0.02em;
+}
+.single-note .gist {
+	position: static;
+	background: none;
+	box-shadow: none;
+	opacity: 1;
+	height: auto;
+	font-size: clamp(16px, 1.2vw, 20px);
+	padding: 0;
+	color: #d6dae0;
+}
+.single-note .gist span {
+	max-width: 48ch;
+}
+
+/* Filtering slides the remaining frames into place. */
+html.catalogue-filtering::view-transition-group(*) {
+	animation-duration: 0.36s;
+	animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+html.catalogue-filtering::view-transition-old(root),
+html.catalogue-filtering::view-transition-new(root) {
+	animation-duration: 0.2s;
+}
+
+/* Before the script runs the rail has nothing to draw, and without scripting
+   the plain list of links is the whole page: no controls that cannot work. */
+.catalogue:not([data-ready]) :is(.actions, .companies, .rail) {
+	visibility: hidden;
+}
+@media (scripting: none) {
+	.catalogue .rail,
+	.catalogue .companies,
+	.catalogue .actions {
+		display: none;
+	}
+}
+
+@media (max-width: 1099px) {
+	.companies {
+		display: none;
+	}
+	.company-select {
+		display: flex;
+	}
+	.tools {
+		gap: 4px;
+	}
+}
+@media (max-width: 960px) {
+	.catalogue {
+		--side: 1fr;
+		--rowgap: 16px;
+		--cap: 58px;
+	}
+	.rail {
+		display: contents;
+	}
+	.rail:before,
+	.rail:after {
+		content: none;
+	}
+	.tools {
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: 20px;
+		align-items: center;
+		padding-bottom: 10px;
+	}
+	.band {
+		position: sticky;
+		top: var(--nav);
+		z-index: 20;
+		height: 66px;
+		--plot: 40px;
+	}
+	.band:before {
+		content: "";
+		position: absolute;
+		z-index: -1;
+		inset: 0;
+		background: var(--canvas);
+		box-shadow:
+			0 1px 0 #ffffff17,
+			0 0 0 100vmax var(--canvas);
+		clip-path: inset(0 -100vmax -1px);
+	}
+	.chapter {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 16px;
+	}
+	.chapter-head {
+		height: auto;
+	}
+	.chapter-card {
+		position: static;
+		grid-template-columns: auto 1fr;
+		align-items: baseline;
+		column-gap: 14px;
+		row-gap: 4px;
+	}
+	.chapter-years {
+		grid-column: 1 / -1;
+	}
+	.chapter-head h2 {
+		grid-column: 1;
+	}
+	.chapter-role {
+		grid-column: 2;
+		margin: 0;
+	}
+	.chapter-place,
+	.chapter-count {
+		grid-column: 1 / -1;
+	}
+	.chapter-count {
+		margin-top: 2px;
+	}
+}
+@media (max-width: 767px) {
+	body:has(.catalogue) #universal-hud {
+		grid-template-columns: minmax(0, 1fr) auto !important;
+	}
+}
+@media (max-width: 600px) {
+	.catalogue {
+		--pad: 5vw;
+	}
+	.catalogue-head {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: 12px;
+		padding-bottom: 12px;
+	}
+	.actions {
+		display: contents;
+	}
+	.tiers {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-column: 1/-1;
+	}
+	.catalogue .copy-link {
+		grid-column: 2;
+		grid-row: 1;
+		font-size: 14px;
+		max-width: 8em;
+	}
+	.tools {
+		grid-template-columns: 1fr;
+		gap: 4px;
+		padding-bottom: 0;
+	}
+	.find input {
+		height: 42px;
+	}
+	.company-select {
+		width: max-content;
+	}
+	.single-note .tile a {
+		grid-template-columns: 1fr;
+	}
+	.preview-body {
+		padding: 9px 12px;
+	}
+	.preview-body strong {
+		font-size: 18px;
+	}
+	.preview-body p {
+		font-size: 14px;
+	}
+	.chapter-card {
+		grid-template-columns: 1fr;
+	}
+	.chapter-head h2,
+	.chapter-role {
+		grid-column: 1;
+	}
+	.catalogue .tier {
+		font-size: 14px;
+		min-height: 38px;
+		padding: 0 4px;
+		justify-content: center;
+		gap: 5px;
+	}
+	.hook {
+		-webkit-line-clamp: 3;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.catalogue *,
+	.catalogue *:before,
+	.catalogue *:after {
+		transition: none !important;
+		animation: none !important;
+	}
+}
