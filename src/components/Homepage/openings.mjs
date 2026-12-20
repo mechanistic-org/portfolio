@@ -63,21 +63,31 @@ export function readOpenings(released, env = process.env) {
 	return { ...validateOpenings(released), ...entries };
 }
 
-// A note can preview its first image without a full gallery opening.
-export function readNoteImages(env = process.env) {
-	const file = env.HOMEPAGE_NOTE_REVIEW_FILE;
+// A note can carry an image without a full gallery opening.
+const note = z.strictObject({
+	src: image,
+	fit: z.enum(["photo", "product", "drawing"]),
+	alt: text,
+});
 
-	if (file && (env.CF_PAGES || env.CI))
-		throw new Error("Private note images require a local build.");
-	const note = z.strictObject({
-		src: image,
-		fit: z.enum(["photo", "product", "drawing"]),
-		alt: text,
-	});
-	const entries = z.record(slug, note).parse(file ? JSON.parse(readFileSync(file, "utf8")) : {});
+function validateNoteImages(data) {
+	const entries = z.record(slug, note).parse(data);
 	for (const [id, entry] of Object.entries(entries)) {
 		if (!entry.src.startsWith("/assets/" + id + "/"))
 			throw new Error("Image is outside the project: " + id);
 	}
 	return entries;
+}
+
+export function readNoteImages(released, env = process.env) {
+	const entries = validateNoteImages(released);
+	const file = env.HOMEPAGE_NOTE_REVIEW_FILE;
+	if (!file) return entries;
+	if (env.CF_PAGES || env.CI) throw new Error("Private note images require a local build.");
+	const review = validateNoteImages(JSON.parse(readFileSync(file, "utf8")));
+	for (const id of Object.keys(review)) {
+		if (Object.hasOwn(entries, id))
+			throw new Error("Review cannot replace a released note image: " + id);
+	}
+	return { ...entries, ...review };
 }

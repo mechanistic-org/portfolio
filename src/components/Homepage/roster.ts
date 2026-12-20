@@ -1,6 +1,7 @@
 import type { CollectionEntry } from "astro:content";
 import { getEntityColor } from "../../config/color_registry";
 import chronology from "../../data/careerChronology.json";
+import publishedNotes from "../../data/homepage/note-images.json";
 import published from "../../data/homepage/openings.json";
 import thumbnails from "../../data/homepage/thumbnails.json";
 import { readNoteImages, readOpenings } from "./openings.mjs";
@@ -153,7 +154,7 @@ export function homeRoster(projects: CollectionEntry<"projects">[]) {
 		);
 	const first = Date.UTC(startYear, 0, 1);
 	const span = Date.UTC(endYear, 0, 1) - first;
-	const noteImages = readNoteImages();
+	const noteImages = readNoteImages(publishedNotes);
 	for (const key of Object.keys(noteImages)) {
 		const project = byId.get(key);
 		if (!project || project.tier !== "lite" || project.heroImage || Object.hasOwn(openings, key))

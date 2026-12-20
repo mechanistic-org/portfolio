@@ -208,6 +208,10 @@ const specs = [
 			for (const [id, media] of [
 				["mbox-2", "img"],
 				["strato", "img"],
+				["pet-scale", 'img[src*="/pet-scale/note-"]'],
+				["battery-lock", 'img[src*="/battery-lock/note-"][alt*="Exploded view"]'],
+				["bay-wheels", 'img[src*="/bay-wheels/note-"]'],
+				["iot-module", 'img[src*="/iot-module/note-"]'],
 				["kvault-10", ".plate"],
 			]) {
 				await page.click(pip(id));

@@ -69,17 +69,19 @@ test("Thumbnail entries have distinct content addresses", () => {
 	assert.ok(index["kserver-1500"]);
 });
 
-test("Note artwork is private, project-local, and carries a description", () => {
+test("Note images stay project-local and private reviews can only add artwork", () => {
 	const dir = mkdtempSync(path.join(tmpdir(), "note-image-"));
 	try {
 		const file = path.join(dir, "note.json");
 		const env = { HOMEPAGE_NOTE_REVIEW_FILE: file };
 		const art = { src: "/assets/demo/housing.webp", fit: "drawing", alt: "Lower housing" };
 		writeFileSync(file, JSON.stringify({ demo: art }));
-		assert.deepEqual(readNoteImages({}), {});
-		assert.deepEqual(readNoteImages(env), { demo: art });
+		const released = { example: { ...art, src: "/assets/example/housing.webp" } };
+		assert.deepEqual(readNoteImages(released, { CI: "1" }), released);
+		assert.deepEqual(readNoteImages(released, env), { ...released, demo: art });
+		assert.throws(() => readNoteImages({ demo: art }, env), /cannot replace/);
 		for (const key of ["CF_PAGES", "CI"])
-			assert.throws(() => readNoteImages({ ...env, [key]: "1" }), /local build/);
+			assert.throws(() => readNoteImages(released, { ...env, [key]: "1" }), /local build/);
 		for (const patch of [
 			{ src: "/assets/other/housing.webp" },
 			{ src: "/assets/demo/../secret.webp" },
@@ -87,8 +89,10 @@ test("Note artwork is private, project-local, and carries a description", () => 
 			{ path: "private" },
 			{ fit: "auto" },
 		]) {
-			writeFileSync(file, JSON.stringify({ demo: { ...art, ...patch } }));
-			assert.throws(() => readNoteImages(env));
+			const invalid = { demo: { ...art, ...patch } };
+			writeFileSync(file, JSON.stringify(invalid));
+			assert.throws(() => readNoteImages(invalid, {}));
+			assert.throws(() => readNoteImages(released, env));
 		}
 	} finally {
 		rmSync(dir, { recursive: true, force: true });
