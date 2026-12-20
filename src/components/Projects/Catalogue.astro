@@ -1,0 +1,226 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { Icon } from "astro-icon/components";
+import { catalogue } from "./catalogueModel";
+import "../../styles/catalogue.css";
+
+interface Props {
+	projects: CollectionEntry<"projects">[];
+}
+const model = catalogue(Astro.props.projects);
+const notes = model.total - model.deep;
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+let eager = 4;
+---
+
+<div id="catalogue" class="catalogue">
+	<header class="catalogue-head">
+		<h1>All projects</h1>
+		<p class="lede sr-only">
+			{model.total} projects across {model.companies.length} companies. Deep dives are full engineering
+			accounts. Project notes are shorter records.
+		</p>
+		<div class="actions" data-pagefind-ignore>
+			<div class="tiers" role="group" aria-label="Show project types">
+				<button type="button" class="tier" data-tier="deep" aria-pressed="true"
+					><span class="swatch" aria-hidden="true"></span><span><b>{model.deep}</b> deep dives</span
+					></button
+				>
+				<button type="button" class="tier" data-tier="note" aria-pressed="true"
+					><span class="swatch" aria-hidden="true"></span><span><b>{notes}</b> project notes</span
+					></button
+				>
+			</div>
+			<button type="button" class="copy-link"
+				><Icon name="tabler:link" aria-hidden="true" /><span aria-live="polite">Copy link</span
+				></button
+			>
+		</div>
+	</header>
+	<div class="companies" role="group" aria-label="Filter by company" data-pagefind-ignore>
+		<button type="button" data-company="" aria-pressed="true"
+			>All companies <small>{model.total}</small></button
+		>
+		{
+			model.companies.map(({ key, name, tint, count }) => (
+				<button type="button" data-company={key} aria-pressed="false" style={{ "--ink": tint }}>
+					{name} <small>{count}</small>
+				</button>
+			))
+		}
+	</div>
+	<div class="rail" data-pagefind-ignore>
+		<div class="tools">
+			<label class="find">
+				<span class="sr-only">Search projects</span>
+				<svg
+					aria-hidden="true"
+					viewBox="0 0 20 20"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.6"
+					><circle cx="8.5" cy="8.5" r="5.75"></circle><path d="m13 13 4.5 4.5"></path></svg
+				>
+				<input
+					id="find"
+					type="search"
+					placeholder="Search projects"
+					autocomplete="off"
+					spellcheck="false"
+					enterkeyhint="search"
+					aria-describedby="tally"
+				/>
+				<kbd aria-hidden="true">/</kbd>
+				<span class="tally" aria-hidden="true"></span>
+			</label>
+			<label class="company-select">
+				<select aria-label="Filter by company">
+					<option value="">All companies ({model.total})</option>
+					{
+						model.companies.map(({ key, name, count }) => (
+							<option value={key}>
+								{name} ({count})
+							</option>
+						))
+					}
+				</select>
+				<Icon name="tabler:chevron-down" aria-hidden="true" />
+			</label>
+			<p id="tally" class="sr-only" aria-live="polite">{model.total} projects</p>
+		</div>
+		<div class="band">
+			<span class="sr-only" id="map-help"
+				>Use the left and right arrow keys to preview projects. Press Enter to open one.</span
+			>
+			<div class="map">
+				<div class="map-tics"></div>
+				<div class="map-range"><span></span></div>
+				<div
+					class="map-pips"
+					data-start={model.startYear}
+					data-end={model.endYear}
+					role="group"
+					aria-label="Career map"
+					aria-describedby="map-help"
+				>
+					{
+						model.pips.map(({ id, href, label, company, period, deep, tint, x }, i) => (
+							<a
+								href={href}
+								data-x={x}
+								data-mark={id}
+								data-tier={deep ? "deep" : "note"}
+								tabindex={i === 0 ? 0 : -1}
+								style={{ "--tint": tint }}
+								aria-label={`${label} · ${company} · ${period} · ${deep ? "Deep dive" : "Project note"}`}
+							>
+								<i aria-hidden="true" />
+							</a>
+						))
+					}
+				</div>
+			</div>
+			<div class="map-dates" aria-hidden="true"></div>
+			<span class="map-tip" hidden aria-hidden="true"></span>
+			<div class="map-preview" hidden aria-hidden="true">
+				<div class="preview-media"></div>
+				<div class="preview-body"><span class="preview-meta"></span><strong></strong><p></p></div>
+			</div>
+		</div>
+	</div>
+	<p class="empty" hidden>
+		No matching projects<span> for <q></q></span>. <button type="button">Show all projects</button>
+	</p>
+	{
+		model.chapters.map((chapter) => (
+			<section
+				class:list={["chapter", { "single-note": chapter.notes === 1 && !chapter.deep }]}
+				data-employer={chapter.employer}
+				id={chapter.id}
+				aria-labelledby={chapter.id + "-name"}
+			>
+				<header class="chapter-head">
+					<div class="chapter-card">
+						<span class="chapter-years">
+							{chapter.period}
+							{chapter.title && <span class="sr-only"> role</span>}
+						</span>
+						<h2 id={chapter.id + "-name"}>{chapter.company}</h2>
+						{chapter.title && <p class="chapter-role">{chapter.title}</p>}
+						{chapter.location && <p class="chapter-place">{chapter.location}</p>}
+						<p class="chapter-count">
+							{chapter.deep > 0 && (
+								<span class="count-deep" data-total={chapter.deep}>
+									{plural(chapter.deep, "deep dive", "deep dives")}
+								</span>
+							)}
+							{chapter.notes > 0 && (
+								<span class="count-note" data-total={chapter.notes}>
+									{plural(chapter.notes, "project note", "project notes")}
+								</span>
+							)}
+						</p>
+					</div>
+				</header>
+				<div class="sheet">
+					<ul class:list={["tiles", { "short-notes": !chapter.deep && chapter.notes <= 4 }]}>
+						{chapter.rows.map((row) => (
+							<li
+								class="tile"
+								data-id={row.id}
+								data-company={row.employer}
+								style={{ "--tint": row.tint }}
+								data-tier={row.deep ? "deep" : "note"}
+								data-terms={row.terms}
+							>
+								<a href={row.href}>
+									<span
+										class="frame"
+										data-type={row.type}
+										data-id={row.id}
+										data-year={row.year}
+										data-caption={row.caption}
+										aria-hidden="true"
+									>
+										{row.pic ? (
+											<img
+												src={row.deep && row.thumb ? row.thumb : row.pic}
+												srcset={
+													row.deep && row.thumb ? `${row.thumb} 1x, ${row.pic} 2x` : undefined
+												}
+												data-fallback={row.deep && row.thumb ? row.pic : undefined}
+												alt=""
+												loading={eager-- > 0 ? "eager" : "lazy"}
+												decoding="async"
+												draggable="false"
+											/>
+										) : (
+											<span class="plate">
+												<strong>{row.caption}</strong>
+											</span>
+										)}
+									</span>
+									<span class="caption">
+										<span class="name">{row.label}</span>
+										<span class="meta">
+											<span>{row.period}</span>
+										</span>
+										{row.hook && <span class="hook">{row.hook}</span>}
+									</span>
+									{!row.deep && row.text && (
+										<span class="gist">
+											<span>{row.text}</span>
+										</span>
+									)}
+								</a>
+							</li>
+						))}
+					</ul>
+				</div>
+			</section>
+		))
+	}
+</div>
+<script>
+	import "./catalogue.js";
+</script>

@@ -1,339 +1,258 @@
 ---
-import { type CollectionEntry } from "astro:content";
-import { archivePresentation } from "../../utils/archivePresentation.ts";
+import type { CollectionEntry } from "astro:content";
+import { Icon } from "astro-icon/components";
+import { currentSite } from "@config/site_config";
+import { CLIENTS } from "@config/taxonomy";
+import { careerIdentityAliases } from "../../config/projectArticleTrial";
+import { archivePresentation, compareArchive } from "../../utils/archivePresentation";
+import { getAssetUrl } from "../../utils/assets";
+import { homeRoster } from "../Homepage/roster";
+import "../../styles/project-directory.css";
 
 interface Props {
 	projects: CollectionEntry<"projects">[];
-	sectors: string[];
-	categories: string[];
-	tools: string[];
-	clients: string[];
 }
 
-const { projects, sectors, categories, tools, clients } = Astro.props;
+const { projects } = Astro.props;
+// Reuse the gallery's approved artwork, captions and employer colors. Alternate
+// sites have their own route sets and don't publish the main site's gallery.
+const gallery = new Map(
+	(currentSite === "main" ? homeRoster(projects).rows : []).map((row) => [row.id, row]),
+);
+const rows = projects
+	.filter(({ id }) => !Object.hasOwn(careerIdentityAliases, id))
+	.map(({ id, data }) => {
+		const item = archivePresentation({ id, data });
+		const card = gallery.get(id);
+		const employer = data.employer || "independent";
+		const company = card?.company ?? data.employer ?? "Independent";
+		const title = card?.label ?? data.title;
+		const clients = (data.client || [])
+			.filter((name) => name !== employer)
+			.map((name) => CLIENTS.find((client) => client.value === name)?.label ?? name);
+		const deep = data.tier === "deep_dive";
+		return {
+			id,
+			title,
+			company,
+			employer,
+			clients,
+			deep,
+			fullTitle:
+				data.title.toLowerCase().replaceAll("-", " ") === title.toLowerCase() ? title : data.title,
+			thumb: deep ? (card?.thumb ?? card?.pic) : undefined,
+			href: `/projects/${id}/`,
+			tint: card?.tint ?? "#a1cfff",
+			pic: card?.pic ?? getAssetUrl(data.heroImage),
+			type: card?.type ?? "document",
+			description: card?.text || data.description,
+			evidence: card?.evidence,
+			period: item.period,
+			context: card?.period ?? [item.period, item.context].filter(Boolean).join(" · "),
+			basis: item.basis,
+			sort: { ...item.sort, project: title, client: company },
+		};
+	})
+	.sort((a, b) => compareArchive(a.sort, b.sort));
+const deepCount = rows.filter((row) => row.deep).length;
+const companies = [...Map.groupBy(rows, (row) => row.employer)];
 ---
 
-<div class="relative w-full">
-	<!-- Hover Preview Window -->
-	<div
-		id="project-preview"
-		class="pointer-events-none fixed top-0 left-0 z-50 hidden h-64 w-80 overflow-hidden rounded-lg border border-neutral-700 bg-neutral-900 opacity-0 shadow-2xl transition-opacity duration-300 md:block"
-	>
-		<img
-			id="preview-image"
-			src=""
-			alt="Project Preview"
-			class="h-full w-full object-cover opacity-60"
-		/>
-		<div class="absolute inset-0 flex flex-col justify-between p-4">
-			<div class="flex items-start justify-between">
-				<span
-					id="preview-title"
-					class="font-mono text-sm font-bold tracking-widest text-white uppercase drop-shadow-md"
-				>
-					Preview
-				</span>
-				<span
-					id="preview-team-size"
-					class="rounded-full bg-black/50 px-2 py-1 font-mono text-xs text-white backdrop-blur-sm"
-				>
-				</span>
-			</div>
-
-			<!-- Centered Description -->
-			<div class="absolute inset-0 flex items-center justify-center px-6 text-center">
-				<p id="preview-description" class="font-mono text-sm font-medium text-white drop-shadow-lg">
-				</p>
-			</div>
+<div class="project-index" id="project-index">
+	<header class="index-top">
+		<h1>Project index</h1>
+		<div class="index-types" role="group" aria-label="Project type">
+			<button type="button" data-kind="" aria-pressed="true">All <span>{rows.length}</span></button>
+			<button type="button" data-kind="deep" aria-pressed="false"
+				><i class="index-mark solid" aria-hidden="true"></i>Deep dives <span>{deepCount}</span
+				></button
+			>
+			<button type="button" data-kind="note" aria-pressed="false"
+				><i class="index-mark" aria-hidden="true"></i>Project notes <span
+					>{rows.length - deepCount}</span
+				></button
+			>
 		</div>
+		<label class="index-search">
+			<Icon name="tabler:search" aria-hidden="true" />
+			<input
+				type="search"
+				aria-label="Search projects"
+				placeholder="Find a project, company or year"
+				autocomplete="off"
+			/>
+		</label>
+	</header>
+
+	<div
+		class="index-companies"
+		role="group"
+		aria-label="Companies and projects"
+		data-pagefind-ignore
+	>
+		<span class="sr-only" id="index-mark-help"
+			>Use the left and right arrow keys to preview projects. Press Enter to open one.</span
+		>
+		{
+			companies.map(([employer, items]) => (
+				<div
+					class="index-company-group"
+					style={{ "--ink": items[0].tint, "--count": items.length }}
+				>
+					<button type="button" data-company={employer} aria-pressed="false">
+						{items[0].company} <small>{items.length}</small>
+					</button>
+					<div
+						class="index-marks"
+						role="group"
+						aria-label={`${items[0].company} projects`}
+						aria-describedby="index-mark-help"
+					>
+						{items.map((row, i) => (
+							<a
+								href={row.href}
+								data-mark={row.id}
+								tabindex={i === 0 ? 0 : -1}
+								aria-label={`${row.title} · ${row.context} · ${row.deep ? "Deep dive" : "Project note"}`}
+							>
+								<i class:list={["index-mark", { solid: row.deep }]} aria-hidden="true" />
+							</a>
+						))}
+					</div>
+				</div>
+			))
+		}
+		<span class="index-tip" aria-hidden="true" hidden></span>
 	</div>
 
-	<div class="scrollbar-hide w-full overflow-x-auto lg:overflow-visible">
-		<table class="w-full min-w-[800px] border-collapse text-left font-mono text-sm">
-			<thead>
-				<tr class="border-b border-neutral-800 text-neutral-500">
-					<th class="px-4 py-3 font-medium tracking-wider uppercase"> System </th>
-					{
-						(
-							[
-								["project", "Project"],
-								["client", "Client"],
-								["industry", "Industry"],
-								["year", "Year"],
-								["status", "Status"],
-							] as const
-						).map(([column, label]) => (
-							<th
-								scope="col"
-								aria-sort={column === "year" ? "descending" : "none"}
-								class="px-4 py-3 font-medium tracking-wider uppercase"
-							>
-								<button
-									type="button"
-									data-col={column}
-									class="sort-header flex items-center gap-2 py-1 text-left uppercase hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4"
-								>
-									{label}{" "}
-									<span aria-hidden="true" class="sort-icon text-xs">
-										{column === "year" ? "↓" : "↕"}
-									</span>
-								</button>
-							</th>
-						))
-					}
-				</tr>
-			</thead>
-			<tbody id="projects-table-body">
+	<div class="index-tools">
+		<div class="index-total">
+			<span role="status" aria-atomic="true" id="index-total">{rows.length} projects</span>
+			<button class="index-clear" type="button" hidden
+				>Clear filters <Icon name="tabler:x" aria-hidden="true" /></button
+			>
+		</div>
+		<label class="index-select index-employer">
+			<select aria-label="Filter by company">
+				<option value="">All companies</option>
 				{
-					projects.map((project) => {
-						const presentation = archivePresentation(project);
-						return (
-							<tr
-								class="project-row project-item group hover:bg-primary/5 cursor-pointer border-b border-l-2 border-neutral-800/50 border-transparent transition-colors"
-								data-industry={project.data.industry}
-								data-tool={JSON.stringify(project.data.tools)}
-								data-tool-icons={JSON.stringify((project.data as any).toolIcons || [])}
-								data-team-size={(project.data as any).teamSize}
-								data-status={project.data.production}
-								data-date={presentation.sort.year ?? ""}
-								data-project-id={project.id}
-								data-sort={JSON.stringify(presentation.sort)}
-								data-period-basis={presentation.basis}
-								data-client={JSON.stringify([
-									...new Set(
-										[
-											...(project.data.client || []),
-											...(project.data.employer ? [project.data.employer] : []),
-										].filter(Boolean),
-									),
-								])}
-								data-image={project.data.heroImage}
-								data-title={project.data.title}
-								data-description={project.data.description}
-								onclick={`window.location.href='/projects/${project.id}/'`}
-							>
-								<td class="px-4 py-3">
-									<div class="h-8 w-12 overflow-hidden rounded bg-neutral-800">
-										{project.data.heroImage && (
-											<img
-												src={project.data.heroImage}
-												alt={project.data.title}
-												class="h-full w-full object-cover opacity-80 transition-opacity group-hover:opacity-100"
-												loading="lazy"
-											/>
-										)}
-									</div>
-								</td>
-								{/* Real anchor, not just the row's onclick. The row handler alone left
-							    all 111 projects unreachable by keyboard, middle-click and crawlers —
-							    the built corpus contained zero <a href> elements. */}
-								<td class="text-foreground group-hover:text-primary px-4 py-3 font-bold transition-colors">
-									<a href={`/projects/${project.id}/`} class="hover:underline">
-										{project.data.title}
-									</a>
-								</td>
-								<td class="px-4 py-3 text-neutral-400">
-									{[
-										...new Set(
-											[
-												...(project.data.client || []),
-												...(project.data.employer ? [project.data.employer] : []),
-											].filter(Boolean),
-										),
-									].join(", ")}
-								</td>
-								<td class="px-4 py-3 text-neutral-400">{presentation.industry}</td>
-								<td class="px-4 py-3 text-neutral-500">
-									<span title={presentation.context}>{presentation.period}</span>
-								</td>
-								<td class="px-4 py-3">
-									<span
-										class:list={[
-											"inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium",
-											project.data.production === "production"
-												? "border-primary-500/20 bg-primary-500/10 text-primary-500"
-												: project.data.production === "prototype"
-													? "border-amber-500/20 bg-amber-500/10 text-amber-500"
-													: "border-neutral-700 bg-neutral-800 text-neutral-400",
-										]}
+					companies.map(([employer, items]) => (
+						<option value={employer}>
+							{items[0].company} ({items.length})
+						</option>
+					))
+				}
+			</select>
+			<Icon name="tabler:chevron-down" aria-hidden="true" />
+		</label>
+		<label class="index-select index-sort">
+			<select aria-label="Sort projects">
+				<option value="year-descending">Newest first</option>
+				<option value="year-ascending">Oldest first</option>
+				{
+					[
+						["project", "Project"],
+						["client", "Company"],
+						["industry", "Industry"],
+						["status", "Status"],
+					].map(([value, label]) => (
+						<>
+							<option value={value + "-ascending"}>{label} A–Z</option>
+							<option value={value + "-descending"}>{label} Z–A</option>
+						</>
+					))
+				}
+			</select>
+			<Icon name="tabler:chevron-down" aria-hidden="true" />
+		</label>
+		<button class="index-copy" type="button">
+			<Icon name="tabler:link" aria-hidden="true" />
+			<span aria-live="polite">Copy link</span>
+		</button>
+	</div>
+
+	<div class="index-body">
+		<ul class="index-rows" data-order="year-descending">
+			{
+				rows.map((row) => (
+					<li
+						class="project-row"
+						style={{ "--ink": row.tint }}
+						data-project-id={row.id}
+						data-employer={row.employer}
+						data-kind={row.deep ? "deep" : "note"}
+						data-period-basis={row.basis}
+						data-sort={JSON.stringify(row.sort)}
+					>
+						<a class="index-link" href={row.href}>
+							<i class:list={["index-mark", { solid: row.deep }]} aria-hidden="true" />
+							<span class="sr-only">{row.deep ? "Deep dive" : "Project note"}</span>
+							<span class="index-title">{row.title}</span>
+							<span class="index-company">{row.company}</span>
+							<span class="index-year" title={row.context}>
+								{row.period}
+							</span>
+							<Icon name="tabler:arrow-up-right" aria-hidden="true" />
+						</a>
+						<details name="project-preview" data-pagefind-ignore>
+							<summary aria-label={`Preview ${row.title}`}>
+								{row.thumb && (
+									<img
+										class="index-thumb"
+										data-type={row.type}
+										src={row.thumb}
+										alt=""
+										loading="lazy"
+										width="64"
+										height="48"
+									/>
+								)}
+								<Icon name="tabler:chevron-down" aria-hidden="true" />
+							</summary>
+							<article class="index-sheet" style={{ "--ink": row.tint }} data-type={row.type}>
+								{row.pic && (
+									<a
+										class="index-image"
+										href={row.href}
+										tabindex="-1"
+										aria-label={`Open ${row.title}`}
 									>
-										{presentation.status}
-									</span>
-								</td>
-							</tr>
-						);
-					})
-				}
-			</tbody>
-
-			<script>
-				import {
-					compareArchive,
-					type ArchiveColumn,
-					type ArchiveDirection,
-					type ArchiveSortValues,
-				} from "../../utils/archivePresentation.ts";
-				function initDirectory() {
-					const body = document.getElementById("projects-table-body");
-					if (!body || body.dataset.initialized) return;
-					body.dataset.initialized = "true";
-					let column: ArchiveColumn = "year";
-					let direction: ArchiveDirection = "descending";
-					const buttons = document.querySelectorAll<HTMLButtonElement>(".sort-header");
-					buttons.forEach((button) =>
-						button.addEventListener("click", () => {
-							const selected = button.dataset.col as ArchiveColumn;
-							direction =
-								selected === column && direction === "ascending" ? "descending" : "ascending";
-							column = selected;
-							const rows = [...body.querySelectorAll<HTMLTableRowElement>(".project-row")];
-							const values = (row: HTMLTableRowElement) =>
-								JSON.parse(row.dataset.sort!) as ArchiveSortValues;
-							rows.sort((a, b) => compareArchive(values(a), values(b), column, direction));
-							body.append(...rows);
-							buttons.forEach((control) => {
-								const active = control === button;
-								control.closest("th")?.setAttribute("aria-sort", active ? direction : "none");
-								control.querySelector(".sort-icon")!.textContent = active
-									? direction === "ascending"
-										? "↑"
-										: "↓"
-									: "↕";
-							});
-						}),
-					);
-					const rows = document.querySelectorAll(".project-row");
-					const preview = document.getElementById("project-preview");
-					const previewImg = document.getElementById("preview-image") as HTMLImageElement;
-					const previewTitle = document.getElementById("preview-title");
-					const previewDescription = document.getElementById("preview-description");
-					const previewTeamSize = document.getElementById("preview-team-size");
-					const previewIcons = document.getElementById("preview-icons");
-
-					if (preview && previewImg && previewTitle) {
-						rows.forEach((row) => {
-							row.addEventListener("mouseenter", () => {
-								row.classList.add("spotlight-active");
-								const img = row.getAttribute("data-image");
-								const title = row.getAttribute("data-title");
-								const description = row.getAttribute("data-description");
-								const teamSize = row.getAttribute("data-team-size");
-								const toolIcons = JSON.parse(row.getAttribute("data-tool-icons") || "[]");
-
-								if (img) {
-									previewImg.src = img;
-									if (title) previewTitle.innerText = title;
-									// Always reset so a project without a description never
-									// shows the previous row's text in the preview window
-									if (previewDescription) previewDescription.innerText = description || "";
-
-									// Team Size
-									if (previewTeamSize) {
-										if (teamSize && teamSize !== "Unknown") {
-											previewTeamSize.innerText = `👥 ${teamSize}`;
-											previewTeamSize.style.display = "block";
-										} else {
-											previewTeamSize.style.display = "none";
-										}
-									}
-
-									// Icons
-									if (previewIcons) {
-										previewIcons.innerHTML = toolIcons
-											.slice(0, 5) // Limit to 5
-											.map(
-												(icon: string) =>
-													`<img src="https://cdn.simpleicons.org/${icon}/white" class="w-5 h-5 opacity-80" onerror="this.style.display='none'" />`,
-											)
-											.join("");
-									}
-
-									preview.classList.remove("opacity-0");
-									preview.classList.add("opacity-100");
-								}
-							});
-
-							row.addEventListener("mousemove", (e) => {
-								const event = e as MouseEvent;
-								const rect = (row as HTMLElement).getBoundingClientRect();
-								const x = event.clientX - rect.left;
-								const y = event.clientY - rect.top;
-
-								// Update CSS variables for the spotlight
-								(row as HTMLElement).style.setProperty("--x", `${x}px`);
-								(row as HTMLElement).style.setProperty("--y", `${y}px`);
-
-								// Position preview relative to viewport
-								const clientX = event.clientX;
-								const clientY = event.clientY;
-
-								// Offset to avoid cursor
-								preview.style.left = `${clientX + 20}px`;
-								preview.style.top = `${clientY + 20}px`;
-							});
-
-							row.addEventListener("mouseleave", () => {
-								row.classList.remove("spotlight-active");
-								preview.classList.remove("opacity-100");
-								preview.classList.add("opacity-0");
-								// Reset spotlight
-								(row as HTMLElement).style.removeProperty("--x");
-								(row as HTMLElement).style.removeProperty("--y");
-							});
-						});
-
-						// Safety cleanup: Remove spotlight from all rows when mouse leaves the table body
-						const tableBody = document.getElementById("projects-table-body");
-						if (tableBody) {
-							tableBody.addEventListener("mouseleave", () => {
-								rows.forEach((row) => {
-									row.classList.remove("spotlight-active");
-									(row as HTMLElement).style.removeProperty("--x");
-									(row as HTMLElement).style.removeProperty("--y");
-								});
-							});
-						}
-					}
-				}
-				document.addEventListener("astro:page-load", initDirectory);
-			</script>
-
-			<style>
-				@property --spotlight-opacity {
-					syntax: "<number>";
-					inherits: false;
-					initial-value: 0;
-				}
-
-				.project-row {
-					position: relative;
-					/* Fallback for no JS */
-					--x: 50%;
-					--y: 50%;
-					--spotlight-opacity: 0;
-
-					background-image: radial-gradient(
-						600px circle at var(--x) var(--y),
-						rgba(46, 92, 255, var(--spotlight-opacity)),
-						transparent 40%
-					);
-					transition: --spotlight-opacity 0.3s;
-				}
-
-				/* Restore the green highlight borders and background */
-				.project-row.spotlight-active {
-					border-left-color: rgb(var(--color-primary));
-					border-bottom-color: rgb(var(--color-primary));
-					background-color: rgba(var(--color-primary), 0.1);
-					--spotlight-opacity: 0.15;
-				}
-
-				/* Ensure content stays on top */
-				.project-row td {
-					position: relative;
-					z-index: 1;
-				}
-			</style>
-		</table>
+										<img loading="lazy" src={row.pic} alt="" />
+									</a>
+								)}
+								<div class="index-caption">
+									<p class="index-id">
+										<i class:list={["index-mark", { solid: row.deep }]} aria-hidden="true" />
+										{row.deep ? "Deep dive" : "Project note"} <span>{row.context}</span>
+									</p>
+									<h2>
+										<a href={row.href}>
+											{row.fullTitle} <Icon name="tabler:arrow-up-right" aria-hidden="true" />
+										</a>
+									</h2>
+									<p class="index-description">{row.description}</p>
+									<p class="index-facts">
+										{[row.company, ...row.clients, row.sort.industry, row.sort.status]
+											.filter(Boolean)
+											.join("  ·  ")}
+									</p>
+									{row.evidence && (
+										<a class="index-evidence" href={row.evidence.href}>
+											{row.evidence.txt} <Icon name="tabler:arrow-up-right" aria-hidden="true" />
+										</a>
+									)}
+								</div>
+							</article>
+						</details>
+					</li>
+				))
+			}
+		</ul>
+		<aside class="index-preview" aria-label="Project preview"></aside>
+		<p class="index-empty" hidden>No matching projects. Try another name or clear the filters.</p>
 	</div>
 </div>
+
+<script>
+	import "./projectDirectory";
+</script>
