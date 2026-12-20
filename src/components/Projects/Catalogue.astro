@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { Icon } from "astro-icon/components";
+import CompanyMark from "../CompanyMark.astro";
 import { catalogue } from "./catalogueModel";
 import "../../styles/catalogue.css";
 
@@ -8,10 +9,6 @@ interface Props {
 	projects: CollectionEntry<"projects">[];
 }
 const model = catalogue(Astro.props.projects);
-// The original Digidesign sequence holds each color for two seconds.
-const digiColors = ["blue", "cyan", "green", "orange", "purple", "grey"];
-const logoFiles = (key: string) =>
-	key === "digidesign" ? digiColors.map((color) => `digi-${color}`) : [key];
 const notes = model.total - model.deep;
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 let eager = 4;
@@ -55,18 +52,7 @@ let eager = 4;
 					aria-pressed="false"
 					style={{ "--ink": tint }}
 				>
-					<span class="company-mark" aria-hidden="true">
-						{logoFiles(key).map((file, index) => (
-							<img
-								src={`/assets/branding/catalogue-v1/${file}.webp`}
-								alt=""
-								loading="lazy"
-								style={
-									index ? { animationDelay: `${(index - digiColors.length) * 2}s` } : undefined
-								}
-							/>
-						))}
-					</span>
+					<CompanyMark brand={key} />
 					<span class="company-name">{name}</span>
 					<small>{count}</small>
 				</button>

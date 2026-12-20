@@ -3,7 +3,7 @@ import { getEntityColor } from "../../config/color_registry";
 import chronology from "../../data/careerChronology.json";
 import published from "../../data/homepage/openings.json";
 import thumbnails from "../../data/homepage/thumbnails.json";
-import { readOpenings } from "./openings.mjs";
+import { readNoteImages, readOpenings } from "./openings.mjs";
 import { getAssetUrl } from "../../utils/assets";
 import { careerTimelineRecords } from "../../utils/contextRibbon";
 import { careerRecords } from "../../utils/projectRoster";
@@ -153,12 +153,19 @@ export function homeRoster(projects: CollectionEntry<"projects">[]) {
 		);
 	const first = Date.UTC(startYear, 0, 1);
 	const span = Date.UTC(endYear, 0, 1) - first;
+	const noteImages = readNoteImages();
+	for (const key of Object.keys(noteImages)) {
+		const project = byId.get(key);
+		if (!project || project.tier !== "lite" || project.heroImage || Object.hasOwn(openings, key))
+			throw new Error("Expected a note without artwork: " + key);
+	}
 	const rows = dated.map((record) => {
 		const id = record.slug;
 		const data = byId.get(id)!;
 		const opening = Object.hasOwn(openings, id) ? openings[id] : undefined;
 		const hero = opening && opening.hero !== "project" ? opening.hero : data.heroImage;
-		const pic = hero === data.heroImage ? getAssetUrl(hero) : galleryAsset(hero!);
+		const note = Object.hasOwn(noteImages, id) ? noteImages[id] : undefined;
+		const pic = note?.src ?? (hero === data.heroImage ? getAssetUrl(hero) : galleryAsset(hero!));
 		const image = thumbnails[id as keyof typeof thumbnails];
 		const thumb = image && image.hero === hero ? galleryAsset(image.src) : undefined;
 		const color = getEntityColor(record.employer, "EMPLOYER").slice(0, 7);
@@ -169,6 +176,7 @@ export function homeRoster(projects: CollectionEntry<"projects">[]) {
 			id,
 			href,
 			label: opening?.label || names[id] || record.title,
+			employer: record.employer,
 			company: employer[record.employer] || record.employer,
 			category: category[data.category ?? ""] || "Product design",
 			period: [record.period, record.context?.replace("HYPHEN period", "Employer period")]
@@ -177,11 +185,13 @@ export function homeRoster(projects: CollectionEntry<"projects">[]) {
 			x: (record.start - first) / span,
 			deep: data.tier === "deep_dive",
 			pic,
+			artAlt: note?.alt,
 			thumb,
 			tint: tint[color] || color,
 			type: !pic
 				? "type"
-				: (opening?.fit ??
+				: (note?.fit ??
+					opening?.fit ??
 					(photo.has(id) ? "photo" : documentArt.has(id) ? "document" : "product")),
 			question: opening?.question || synopsis?.subtitle,
 			text:

@@ -190,8 +190,13 @@ body:has(.chronicle) #universal-hud {
 	transition: transform 0.38s;
 }
 #object-frame[data-type="product"],
+#object-frame[data-type="drawing"],
 .thumbnail[data-type="product"] {
 	background: linear-gradient(155deg, #e1e1df, #b0b1b1);
+}
+#object-frame[data-type="drawing"] img {
+	padding: 4%;
+	mix-blend-mode: multiply;
 }
 #object-frame[data-type="product"] img {
 	padding: 3.4% 5%;
@@ -248,7 +253,27 @@ body:has(.chronicle) #universal-hud {
 	row-gap: 4px;
 }
 #maker {
+	display: inline-flex;
+	align-items: center;
 	color: var(--ice);
+	height: clamp(30px, 3.05vw, 46px);
+}
+#maker .company-mark {
+	font-size: clamp(10px, 1vw, 15px);
+}
+#maker:has(.company-mark:not([hidden])) #maker-name {
+	display: none;
+}
+#maker:is(:hover, :focus-visible) {
+	box-shadow: 0 2px var(--ice);
+}
+@media (max-width: 650px) {
+	#maker {
+		height: 26px;
+	}
+	#maker .company-mark {
+		font-size: 8.5px;
+	}
 }
 #period {
 	display: flex;

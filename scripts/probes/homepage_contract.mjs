@@ -71,6 +71,56 @@ async function settle(page) {
 }
 const specs = [
 	[
+		"One employer logo links to the corresponding catalogue filter and follows previews",
+		async (page) => {
+			await open(page);
+			const current = async (key) => {
+				const mark = "#maker .company-mark:not([hidden])";
+				await page.waitForFunction(
+					(s, key) => document.querySelector(s)?.dataset.brand === key,
+					{ timeout: 3000 },
+					mark,
+					key,
+				);
+				assert.equal(await page.$$eval(mark, (nodes) => nodes.length), 1);
+				await page.$eval(mark + " img", (img) => img.decode());
+				assert.equal(
+					await page.$eval("#maker", (a) => a.getAttribute("href")),
+					"/projects/?company=" + key,
+				);
+				assert.equal(await page.$eval("#maker-name", (n) => n.offsetWidth), 0);
+			};
+			await current("avegant");
+			await page.hover(pip("c24"));
+			await current("digidesign");
+			await page.mouse.move(2, 2);
+			await current("avegant");
+			await page.click(pip("pet-scale"));
+			await selected(page, "pet-scale");
+			await page.mouse.move(2, 2);
+			await current("mechanistic");
+			await page.$eval("#maker .company-mark:not([hidden]) img", (img) =>
+				img.dispatchEvent(new Event("error")),
+			);
+			assert.equal(
+				await page.$eval("#maker", (a) => a.innerText.trim().toLowerCase()),
+				"mechanistic",
+			);
+			await page.focus("#maker");
+			await page.keyboard.press("Enter");
+			await page.waitForSelector("#catalogue[data-ready]");
+			assert.equal(
+				await page.evaluate(() => location.pathname + location.search),
+				"/projects/?company=mechanistic",
+			);
+			assert.equal(
+				await page.$eval(".company-select select", (select) => select.value),
+				"mechanistic",
+			);
+			return "A single linked mark follows hover, restore and selection. Text and keyboard routing survive missing art.";
+		},
+	],
+	[
 		"Roster, deep-dive ordering and deferred image requests",
 		async (page) => {
 			await open(page);

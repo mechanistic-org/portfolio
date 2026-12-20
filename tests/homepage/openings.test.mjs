@@ -3,7 +3,12 @@ import assert from "node:assert/strict";
 import { readFileSync, writeFileSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { readOpenings, source, validateOpenings } from "../../src/components/Homepage/openings.mjs";
+import {
+	readNoteImages,
+	readOpenings,
+	source,
+	validateOpenings,
+} from "../../src/components/Homepage/openings.mjs";
 
 const published = JSON.parse(readFileSync("src/data/homepage/openings.json", "utf8"));
 const example = {
@@ -62,4 +67,30 @@ test("Thumbnail entries have distinct content addresses", () => {
 	}
 	assert.equal(paths.size, Object.keys(index).length);
 	assert.ok(index["kserver-1500"]);
+});
+
+test("Note artwork is private, project-local, and carries a description", () => {
+	const dir = mkdtempSync(path.join(tmpdir(), "note-image-"));
+	try {
+		const file = path.join(dir, "note.json");
+		const env = { HOMEPAGE_NOTE_REVIEW_FILE: file };
+		const art = { src: "/assets/demo/housing.webp", fit: "drawing", alt: "Lower housing" };
+		writeFileSync(file, JSON.stringify({ demo: art }));
+		assert.deepEqual(readNoteImages({}), {});
+		assert.deepEqual(readNoteImages(env), { demo: art });
+		for (const key of ["CF_PAGES", "CI"])
+			assert.throws(() => readNoteImages({ ...env, [key]: "1" }), /local build/);
+		for (const patch of [
+			{ src: "/assets/other/housing.webp" },
+			{ src: "/assets/demo/../secret.webp" },
+			{ alt: "" },
+			{ path: "private" },
+			{ fit: "auto" },
+		]) {
+			writeFileSync(file, JSON.stringify({ demo: { ...art, ...patch } }));
+			assert.throws(() => readNoteImages(env));
+		}
+	} finally {
+		rmSync(dir, { recursive: true, force: true });
+	}
 });
