@@ -1,0 +1,22 @@
+{
+	"pet-scale": {
+		"src": "/assets/pet-scale/note-9e0e6a5d7f.webp",
+		"fit": "photo",
+		"alt": "Low side view of the pet scale with the weighing platform above the base"
+	},
+	"battery-lock": {
+		"src": "/assets/battery-lock/note-d9aa1bddea.webp",
+		"fit": "drawing",
+		"alt": "Exploded view of the battery lock with the housing, motor, circuit board and mounting rail separated"
+	},
+	"bay-wheels": {
+		"src": "/assets/bay-wheels/note-c3ebc17698.webp",
+		"fit": "drawing",
+		"alt": "Side view of the shared e-bike, with the battery on the down tube"
+	},
+	"iot-module": {
+		"src": "/assets/iot-module/note-0cb90869c4.webp",
+		"fit": "drawing",
+		"alt": "Curved lower housing of the rear-fender electronics module"
+	}
+}

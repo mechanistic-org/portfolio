@@ -3,10 +3,12 @@ import { getCollection } from "astro:content";
 import { currentSite } from "@config/site_config";
 import { routeEligibleProjects } from "../../utils/projectRoster";
 import { homeRoster } from "./roster";
+import CompanyMark from "../CompanyMark.astro";
 import Evidence from "./Evidence.astro";
 import "../../styles/homepage.css";
 
 const model = homeRoster(routeEligibleProjects(await getCollection("projects"), currentSite));
+const employers = new Set(model.rows.map((row) => row.employer));
 const initial = model.rows.find((d) => d.id === "avegant-glyph")!;
 ---
 
@@ -77,9 +79,19 @@ const initial = model.rows.find((d) => d.id === "avegant-glyph")!;
 		<article class="notes" data-length="short">
 			<div class="notes-inner">
 				<div class="identifier">
-					<span id="maker">{initial.company}</span><span id="period">{initial.period}</span><span
-						id="kind">Deep dive</span
+					<a
+						id="maker"
+						href={`/projects/?company=${initial.employer}`}
+						title={`All ${initial.company} projects`}
+						aria-label={`All ${initial.company} projects`}
 					>
+						{
+							Array.from(employers, (brand) => (
+								<CompanyMark brand={brand} hidden={brand !== initial.employer} />
+							))
+						}
+						<span id="maker-name">{initial.company}</span>
+					</a><span id="period">{initial.period}</span><span id="kind">Deep dive</span>
 				</div>
 				<h2><a id="project-link" href={initial.href}>{initial.label}</a></h2>
 				<p id="question">{initial.question}</p><p id="summary">{initial.text}</p>
@@ -154,6 +166,8 @@ const initial = model.rows.find((d) => d.id === "avegant-glyph")!;
 			aria-label="Career timeline"
 			aria-orientation="horizontal"
 			aria-valuemin="1"
+			aria-valuemax={model.rows.length}
+			aria-valuenow={model.rows.indexOf(initial) + 1}
 			aria-describedby="pip-tip"
 		>
 			<div id="plot" aria-hidden="true">

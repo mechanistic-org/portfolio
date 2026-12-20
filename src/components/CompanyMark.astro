@@ -1,0 +1,93 @@
+---
+interface Props {
+	brand: string;
+	hidden?: boolean;
+}
+const { brand, hidden = false } = Astro.props;
+// The original Digidesign sequence holds each color for two seconds.
+const digiColors = ["blue", "cyan", "green", "orange", "purple", "grey"];
+const logoFiles = (key: string) =>
+	key === "digidesign" ? digiColors.map((color) => `digi-${color}`) : [key];
+---
+
+<span class="company-mark" data-brand={brand} hidden={hidden} aria-hidden="true">
+	{
+		logoFiles(brand).map((file, index) => (
+			<img
+				src={`/assets/branding/catalogue-v1/${file}.webp`}
+				alt=""
+				loading="lazy"
+				style={index ? { animationDelay: `${(index - digiColors.length) * 2}s` } : undefined}
+			/>
+		))
+	}
+</span>
+
+<style>
+	.company-mark:not([hidden]) {
+		display: grid;
+		align-items: center;
+	}
+	.company-mark img {
+		grid-area: 1 / 1;
+		width: 100%;
+		height: auto;
+	}
+
+	/* Give the wide wordmarks and the taller symbols comparable visual weight. */
+	.company-mark[data-brand="hyphen"] {
+		width: 6.4em;
+		mix-blend-mode: screen;
+		filter: grayscale(1) contrast(1.5);
+	}
+	.company-mark[data-brand="mechanistic"] {
+		width: 9em;
+		filter: invert(1);
+	}
+	.company-mark[data-brand="noon"] {
+		width: 4.15em;
+	}
+	.company-mark[data-brand="avegant"] {
+		width: 4.4em;
+	}
+	.company-mark[data-brand="kaleidescape"] {
+		width: 9.35em;
+	}
+	.company-mark[data-brand="digidesign"] {
+		width: 2.03em;
+	}
+	.company-mark[data-brand="frogdesign"] {
+		width: 4em;
+		mix-blend-mode: screen;
+		filter: invert(1) hue-rotate(180deg) saturate(0.44) brightness(3.25);
+	}
+	.company-mark[data-brand="ep_technologies"] {
+		width: 60px;
+		mix-blend-mode: screen;
+		filter: invert(1) hue-rotate(180deg) contrast(1.4) saturate(1.3) brightness(0.96);
+	}
+	/* Keep the blue frame underneath the fades and as the reduced-motion still. */
+	.company-mark img + img {
+		opacity: 0;
+		animation: digi-color 12s linear infinite;
+	}
+	@keyframes digi-color {
+		0%,
+		12.5% {
+			opacity: 1;
+		}
+		16.667%,
+		95.833% {
+			opacity: 0;
+		}
+		100% {
+			opacity: 1;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.company-mark img + img {
+			animation: none;
+		}
+	}
+</style>

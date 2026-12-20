@@ -28,6 +28,15 @@ function mountGallery(main) {
 		round = (x) => Math.round(x),
 		px = (n) => n + "px",
 		fmt = (n) => String(n).padStart(2, "0");
+	const maker = el("maker");
+	const brands = maker.querySelectorAll(".company-mark");
+	for (const mark of brands) {
+		for (const img of mark.querySelectorAll("img")) {
+			const fallback = () => (img === mark.firstElementChild ? mark : img).remove();
+			listen(img, "error", fallback);
+			if (img.complete && !img.naturalWidth) fallback();
+		}
+	}
 	const gallery = rows.flatMap((d, i) => (d.deep ? [i] : [])),
 		M = gallery.length;
 	function insertion(i) {
@@ -85,7 +94,7 @@ function mountGallery(main) {
 			return;
 		}
 		const a = make("img");
-		a.alt = small ? "" : d.label;
+		a.alt = small ? "" : d.artAlt || d.label;
 		a.draggable = false;
 		a.decoding = "async";
 		a.onerror = () => {
@@ -215,7 +224,14 @@ function mountGallery(main) {
 		object.href = el("project-link").href = el("read-project").href = d.href;
 		object.setAttribute("aria-label", "Open " + d.label + " project");
 		fillMedia(frame, d);
-		el("maker").textContent = d.company;
+		if (maker.dataset.employer !== d.employer) {
+			maker.dataset.employer = d.employer;
+			maker.href = "/projects/?company=" + d.employer;
+			maker.title = "All " + d.company + " projects";
+			maker.setAttribute("aria-label", maker.title);
+			el("maker-name").textContent = d.company;
+			for (const mark of brands) mark.hidden = mark.dataset.brand !== d.employer;
+		}
 		el("period").textContent = d.period;
 		el("period").dataset.context = String(d.period.includes("period"));
 		el("kind").classList.toggle("note", !d.deep);
