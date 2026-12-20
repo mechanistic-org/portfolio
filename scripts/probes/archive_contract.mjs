@@ -85,6 +85,81 @@ const address = (page, search) =>
 
 const specs = [
 	[
+		"A stationary pointer previews the square it entered during a company transition",
+		async (page) => {
+			await open(page);
+			await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "no-preference" }]);
+			for (const company of ["digidesign", "mechanistic", "noon"]) {
+				await page.click(`.companies button[data-company="${company}"]`);
+				await address(page, "?company=" + company);
+				await page.evaluate(() => document.activeViewTransition?.ready);
+				await page.hover('[data-mark="c24"]');
+				assert(
+					await page.evaluate(() =>
+						document.documentElement.classList.contains("catalogue-filtering"),
+					),
+					"The pointer must arrive before the animation finishes",
+				);
+				await page.waitForFunction(
+					() =>
+						!document.documentElement.classList.contains("catalogue-filtering") &&
+						document.querySelector(".map-preview:not([hidden]) strong")?.textContent === "C|24",
+					{ timeout: 3000 },
+				);
+			}
+			await page.mouse.move(2, 2);
+			await page.waitForSelector(".map-preview[hidden]", { timeout: 2000 });
+			return "No second movement needed on either active or dimmed squares.";
+		},
+	],
+	[
+		"Logo filters keep their names, counts and reduced-motion Digidesign frame",
+		async (page) => {
+			await open(page);
+			const logos = await page.$$eval(".companies button[title]", async (buttons) => {
+				await Promise.all(
+					buttons.flatMap((b) => [...b.querySelectorAll("img")].map((i) => i.decode())),
+				);
+				return buttons.map((b) => ({
+					label: b.getAttribute("aria-label"),
+					company: b.title,
+					count: b.querySelector("small").textContent,
+					logo: b.querySelector(".company-mark").offsetWidth,
+					text: b.querySelector(".company-name").offsetWidth,
+				}));
+			});
+			assert.equal(logos.length, 8);
+			for (const mark of logos) {
+				assert.ok(mark.label.startsWith(mark.company + ", " + mark.count + " project"));
+				assert.ok(mark.logo > 0 && mark.text === 0);
+			}
+			const frames = '.companies [data-company="digidesign"] img';
+			assert.deepEqual(
+				await page.$$eval(frames, (imgs) => imgs.map((img) => getComputedStyle(img).opacity)),
+				["1", "0", "0", "0", "0", "0"],
+			);
+			await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "no-preference" }]);
+			const colors = await page.$$eval(frames, (imgs) => {
+				const animations = imgs.flatMap((img) => img.getAnimations());
+				return imgs.map((_, index) => {
+					for (const animation of animations) {
+						animation.pause();
+						animation.currentTime = 500 + index * 2000;
+					}
+					const active = imgs.findLast((img) => getComputedStyle(img).opacity === "1");
+					return active.src.split("digi-").pop().split(".")[0];
+				});
+			});
+			assert.deepEqual(colors, ["blue", "cyan", "green", "orange", "purple", "grey"]);
+			const fallback = await page.$eval('.companies [data-company="noon"]', (button) => {
+				button.querySelector("img").dispatchEvent(new Event("error"));
+				return button.innerText;
+			});
+			assert.match(fallback, /NOON/);
+			return "Eight named filters, the six-color cycle, and a readable missing-logo fallback.";
+		},
+	],
+	[
 		"Company filters use the credited employer, preserve the query and copy the exact selection",
 		async (page) => {
 			await open(page);

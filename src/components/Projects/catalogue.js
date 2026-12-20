@@ -142,6 +142,16 @@ function mountCatalogue(root) {
 
 	// Frames on screen slide to their new places; the rest of the page cross-fades.
 	let animating = false;
+	let filterPointer = null;
+	const previewDelay = 150;
+	// View transitions send pointer movement to the full-page overlay. Hit-test
+	// the last position against the new layout even if the mouse has stopped.
+	on(document, "pointermove", (event) => {
+		if (!animating) return;
+		filterPointer = event.pointerType === "touch" || event.buttons ? null : event;
+	});
+	on(document, "pointerleave", () => (filterPointer = null));
+	on(window, "blur", () => (filterPointer = null));
 	function animate(update) {
 		if (animating || !document.startViewTransition || reduced.matches) return update();
 		const named = [];
@@ -157,6 +167,12 @@ function mountCatalogue(root) {
 			animating = false;
 			for (const li of named) li.style.viewTransitionName = "";
 			html.classList.remove("catalogue-filtering");
+			if (filterPointer && !signal.aborted) {
+				const { clientX, clientY, timeStamp } = filterPointer;
+				filterPointer = null;
+				const square = pipOf(document.elementFromPoint(clientX, clientY));
+				inspect(square, performance.now() - timeStamp >= previewDelay);
+			}
 		};
 		animating = true;
 		html.classList.add("catalogue-filtering");
@@ -425,15 +441,17 @@ function mountCatalogue(root) {
 		hover(d, d.tile);
 		clearTimeout(dwell);
 		if (immediate) showPreview(d);
-		else dwell = setTimeout(() => showPreview(d), 150);
+		else dwell = setTimeout(() => showPreview(d), previewDelay);
 	}
 	const pipOf = (el) => pipById.get(el?.closest?.("[data-mark]")?.dataset.mark);
-	on(layer, "pointermove", (event) => {
+	function inspectPointer(event) {
 		if (event.pointerType === "touch" || event.buttons) return;
 		const d = pipOf(event.target);
 		if (d) inspect(d, false);
 		else clearHover();
-	});
+	}
+	on(layer, "pointerover", inspectPointer);
+	on(layer, "pointermove", inspectPointer);
 	on(layer, "pointerleave", () => {
 		const focused = pipOf(document.activeElement);
 		if (focused?.el.matches(":focus-visible")) inspect(focused, true);
@@ -471,6 +489,13 @@ function mountCatalogue(root) {
 	// A missing derivative falls back to the hero; a missing hero to the same
 	// descriptive frame used for projects with no artwork.
 	function broken(img) {
+		const mark = img.closest(".company-mark");
+		if (mark) {
+			// Keep the filter usable even when the artwork is unavailable.
+			if (img === mark.firstElementChild) mark.hidden = true;
+			else img.remove();
+			return;
+		}
 		if (img.dataset.fallback) {
 			const hero = img.dataset.fallback;
 			delete img.dataset.fallback;
@@ -498,7 +523,7 @@ function mountCatalogue(root) {
 		},
 		{ capture: true },
 	);
-	for (const img of root.querySelectorAll(".frame img"))
+	for (const img of root.querySelectorAll(".frame img, .company-mark img"))
 		if (img.complete && !img.naturalWidth) broken(img);
 
 	apply();
