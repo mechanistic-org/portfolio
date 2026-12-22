@@ -1,0 +1,23 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import "@/styles/authoring-page.css";
+import "@/styles/project-reading.css";
+import "@/styles/reader-structure.css";
+import "@/features/vault-carousel/story.css";
+import story from "@/features/vault-carousel/story.html?raw";
+
+export const prerender = true;
+---
+
+<BaseLayout
+	title="The 320-slot carousel | M700 and DV700 | Erik Norris"
+	description="A Blu-ray disc stuck in slot 205. I asked the toolmaker to replace four of eight inserts. The measurements that could check my choice came a month later."
+>
+	<div id="top" class="vault-story" data-vault-article>
+		<Fragment set:html={story} />
+	</div>
+</BaseLayout>
+
+<script>
+	import "@/features/vault-carousel/reader.js";
+</script>

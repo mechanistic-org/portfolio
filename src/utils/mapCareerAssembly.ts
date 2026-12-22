@@ -1,4 +1,6 @@
 import { getCollection } from "astro:content";
+import { currentSite } from "@config/site_config";
+import { routeEligibleProjects } from "./projectRoster";
 
 /**
  * ----------------------------------------------------------------------
@@ -46,10 +48,8 @@ const intelligenceGlobs = import.meta.glob("../content/projects/**/_intelligence
 export async function getCareerAssembly(
 	options: { includeIntelligence?: boolean } = { includeIntelligence: false },
 ): Promise<CareerAssembly> {
-	// A. FETCH RAW MATERIALS
-	const projects = await getCollection("projects", ({ data }) => {
-		return data.draft !== true;
-	});
+	// Keep every node and its links on the same roster as the project routes.
+	const projects = routeEligibleProjects(await getCollection("projects"), currentSite);
 
 	const nodes: AssemblyNode[] = [];
 	const links: AssemblyLink[] = [];
