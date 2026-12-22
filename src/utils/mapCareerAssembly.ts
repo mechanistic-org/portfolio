@@ -1,4 +1,4 @@
-import { getCollection } from "astro:content";
+import { getCollection, type CollectionEntry } from "astro:content";
 import { currentSite } from "@config/site_config";
 import { routeEligibleProjects } from "./projectRoster";
 
@@ -49,7 +49,10 @@ export async function getCareerAssembly(
 	options: { includeIntelligence?: boolean } = { includeIntelligence: false },
 ): Promise<CareerAssembly> {
 	// Keep every node and its links on the same roster as the project routes.
-	const projects = routeEligibleProjects(await getCollection("projects"), currentSite);
+	const projects = routeEligibleProjects<CollectionEntry<"projects">>(
+		await getCollection("projects"),
+		currentSite,
+	);
 
 	const nodes: AssemblyNode[] = [];
 	const links: AssemblyLink[] = [];
