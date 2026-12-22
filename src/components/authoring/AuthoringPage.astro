@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "@layouts/BaseLayout.astro";
+import VaultArticleLink from "../Projects/VaultArticleLink.astro";
+import { vaultArticle } from "../../features/vault-carousel/entries";
 import SC48Review from "./SC48Review.astro";
 import SC48Traces from "./SC48Traces.astro";
 import GalaxyVents from "./GalaxyVents.astro";
@@ -53,6 +55,7 @@ const {
 	hasRecords = false,
 } = Astro.props;
 const cast = normalizeCast(page.frontmatter?.cast);
+const vault = vaultArticle(page.project);
 const narrativeTimeline = page.headings.find((h: any) =>
 	["development-timeline", "proposed-development-timeline"].includes(h.slug),
 );
@@ -68,6 +71,9 @@ const openingImage =
 	legacy?.opening?.group.items[0].displaySrc ??
 	legacy?.opening?.group.items[0].src;
 const timeline = selectAuthoredTimeline(pieces, chronology);
+if (vault && timeline.pieces.filter((part: any) => part.group?.id === vault.afterGallery).length !== 1) {
+	throw new Error("Missing or duplicated vault article placement on " + page.project);
+}
 const chapters = page.headings.filter(
 	(h: any) => h.depth === 2 && !(timeline.referenceHtml && h.slug === timeline.referenceId),
 );
@@ -150,6 +156,7 @@ const hasRail = chapters.length > 0 || browseImageCount > 0 || cast.length > 0 |
 				}
 			</Fragment>
 		</ProjectOpening>
+		{vault && <VaultArticleLink entry={vault} compact />}
 		<ProjectCareerContext nodes={contextNodes} currentId={page.project} />
 		<div class:list={["authoring-layout", { "synopsis-only": !hasRail && !hasArticle }]}>
 			{
@@ -285,6 +292,7 @@ const hasRail = chapters.length > 0 || browseImageCount > 0 || cast.length > 0 |
 								) : page.project === "cinema-one" && ["cinema-slot", "cinema-fixture"].includes(piece.group.id) ? (
                                     <CinemaDetail group={piece.group} />
                                 ) : <MediaGroup group={piece.group} />}
+								{vault && piece.group.id === vault.afterGallery && <VaultArticleLink entry={vault} />}
 								{page.project === "sc48" && piece.group.id === "architecture" && <SC48Review demo />}
 								{page.project === "sc48" && piece.group.id === "keepout" && <SC48Review />}
 							</>
