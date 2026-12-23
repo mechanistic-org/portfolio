@@ -1,6 +1,6 @@
-// Résumé facts reviewed 2026-12-23 for portfolio #229. LinkedIn prose retains the November approval.
+// December 22 resume R8, editor revision 14. LinkedIn retains the November selection.
 export const linkedinReview = {
-	source: "https://github.com/mechanistic-org/moreplay/blob/main/authoring/biography/reviews/2026-12-23-portfolio-229-resume-privacy/approval.json",
+	source: "https://github.com/mechanistic-org/moreplay/blob/main/authoring/biography/reviews/2026-12-23-portfolio-229-resume-r8/selection.json",
 	migration: "https://github.com/mechanistic-org/portfolio/issues/219",
 	roleIds: [
 		"mechanistic-2022",
@@ -16,6 +16,6 @@ export const linkedinReview = {
 		"sgi",
 		"ep-technologies-1986",
 	],
-	factsSha256: "dba1c09eee41237004b510069fad254a10b1a5018045307eaf51b6d2af2324bb",
+	factsSha256: "667645073cad5d091a30c24d2822943100679a5f5860b36e79d6471f5763590a",
 	proseSha256: "750be9083f65678c209c1a573aa8fc28866310c13825d406f4f21cdb235a4082",
 };

@@ -5,16 +5,36 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 export const prerender = true;
 const { header, competencies, education } = resumeMaster;
 const experience = resumeExperience();
-const engineeringTerms = competencies.engineering.join("; ").replace(/\.$/, "").split("; ");
-const toolTerms = competencies.tools.join("; ").replace(/\.$/, "").split("; ");
 const competencyGroups = [
-	{ title: "Engineering", items: engineeringTerms.slice(0, 6) },
-	{ title: "Manufacturing", items: engineeringTerms.slice(6) },
-	{ title: "Tools & systems", items: toolTerms },
+	{ title: "Engineering", items: competencies.engineering },
+	{ title: "Manufacturing", items: competencies.manufacturing },
+	{ title: "Tools & systems", items: competencies.tools },
 ];
+// Page margin boxes don't inherit the scoped custom properties of the article.
+const printSignature = JSON.stringify(`${header.name} / ${header.contact.portfolio}`).replaceAll("<", "\\3c ");
 ---
 
-<BaseLayout title={`Resume | ${header.name}`} description={header.title} starfield={false}>
+<BaseLayout title={`${header.name} | ${header.title}`} description={header.title} starfield={false}>
+	<style is:inline set:html={`@page { @bottom-left { content: ${printSignature} } }`} />
+	<style is:inline>
+		@page {
+			size: letter;
+			margin: 0.4in 0.4in 0.65in;
+			@bottom-left {
+				color: #666;
+				font: 500 9pt Barlow, Arial, sans-serif;
+				vertical-align: middle;
+				padding-left: 7.5pt;
+			}
+			@bottom-right {
+				content: counter(page) " / " counter(pages);
+				color: #555;
+				font: 400 9pt "Share Tech Mono", monospace;
+				vertical-align: middle;
+				padding-right: 7.5pt;
+			}
+		}
+	</style>
 	<main class="resume-wrap">
 		<div class="resume-actions">
 			<a href={resumeMaster.pdf.url} download={resumeMaster.pdf.filename}>Download PDF</a>
@@ -32,25 +52,6 @@ const competencyGroups = [
 				</address>
 			</div>
 			<section class="profile"><h2>Profile</h2><p>{resumeSummary().executive}</p></section>
-			<section class="capabilities">
-				<h2>Core competencies</h2>
-				<div class="competency-grid">
-					{
-						competencyGroups.map((group) => (
-							<div>
-								<>
-									<h3>{group.title}</h3>
-									<ul>
-										{group.items.map((item) => (
-											<li>{item}</li>
-										))}
-									</ul>
-								</>
-							</div>
-						))
-					}
-				</div>
-			</section>
 			<section class="experience">
 				<h2>Experience</h2>
 				{
@@ -93,6 +94,23 @@ const competencyGroups = [
 						</p>
 					))
 				}
+			</section>
+			<section class="capabilities">
+				<h2>Core competencies</h2>
+				<div class="competency-grid">
+					{
+						competencyGroups.map((group) => (
+							<div>
+								<h3>{group.title}</h3>
+								<ul>
+									{group.items.map((item) => (
+										<li>{item}</li>
+									))}
+								</ul>
+							</div>
+						))
+					}
+				</div>
 			</section>
 		</article>
 	</main>
@@ -352,7 +370,17 @@ const competencyGroups = [
 			line-height: 1.5;
 		}
 		.position {
+			margin-bottom: 17px;
+		}
+		.position[aria-labelledby="resume-noon-2017"],
+		.position[aria-labelledby="resume-digidesign-2003"] {
+			break-before: page;
+		}
+		.position-heading {
 			margin-bottom: 8px;
+		}
+		.resume-document .position li {
+			line-height: 1.5;
 		}
 		.experience .position:last-child,
 		.experience .position:last-child > :last-child {
@@ -372,9 +400,11 @@ const competencyGroups = [
 		}
 		.context.earlier {
 			font-size: 10.5pt;
+			margin: 10px 0;
+			line-height: 1.5;
 		}
 		.capabilities {
-			margin: 16px 0 22px;
+			margin: 26px 0;
 		}
 		.competency-grid {
 			grid-template-columns: 1.15fr 1fr 1.2fr;
@@ -387,6 +417,9 @@ const competencyGroups = [
 			font-size: 9pt;
 			line-height: 1.35;
 			margin-bottom: 4px;
+		}
+		.education {
+			margin-top: 20px;
 		}
 		.education p {
 			font-size: 9.5pt;
@@ -408,10 +441,6 @@ const competencyGroups = [
 		:global(.site-footer),
 		:global(body > header) {
 			display: none !important;
-		}
-		@page {
-			size: letter;
-			margin: 0.4in;
 		}
 	}
 </style>

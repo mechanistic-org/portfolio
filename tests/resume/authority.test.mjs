@@ -2,9 +2,7 @@ import test from "node:test";
 import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { resumeMaster } from "../../src/config/resume_master.ts";
-import { claimFor } from "../../src/config/claim-presentations.ts";
-import { synopsisForRole } from "../../src/lib/project-synopsis.mjs";
-import projectSynopses from "../../src/data/project-synopses.json" with { type: "json" };
+import { assertR8 } from "./r8.mjs";
 import {
 	resumeExperience,
 	jsonResume,
@@ -81,7 +79,7 @@ test("missing and duplicate canonical IDs fail instead of silently selecting an 
 	}
 });
 
-test("reviewed hiring copy preserves prior chronology with one privacy omission", async () => {
+test("R8 preserves all role identities and dates and leaves LinkedIn copy unchanged", async () => {
 	const { default: approved } = await import("./fixtures/approved-2026-11-21-education.json", {
 		with: { type: "json" },
 	});
@@ -98,36 +96,36 @@ test("reviewed hiring copy preserves prior chronology with one privacy omission"
 		assert.equal(role.channels.linkedinCompany, r.company);
 		assert.equal(linkedinMaster.experience.find((e) => e.roleId === r.id).blurb, r.description);
 	}
-	const resume = jsonResume();
-	for (const text of [
-		resume.basics.summary,
-		...resume.work.flatMap((r) => [r.summary, ...r.highlights]),
-		...Object.values(resumeMaster.competencies).flat(),
-	]) {
-		if (text) assert.ok(approved.resume.includes(text), text);
-	}
-	const paragraphs = approved.resume
-		.split("## Experience\n\n")[1]
-		.split("\n## Technical capabilities")[0]
-		.replace("<!-- page-break -->", "")
-		.split("\n")
-		.filter((x) => x.startsWith("- "))
-		.map((x) => x.slice(2));
-	// Keep the accepted historical fixture intact. Omit only the reviewed private bullet.
-	const privateBullet = "3feac6ccdbeb7d84a25c1274e6821ae6a7f9aa9b69125503d1acb7d15d5fc482";
-	const expected = paragraphs.filter(
-		(line) => createHash("sha256").update(line).digest("hex") !== privateBullet,
-	);
-	assert.equal(expected.length, paragraphs.length - 1);
-	assert.equal(resume.work[0].highlights.length, 2);
+	const entries = resumeExperience();
+	const roleIds = approved.periods.map((r) => r.id);
 	assert.deepEqual(
-		resume.work.flatMap((r) => r.highlights),
-		expected,
+		entries.map((e) => e.id),
+		[...roleIds.slice(0, 7), "earlier-work"],
 	);
-	assert.equal(resume.work.length, 8);
-	assert.equal(resumeMaster.header.title, approved.headline);
+	assert.deepEqual(
+		entries.map((e) => e.roleIds),
+		[...roleIds.slice(0, 7).map((id) => [id]), roleIds.slice(7)],
+	);
+	// Only the résumé display titles change. Keep the original canonical role identities.
+	const identities = resumeMaster.career.map(({ id, company, canonicalTitle, location }) => ({
+		id,
+		company,
+		canonicalTitle,
+		location,
+	}));
 	assert.equal(
-		resume.work[4].highlights[0],
-		"Owned Glyph's whole mechanical bill of materials through tooling, validation and production ramp, including roughly 40 tools.",
+		createHash("sha256").update(JSON.stringify(identities)).digest("hex"),
+		"79e68bc6c4c3b12d11ae71b5b4392632b632c09c10ece100a575e89f05707ea5",
 	);
+});
+
+test("the installed résumé is the selected R8 and excludes the private consulting bullet", () => {
+	const resume = jsonResume();
+	assertR8(resume);
+	const privateBullet = "3feac6ccdbeb7d84a25c1274e6821ae6a7f9aa9b69125503d1acb7d15d5fc482";
+	for (const row of resumeMaster.experience) {
+		for (const line of [...row.blurb.split("\n\n"), ...row.bullets]) {
+			assert.notEqual(createHash("sha256").update(line).digest("hex"), privateBullet);
+		}
+	}
 });

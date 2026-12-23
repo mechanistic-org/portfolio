@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import puppeteer from "puppeteer";
+import { assertR8 } from "./r8.mjs";
 import { startResumeSource } from "../../scripts/resume_source.mjs";
 import { resumeMaster } from "../../src/config/resume_master.ts";
 import metadata from "../../src/data/biography-metadata.json" with { type: "json" };
@@ -30,7 +31,11 @@ try {
 			timeout: 120000,
 		});
 		assert.equal(response.headers()["x-resume-source"], source.identity.nonce);
-		assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true, `resume overflows ${name} viewport`);
+		assert.equal(
+			await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
+			true,
+			`resume overflows ${name} viewport`,
+		);
 		const anchor = await page.$(selector);
 		assert.ok(anchor);
 		assert.ok(await anchor.isVisible());
@@ -56,15 +61,76 @@ try {
 	assert.ok(legacy.includes('http-equiv="refresh"'));
 	assert.ok(!legacy.includes("Professional Experience"));
 	const structured = await (await fetch(source.url + "/resume.json")).json();
-	assert.equal(structured.work.length, 8);
+	assertR8(structured);
 	assert.equal(structured.work[0].startDate, "2022");
 	assert.deepEqual(structured.work[0].highlights, resumeMaster.experience[0].bullets);
-	assert.equal(structured.work[0].highlights.length, 2);
 	for (const key of ["og:image", "og:image:url", "twitter:image"]) {
-		const image = await page.$eval(`meta[property="${key}"],meta[name="${key}"]`, (node) => node.content);
+		const image = await page.$eval(
+			`meta[property="${key}"],meta[name="${key}"]`,
+			(node) => node.content,
+		);
 		assert.equal(image, metadata.pages["/resume/"].image.src);
 	}
 	fs.writeFileSync(path.join(output, "resume.json"), JSON.stringify(structured, null, 2));
+	// The selected PDF places Education before Core competencies. Both follow Experience.
+	await page.setViewport({ width: 800, height: 600 });
+	await page.emulateMediaType("print");
+	await page.evaluate(() => document.fonts.ready);
+	const printed = await page.$eval("[data-resume-document]", (article) => {
+		const texts = (root, selector) =>
+			Array.from(root.querySelectorAll(selector), (node) =>
+				node.textContent.trim().replace(/\s+/g, " "),
+			);
+		return {
+			headline: texts(article, ".headline"),
+			profile: texts(article, ".profile p"),
+			sections: texts(article, "h2"),
+			roles: Array.from(article.querySelectorAll(".position"), (role) => ({
+				id: role.getAttribute("aria-labelledby"),
+				heading: texts(role, "h3")[0].replace(/\s*\|\s*/g, " | "),
+				dates: texts(role, ".dates")[0],
+				paragraphs: texts(role, "p"),
+				highlights: texts(role, "li"),
+			})),
+			groups: texts(article, ".competency-grid h3"),
+			keywords: texts(article, ".competency-grid li"),
+			education: texts(article, ".education p"),
+		};
+	});
+	assert.deepEqual(printed.headline, [structured.basics.label]);
+	assert.deepEqual(printed.profile, [structured.basics.summary]);
+	assert.deepEqual(printed.sections, ["Profile", "Experience", "Education", "Core competencies"]);
+	assert.deepEqual(
+		printed.roles,
+		structured.work.map((role, index) => ({
+			id: "resume-" + resumeMaster.experience[index].id,
+			heading: [role.name, role.position].filter(Boolean).join(" | "),
+			dates: role.startDate + " - " + (role.endDate ?? "Present"),
+			paragraphs: role.summary ? role.summary.split("\n\n") : [],
+			highlights: role.highlights,
+		})),
+	);
+	assert.deepEqual(printed.groups, ["Engineering", "Manufacturing", "Tools & systems"]);
+	assert.deepEqual(
+		printed.keywords,
+		structured.skills.flatMap((group) => group.keywords),
+	);
+	assert.deepEqual(
+		printed.education,
+		structured.education.map((entry) => entry.institution + " | " + entry.studyType),
+	);
+	// Use the production Letter settings and count the page objects Chromium emits.
+	const pdf = await page.pdf({
+		format: "Letter",
+		printBackground: false,
+		displayHeaderFooter: false,
+		margin: { top: "0.4in", bottom: "0.4in", left: "0.4in", right: "0.4in" },
+	});
+	const pageCount = Buffer.from(pdf)
+		.toString("latin1")
+		.match(/\/Type\s*\/Page\b/g)?.length;
+	assert.equal(pageCount, 3, "R8 must print on three Letter pages");
+	await page.emulateMediaType("screen");
 	// Behavioral mutation is confined to this isolated checkout and restored in finally.
 	const revised = original
 		.replaceAll("Erik Norris", "CANONICAL TEST NAME")
@@ -122,13 +188,15 @@ try {
 	assert.ok(person.knowsAbout.includes("CANONICAL TEST COMPETENCY"));
 	assert.equal(person.alumniOf[0].name, "CANONICAL TEST SCHOOL");
 	assert.equal(person.award[0], "CANONICAL TEST RECOGNITION");
-	assert.ok((await page.$eval("footer", (node) => node.textContent)).includes("CANONICAL TEST NAME"));
+	assert.ok(
+		(await page.$eval("footer", (node) => node.textContent)).includes("CANONICAL TEST NAME"),
+	);
 	assert.equal(
 		await page.$eval('footer [data-bio-id="bio-one-third"]', (node) => node.textContent.trim()),
 		biography["bio-one-third"],
 	);
 	console.log(
-		"PASS: emitted resume/JSON/Person/footer/download propagation; desktop/mobile no-JS anchors; compatibility route; screenshots in .astro/resume-checks",
+		"PASS: R8 three-page print, emitted resume/JSON/Person/footer/download propagation; desktop/mobile no-JS anchors; compatibility route; screenshots in .astro/resume-checks",
 	);
 } finally {
 	if (changed) fs.writeFileSync(masterPath, original);

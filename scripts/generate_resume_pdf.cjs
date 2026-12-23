@@ -43,6 +43,14 @@ async function generatePDF({ root, output, revision, port = 43919, allowDirty = 
 			throw new Error("Rendered page came from a mismatched endpoint");
 		if ((await page.$eval("h1", (node) => node.textContent.trim())) !== resumeMaster.header.name)
 			throw new Error("Rendered resume identity mismatch");
+		const headline = await page.$eval("[data-resume-document] .headline", (node) =>
+			node.textContent.trim(),
+		);
+		if (headline !== resumeMaster.header.title) throw new Error("Rendered resume headline mismatch");
+		// Keep the PDF title tied to the selected headline, independent of the website's tab title.
+		await page.evaluate((title) => {
+			document.title = title;
+		}, resumeMaster.header.name + " | " + headline);
 		await page.evaluate(() => document.fonts.ready);
 		await verifySource(source.url, source.identity);
 		source.assertUnchanged();
