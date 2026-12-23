@@ -24,7 +24,6 @@ const captions: Record<string, string> = {
 	node: "Enclosure for a HomeNet device",
 	"usb-box": "USB peripheral enclosure",
 	mbox: "Portable USB audio for Pro Tools",
-	"pro-control-jr": "Modular mixing hardware",
 	"venue-live-sound": "Digidesign’s first move into live sound",
 	profile: "A live mixing console for VENUE",
 	"mbox-2-mini": "Pro Tools on a smaller desk",
@@ -34,10 +33,11 @@ const captions: Record<string, string> = {
 	weemote: "A five-button remote for children",
 	"kvault-10": "A 100-disc USB vault",
 	"glyph-2": "Fit and weight in a wearable theater",
-	"bay-wheels": "Battery integration for Lyft e-bikes",
+	"bay-wheels": "Two batteries on a shared e-bike",
 	"iot-module": "GPS and cellular inside a bike fender",
 	"battery-lock": "A lock for removable bike batteries",
 	"pet-scale": "Load cell and firmware review",
+	"acer-aspire": "Acer Aspire",
 };
 
 // Match stable employer keys, never whichever employer was active that year.
@@ -106,6 +106,7 @@ export function catalogue(projects: CollectionEntry<"projects">[]) {
 			row.question,
 			row.text,
 			row.id,
+			...(row.id === "d-command" ? ["Pro Control Jr", "pro-control-jr", "ProControl Jr", "PC Jr", "Danko"] : []),
 		]
 			.filter(Boolean)
 			.join(" ")

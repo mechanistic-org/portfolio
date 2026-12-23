@@ -8,6 +8,8 @@ const withdrawn = new Set([
 	"acer-subwoofer",
 	"webtv-pluto",
 	"webtv-titan",
+	// Both legacy addresses now lead to the names section of D-Command.
+	"pro-control-jr",
 ]);
 const pendingMedia = new Set(["sunbeam-toaster", "sunbeam-window-toaster"]);
 

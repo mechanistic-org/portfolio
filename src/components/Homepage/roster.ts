@@ -38,7 +38,7 @@ const names: Record<string, string> = {
 	"webtv-mercury": "WebTV Mercury",
 	"extension-switches": "Extension Switch",
 	backsplash: "Backsplash",
-	"bay-wheels": "Bay Wheels",
+	"bay-wheels": "Shared e-bike",
 	"usb-box": "USB Box",
 	"battery-lock": "Battery Lock",
 	"iot-module": "IoT Module",
@@ -60,7 +60,7 @@ const short: Record<string, string> = {
 	"sunbeam-toaster":
 		"Mechanical design for a Sunbeam toaster, including the thermal, safety and cost constraints.",
 	"sunbeam-window-toaster": "A window toaster for Sunbeam’s kitchen appliance line.",
-	"acer-aspire": "Mechanical design for Acer’s Aspire consumer desktop enclosures at Frog Design.",
+	"acer-aspire": "Mechanical design for frogdesign on Acer’s Aspire project.",
 	"kavo-dental-unit-1": "Mechanical design and packaging for a KaVo dental unit at Frog Design.",
 	"kavo-dental-unit-2":
 		"Production mechanical design for a second KaVo dental unit at Frog Design.",
@@ -82,7 +82,6 @@ const short: Record<string, string> = {
 	"mbox-2-micro": "A Pro Tools interface in the form of a USB thumb drive.",
 	"mbox-2-mini":
 		"A compact Pro Tools interface balancing enclosure cost, connections and desk space.",
-	"pro-control-jr": "Mechanical engineering for modular Pro Tools mixing hardware.",
 	"d-show": "Mechanical engineering for the D-Show live sound console at front of house.",
 	profile: "A live sound mixing console in Digidesign’s modular VENUE system.",
 	"rack-003":
@@ -92,8 +91,7 @@ const short: Record<string, string> = {
 	weemote: "A five-button remote for children, with cover art and simple playback controls.",
 	"glyph-2":
 		"Refining the fit, weight and manufacturability of Avegant’s second-generation personal theater.",
-	"bay-wheels":
-		"Battery integration, outdoor durability and tamper-resistant fasteners for Lyft’s shared e-bike.",
+	"bay-wheels": "The bike had a battery on the down tube. A second, smaller battery had to fit inside the rear fender.",
 	"battery-lock":
 		"An electromechanical lock that secures an e-bike battery and lets the service team swap the pack.",
 	"pet-scale": "Technical review of a smart scale’s load cell, firmware and manufacturability.",

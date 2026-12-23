@@ -24,6 +24,7 @@ import NoonStudy from "./NoonStudy.astro";
 import FisslerDrive from "./FisslerDrive.astro";
 import BazookaCapacity from "./BazookaCapacity.astro";
 import MediaGroup from "./MediaGroup.astro";
+import illustrationCss from "./illustration.css?inline";
 import CartridgeSection from "./CartridgeSection.astro";
 import WaldoFit from "./WaldoFit.astro";
 import WaldoRetention from "./WaldoRetention.astro";
@@ -69,6 +70,7 @@ const legacy = canonicalOpening ? null : selectProjectOpening(page.pieces, prese
 const lead = canonicalOpening || legacy?.opening ? null : projectLead(page);
 const opening = canonicalOpening ?? legacy?.opening ?? lead;
 const pieces = lead?.pieces ?? legacy?.pieces ?? page.pieces;
+const illustratedPair = ["pet-scale", "bay-wheels"].includes(page.project) && Boolean(opening);
 const openingImage =
 	canonicalOpening?.image ??
 	lead?.image ??
@@ -109,6 +111,7 @@ const hasRail = outline.length > 0 || browseImageCount > 0 || cast.length > 0 ||
 	projectNavigation={projectNavigation}
 >
     <Fragment slot="project-head">
+        {illustratedPair && <style is:inline set:html={illustrationCss} />}
         {(hasCredits || hasInstallations) && (
             <style is:inline data-project-credits set:html={hasInstallations ? creditStyles + installationStyles : creditStyles} />
         )}
@@ -136,7 +139,17 @@ const hasRail = outline.length > 0 || browseImageCount > 0 || cast.length > 0 ||
 		data-project-intro={page.description}
 		data-pagefind-meta="title[data-project-title], project[data-authoring-project], intro[data-project-intro]"
 	>
-		<ProjectOpening
+		{illustratedPair && opening ? (
+			<div class="article-illustrated landscape">
+				<div class="project-text">
+					<ProjectOpening title={canonicalOpening?.title ?? page.title}>
+					    <p slot="product" class="opening-product" set:html={opening.blocks[0]} />
+					</ProjectOpening>
+					{timeline.pieces.filter((p:any) => p.html).map((p:any) => <div class="article-prose" set:html={p.html} />)}
+				</div>
+				{timeline.pieces.map((piece: any) => piece.group && <MediaGroup group={piece.group} illustrated />)}
+			</div>
+		) : (<ProjectOpening
 			title={canonicalOpening?.title ?? presentation?.title ?? page.title}
 			subtitle={canonicalOpening?.subtitle ?? presentation?.subtitle}
 			meta={presentation?.meta}
@@ -172,10 +185,10 @@ const hasRail = outline.length > 0 || browseImageCount > 0 || cast.length > 0 ||
 					)
 				}
 			</Fragment>
-		</ProjectOpening>
+		</ProjectOpening>)}
 		{vault && <VaultArticleLink entry={vault} compact />}
 		<ProjectCareerContext nodes={contextNodes} currentId={page.project} />
-		<div class:list={["authoring-layout", { "synopsis-only": !hasRail }]}>
+		{!illustratedPair && <div class:list={["authoring-layout", { "synopsis-only": !hasRail }]}>
 			{
 				hasRail && (
 					<aside class="article-contents">
@@ -335,7 +348,7 @@ const hasRail = outline.length > 0 || browseImageCount > 0 || cast.length > 0 ||
 					)
 				}
 			</div>
-		</div>
+		</div>}
 	</article>
 	{page.groups?.length > 0 && <MediaExperience projectLabel={projectLabel} isPublic={isPublic} />}
 </BaseLayout>

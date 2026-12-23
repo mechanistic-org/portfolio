@@ -2,6 +2,22 @@
   "version": 1,
   "projects": [
     {
+      "slug": "acer-aspire",
+      "title": "Acer Aspire",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "paragraphs": [
+          {
+            "id": "work",
+            "text": "In 1996 I worked on Acer’s Aspire for frogdesign through my consulting practice, Mechanistic. I used Pro/ENGINEER for the mechanical design."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "df5e5607e55d49aba58e4def35f702132b82e31e5e339fdcc1cbf33bbddd6fc0"
+    },
+    {
       "slug": "avegant-glyph",
       "title": "Avegant Glyph",
       "roleId": "avegant-2015",
@@ -92,7 +108,23 @@
           ]
         }
       ],
-      "sourceSha256": "0551e98aef0327eed802235358e0677682fc2aa0fccd626edae87a9da0e099aa"
+      "sourceSha256": "422167698e794a6a8825af81517048ba3f374f062541c528b7ed6e6255ad911b"
+    },
+    {
+      "slug": "bay-wheels",
+      "title": "Shared e-bike",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "paragraphs": [
+          {
+            "id": "work",
+            "text": "The main battery sat on the down tube. The team planned to draw power from it to keep the electronics running while the bike was parked."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "1bc9895e82fc2324ebd69444978a8adf51b973c42d88020e31d506bbc153d14d"
     },
     {
       "slug": "bazooka",
@@ -114,7 +146,7 @@
         "title": "Bazooka"
       },
       "linkedinProjects": [],
-      "sourceSha256": "63130ed37b812ca6f9273376f3cd6bc309e944cbde2790180d1a305be5d2b6c6"
+      "sourceSha256": "e9f32d0b6dd828301a3080cfccfddf77ab33307433f21c5f160c230926b4e2ff"
     },
     {
       "slug": "c24",
@@ -136,7 +168,7 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "edc71a3f5092fd61f223c0f17aa3897a9a5fffeb45d8002335acde85ed52e171"
+      "sourceSha256": "ea83e5072ee73318c282cb00dab57485def10cb989c641e90ed984fb119ee679"
     },
     {
       "slug": "cinema-one",
@@ -158,7 +190,7 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "77d02e49623a7b8ec1fefb51b89d527fc4e4b8e347b60e38dc05d706c58ecac9"
+      "sourceSha256": "cc242cb41934b12f6da3386ae94a368aa6733e900f7f67f84fc02d34b32af6ff"
     },
     {
       "slug": "d-command",
@@ -179,7 +211,7 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "6b7fc9f3911ecdac1684f91f0085db8eb0978caee5e6a9af02a2239c52d4033c"
+      "sourceSha256": "b59e87348d987fda49a4651660fa1a5d561de06f49736034bb616249b17411fe"
     },
     {
       "slug": "d-control",
@@ -200,7 +232,7 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "03399066d0e4275e650ffcdf611e5c4959020ee474327fccba569cbcc5a1343b"
+      "sourceSha256": "4c82c0b8b45a97ee43a5295848b9fb307e229768dd0e057306d4b35b106fb4b6"
     },
     {
       "slug": "digi-003",
@@ -221,7 +253,7 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "411abcc192392934af0c3a1502141f23d9c112b2388dbeeee9f5b4c077e81b89"
+      "sourceSha256": "7e2c07e4e4ff431d784cb0cb9511fb72f1c874f7f9a1c9dfbb7121a6e239e374"
     },
     {
       "slug": "dispensers",
@@ -241,7 +273,7 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "acef81d32cd81c3852b5cd8cccd6f8303ed7b524f95d8becbdf67c7769d603d8"
+      "sourceSha256": "645c18ff8eb08e672062c1cbcc283b507f9f86bac312e344e8421f1a9bf7b5ce"
     },
     {
       "slug": "ept-1000",
@@ -257,7 +289,7 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "428286195f08aba8827252f57d75102a1edc596cdd3c5b29cdfb84abc983f6fe"
+      "sourceSha256": "0b9587bbdd1818337c74fda569789c4cfb24e47e43b3d98fa6507ce1eeacd6dd"
     },
     {
       "slug": "extension-switches",
@@ -279,7 +311,7 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "f53c95e04ce3ae36e8c9492b6c63548db5fe8acc71aec915a8b785130f1383ed"
+      "sourceSha256": "505cf0885da80c0f5406b175bc4417ca934603d09909eaa94fc18acfabb659c0"
     },
     {
       "slug": "fissler-bbq",
@@ -308,7 +340,7 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "48aa82d7d1b8f9acc2dc8a896eb75874cee61e48039bbfec981b2bbb771dc624"
+      "sourceSha256": "712297a40cc664fcbfc1f5b1085f166e0f961150af78b18fb7dc21c7401f3b72"
     },
     {
       "slug": "jewel",
@@ -329,7 +361,7 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "3735813b097c3d23e98c3d15182281be4572834da977bf88efbbe2f1724ffc70"
+      "sourceSha256": "860a200c92b914b8acb010271bb7a62cb17d4448dfe7d85f68a999d8443b2160"
     },
     {
       "slug": "k-remote",
@@ -350,7 +382,7 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "c871fb4935f2af54d9dc562bdd6718575e2de5bd1c713b3177d8d46056011df1"
+      "sourceSha256": "489640fb733cc8d4f4deaf1af55dd6cf489272a40bb31d461eae634d87fb911a"
     },
     {
       "slug": "kplayer-300",
@@ -371,7 +403,7 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "ff528646227b4d03e0a009338841e977362512b9f81af80cd2881d6e9e646a1a"
+      "sourceSha256": "8c97c0ae83f6ae5d93b238d15037f76adfe3d1a86ebdbe30776f1aa6a6834bf7"
     },
     {
       "slug": "kplayer-5000",
@@ -392,7 +424,7 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "3cac712453f499da49717f84ef7cc90015d776f357b9a7659c48c9ed2baaa22b"
+      "sourceSha256": "0e7de8ee205cb592e6bfafe309a14c5e6ad495a1e5063df55b9011812440fd98"
     },
     {
       "slug": "kplayer-6000",
@@ -413,7 +445,7 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "2a76b1a7d2053319fe4f79f3860250c842edfb72987b5ce0c5307d31815a5e2b"
+      "sourceSha256": "daf20fb100db2fe3d4efca4f5059dc0b83d7d6ea110cdd34740ba037d97cb92f"
     },
     {
       "slug": "kserver-1500",
@@ -435,7 +467,7 @@
         "title": "KSERVER-1500"
       },
       "linkedinProjects": [],
-      "sourceSha256": "1588ffe8a588a564a9382c10ce272f5438a9aefb9381ef68d0b3eb31c184660d"
+      "sourceSha256": "05c4a252c970b27c1b05355aef1d4c07ba8373cc1834d7679b253926349d79f4"
     },
     {
       "slug": "kserver-2500",
@@ -456,7 +488,7 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "b9b4c7c6eb09b7e1cd418bc1f066513eea2449538021462f5ce0b9eb1aab7d7e"
+      "sourceSha256": "8a4c2282a0ac05b64d6da9601cd844c3502793a58417f9c43945e04963d6d822"
     },
     {
       "slug": "kserver-5000",
@@ -477,7 +509,7 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "a712ab7cbf258f31876933ead827903d20fadf307a727f1c48f597dd7bf5abc1"
+      "sourceSha256": "ece721f9300e968c470fbfdee84f6982f340a324b607f7956d7096b40199134f"
     },
     {
       "slug": "ksystem-120",
@@ -498,7 +530,7 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "90d9038c8006cd7b365c9766115c6ccc945b421c53c2ab063c2ec5ef627b72fc"
+      "sourceSha256": "04dd844ab4b6b58c82ff67e222f2c829bbe2fdfde02d5a46d5b6c3c2643ed65b"
     },
     {
       "slug": "m300",
@@ -519,7 +551,7 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "eb8ce56b24f20deb653af6bd5102fe28b6d5007c62dfb6a1caeff28aaa7787ce"
+      "sourceSha256": "89d041a3b0b33c43eaa1d7fef0c39d60de86b7e9b5536ac2d03c49ecb29063b7"
     },
     {
       "slug": "m500",
@@ -540,7 +572,7 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "e81a4775cd6b37419408a6474988d16d60c5a11dbf1bd9bc46534fc6902850fe"
+      "sourceSha256": "43aa5e1067e2aa79159e9bf97e7e006e056b1b6ac42744681dcee2fd4c175645"
     },
     {
       "slug": "media-nodes",
@@ -561,7 +593,7 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "b8005ad35da90cfa36af7c105da99f68e2b655df10554a3777c2fc94d2a1bb9a"
+      "sourceSha256": "bb789c41e05977009fbfd6285b77e612207136d9105de5a82fd4e0245d14aec1"
     },
     {
       "slug": "mercury-lc",
@@ -582,7 +614,7 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "03bdbecb806e3a529ca1910debedbffc6351348cbd37d394d404bee5734e197c"
+      "sourceSha256": "709b1d3a671598e189299ad8459af942d4fff3970c8e25c4a62bad08de56b6dc"
     },
     {
       "slug": "minimerc",
@@ -603,7 +635,7 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "b2d6a8b58e66e7674c63e1e457c8a4dc5db525283ed7880fa40f93a5d1a78309"
+      "sourceSha256": "1ab3e1d47fe42de3da1dd6c60ad4a5d2253b6475a3091c9243d381d93fcd230b"
     },
     {
       "slug": "morpheus",
@@ -624,7 +656,7 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "ebf0fdb68057da88d1e9dbf79c358fc923c9d20d56b1ef50866e26d0b4c97a79"
+      "sourceSha256": "d8bd2b95abb60e7c2f5293d58ca41ea106815e38309e9d96605b5297e8d7609b"
     },
     {
       "slug": "motorola-mp3",
@@ -649,7 +681,7 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "8421fa641fccafec2be80879d92ae504f90a1b2546a0dd9c86209dc99aece6ac"
+      "sourceSha256": "1e53fdabab591ce3cffc42dd5389dbe6f63477e992dab0b141cdfbd7dae8c69f"
     },
     {
       "slug": "newscorp-stb",
@@ -670,7 +702,23 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "4d5775e2bc7da74efa36b6612f5f75e35c9b31498992f149bb4f9f3706681180"
+      "sourceSha256": "d622d53db9a47335c464366880c5db3f43dba1c9b867486cdb02b6b6f20565c8"
+    },
+    {
+      "slug": "pet-scale",
+      "title": "Pet Scale",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "paragraphs": [
+          {
+            "id": "work",
+            "text": "My client wanted to understand how a smart pet scale worked and what to do with it next. I reverse engineered the scale as part of the technical due diligence."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "7bd67b38d38df6bd03a14d6a21bcdcefc2f307ffccdb752c3367bf2704b505e1"
     },
     {
       "slug": "portion-cup",
@@ -695,7 +743,7 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "abee6e8e73e0b30ab902e1317d6287297e1e1b03bd53825b487c82efc72638d2"
+      "sourceSha256": "998dc3cb10a540e904b4450e0cbf8e8e6bc61a9d61af5e165f368ed3d020ca4e"
     },
     {
       "slug": "rack-002",
@@ -716,7 +764,7 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "f37bb95ba19361adde7ca9c2353a43581cd9d31e4596992c9e4987af42cce9f3"
+      "sourceSha256": "189269b305f5ab94af25acf198fa1abf212d6b0a83c3ff37bac78db282888aae"
     },
     {
       "slug": "remote",
@@ -737,7 +785,7 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "30a0d32d2ca6be337ade9920096412a6e9d6cba5f3678094b126f59fcfbfec55"
+      "sourceSha256": "86064771021eae0a44413dd8f9ec16b2453c9995fa03eb35524755d3caab0384"
     },
     {
       "slug": "room-director",
@@ -759,7 +807,7 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "bce7458b3acb7bec6ccecc0ef591a123fd84bd532ae2b3cc955e8975652421f7"
+      "sourceSha256": "d4bcba2686f2ee2cc159af085b8ea68c1a8cf4cf4c34754a7e0885eb2566d4f2"
     },
     {
       "slug": "sc48",
@@ -780,7 +828,7 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "eaeb265483cc1d69204267aa4b15c84552eae30569c7ef4c446d4fd4004af7df"
+      "sourceSha256": "43072b03a4412d7d62e266921258639f4c9d3037814d8c871f25794cc0db7f74"
     },
     {
       "slug": "speed-reader",
@@ -801,7 +849,7 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "debea52dab3eb1d0a900d386000e679bb996dad45f6f870f7aa4412d15c2e756"
+      "sourceSha256": "2bf2deb2bc4a4177dd8048a351d1f8e87a4f6bdb007119ff59312a0b3558a1e3"
     },
     {
       "slug": "strato",
@@ -822,7 +870,7 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "a6dc7c9cfcb0e99842ff0fda47d54f4855460baf2149db21a22e49d1eab51306"
+      "sourceSha256": "2dc08e85aaf586c042dbad820d59abf9c844531a5c2d88c99fab1dbdbc3a16ea"
     },
     {
       "slug": "strato-terra",
@@ -843,7 +891,7 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "d2029c897fa2cb9d3a82f688a3aeba720ca5f2136d31497479a2312667d451ca"
+      "sourceSha256": "36db82a41f4d0cec3dea68f6bdfcb97e2e2bde350566489400e1eb227aadc99d"
     },
     {
       "slug": "sundance",
@@ -864,7 +912,7 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "417e16ac55454d3b194e89094d97c12f7f31faed904169087929f5eac0f1271e"
+      "sourceSha256": "7770d174b0d260080d14efd094465eb86362c2bee09bc2261c6edf1e70f0b958"
     },
     {
       "slug": "wall-plates",
@@ -885,7 +933,7 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "fba913985a2951ebf96234943894bbfa6539f412ce2fc690bd0ab62775889d73"
+      "sourceSha256": "793070b6d2e2bd086ce019d72c844ae494eb7b91f22b50d5b44d6e25a26e9f11"
     },
     {
       "slug": "webtv-cortez",
@@ -907,7 +955,7 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "6d815a3e63a941cde944d9c4e6ab85ffe26cd325897c917a6fcb877402e3d18d"
+      "sourceSha256": "6b9ce3f015827cd4178ab8c554d7d48ed2f5cee5974fe868d98cb5213877e9fb"
     },
     {
       "slug": "webtv-elmer",
@@ -928,7 +976,7 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "e2d6dbccddff0ba479930d4844dd34dadbbf5e9cc34cbd30176dc5f10bba5be7"
+      "sourceSha256": "02d4be52c61594f90d8bdd35b0a187aad4e939f4ee56d549784fa4779efc2608"
     },
     {
       "slug": "webtv-galaxy",
@@ -949,7 +997,7 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "efb9191f506cfb3649e23752fa1c9071c169de38474aeb35fa97cc17a212b0ec"
+      "sourceSha256": "ce739e3956e80c9060dffbe0a3cc306b6a4c31b7a45f2b7c6a3cc2207cd75cdf"
     },
     {
       "slug": "xbox",
@@ -970,7 +1018,7 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "47c1df333d04f7232f1d012f789227dfdbad40a2f659519718568993ec8c92b7"
+      "sourceSha256": "0a3214b07a0bdc9268cc91d3c6610dde9747a8c60456dd46e16f91a64520fdf0"
     }
   ]
 }

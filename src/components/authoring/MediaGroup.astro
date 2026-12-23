@@ -4,7 +4,7 @@ import { mediaUrl } from "./media-url";
 import VideoPlayer from "./VideoPlayer.astro";
 import SpringStudy from "./SpringStudy.astro";
 import AssemblyView from "./AssemblyView.astro";
-const { group } = Astro.props;
+const { group, illustrated = false } = Astro.props;
 const { items, id, title, summary, sequenceVideo } = group;
 const GalleryContainer = sequenceVideo ? "details" : "div";
 const Heading = (group.headingDepth ? `h${group.headingDepth}` : "p") as "h3" | "h4" | "h5" | "p";
@@ -16,7 +16,7 @@ const firstImage = images[0];
 const isVideo = images.length === 0;
 const data = items.map((item: any) => ({
 	...item,
-	captionHtml: marked.parseInline(item.caption || item.alt || ""),
+	captionHtml: marked.parseInline(item.caption || (illustrated ? "" : item.alt) || ""),
 }));
 ---
 
@@ -35,7 +35,7 @@ const data = items.map((item: any) => ({
 	)}
 >
 	{
-		title && (
+		title && !illustrated && (
 			<header class="group-heading">
 				<div>
 					<>

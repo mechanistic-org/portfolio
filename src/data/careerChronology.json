@@ -255,6 +255,11 @@
       "end": null,
       "basis": "project-record"
     },
+    "acer-aspire": {
+      "start": "1996-02-01T00:00:00.000Z",
+      "end": "1996-05-01T00:00:00.000Z",
+      "basis": "project-record"
+    },
     "avegant-glyph": {
       "start": "2015-01-01T00:00:00.000Z",
       "end": "2016-01-01T00:00:00.000Z",
@@ -263,6 +268,11 @@
     "backsplash": {
       "start": "2021-08-25T00:00:00.000Z",
       "end": null,
+      "basis": "project-record"
+    },
+    "bay-wheels": {
+      "start": "2018-11-01T00:00:00.000Z",
+      "end": "2019-05-01T00:00:00.000Z",
       "basis": "project-record"
     },
     "bazooka": {
@@ -435,6 +445,11 @@
       "end": "1997-10-01T00:00:00.000Z",
       "basis": "project-record"
     },
+    "pet-scale": {
+      "start": "2019-02-01T00:00:00.000Z",
+      "end": "2019-03-15T00:00:00.000Z",
+      "basis": "project-record"
+    },
     "portion-cup": {
       "start": "2021-01-01T00:00:00.000Z",
       "end": "2022-01-01T00:00:00.000Z",
@@ -521,19 +536,9 @@
       "end": "2001-09-17T00:00:00.000Z",
       "basis": "project-record"
     },
-    "acer-aspire": {
-      "start": "1996-02-01T00:00:00.000Z",
-      "end": "1996-05-01T00:00:00.000Z",
-      "basis": "published-record"
-    },
     "battery-lock": {
       "start": "2019-01-01T00:00:00.000Z",
       "end": "2019-04-15T00:00:00.000Z",
-      "basis": "published-record"
-    },
-    "bay-wheels": {
-      "start": "2018-11-01T00:00:00.000Z",
-      "end": "2019-05-01T00:00:00.000Z",
       "basis": "published-record"
     },
     "d-show": {
@@ -610,16 +615,6 @@
     "pb-convertible": {
       "start": "1996-02-01T00:00:00.000Z",
       "end": "1996-03-01T00:00:00.000Z",
-      "basis": "published-record"
-    },
-    "pet-scale": {
-      "start": "2019-02-01T00:00:00.000Z",
-      "end": "2019-03-15T00:00:00.000Z",
-      "basis": "published-record"
-    },
-    "pro-control-jr": {
-      "start": "2003-06-01T00:00:00.000Z",
-      "end": "2004-04-01T00:00:00.000Z",
       "basis": "published-record"
     },
     "rack-003": {
