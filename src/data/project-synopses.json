@@ -158,7 +158,7 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "8b5ec07331bd4750a5398ad4f0becc9d9ffd4077eed1ffaa67b9d561627ea74e"
+      "sourceSha256": "77d02e49623a7b8ec1fefb51b89d527fc4e4b8e347b60e38dc05d706c58ecac9"
     },
     {
       "slug": "d-command",
@@ -242,6 +242,22 @@
       },
       "linkedinProjects": [],
       "sourceSha256": "acef81d32cd81c3852b5cd8cccd6f8303ed7b524f95d8becbdf67c7769d603d8"
+    },
+    {
+      "slug": "ept-1000",
+      "title": "EPT-1000",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "paragraphs": [
+          {
+            "id": "work",
+            "text": "My first job was on the production line at EP Technologies. As an electronics technician, I assembled and reworked electronics for the EPT-1000 cardiac ablation system. That’s where I learned to trace a fault to a single component."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "428286195f08aba8827252f57d75102a1edc596cdd3c5b29cdfb84abc983f6fe"
     },
     {
       "slug": "extension-switches",

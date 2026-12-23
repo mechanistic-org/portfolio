@@ -312,6 +312,11 @@
       "end": "2014-08-19T00:00:00.000Z",
       "basis": "project-record"
     },
+    "ept-1000": {
+      "start": "1987-01-01T00:00:00.000Z",
+      "end": "1989-06-01T00:00:00.000Z",
+      "basis": "project-record"
+    },
     "extension-switches": {
       "start": "2017-03-03T00:00:00.000Z",
       "end": "2017-07-12T00:00:00.000Z",
@@ -521,12 +526,6 @@
       "end": "1996-05-01T00:00:00.000Z",
       "basis": "published-record"
     },
-    "acer-subwoofer": {
-      "start": "1993-01-01T00:00:00.000Z",
-      "end": "1997-01-01T00:00:00.000Z",
-      "basis": "employment-period",
-      "context": "MECHANISTIC period"
-    },
     "battery-lock": {
       "start": "2019-01-01T00:00:00.000Z",
       "end": "2019-04-15T00:00:00.000Z",
@@ -550,11 +549,6 @@
     "dvdo-player": {
       "start": "1998-03-01T00:00:00.000Z",
       "end": "1998-05-01T00:00:00.000Z",
-      "basis": "published-record"
-    },
-    "ept-1000": {
-      "start": "1987-01-01T00:00:00.000Z",
-      "end": "1989-06-01T00:00:00.000Z",
       "basis": "published-record"
     },
     "frantic-frames": {
@@ -646,16 +640,6 @@
     "webtv-mercury": {
       "start": "2000-11-10T00:00:00.000Z",
       "end": "2001-06-12T00:00:00.000Z",
-      "basis": "published-record"
-    },
-    "webtv-pluto": {
-      "start": "2000-12-01T00:00:00.000Z",
-      "end": "2001-01-03T00:00:00.000Z",
-      "basis": "published-record"
-    },
-    "webtv-titan": {
-      "start": "2000-11-01T00:00:00.000Z",
-      "end": "2000-11-27T00:00:00.000Z",
       "basis": "published-record"
     }
   }

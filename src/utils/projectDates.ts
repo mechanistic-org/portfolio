@@ -28,9 +28,7 @@ export function projectPeriod(id: string, data: { date?: unknown; endDate?: unkn
 	return {
 		start,
 		end,
-		period: id === "acer-subwoofer" && canonical?.basis === "employment-period"
-			? "Year unconfirmed"
-			: canonical?.approximate && startYear !== null ? `c. ${period}` : period,
+		period: canonical?.approximate && startYear !== null ? `c. ${period}` : period,
 		basis: canonical?.basis ?? "project-record",
 		context: canonical?.context,
 	};
