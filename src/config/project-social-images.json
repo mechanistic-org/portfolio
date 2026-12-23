@@ -5,5 +5,26 @@
 		"width": 1200,
 		"height": 627,
 		"alt": "Avegant Glyph headset with its optical eyepieces visible inside the raised headband."
+	},
+	"venue-live-sound": {
+		"src": "/assets/venue-live-sound/media-1223/r3/hero.png",
+		"type": "image/png",
+		"width": 475,
+		"height": 512,
+		"alt": "A Digidesign VENUE Profile console and screen on a pair of wheeled road cases."
+	},
+	"profile": {
+		"src": "/assets/profile/media-1223/assembled.webp",
+		"type": "image/webp",
+		"width": 2400,
+		"height": 1610,
+		"alt": "Blender view of the D-Show Profile console with a row of faders along the front edge."
+	},
+	"rack-003": {
+		"src": "/assets/rack-003/media-1223/hero.png",
+		"type": "image/png",
+		"width": 1600,
+		"height": 534,
+		"alt": "Digi 003 Rack with the gain controls on the left and the headphone jacks on the right."
 	}
 }

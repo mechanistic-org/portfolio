@@ -46,6 +46,7 @@ export const EMPLOYERS = [
 export const EMPLOYER_VALUES = EMPLOYERS.map((e) => e.value);
 
 export const CLIENTS = [
+	{ label: "Fitch", value: "fitch" },
 	{ label: "Microsoft", value: "microsoft" },
 	{ label: "WebTV", value: "webtv" },
 	{ label: "UltimateTV", value: "ultimatetv" },

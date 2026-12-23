@@ -173,7 +173,7 @@ const ThemeComponents: Record<string, any> = {
 // #222 / #223 authorize thirteen main-site presentations. Canon/generated themes stay intact.
 const presentation =
 	currentSite === "main" &&
-	(entry?.data.tier === "deep_dive" || (entry?.data.synopsis && ["kplayer-5000", "digi-003", "kserver-2500", "rack-002", "newscorp-stb", "media-nodes", "remote", "mercury-lc", "strato-terra", "strato", "m300", "m500", "jewel", "k-remote"].includes(entry.id)))
+	(entry?.data.tier === "deep_dive" || (entry?.data.synopsis && ["kplayer-5000", "digi-003", "kserver-2500", "rack-002", "newscorp-stb", "media-nodes", "remote", "mercury-lc", "strato-terra", "strato", "m300", "m500", "jewel", "k-remote", "mbox", "mbox-2-mini", "mbox-2-micro", "mbox-2-pro", "kvault-10", "netscreen-500", "d-show", "rack-003", "venue-live-sound", "profile", "mbox-2", "pb-convertible", "vadem-clio", "kavo-dental-unit-1", "kavo-dental-unit-2", "dvdo-player", "frantic-frames"].includes(entry.id)))
 		? trialPresentation(entry.id)
 		: undefined;
 const SelectedTheme = presentation ? ProjectArticle : ThemeComponents[theme] || Hyperspace;

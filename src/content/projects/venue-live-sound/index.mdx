@@ -1,35 +1,81 @@
 ---
-cyberspace:
-  enable: true
-  layout: linear
-  stickies:
-    - align: center
-      data: null
-      id: intro
-      text: '<strong>YEAR:</strong> 2005<br/><strong>ROLE:</strong> Digidesign'
-      title: Venue
-      type: media
-date: 2005-01-01T00:00:00.000Z
-description: Digidesign's entry into the Live Sound market.
+title: VENUE Live Sound
+slug: venue-live-sound
+tier: lite
+date: '2003-01-01 00:00:00+00:00'
+description: I laid out VENUE control panels in 3D, worked out how to divide them into parts and detailed the custom plastic and sheet metal.
 employer: digidesign
-endDate: 2006-01-01T00:00:00.000Z
+endDate: '2008-01-01 00:00:00+00:00'
 presentation_mode: standard
-productionScale: limited
-tags:
-  - Thermal
-theme: hyperspace
-title: Venue Live Sound
-teamSize: Large
+tags: []
+theme: article
+synopsis:
+  version: 1
+  title: VENUE Live Sound
+  subtitle: From the control surface to the chassis
+  paragraphs:
+  - id: design
+    text: For several years I did most of the mechanical design for Digidesign’s live sound consoles. I worked on D-Show, Profile and SC48.
+  - id: layout
+    text: The starting point was the artwork for the control surface. I had to turn it into a set of parts that would fit together.
+heroImage: /assets/venue-live-sound/media-1223/r3/hero.png
+cyberspace:
+  stickies:
+  - id: venue-work
+    type: gallery
+    data:
+      columns: 1
+      layout: masonry
+      images:
+      - src: /assets/venue-live-sound/media-1223/r3/d-show.jpg
+        alt: D-Show seen from above, with one Sidecar to the left of the Main unit.
+        caption: D-Show. The seam after the first sixteen faders separates the Sidecar from the Main unit. The plastic sidecaps run along the two outside edges.
+      - src: /assets/venue-live-sound/media-1223/system.jpg
+        alt: Profile in its road case with the FOH Rack underneath and the Stage Rack to the left.
+        caption: The front-of-house rack under Profile held the mix engines. The Stage Rack at left took the microphone inputs.
+      - src: /assets/venue-live-sound/media-1223/r3/profile-in-use.jpg
+        alt: The operator’s view of a Profile console, looking across the faders toward the display strips.
+        caption: All 24 input faders fit on one surface. The eight output faders and the mains fader sit between the two groups of inputs. Photo by [Binksternet](https://commons.wikimedia.org/wiki/File:Com_DigidesignProfile.jpg), edited by Pittigrilli.
+    title: D-Show and Profile
+    deck: []
 ---
 
-### Venue Live Sound Forensic Report
+## From artwork to metal
 
-#### I. PROJECT SUMMARY
+Start with one knob. On the artwork it’s a circle with a legend around it. In the console the shaft has to come through a hole in the panel. The encoder sits on a circuit board underneath. All three centers have to agree.
 
-- **Role:** Mechanical Engineer
-- **Objective:** Support the development of the VENUE live sound environment (D-Show/Profile).
-- **Status:** Scaffold.
+I brought the artwork into Pro/ENGINEER and laid out the panels in 3D. I had a main master for the console and a set of sub-masters indexed to it. That gave me a common reference for the panels and the parts underneath them.
 
-#### II. DATA ARTIFACTS
+<figure id="venue-3d" class="venue-model" data-venue-model="venue"><img src="/assets/venue-cad/venue.png" width="1440" height="830" loading="lazy" alt="Profile with the upper panels, fader panels and controls in their assembled positions." /><figcaption>Profile with most of the controls out of the way. Switch consoles to compare the D-Show sidecap and the SC48 enclosure.</figcaption></figure>
 
-- _Pending User Bolus_
+I worked out the preliminary part breakdown and detailed all the new custom plastic and sheet metal parts. I also ran tolerance analyses. If a shaft didn’t come up through the middle of its hole, it mattered very little that the circle was in the right place on the artwork.
+
+## The board before the circuit
+
+I set up blanks for the printed circuit boards in the model. I put the board outline, mounting holes, connectors and control locations on a drawing we called a Design Control Document, or DCD. That gave the electrical engineers something they could review while there was still room to move things.
+
+I set up those drawings. I didn’t track their upkeep after handoff.
+
+## Three consoles
+
+On <a href="/projects/d-show/#across-the-frame" data-astro-reload="">D-Show</a> you could add a Sidecar to the Main unit. I worked on the aluminum extrusions across the desk and the molded ends that had to meet them.
+
+<a href="/projects/profile/#where-the-panels-meet" data-astro-reload="">Profile</a> put all 24 input faders on one surface. Look at the panel joints. The one between the faders is a little to the left of the one between the controls above them.
+
+Both desks relied on hardware in racks. On <a href="/projects/sc48/#two-mix-engines-and-a-stack-of-boards" data-astro-reload="">SC48</a> I had to find room for the computer, mix engines and I/O inside the desk and still leave a way to get them out for service.
+
+## Which side of the console?
+
+In October 2005, several of our console teams were reviewing a Varitronix display drawing. [Mark Sires](https://www.linkedin.com/in/mark-sires-4351524) circled the arrow that showed the viewing direction and drew in the one he thought was right.
+
+I agreed with Mark. To read the display the way the original drawing showed it, I’d have to stand behind the console and peer over the meter bridge.
+
+<figure class="venue-print"><a href="/assets/venue-live-sound/media-1223/r3/viewing-direction.png" target="_blank" rel="noopener" data-astro-reload><img src="/assets/venue-live-sound/media-1223/r3/viewing-direction.png" alt="Mark Sires circled the original viewing arrow and drew a blue arrow from the other side." width="1060" height="860" loading="lazy" /></a><figcaption>Mark’s markup on the Varitronix drawing, October 28, 2005.</figcaption></figure>
+
+## Installations
+
+At [Coachella in 2012](https://www.avid.com/customer-stories/coachella-2012), Rat Sound put two VENUE systems at the front-of-house mix position on each of five stages. That took eight Profiles and two D-Shows.
+
+The Shins brought their own pair of SC48s. Before the band took the stage, their engineer, Jeremy Lemos, could play back the previous night’s show to check the mix.
+
+<nav class="venue-links" aria-label="More live sound projects" data-pagefind-ignore=""><span>Live sound</span><a href="/projects/d-show/" data-astro-reload="">D-Show</a><a href="/projects/profile/" data-astro-reload="">Profile</a><a href="/projects/sc48/" data-astro-reload="">SC48</a></nav>

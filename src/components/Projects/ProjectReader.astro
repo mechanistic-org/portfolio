@@ -26,13 +26,20 @@ const pretty = (value: string) =>
 import { publicWork } from "../../utils/projectDates";
 const recordedYears = publicWork(entry.id,d);
 // Display only recorded values. Unknown role, period and production stay unknown.
+const employer = ["kavo-dental-unit-2", "vadem-clio"].includes(entry.id)
+	? "Frog Design"
+	: d.employer && pretty(d.employer);
+const showCategory = ["kavo-dental-unit-1", "kavo-dental-unit-2", "netscreen-500"].includes(entry.id);
+const omitIndustry = ["frantic-frames", "battery-lock"].includes(entry.id);
 const facts = [
 	["Role", d.job_title && pretty(d.job_title)],
-	["Employer", d.employer && pretty(d.employer)],
+	entry.id === "frantic-frames" ? ["Project", "Independent"] : ["Employer", employer],
 	["Client", d.client?.map(pretty).join(", ")],
 	[recordedYears.basis === "employment-period" ? "Employer period" : entry.id === "ksystem-120" ? "Documented work" : "Period", d.duration || recordedYears.span],
 	["Team", d.teamSize],
-	["Industry", d.industry && pretty(d.industry)],
+	showCategory
+		? ["Category", d.category && pretty(d.category)]
+		: ["Industry", !omitIndustry && d.industry && pretty(d.industry)],
 	["Production", [d.production, d.productionScale].filter(Boolean).map(pretty).join(" · ")],
 	["Tools", d.tools?.map(pretty).join(", ")],
 ].filter(([, value]) => value) as [string, unknown][];

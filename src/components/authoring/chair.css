@@ -1,0 +1,53 @@
+article[data-authoring-project="kavo-dental-unit-1"] #media-tables {
+  width:100%;max-width:80rem;margin:0 auto clamp(2rem,4vw,3.75rem);
+}
+article[data-authoring-project="kavo-dental-unit-1"] :is(#media-tables,#media-housings) .gallery-grid img {
+  aspect-ratio:auto;height:auto;object-fit:contain;
+}
+@media(max-width: 800px) {
+  article[data-authoring-project="kavo-dental-unit-1"] :is(#media-tables,#media-housings) .gallery-grid {
+    grid-template-columns:minmax(0,1fr);gap:1.25rem;
+  }
+  article[data-authoring-project="kavo-dental-unit-1"] :is(#media-tables,#media-housings) .gallery-grid figure {display:block}
+  article[data-authoring-project="kavo-dental-unit-1"] :is(#media-tables,#media-housings) .gallery-grid figcaption {margin-top:.45rem}
+  article[data-authoring-project="kavo-dental-unit-1"] :is(#media-tables,#media-housings) .gallery-grid figcaption strong {display:inline;margin-right:.45rem}
+}
+
+article[data-authoring-project="kavo-dental-unit-1"] .chair-opening {
+  width:100%;max-width:80rem;margin:0 auto clamp(1.8rem,3.6vw,3.25rem);
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);
+  gap:clamp(2.25rem,5vw,5.25rem);align-items:center;
+}
+article[data-authoring-project="kavo-dental-unit-1"] .chair-opening .article-masthead,
+article[data-authoring-project="kavo-dental-unit-1"] #media-chair {
+  margin:0;padding:0;min-width:0;width:100%;max-width:none;border:none;
+}
+.chair-opening .article-masthead .opening-product {max-width:42ch;text-wrap:pretty}
+.chair-opening #media-chair .gallery-content, .chair-opening #media-chair .gallery-stage,
+.chair-opening #media-chair .stage-open, .chair-opening #media-chair .gallery-grid,
+.chair-opening #media-chair figure,.chair-opening #media-chair [data-grid-open] {
+  width:100%;height:auto;min-height:0;max-height:none;padding:0;aspect-ratio:auto;
+  margin:0;border:0;background:transparent;box-shadow:none;
+}
+.chair-opening #media-chair .stage-open img,.chair-opening #media-chair .gallery-grid img {
+  display:block;width:100%;height:auto;max-height:none;aspect-ratio:1321 / 790;object-fit:contain;
+  background-color:transparent;
+}
+.chair-opening #media-chair :is(.stage-caption,figcaption){
+ margin:0.8rem 0 0;padding:0;display:block;font-size:clamp(.94rem,1.15vw,1.075rem);
+ line-height:1.4;color:#bec4cc;text-wrap:pretty
+}
+.chair-opening #media-chair [data-image-counter]{display:none}
+@media(max-width:800px){
+ article[data-authoring-project="kavo-dental-unit-1"] .chair-opening {
+  display:flex;flex-direction:column;gap:1.7rem;align-items:stretch;margin-bottom:2rem
+ }
+ article[data-authoring-project="kavo-dental-unit-1"] #media-chair{max-width:32rem;margin-inline:auto}
+ .chair-opening .article-masthead .opening-product {max-width:100%}
+}
+
+.chair-opening #media-chair .stage-caption {background:transparent;border:none;box-shadow:none}
+.chair-opening .article-masthead .opening-product {text-wrap:balance}
+@media (max-width:1100px) {
+ .chair-opening #media-chair .enlarge-cue {top:0;left:0;bottom:auto;right:auto}
+}

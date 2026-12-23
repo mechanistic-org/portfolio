@@ -2,6 +2,268 @@ import type { ProjectPresentation } from "../utils/projectPresentation";
 
 /** Reviewed campaign #229 presentations; prose remains canon-owned. */
 export const projectCurationPresentations: Record<string, ProjectPresentation> = {
+  "mbox": {
+    "sections": {
+      "closing": "on-tour-with-the-pixies"
+    },
+    "media": {},
+    "scenes": [],
+    "inlineGalleries": [
+      {
+        "galleryId": "rooms-mbox",
+        "before": "closing"
+      }
+    ]
+  },
+  "mbox-2-mini": {
+    "sections": {
+      "closing": "in-use"
+    },
+    "media": {},
+    "scenes": [],
+    "inlineGalleries": [
+      {
+        "galleryId": "mini-inside",
+        "before": "closing"
+      }
+    ]
+  },
+  "mbox-2-micro": {
+    "sections": {
+      "closing": "in-use"
+    },
+    "media": {},
+    "scenes": [],
+    "inlineGalleries": [
+      {
+        "galleryId": "micro-details",
+        "before": "closing"
+      }
+    ]
+  },
+  "mbox-2-pro": {
+    "sections": {
+      "closing": "in-use"
+    },
+    "media": {},
+    "scenes": [],
+    "inlineGalleries": [
+      {
+        "galleryId": "pro-inside",
+        "before": "closing"
+      }
+    ]
+  },
+  "kvault-10": {
+    "sections": {
+      "guides": "the-dejaminator",
+      "closing": "in-use"
+    },
+    "media": {},
+    "scenes": [],
+    "inlineGalleries": [
+      {
+        "galleryId": "juno-section",
+        "before": "guides"
+      },
+      {
+        "galleryId": "juno-guide",
+        "before": "closing",
+        "overview": true,
+        "countLabel": "images"
+      }
+    ]
+  },
+  "netscreen-500": {
+    "sections": {
+      "service": "three-handles-on-the-back",
+      "closing": "in-production"
+    },
+    "media": {},
+    "scenes": [],
+    "inlineGalleries": [
+      {
+        "galleryId": "front-bezel",
+        "before": "service",
+        "overview": true,
+        "countLabel": "images"
+      }
+    ]
+  },
+  "d-show": {
+    "sections": {
+      "sidecars": "two-sidecars-for-the-goo-goo-dolls"
+    },
+    "media": {},
+    "scenes": [],
+    "inlineGalleries": []
+  },
+  "rack-003": {
+    "sections": {
+      "rooms": "installations",
+      "lab": "thirteen-workstations-at-tulane"
+    },
+    "media": {},
+    "scenes": [],
+    "inlineGalleries": [
+      {
+        "galleryId": "rack-front",
+        "before": "rooms"
+      },
+      {
+        "galleryId": "rooms-rack-003",
+        "before": "lab",
+        "overview": true
+      }
+    ]
+  },
+  "venue-live-sound": {
+    "sections": {
+      "festival": "installations"
+    },
+    "media": {},
+    "scenes": [],
+    "inlineGalleries": [
+      {
+        "galleryId": "venue-work",
+        "before": "festival"
+      }
+    ]
+  },
+  "profile": {
+    "sections": {
+      "award": "recognition"
+    },
+    "media": {},
+    "scenes": [],
+    "inlineGalleries": []
+  },
+  "mbox-2": {
+    "sections": {
+      "session": "in-the-studio"
+    },
+    "media": {},
+    "scenes": [],
+    "inlineGalleries": [
+      {
+        "galleryId": "mbox-2-panels",
+        "before": "session"
+      },
+      {
+        "galleryId": "mbox-2-shield",
+        "before": "session"
+      }
+    ]
+  },
+  "pb-convertible": {
+    "sections": {
+      "closing": "on-the-desk"
+    },
+    "media": {},
+    "scenes": [],
+    "inlineGalleries": [
+      {
+        "galleryId": "comparison",
+        "before": "closing",
+        "overview": true,
+        "countLabel": "images"
+      },
+      {
+        "galleryId": "rooms-pb-convertible",
+        "before": null,
+        "overview": true
+      }
+    ]
+  },
+  "vadem-clio": {
+    "sections": {
+      "closing": "in-the-collections"
+    },
+    "media": {},
+    "scenes": [],
+    "inlineGalleries": [
+      {
+        "galleryId": "comparison",
+        "before": "closing",
+        "overview": true,
+        "countLabel": "images"
+      }
+    ]
+  },
+  "kavo-dental-unit-1": {
+    "sections": {},
+    "media": {},
+    "scenes": [],
+    "inlineGalleries": [
+      {
+        "galleryId": "chair",
+        "before": null
+      },
+      {
+        "galleryId": "tables",
+        "before": null,
+        "overview": true,
+        "countLabel": "images"
+      },
+      {
+        "galleryId": "housings",
+        "before": null,
+        "overview": true,
+        "countLabel": "images"
+      }
+    ]
+  },
+  "kavo-dental-unit-2": {
+    "sections": {},
+    "media": {},
+    "scenes": [],
+    "inlineGalleries": [
+      {
+        "galleryId": "comparison",
+        "before": null,
+        "overview": true,
+        "countLabel": "images"
+      }
+    ]
+  },
+  "dvdo-player": {
+    "sections": {
+      "closing": "the-screen-cover",
+      "credit": "design-credits"
+    },
+    "media": {},
+    "scenes": [],
+    "inlineGalleries": [
+      {
+        "galleryId": "comparison",
+        "before": "closing",
+        "overview": true
+      },
+      {
+        "galleryId": "rooms-dvdo-player",
+        "before": "credit",
+        "overview": true
+      }
+    ]
+  },
+  "frantic-frames": {
+    "sections": {
+      "boots": "my-custom-boots"
+    },
+    "media": {},
+    "scenes": [],
+    "inlineGalleries": [
+      {
+        "galleryId": "skating",
+        "before": "boots",
+        "overview": true
+      },
+      {
+        "galleryId": "bont",
+        "before": null
+      }
+    ]
+  },
   "digi-003": {
     "sections": {"rooms": "installations",
       "corner": "around-the-front-corner",
