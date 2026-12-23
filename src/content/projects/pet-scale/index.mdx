@@ -1,55 +1,39 @@
 ---
-description: "Technical due diligence on a smart pet-scale acquisition target (2019): audited the IoT load-cell platform's mechanical architecture, firmware stability, and manufacturability. The job wasn't building it — it was breaking it."
+title: Pet Scale
+slug: pet-scale
+tier: lite
 category: appliance
 client: []
+employer: mechanistic
+industry: consumer_electronics
+tags: []
+tools: []
+description: I reviewed a smart pet scale for a client and asked how the team had tested a change to protect the solder joints on the circuit board.
+draft: false
+theme: article
+date: '2019-02-01 00:00:00+00:00'
+endDate: '2019-03-15 00:00:00+00:00'
+duration: '2019'
+synopsis:
+  version: 1
+  paragraphs:
+  - id: work
+    text: My client wanted to understand how a smart pet scale worked and what to do with it next. I reverse engineered the scale as part of the technical due diligence.
 cyberspace:
   enable: true
   layout: linear
   stickies:
-    - align: center
-      data: null
-      id: intro
-      text: >-
-        <strong>YEAR:</strong> 2019<br/><strong>ROLE:</strong> Mechanistic
-        (Consulting)
-      title: Pet Scale
-      type: media
-date: 2019-02-01T00:00:00.000Z
-documents: []
-draft: false
-employer: mechanistic
-endDate: 2019-03-15T00:00:00.000Z
-gallery: []
-industry: consumer_electronics
-presentation_mode: standard
-production: production
-productionScale: one_off
-tags: []
-theme: hyperspace
-title: Pet Scale
-tools: []
+  - id: detail
+    type: gallery
+    data:
+      columns: 1
+      layout: masonry
+      images:
+      - src: /assets/pet-scale/note-9e0e6a5d7f.webp
+        alt: A low view of the scale showing the narrow gap beneath the dark weighing platform.
+        caption: ''
+    title: Pet scale
+    deck: []
 ---
 
-## The Challenge
-> **Context:** A major player in the pet care space was looking to acquire a smart-home startup. They needed to know if the tech was real or vaporware.
-
-I was deployed to perform **Technical Due Diligence**. The target was a "Smart Cat Monitor"—essentially an IoT load cell platform. The challenge wasn't building it; it was *breaking* it. I had to audit the mechanical architecture, firmware stability, and manufacturing readiness to determine if the valuation matched the reality.
-
-## Engineering Approach
-I treated the product like a crime scene. I performed a forensic teardown and systems audit.
-
-*   **Load Cell Metrology:** I analyzed the strain gauge integration. Was it temperature compensated? Was the ADC resolution sufficient to detect a 4lb cat vs. a 5lb cat? (Result: The drift was significant due to poor creeping of the plastic load levers).
-*   **Firmware Logic:** I audited the sleep-wake cycles. The device claimed "1 year battery life," but my power analysis showed it woke up for false positives (vibrations) too often, cutting real life to 3 months.
-*   **DFM Audit:** I reviewed the injection molding tool stack. The draft angles were marginal, leading to high scrape rates and cosmetic defects that would kill margins at scale.
-
-## Impact
-I delivered a "Red Flag" report that reshaped the acquisition terms.
-The startup's CEO later told me:
-> *"This is more thorough than the VC vetting was..."*
-
-### Project Artifacts
-#### Findings
-
-*   **Battery Life:** 3 Months (Claimed 12)
-*   **Sensor:** Strain Gauge (Uncompensated)
-*   **Verdict:** Architecture Sound, Implementation Flawed
+The wires from the load cells were soldered straight to the circuit board. The team had found a problem with those joints and changed how it held the wires in place. I asked how they’d tested the change. At the time of our call, they reported no further validation.
