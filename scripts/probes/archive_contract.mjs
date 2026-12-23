@@ -128,7 +128,7 @@ const specs = [
 					text: b.querySelector(".company-name").offsetWidth,
 				}));
 			});
-			assert.equal(logos.length, 8);
+			assert.equal(logos.length, 9);
 			for (const mark of logos) {
 				assert.ok(mark.label.startsWith(mark.company + ", " + mark.count + " project"));
 				assert.ok(mark.logo > 0 && mark.text === 0);
@@ -156,7 +156,7 @@ const specs = [
 				return button.innerText;
 			});
 			assert.match(fallback, /NOON/);
-			return "Eight named filters, the six-color cycle, and a readable missing-logo fallback.";
+			return "Nine named filters, the six-color cycle, and a readable missing-logo fallback.";
 		},
 	],
 	[
@@ -191,10 +191,14 @@ const specs = [
 						key,
 					),
 				);
-				assert.equal(result.shown.includes("weemote"), key === "mechanistic");
+				assert(!result.shown.includes("weemote"));
+				assert.equal(result.shown.includes("frantic-frames"), key === "erik_norris");
 				if (key === "mechanistic") {
 					assert.ok(result.chapters.length > 1);
-					const weemote = await page.$eval('.tile[data-id="weemote"]', (li) => {
+					await page.screenshot({ path: path.join(cacheDirectory, "catalogue-mechanistic.png") });
+				}
+				if (key === "erik_norris") {
+					const independent = await page.$eval('.tile[data-id="frantic-frames"]', (li) => {
 						const section = li.closest(".chapter");
 						return [
 							section.querySelector("h2").textContent,
@@ -202,8 +206,7 @@ const specs = [
 							Boolean(section.querySelector(".chapter-role")),
 						];
 					});
-					assert.deepEqual(weemote, ["Mechanistic", "2010", false]);
-					await page.screenshot({ path: path.join(cacheDirectory, "catalogue-mechanistic.png") });
+					assert.deepEqual(independent, ["Independent", "1992–1993", false]);
 				}
 			}
 			assert.deepEqual(seen.sort(), all.shown.sort());
@@ -235,7 +238,7 @@ const specs = [
 			assert((await state(page)).shown.includes("c24"));
 			return (
 				buttons.length +
-				" companies. Weemote has its own Mechanistic entry and shared filters restore on mobile."
+				" companies. Frantic Frames has its own Independent entry and shared filters restore on mobile."
 			);
 		},
 	],
@@ -330,9 +333,26 @@ const specs = [
 						if (!el.getClientRects().length) continue;
 						const rect = el.getBoundingClientRect();
 						const parent = el.parentElement.getBoundingClientRect();
+						let clipped = el.scrollHeight > el.clientHeight + 1;
+						if (el.matches(".plate strong") && getComputedStyle(el).overflowY === "visible") {
+							// Fractional line heights can put glyphs below the last line box.
+							// Check every rendered line against the plate that contains it.
+							const text = document.createRange();
+							text.selectNodeContents(el);
+							const lines = [...text.getClientRects()];
+							clipped =
+								!lines.length ||
+								lines.some(
+									(line) =>
+										line.top < parent.top - 1 ||
+										line.bottom > parent.bottom + 1 ||
+										line.left < parent.left - 1 ||
+										line.right > parent.right + 1,
+								);
+						}
 						if (
 							el.scrollWidth > el.clientWidth + 1 ||
-							el.scrollHeight > el.clientHeight + 1 ||
+							clipped ||
 							rect.top < parent.top - 1 ||
 							rect.bottom > parent.bottom + 1
 						)
@@ -797,15 +817,15 @@ const specs = [
 				() => document.querySelector(".preview-media img")?.naturalWidth > 0,
 			);
 			await page.screenshot({ path: path.join(cacheDirectory, "catalogue-preview.png") });
-			await page.hover('[data-mark="weemote"]');
+			await page.hover('[data-mark="frantic-frames"]');
 			await page.waitForFunction(
 				() =>
 					!document.querySelector(".map-preview").hidden &&
-					document.querySelector(".map-preview strong").textContent === "Weemote",
+					document.querySelector(".map-preview strong").textContent === "Frantic Frames",
 			);
 			assert.match(
 				await page.$eval(".map-preview p", (el) => el.textContent),
-				/remote for children/,
+				/inline speed skate frames/,
 			);
 			assert.equal(await page.$(".preview-media img"), null);
 			await page.mouse.move(2, 2);
@@ -854,7 +874,8 @@ const specs = [
 				for (const viewport of [desktop, mobile]) {
 					await plain.setViewport({ ...viewport, deviceScaleFactor: 1 });
 					const response = await plain.goto(BASE_URL + "/projects/", {
-						waitUntil: "domcontentloaded",
+						// The mobile fallback is styled by an external stylesheet.
+						waitUntil: "load",
 					});
 					assert.equal(response.status(), 200);
 					const view = await plain.evaluate(() => {
