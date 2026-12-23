@@ -36,14 +36,12 @@ const names: Record<string, string> = {
 	"webtv-cortez": "WebTV Cortez",
 	"webtv-elmer": "Elmer and Zeus",
 	"webtv-mercury": "WebTV Mercury",
-	"webtv-titan": "WebTV Titan",
 	"extension-switches": "Extension Switch",
 	backsplash: "Backsplash",
 	"bay-wheels": "Bay Wheels",
 	"usb-box": "USB Box",
 	"battery-lock": "Battery Lock",
 	"iot-module": "IoT Module",
-	"webtv-pluto": "WebTV Pluto",
 };
 const category: Record<string, string> = {
 	medical_device: "Medical equipment",
@@ -57,14 +55,12 @@ const category: Record<string, string> = {
 	consumer_electronics: "Consumer electronics",
 };
 const short: Record<string, string> = {
-	"ept-1000": "Production engineering for RF ablation catheters at EP Technologies.",
+	"ept-1000": "I went from assembling and troubleshooting EPT-1000 electronics to supervising production at EP Technologies.",
 	"frantic-frames": "An independent build from the years before the consultancy.",
 	"sunbeam-toaster":
 		"Mechanical design for a Sunbeam toaster, including the thermal, safety and cost constraints.",
 	"sunbeam-window-toaster": "A window toaster for Sunbeam’s kitchen appliance line.",
 	"acer-aspire": "Mechanical design for Acer’s Aspire consumer desktop enclosures at Frog Design.",
-	"acer-subwoofer":
-		"Production mechanical design of the subwoofer enclosure for the Acer Aspire system.",
 	"kavo-dental-unit-1": "Mechanical design and packaging for a KaVo dental unit at Frog Design.",
 	"kavo-dental-unit-2":
 		"Production mechanical design for a second KaVo dental unit at Frog Design.",
@@ -76,7 +72,6 @@ const short: Record<string, string> = {
 	"netscreen-500":
 		"Mechanical design for a 19-inch firewall chassis, with attention to cooling and service access.",
 	"webtv-mercury": "A WebTV platform concept from the early consulting years.",
-	"webtv-titan": "A set-top box concept for WebTV.",
 	node: "A compact enclosure for a HomeNet smart-home endpoint.",
 	"usb-box": "A small enclosure for a USB peripheral.",
 	mbox: "A portable USB audio interface for Pro Tools.",

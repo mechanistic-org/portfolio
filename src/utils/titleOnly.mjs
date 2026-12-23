@@ -1,18 +1,13 @@
-// The two retained addresses point to the accounts that describe the work.
+// Mercury points to the section of the Elmer account that describes the work.
 export const relatedAccounts = {
 	"webtv-mercury": {
 		text: "How much of Mercury could we use?",
 		href: "/projects/webtv-elmer/#how-much-of-mercury-could-we-use",
 	},
-	"webtv-titan": {
-		text: "Moving the card slot",
-		href: "/projects/media-nodes/#moving-the-card-slot",
-	},
 };
 
 const projectTitles = new Map([
 	["webtv-mercury", "WebTV Mercury"],
-	["webtv-titan", "WebTV Titan"],
 ]);
 
 export function titleOnly(id) {
