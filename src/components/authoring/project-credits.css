@@ -1,0 +1,126 @@
+.article-prose
+	:is(h2#installations, h2#recognition, h2#design-and-recognition, h2#design-credits, h2#in-the-studio, h2#on-tour, h2#in-use, h2#in-the-collections, h2#the-finished-model, h2#the-screen-cover, h2#in-production, h2#on-the-desk, h2#inside-the-makeline, h2#patent) {
+	border-top: 1px solid #687585;
+	padding-top: 1.6rem;
+	margin-top: 3rem;
+	margin-bottom: 1.5rem;
+}
+.article-prose .project-attribution,
+.article-prose .credit-lead,
+.article-prose .credit-legend,
+.article-prose .credit-note {
+	font-family: Barlow, system-ui, sans-serif;
+	color: #d6d9df;
+	line-height: 1.5;
+	margin: 0;
+	padding: 0;
+}
+.article-prose #installations + h3 {
+	font-family: "Barlow Condensed", Impact, sans-serif;
+	font-weight: 500;
+	font-size: clamp(1.55rem, 2.2vw, 1.87rem);
+	letter-spacing: -0.015em;
+	color: #f5f6f8;
+	margin: 0.85rem 0;
+}
+.article-prose .project-attribution .credit-row,
+.article-prose .credit-lead,
+.article-prose .credit-legend {
+	display: grid;
+	grid-template-columns: minmax(156px, 35%) 1fr;
+	column-gap: 1.8rem;
+	align-items: baseline;
+}
+.article-prose .project-attribution {
+	margin: 0 0 1rem;
+}
+.article-prose .credit-row {
+	border-top: 1px solid #ffffff29;
+	padding: 1rem 0;
+}
+.article-prose .credit-row :is(dt, dd) {
+	font-size: clamp(1.02rem, 1.33vw, 1.17rem);
+	margin: 0;
+	color: #dbe0e7;
+	font-weight: 400;
+}
+.article-prose .credit-row dt {
+	color: #bec7cf;
+	font-weight: 500;
+}
+.article-prose .credit-lead {
+	padding: 0.15rem 0 1.2rem;
+}
+.article-prose .credit-lead strong {
+	font-size: 1.2em;
+	font-weight: 550;
+}
+.article-prose .credit-lead span {
+	display: block;
+	color: #bdc5d0;
+	font-size: 0.95rem;
+	margin-top: 0.22rem;
+}
+.article-prose .credit-legend {
+	font-size: 0.92rem;
+	font-weight: 500;
+	padding: 0.45rem 0;
+	color: #b4c1ce;
+}
+.article-prose .credit-note {
+	font-size: 1rem;
+	margin: 0.15rem 0 1.6rem;
+}
+.article-prose :is(.credit-row, .credit-lead, .credit-note) a {
+	text-decoration-color: #a6bfff78;
+	text-underline-offset: 0.22em;
+	color: #acc6ff;
+}
+.article-prose
+	:is(.credit-row, .credit-lead, .credit-note)
+	a[href^="https"]::after {
+	content: " ↗";
+	font-size: 0.72em;
+	vertical-align: 0.1em;
+	display: inline-block;
+	margin-left: 0.24em;
+	text-decoration: none;
+}
+.article-prose #recognition + .project-attribution .credit-row:first-child {
+	border-top: 0;
+	padding-top: 0.1rem;
+}
+.article-prose #recognition + .project-attribution .credit-row {
+	grid-template-columns: minmax(135px, 27%) auto;
+}
+@media (max-width: 640px) {
+	.article-prose .project-attribution .credit-row,
+	.article-prose #recognition + .project-attribution .credit-row {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 0.28rem;
+	}
+	.article-prose .credit-lead,
+	.article-prose .credit-legend {
+		column-gap: 0.9rem;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	}
+	.article-prose .credit-legend {
+		display: block;
+	}
+	.article-prose .credit-legend span:first-child::after {
+		content: " · ";
+	}
+	.article-prose .credit-lead strong {
+		font-size: 1.03rem;
+	}
+	.article-prose .credit-lead span {
+		font-size: 0.9rem;
+	}
+}
+.article-prose .award-source {
+	display: block;
+	color: #bac2ce;
+	margin-top: 0.25rem;
+	font-size: 0.92rem;
+	font-weight: 400;
+}

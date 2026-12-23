@@ -16,6 +16,7 @@ export interface ChronologyEvent {
 	link_label?: string;
 }
 export interface Chronology {
+	project: string;
 	title: string;
 	start: string;
 	end: string;

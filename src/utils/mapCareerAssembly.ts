@@ -1,3 +1,4 @@
+import { projectPeriod } from "./projectDates";
 import { getCollection, type CollectionEntry } from "astro:content";
 import { currentSite } from "@config/site_config";
 import { routeEligibleProjects } from "./projectRoster";
@@ -23,6 +24,7 @@ export interface AssemblyNode extends d3.SimulationNodeDatum {
 	radius?: number; // Visual Mass
 	color?: string; // Hex Token
 	group?: string; // Employer / Category for coloring
+	period?: string;
 	date?: string | Date; // Start Date for Time Gravity
 }
 
@@ -92,20 +94,12 @@ export async function getCareerAssembly(
 			}
 		}
 
-		// 2. Calculate Radius (Mass) based on Duration
-		// Format: "1.8 Years", "7 Months", "1 Year"
-		let durationYears = 1; // Default mass
-		if (project.data.duration) {
-			const match = project.data.duration.match(/([\d.]+)/);
-			if (match) {
-				const val = parseFloat(match[1]);
-				if (project.data.duration.toLowerCase().includes("month")) {
-					durationYears = val / 12;
-				} else {
-					durationYears = val;
-				}
-			}
-		}
+		// Use a stated duration only. A year such as 2014 is not 2,014 years.
+		const period = projectPeriod(project.id,project.data);
+		const duration = project.data.duration?.trim().match(/^(\d+(?:\.\d+)?)\s+(months?|years?)$/i);
+		const durationYears = duration
+			? Number(duration[1]) / (duration[2].toLowerCase().startsWith("month") ? 12 : 1)
+			: 1;
 
 		// Physics Mass: Sqrt mapping to prevent massive influencers
 		// Base: 10, Multiplier: 25, Max: 60
@@ -120,7 +114,8 @@ export async function getCareerAssembly(
 			hasIntelligence,
 			radius: radius,
 			group: project.data.employer || "Private", // Added for Color Registry
-			date: project.data.date, // Pass Start Date
+			date: period.basis === "employment-period" || project.id === "webtv-mercury" ? undefined : period.start || undefined,
+			period: project.id === "webtv-mercury" ? undefined : period.period,
 		});
 
 		// C. FABRICATE FASTENERS (SKILLS)

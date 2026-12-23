@@ -1231,6 +1231,16 @@ body:has(.media-browser[open], .image-viewer[open]) {
 		mask-image: none;
 	}
 }
+/* At intermediate widths keep the photo beyond the 47% text column.
+   Allow 33.5rem for the 4:3 photo at 25rem high, then ease back to
+   the original center at 70.5%. Keep the phone and wide layouts. */
+@media (width > 58rem) and (width < 90rem) {
+  [data-authoring-project="dispensers"] .project-opening-with-media .opening-visual {
+    left: 51%;
+    right: clamp(0%, 49% - 33.5rem, 10%);
+    mask-image: none;
+  }
+}
 @media (max-width: 58rem) {
  .project-opening-with-media { gap: 1rem; min-height: 0; padding: 1.2rem 0 1.5rem; }
  .project-opening-with-media .opening-heading,

@@ -102,7 +102,7 @@ export function catalogue(projects: CollectionEntry<"projects">[]) {
 			data.title,
 			...(clients ?? []),
 			caption,
-			...years,
+			...(record.basis === "employment-period" && row.id === "acer-subwoofer" ? [] : years),
 			row.company,
 			record.period,
 			row.category,

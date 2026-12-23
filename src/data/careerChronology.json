@@ -296,9 +296,10 @@
       "basis": "project-record"
     },
     "digi-003": {
-      "start": "2007-05-01T00:00:00.000Z",
-      "end": null,
-      "basis": "project-record"
+      "start": "2005-01-01T00:00:00.000Z",
+      "end": "2006-01-01T00:00:00.000Z",
+      "basis": "documented-work",
+      "workSpan": "June 2005 – December 2006"
     },
     "dispensers": {
       "start": "2021-01-01T00:00:00.000Z",
@@ -363,9 +364,10 @@
       "basis": "project-record"
     },
     "ksystem-120": {
-      "start": "2008-06-11T00:00:00.000Z",
-      "end": null,
-      "basis": "project-record"
+      "start": "2008-01-01T00:00:00.000Z",
+      "end": "2009-01-01T00:00:00.000Z",
+      "basis": "documented-work",
+      "workSpan": "June 2008 – March 2009 (team records through May 2009)"
     },
     "kvault-10": {
       "start": "2010-12-13T00:00:00.000Z",
@@ -520,9 +522,10 @@
       "basis": "published-record"
     },
     "acer-subwoofer": {
-      "start": "1997-06-01T00:00:00.000Z",
-      "end": "1997-08-01T00:00:00.000Z",
-      "basis": "published-record"
+      "start": "1993-01-01T00:00:00.000Z",
+      "end": "1997-01-01T00:00:00.000Z",
+      "basis": "employment-period",
+      "context": "MECHANISTIC period"
     },
     "battery-lock": {
       "start": "2019-01-01T00:00:00.000Z",
@@ -559,15 +562,11 @@
       "end": "1993-03-01T00:00:00.000Z",
       "basis": "published-record"
     },
-    "glyph-2": {
-      "start": "2015-10-17T00:00:00.000Z",
-      "end": "2017-03-01T00:00:00.000Z",
-      "basis": "published-record"
-    },
     "hp-jornada": {
       "start": "1998-06-01T00:00:00.000Z",
       "end": "1998-07-01T00:00:00.000Z",
-      "basis": "published-record"
+      "basis": "published-record",
+      "workSpan": "June–July 1998"
     },
     "iot-module": {
       "start": "2018-11-01T00:00:00.000Z",
@@ -582,11 +581,6 @@
     "kavo-dental-unit-2": {
       "start": "1997-07-01T00:00:00.000Z",
       "end": "1997-12-01T00:00:00.000Z",
-      "basis": "published-record"
-    },
-    "laptv": {
-      "start": "2000-04-01T00:00:00.000Z",
-      "end": "2000-06-01T00:00:00.000Z",
       "basis": "published-record"
     },
     "mbox": {
@@ -619,11 +613,6 @@
       "end": "2000-04-01T00:00:00.000Z",
       "basis": "published-record"
     },
-    "node": {
-      "start": "2000-12-01T00:00:00.000Z",
-      "end": "2001-01-01T00:00:00.000Z",
-      "basis": "published-record"
-    },
     "pb-convertible": {
       "start": "1996-02-01T00:00:00.000Z",
       "end": "1996-03-01T00:00:00.000Z",
@@ -644,30 +633,15 @@
       "end": "2007-10-01T00:00:00.000Z",
       "basis": "published-record"
     },
-    "sunbeam-toaster": {
-      "start": "1995-01-01T00:00:00.000Z",
-      "end": "1995-03-01T00:00:00.000Z",
-      "basis": "published-record"
-    },
-    "sunbeam-window-toaster": {
-      "start": "1995-01-01T00:00:00.000Z",
-      "end": "1995-03-01T00:00:00.000Z",
-      "basis": "published-record"
-    },
-    "usb-box": {
-      "start": "2001-06-01T00:00:00.000Z",
-      "end": "2001-08-01T00:00:00.000Z",
-      "basis": "published-record"
-    },
     "vadem-clio": {
       "start": "1997-10-01T00:00:00.000Z",
       "end": "1997-11-01T00:00:00.000Z",
       "basis": "published-record"
     },
     "venue-live-sound": {
-      "start": "2005-01-01T00:00:00.000Z",
-      "end": "2006-01-01T00:00:00.000Z",
-      "basis": "published-record"
+      "start": "2003-01-01T00:00:00.000Z",
+      "end": "2008-01-01T00:00:00.000Z",
+      "basis": "documented-work"
     },
     "webtv-mercury": {
       "start": "2000-11-10T00:00:00.000Z",
@@ -682,11 +656,6 @@
     "webtv-titan": {
       "start": "2000-11-01T00:00:00.000Z",
       "end": "2000-11-27T00:00:00.000Z",
-      "basis": "published-record"
-    },
-    "weemote": {
-      "start": "2010-06-01T00:00:00.000Z",
-      "end": "2010-08-01T00:00:00.000Z",
       "basis": "published-record"
     }
   }

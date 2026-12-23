@@ -3,7 +3,7 @@ import type { ProjectPresentation } from "../utils/projectPresentation";
 /** Reviewed campaign #229 presentations; prose remains canon-owned. */
 export const projectCurationPresentations: Record<string, ProjectPresentation> = {
   "digi-003": {
-    "sections": {
+    "sections": {"rooms": "installations",
       "corner": "around-the-front-corner",
       "console": "across-the-console",
       "knob": "a-knob-in-three-pieces",
@@ -29,7 +29,7 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
       },
       {
         "galleryId": "encoder-parts",
-        "before": null,
+        "before": "rooms",
         "assembly": {
           "frames": 49,
           "compact": true
@@ -51,7 +51,8 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
       "components": "7-controls-and-molded-part-geometry",
       "governance": "iv-production-acceptance-and-release",
       "impact": "v-results",
-      "curation-12": "sustaining-the-inspection-definition"
+      "curation-12": "sustaining-the-inspection-definition",
+      "credits": "design-credits"
     },
     "media": {
       "c24-render-01": {
@@ -502,13 +503,15 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
   },
   "dv700": {
     "sections": {
+      "install": "installations",
+      "recognition": "recognition",
       "diagnosis": "separate-the-complaint-from-the-failure",
       "testing": "make-the-test-earn-its-conclusion",
       "force": "more-grip-changed-the-alignment-problem",
       "assembly": "keep-assembly-from-moving-the-disc-path",
       "production": "carry-the-correction-into-production-work",
       "outcome": "what-the-work-established",
-      "curation-6": "proposed-development-timeline"
+      "curation-6": "development-timeline"
     },
     "media": {
       "DV261-F01": {
@@ -597,7 +600,7 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
           "kind": "none"
         },
         "media": [],
-        "mediaLabel": "Proposed development timeline"
+        "mediaLabel": "Development timeline"
       }
     ],
     "featured": [],
@@ -608,13 +611,15 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
   },
   "m700": {
     "sections": {
+      "install": "installations",
+      "recognition": "recognition",
       "transport": "moving-a-disc-through-the-machine",
       "integration": "turning-the-mechanism-into-a-product",
       "molding": "a-carousel-that-had-to-fill-release-and-stay-flat",
       "recovery": "more-grip-changed-the-alignment-problem",
       "testing": "testing-what-the-complaint-actually-meant",
       "outcome": "what-the-work-established",
-      "curation-6": "proposed-development-timeline"
+      "curation-6": "development-timeline"
     },
     "media": {
       "M260-F01": {
@@ -714,9 +719,10 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
           "kind": "none"
         },
         "media": [],
-        "mediaLabel": "Proposed development timeline"
+        "mediaLabel": "Development timeline"
       }
     ],
+    "inlineGalleries": [{"galleryId":"full_pass_260_m260-f01","before":"integration"},{"galleryId":"full_pass_260_m260-f02","before":"integration"},{"galleryId":"full_pass_260_m260-f03","before":"molding"},{"galleryId":"full_pass_260_m260-f05","before":"recovery"},{"galleryId":"full_pass_260_m260-f04","before":"testing"},{"galleryId":"full_pass_260_m260-f06","before":"testing"}],
     "featured": [],
     "breakout": {
       "eyebrow": "From breadboard to continuing reliability work",
@@ -911,8 +917,16 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
       }
     ]
   },
-  "kplayer-6000": {
+  "kplayer-5000": {
     "sections": {
+      "closing": "installations"
+    },
+    "media": {},
+    "scenes": [],
+    "inlineGalleries": []
+  },
+  "kplayer-6000": {
+    "sections": {"rooms": "installations",
       "door": "the-longer-hinge-pins",
       "spring": "one-more-turn",
       "baffle": "the-drawing-had-already-changed",
@@ -950,7 +964,7 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
       },
       {
         "galleryId": "ap-replacements",
-        "before": null
+        "before": "rooms"
       }
     ]
   },
@@ -1086,7 +1100,7 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
       "interfaces": "connect-the-mechanical-and-electrical-work",
       "validation": "plan-validation-across-the-line",
       "outcome": "documented-contribution",
-      "curation-5": "proposed-development-timeline",
+      "curation-5": "development-timeline",
       "curation-6": "undated-records"
     },
     "media": {
@@ -1188,7 +1202,7 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
           "kind": "none"
         },
         "media": [],
-        "mediaLabel": "Proposed development timeline"
+        "mediaLabel": "Development timeline"
       },
       {
         "key": "curation-6",
@@ -1228,7 +1242,7 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
       "tests": "make-the-path-visible",
       "cleaning": "design-for-removal-and-cleaning",
       "outcomes": "what-the-prototypes-establish",
-      "curation-4": "proposed-development-timeline",
+      "curation-4": "development-timeline",
       "curation-5": "additional-context"
     },
     "media": {
@@ -1326,7 +1340,7 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
           "kind": "none"
         },
         "media": [],
-        "mediaLabel": "Proposed development timeline"
+        "mediaLabel": "Development timeline"
       },
       {
         "key": "curation-5",
@@ -1369,7 +1383,7 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
       "access": "seals-and-switches",
       "hardware": "on-the-bench",
       "sources": "source-trail",
-      "curation-7": "proposed-development-timeline",
+      "curation-7": "development-timeline",
       "curation-8": "undated-records"
     },
     "media": {
@@ -1468,7 +1482,7 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
           "kind": "none"
         },
         "media": [],
-        "mediaLabel": "Proposed development timeline"
+        "mediaLabel": "Development timeline"
       },
       {
         "key": "curation-8",
@@ -1976,18 +1990,6 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
         "galleryId": "sativa-fixtures",
         "src": "/assets/room-director/edition-20261216/flex-19.png"
       },
-      "sativa-fixtures-2": {
-        "galleryId": "sativa-fixtures",
-        "src": "/assets/room-director/full-pass-250/glue-process.webp"
-      },
-      "sativa-fixtures-3": {
-        "galleryId": "sativa-fixtures",
-        "src": "/assets/room-director/full-pass-250/touch-assembly.webp"
-      },
-      "sativa-fixtures-4": {
-        "galleryId": "sativa-fixtures",
-        "src": "/assets/room-director/full-pass-250/clamp-process.webp"
-      },
       "sativa-fixtures-5": {
         "galleryId": "sativa-fixtures",
         "src": "/assets/room-director/edition-20261216/flex-22.png"
@@ -2051,9 +2053,6 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
         },
         "media": [
           "sativa-fixtures-1",
-          "sativa-fixtures-2",
-          "sativa-fixtures-3",
-          "sativa-fixtures-4",
           "sativa-fixtures-5"
         ]
       },
@@ -2188,10 +2187,6 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
         "galleryId": "elvis-layers",
         "src": "/assets/extension-switches/edition-20261216/layers-01.webp"
       },
-      "cap-process-1": {
-        "galleryId": "cap-process",
-        "src": "/assets/extension-switches/edition-20261216/path.png"
-      },
       "cap-process-2": {
         "galleryId": "cap-process",
         "src": "/assets/extension-switches/full-pass-263/cap-fixture.jpg"
@@ -2199,10 +2194,6 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
       "cap-process-3": {
         "galleryId": "cap-process",
         "src": "/assets/extension-switches/full-pass-263/cap-placement.jpg"
-      },
-      "cap-process-4": {
-        "galleryId": "cap-process",
-        "src": "/assets/extension-switches/edition-20261216/clamp.png"
       },
       "tool-review-1": {
         "galleryId": "tool-review",
@@ -2255,10 +2246,8 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
           "kind": "none"
         },
         "media": [
-          "cap-process-1",
           "cap-process-2",
-          "cap-process-3",
-          "cap-process-4"
+          "cap-process-3"
         ]
       },
       {
@@ -3018,13 +3007,13 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
     ]
   },
   "strato-terra": {
-    "sections": {},
+    "sections": {"rooms": "installations"},
     "media": {},
     "scenes": [],
     "inlineGalleries": [
       {
         "galleryId": "terra-rib",
-        "before": null,
+        "before": "rooms",
         "countLabel": "images"
       }
     ]

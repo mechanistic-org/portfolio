@@ -4,16 +4,102 @@ interface Props {
 	subtitle?: string;
 	meta?: string[];
 	withMedia?: boolean;
+	image?: string;
+	standalone?: boolean;
+	separateMedia?: boolean;
 }
-const { title, subtitle, withMedia = false } = Astro.props;
+
+const {
+	title,
+	subtitle,
+	image,
+	withMedia = Boolean(image),
+	standalone = false,
+	separateMedia = false,
+} = Astro.props;
 ---
 
-<header class:list={["article-masthead", { "project-opening-with-media": withMedia }]}>
+<header
+	class:list={[
+		"article-masthead",
+		{
+			"project-opening-with-media": withMedia,
+			"project-opening-standalone": standalone,
+			"project-opening-separated": separateMedia,
+		},
+	]}
+>
 	<div class="opening-heading">
 		<h1>{title}</h1>
 		{subtitle && <p class="masthead-subtitle">{subtitle}</p>}
 	</div>
 	<slot name="product" />
-	<slot name="media" />
+	<slot name="media">
+		{
+			image && (
+				<div class="opening-visual" id={standalone ? "hero-parallax" : undefined}>
+					<img src={image} alt="" aria-hidden="true" fetchpriority="high" decoding="async" />
+				</div>
+			)
+		}
+	</slot>
 	<slot name="context" />
 </header>
+
+<style>
+	/* A title and its existing illustration can stand alone without a full-screen stage. */
+	.project-opening-standalone {
+		--project-title-size: clamp(3rem, 6vw, 5.5rem);
+		display: grid;
+		gap: 1rem;
+		min-height: 0;
+		padding: 1.5rem 0;
+		align-items: center;
+	}
+	.project-opening-standalone .opening-heading {
+		width: auto;
+		min-width: 0;
+	}
+	.project-opening-standalone .opening-visual {
+		position: static;
+		width: 100%;
+		height: auto;
+		mask-image: none;
+	}
+	.project-opening-standalone .opening-visual img {
+		height: auto;
+		max-height: clamp(13rem, 25vw, 21rem);
+		object-fit: contain;
+	}
+	@media (width > 58rem) {
+		.project-opening-standalone.project-opening-with-media {
+			grid-template-columns: minmax(0, 47fr) minmax(0, 49fr);
+			column-gap: 4%;
+		}
+		/* Keep rectangular project photos out of the reading column. */
+		.project-opening-separated :global(.opening-visual) {
+			inset-inline: 51% 0;
+			mask-image: none;
+		}
+	}
+	.project-opening-separated :global(a) {
+		color: var(--authoring-link);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+	/* Keep the introduction readable when the project has no selected hero. */
+	.project-opening-separated:not(.project-opening-with-media) {
+		display: grid;
+		gap: 1.1rem;
+		padding-block: 1.5rem;
+	}
+	.project-opening-separated:not(.project-opening-with-media) :global(p) {
+		margin: 0;
+		max-width: 66ch;
+		font-size: clamp(1rem, 1.25vw, 1.125rem);
+		line-height: 1.6;
+	}
+	.project-opening-separated :global(.opening-context p + p) {
+		margin-top: 1rem;
+	}
+</style>

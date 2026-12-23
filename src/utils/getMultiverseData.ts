@@ -1,3 +1,4 @@
+import { isWithdrawnProject } from "./projectListings.mjs";
 import { getCollection } from "astro:content";
 import type { MultiverseNode } from "@/types/MultiverseTypes";
 import { getEntityColor } from "@/config/color_registry";
@@ -8,8 +9,8 @@ import { getEntityColor } from "@/config/color_registry";
  */
 export async function getMultiverseData() {
 	// 1. Fetch all published projects
-	const projects = await getCollection("projects", ({ data }) => {
-		return data.draft !== true && data.listed !== false;
+	const projects = await getCollection("projects", ({ id, data }) => {
+		return !isWithdrawnProject(id) && data.draft !== true && data.listed !== false;
 	});
 
 	// 2. Map to MultiverseNode schema

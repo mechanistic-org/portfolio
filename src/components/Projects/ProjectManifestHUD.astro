@@ -8,6 +8,7 @@ import { CATEGORIES } from "@/config/taxonomy";
 
 interface Props {
 	data: any;
+	inline?: boolean;
 	nextProject?: any;
 	prevProject?: any;
 	metrics?: any;
@@ -18,51 +19,23 @@ import UniversalHUD from "@components/Nav/UniversalHUD.astro";
 
 const {
 	data,
+	inline = false,
 	nextProject,
 	prevProject,
 	metrics,
 	entropy,
 } = Astro.props;
 
-// Formatting
-const dateVal = data.date || new Date();
-const isoDate = new Date(dateVal).toISOString().split("T")[0];
-
-// Metrics have moved to DeepDataHUD (Stage 2)
-
-// Duration Logic
-let displayDuration = data.duration;
-// Only derive a duration when the project actually has an end date. The old
-// fallback used `new Date()` as the end, so a 1992 project reported a duration
-// running to today - the same class of defect as `duration: Active` sitting in
-// the frontmatter of 77 finished projects. No end date, no duration claim.
-if (!displayDuration && data.date && data.endDate) {
-	const start = new Date(data.date);
-	const end = new Date(data.endDate);
-
-	// Simple diff
-	const diffTime = Math.abs(end.getTime() - start.getTime());
-	const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-
-	if (diffDays < 30) {
-		displayDuration = "< 1 Mo";
-	} else {
-		const years = Math.floor(diffDays / 365);
-		const months = Math.floor((diffDays % 365) / 30);
-
-		const yrStr = years > 0 ? `${years} Yr${years > 1 ? "s" : ""}` : "";
-		const moStr = months > 0 ? `${months} Mo${months > 1 ? "s" : ""}` : "";
-
-		displayDuration = [yrStr, moStr].filter(Boolean).join(" ");
-	}
-}
+import { publicWork } from "../../utils/projectDates";
+const isoDate = publicWork(data.id, data).period;
+const displayDuration = data.duration;
 ---
 
 <!-- UNIVERSAL HUD WRAPPER -->
-<UniversalHUD mode="stealth">
+<UniversalHUD mode="stealth" inline={inline}>
 	<!-- LEFT SLOT: Title & Context -->
 	<!-- LEFT SLOT: Title & Context -->
-	<div slot="left" class="flex max-w-full items-center gap-6 overflow-hidden md:pl-6">
+	<div slot="left" class:list={["flex max-w-full items-center gap-6", inline ? "inline-label" : "overflow-hidden md:pl-6"]}>
 		<div>
 			<span class="block truncate text-[10px] tracking-widest text-neutral-500 uppercase md:text-xs"
 				>{data.id || data.slug}</span
@@ -80,7 +53,7 @@ if (!displayDuration && data.date && data.endDate) {
 	</div>
 
 	<!-- CENTER SLOT: SEISMOGRAPH & NAV -->
-	<div slot="center" class="relative flex items-center justify-center">
+	<div slot="center" class:list={["relative flex items-center justify-center", { "inline-controls": inline }]}>
 		{/* SEISMOGRAPH & SCALE VIZ (Absolute positioned to left of center) */}
 		<div
 			class="absolute right-full mr-8 hidden items-center justify-center gap-8 px-4 opacity-0 transition-opacity duration-500 md:flex md:opacity-100"
@@ -211,6 +184,7 @@ if (!displayDuration && data.date && data.endDate) {
 				prevProject ? (
 					<a
 						href={`/projects/${prevProject.id}`}
+						aria-label={`Previous project, ${prevProject.data.title}`}
 						class="flex h-8 w-8 items-center justify-center border border-white/10 bg-white/5 text-neutral-400 hover:bg-[#2E5CFF] hover:text-white md:h-6 md:w-8"
 					>
 						&lt;
@@ -223,6 +197,7 @@ if (!displayDuration && data.date && data.endDate) {
 			}
 			<a
 				href="/projects"
+				aria-label="All projects"
 				class="flex h-8 w-8 items-center justify-center border border-white/10 bg-white/5 text-neutral-400 hover:bg-emerald-500 hover:text-white md:h-6 md:w-8"
 				><Icon name="tabler:grid-dots" class="h-4 w-4" /></a
 			>
@@ -230,6 +205,7 @@ if (!displayDuration && data.date && data.endDate) {
 				nextProject ? (
 					<a
 						href={`/projects/${nextProject.id}`}
+						aria-label={`Next project, ${nextProject.data.title}`}
 						class="flex h-8 w-8 items-center justify-center border border-white/10 bg-white/5 text-neutral-400 hover:bg-[#2E5CFF] hover:text-white md:h-6 md:w-8"
 					>
 						&gt;
@@ -246,7 +222,7 @@ if (!displayDuration && data.date && data.endDate) {
 		<div class="absolute left-full ml-8 hidden items-center gap-6 whitespace-nowrap md:flex">
 			<div class="flex items-center gap-4 font-mono text-xs">
 				<div class="flex items-center gap-2">
-					<span class="text-[10px] text-neutral-600 uppercase">DATE</span>
+					<span class="text-[10px] text-neutral-600 uppercase">{isoDate === "Year unconfirmed" ? "" : "DATE"}</span>
 					<span class="font-bold text-white">{isoDate}</span>
 				</div>
 				{
@@ -278,3 +254,24 @@ if (!displayDuration && data.date && data.endDate) {
 	</div>
 
 </UniversalHUD>
+
+<style>
+	/* In flow, let the existing fields wrap instead of overlaying one another. */
+	.inline-label, .inline-label > div { min-width: 0; }
+	.inline-label > div > div { flex-wrap: wrap; row-gap: 0; }
+	.inline-label span {
+		white-space: normal;
+		overflow-wrap: anywhere;
+		overflow: visible;
+	}
+	.inline-controls { flex-wrap: wrap; gap: 0.75rem; }
+	.inline-controls > .absolute {
+		position: static;
+		max-width: 100%;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		margin: 0;
+		padding: 0;
+	}
+	.inline-controls > .absolute > div { max-width: 100%; }
+</style>

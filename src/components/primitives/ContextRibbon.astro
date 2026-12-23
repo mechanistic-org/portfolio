@@ -1,12 +1,33 @@
 ---
+import { publicWork } from "../../utils/projectDates";
 import CareerTimeline from "../DataViz/CareerTimeline";
 import type { CareerNode } from "../../utils/contextRibbon";
 interface Props {
 	nodes: CareerNode[];
 	currentId: string;
 }
-const { nodes, currentId } = Astro.props;
+const { nodes: input, currentId } = Astro.props;
+const nodes = input.map(({id, type, data}) => ({
+ id, type,
+ data: {title: data.title,
+        date: data.date, endDate: data.endDate, employer: data.employer}
+}));
+const here = input.find(row => row.id === currentId);
+const work = here ? publicWork(currentId, here.data) : null;
 ---
+{work && (
+	<div class="current-period" data-pagefind-ignore data-work-period={work.period} data-work-basis={work.basis}>
+		<span>{work.label}</span>
+		<strong>{work.span}</strong>
+		{work.detail && <span class="scope">{work.detail}</span>}
+	</div>
+)}
+<style>
+.current-period{display:flex;align-items:baseline;flex-wrap:wrap;gap:.25rem .72rem;font-size:1rem;line-height:1.35;color:inherit;margin:0 0 .72rem}
+.current-period>span:first-child{font-size:.78rem;letter-spacing:.075em;text-transform:uppercase;font-weight:600}
+.current-period strong{font-variant-numeric:tabular-nums}
+.current-period .scope{font-size:.97rem}
+</style>
 
 {currentId === "avegant-glyph" ? (
  <CareerTimeline client:load nodes={nodes} currentId={currentId} showNeighborhood={false} focusOverview compact scrubbable />

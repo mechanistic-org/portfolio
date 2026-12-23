@@ -1,4 +1,5 @@
 ---
+import { hasCareerListing } from "@utils/projectListings.mjs";
 import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Catalogue from "../../components/Projects/Catalogue.astro";
@@ -17,7 +18,7 @@ const excluded = new Set([
 ]);
 const projects = routeEligibleProjects(await getCollection("projects"), currentSite).filter(
 	({ id, data }) =>
-		!excluded.has(data.slug || id) && !("impact" in data && data.impact === "NO_DATA"),
+		hasCareerListing(id) && !excluded.has(data.slug || id) && !("impact" in data && data.impact === "NO_DATA"),
 );
 ---
 

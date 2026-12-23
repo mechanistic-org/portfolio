@@ -45,6 +45,7 @@ export interface FieldNode {
 	blurb?: string;
 	employer?: string;
 	year?: number;
+	period?: string;
 }
 
 interface SimNode extends FieldNode, d3.SimulationNodeDatum {
@@ -368,7 +369,7 @@ export default function ConstraintField({ nodes: raw }: Props) {
 						{selected.domains
 							.map((id) => DOMAINS.find((d) => d.id === id)?.label)
 							.join("  ·  ")}
-						{selected.year ? `  ·  ${selected.year}` : ""}
+						{selected.period ? "  ·  " + selected.period : selected.year ? `  ·  ${selected.year}` : ""}
 					</p>
 					{selected.blurb && <p className="cf-panel-blurb">{selected.blurb}</p>}
 					{selected.href && (

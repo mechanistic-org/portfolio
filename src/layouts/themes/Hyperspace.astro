@@ -1,8 +1,13 @@
 ---
+import { hasProjectListing } from "@utils/projectListings.mjs";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import NarrativeItem from "@components/Scrolly/NarrativeItem.astro";
 import ScrollyHud from "@components/Scrolly/ScrollyHud.astro";
 import ProjectManifestHUD from "@components/Projects/ProjectManifestHUD.astro";
+import ProjectOpening from "@components/Projects/ProjectOpening.astro";
+import { currentSite } from "@config/site_config";
+import "@/styles/authoring-page.css";
+import "@/styles/project-reading.css";
 import { getAssetUrl } from "@/utils/assets";
 
 import ContextRibbon from "@components/primitives/ContextRibbon.astro";
@@ -19,7 +24,11 @@ const { cyberspace, title, description, tier } = entry.data;
 // FORCE HUD for ALL MODES (User Directive: "NO variant that has NO nav")
 // Standard = Lite HUD (Top Row Only)
 // Deep Dive = Full HUD (Metrics Row)
-const showHUD = true;
+import { titleOnly, relatedAccounts } from "../../utils/titleOnly.mjs";
+const related = (relatedAccounts as Record<string,{text: string, href: string}>)[entry.id];
+const showHUD = !related;
+import { projectPeriod } from "../../utils/projectDates";
+const visiblePeriod = projectPeriod(entry.id,entry.data).period;
 const useDossier = tier === "deep_dive";
 
 // Backwards compatibility/Renaming
@@ -33,6 +42,14 @@ import C24TitleAnimator from "@components/Projects/C24TitleAnimator";
 
 const stickies = scrolly?.stickies || [];
 const narratives = scrolly?.narrative || [];
+// A single text stage has no transition. Keep its anchors, title, fields and HUD
+// in document order. A real scene, deck or narrative still uses its own player.
+const intro = stickies[0];
+const compact = currentSite === "main" && tier === "lite" &&
+	stickies.length === 1 && intro.id === "intro" &&
+	!narratives.length && !intro.deck?.length && !intro.legacy_deck?.length &&
+	(!intro.type || ["media", "void"].includes(intro.type)) &&
+	!intro.data?.src && !intro.data?.modelSrc;
 
 // GENERATED CONTENT FOR SWARM (Should also be data driven eventually, but hardcoded for V4.2 proof)
 const swarmlings = Array.from({ length: 50 }).map((_, i) => ({
@@ -55,13 +72,26 @@ const swarmlings = Array.from({ length: 50 }).map((_, i) => ({
 	hideNav={false}
 	type="project"
 	projectFrontmatter={entry.data}
+	unlisted={!hasProjectListing(entry.id)}
 	entropy={entropy}
 	starfield={true}
 >
 	{/* FORENSIC DOSSIER (Deep Dive Only) */}
 
-	<!-- FIXED INTRO -->
-
+	{compact ? (
+		<div id="intro-layer" class="site-container note-intro" data-note-intro>
+			<div id="stage-intro">
+				<ProjectOpening title={title} image={entry.data.heroImage} standalone>
+					<div slot="product" id="trigger-intro" data-step="intro" class="note-context">
+						{intro.title && (
+							<h2 class:list={["text-xl", { "sr-only": intro.title === title }]}>{intro.title}</h2>
+						)}
+						{intro.text && <p set:html={intro.text.replace(/(<strong>YEAR:<\/strong> )[^<]+/, (_: string, label: string) => visiblePeriod === "Year unconfirmed" ? visiblePeriod : label + visiblePeriod)} />}
+					</div>
+				</ProjectOpening>
+			</div>
+		</div>
+	) : (
 	<div
 		id="intro-layer"
 		class="pointer-events-none fixed inset-0 z-50 flex flex-col items-center justify-center bg-black transition-opacity duration-300"
@@ -98,6 +128,8 @@ const swarmlings = Array.from({ length: 50 }).map((_, i) => ({
 		}
 	</div>
 
+	)}
+
 	<!-- HUD -->
 	<ScrollyHud steps={stickies.map((s: any) => ({ id: s.id, label: s.label || s.title || s.id }))} />
 
@@ -105,6 +137,7 @@ const swarmlings = Array.from({ length: 50 }).map((_, i) => ({
 	{
 		showHUD && (
 			<ProjectManifestHUD
+				inline={compact}
 				data={{ ...entry.data, id: entry.id }}
 				nextProject={nextProject}
 				prevProject={prevProject}
@@ -117,8 +150,8 @@ const swarmlings = Array.from({ length: 50 }).map((_, i) => ({
 	{/* TELEMETRY CONSOLE REMOVED - REPLACED BY DEEP DATA HUD BELOW */}
 
 	<!-- MAIN ENGINE -->
-	<main class="relative z-10 bg-transparent">
-		<DeepDiveRenderer stickies={stickies} useDossier={useDossier} />
+	<div class="relative z-10 bg-transparent">
+		{!compact && <DeepDiveRenderer stickies={stickies} useDossier={useDossier} />}
 		{
 			contextNodes.length > 0 && (
 				<div class="site-container my-8">
@@ -126,7 +159,7 @@ const swarmlings = Array.from({ length: 50 }).map((_, i) => ({
 				</div>
 			)
 		}
-	</main>
+	</div>
 
 	<!-- NARRATIVE SECTION -->
 	{
@@ -203,14 +236,40 @@ const swarmlings = Array.from({ length: 50 }).map((_, i) => ({
 	<section class="relative z-10 bg-transparent pb-32">
 		<div class="site-container max-w-4xl">
 			<article class="prose prose-invert prose-lg max-w-none">
-				<Content />
+				{related ? <a href={related.href}>{related.text}</a> : titleOnly(entry.id) ? <a href="/projects/">All projects</a> : <Content />}
 			</article>
 		</div>
 	</section>
 
 	<!-- Scroll Cushion -->
-	<div class="h-[25vh] w-full snap-end bg-transparent"></div>
+	{!compact && <div class="h-[25vh] w-full snap-end bg-transparent"></div>}
 </BaseLayout>
+
+<style>
+	.note-intro {
+		position: relative;
+		margin-top: 4.5rem;
+		scroll-margin-top: 5rem;
+	}
+	.note-intro :is(#stage-intro, #trigger-intro) {
+		scroll-margin-top: 6rem;
+	}
+	.note-context {
+		color: #a7adb8;
+		line-height: 1.6;
+		font-size: 0.95rem;
+		overflow-wrap: anywhere;
+	}
+	.note-context :global(strong) {
+		font-size: 0.75rem;
+		letter-spacing: 0.08em;
+	}
+	@media (width > 58rem) {
+		.note-context { grid-column: 1; align-self: start; }
+		.note-intro :global(.opening-visual) { grid-column: 2; grid-row: 1 / span 2; }
+		.note-intro :global(.opening-heading) { align-self: end; }
+	}
+</style>
 
 <script>
 	import "@google/model-viewer";
@@ -241,6 +300,7 @@ const swarmlings = Array.from({ length: 50 }).map((_, i) => ({
 
 	// ENGINE SCRIPT (Physics & Logic)
 	function initHyperspaceEngine() {
+		if (document.querySelector("[data-note-intro]")) return;
 		// 1. Intro Fade & HUD REVEAL
 		const intro = document.getElementById("intro-layer");
 		const heroParallax = document.getElementById("hero-parallax");

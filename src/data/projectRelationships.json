@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "portfolio_roster_sha256": "b49d30eace2fba85ccc2a10a14555a963ff1ce0c0a5070bf17d3793f4d19f86c",
+  "portfolio_roster_sha256": "5397ab9bd02649639c84cceedcef8caac83c1950d781e0f45fe5d149b590f218",
   "relationships": [
     {
       "edge_key": "backsplash::component_of::makeline",
@@ -73,13 +73,6 @@
       "public_claim": "Digi 003 Rack replaced Digi 002 Rack while retaining the rackmount Pro Tools LE interface role."
     },
     {
-      "edge_key": "remote::component_of::ksystem-120",
-      "source": "remote",
-      "target": "ksystem-120",
-      "kind": "component_of",
-      "public_claim": "The Kaleidescape remote was included as an input component of the KSYSTEM-120 Mini System."
-    },
-    {
       "edge_key": "webtv-cortez::component_of::webtv-galaxy",
       "source": "webtv-cortez",
       "target": "webtv-galaxy",
@@ -99,13 +92,6 @@
       "target": "xbox",
       "kind": "shares_platform_with",
       "public_claim": "WebTV Galaxy and Xbox were both specified as devices on the named HomeNet platform."
-    },
-    {
-      "edge_key": "webtv-titan::component_of::webtv-galaxy",
-      "source": "webtv-titan",
-      "target": "webtv-galaxy",
-      "kind": "component_of",
-      "public_claim": "Titan was specified as a portal-node component of the WebTV Galaxy HomeNet system."
     }
   ]
 }

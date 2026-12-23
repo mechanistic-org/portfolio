@@ -1,5 +1,5 @@
-/* Glyph pilot: explicit narrative hierarchy, optional investigations, a following outline. */
-[data-reader-structure]
+/* Keep the investigation typography separate from ordinary accounts. */
+[data-reader-structure]:has([data-workbench])
 	:is(
 		.article-prose h2,
 		.article-prose h3,
@@ -11,25 +11,31 @@
 	font-weight: 500;
 	line-height: 1.15;
 }
-[data-reader-structure] .article-prose h2 {
+[data-reader-structure]:has([data-workbench]) .article-prose h2 {
 	font-size: clamp(1.9rem, 2.5vw, 2.4rem);
 	margin-top: 3.5rem;
 }
-[data-reader-structure] .article-prose h3,
-[data-reader-structure] h3.group-title,
-[data-reader-structure] .workbench-intro h3 {
+[data-reader-structure]:has([data-workbench]) .article-prose h3,
+[data-reader-structure]:has([data-workbench]) h3.group-title,
+[data-reader-structure]:has([data-workbench]) .workbench-intro h3 {
 	font-size: clamp(1.5rem, 2vw, 1.85rem);
 }
-[data-reader-structure] .article-prose h4,
-[data-reader-structure] h4.group-title,
-[data-reader-structure] .workbench-intro h4 {
+[data-reader-structure]:has([data-workbench]) .article-prose h4,
+[data-reader-structure]:has([data-workbench]) h4.group-title,
+[data-reader-structure]:has([data-workbench]) .workbench-intro h4 {
 	font-size: clamp(1.3rem, 1.7vw, 1.55rem);
 }
-[data-reader-structure] h5.group-title {
+[data-reader-structure]:has([data-workbench]) h5.group-title {
 	font-size: 1.3rem;
 }
-[data-reader-structure] :is(h2, h3, h4, h5, [data-gallery], [data-workbench]) {
-	scroll-margin-top: 6rem;
+[data-reader-structure]
+	.article-composition
+	:is(h2, h3, h4, h5, h6, [data-gallery], [data-workbench]) {
+	scroll-margin-top: 8rem;
+}
+[data-reader-structure] .article-composition [tabindex="-1"]:focus-visible {
+	outline: 2px solid var(--authoring-link);
+	outline-offset: 4px;
 }
 .workbench-entry {
 	margin: 2.5rem 0;
@@ -104,13 +110,35 @@
 	text-align: left;
 }
 .reader-outline {
-	max-height: calc(100dvh - 12rem);
 	overflow-y: auto;
 	overscroll-behavior: contain;
-	scrollbar-width: none;
+	scrollbar-width: thin;
+	scrollbar-color: #4b5563 transparent;
+	scroll-padding: 0.5rem;
 }
 .reader-index nav {
 	display: block !important;
+}
+.reader-index nav ol {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.article-contents .reader-index nav a {
+	margin-left: 0;
+}
+[data-reader-structure] .reader-index :is(a, button):focus-visible {
+	outline-offset: -2px;
+}
+.reader-index nav [data-index-toggle] {
+	flex: none;
+	width: 2rem;
+	min-height: 2rem;
+	color: var(--authoring-link);
+}
+.reader-index button[aria-expanded="true"] > span[aria-hidden] {
+	display: inline-block;
+	transform: rotate(180deg);
 }
 .index-chapter {
 	position: relative;
@@ -152,22 +180,13 @@
 	line-height: 1.45;
 	padding: 0.4rem 0.2rem 0.4rem 0.8rem;
 	border-left: 0;
-}
-.reader-index nav .index-children a[data-outline-depth="3"] {
-	margin-top: 0.55rem;
 	font-weight: 500;
 	color: #d0d5dd;
 }
-.reader-index nav .index-children a:first-child {
-	margin-top: 0;
+.reader-index nav .index-children ol ol {
+	padding-left: 0.9rem;
 }
-.reader-index nav .index-children a[data-outline-depth="4"] {
-	margin-left: 0.9rem;
-	font-weight: 400;
-	color: #aeb7c4;
-}
-.reader-index nav .index-children a[data-outline-depth="5"] {
-	margin-left: 1.8rem;
+.reader-index nav .index-children ol ol a {
 	font-weight: 400;
 	color: #aeb7c4;
 }
@@ -365,39 +384,65 @@
 	white-space: nowrap;
 }
 @media (max-width: 1000px) {
-	[data-reader-structure] .article-contents {
+	[data-reader-structure] .authoring-layout {
 		display: block;
+	}
+	/* Only the outline follows the reader. Timeline, credits, media and
+	   project records remain in the document with or without scripting. */
+	[data-reader-structure] .article-contents {
+		display: contents;
+	}
+	.reader-index {
+		margin: 0 0 1rem;
+	}
+	.reader-index[data-ready] {
 		position: sticky;
 		top: 4.5rem;
 		z-index: 20;
-		margin: 0 0 1.5rem;
-		padding: 0;
-		max-height: none;
 	}
-	[data-reader-structure] .article-contents > :not(.reader-index) {
-		display: none;
-	}
-	.reader-location {
+	.reader-index .reader-location:not([hidden]) {
 		display: flex;
 		gap: 0.7rem;
 		align-items: center;
+		font-size: 0.875rem;
+		min-height: 2.75rem;
+		background-color: #101216;
 	}
 	.reader-location [data-reader-location] {
 		flex: 1;
 		font-weight: 500;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
 	}
 	.reader-index[data-ready] .reader-panel {
 		display: none;
 	}
 	.reader-index.mobile-open .reader-panel {
 		display: block;
+		position: absolute;
+		top: 100%;
+		left: 0;
+		right: 0;
 		background: #15171a;
 		border: 1px solid var(--authoring-line);
-		padding: 1rem;
-		max-height: 65dvh;
+		padding: 0.5rem;
 	}
-	[data-reader-structure] .authoring-layout {
-		display: block;
+	.reader-index.mobile-open .reader-outline {
+		max-height: min(55dvh, max(5rem, 100dvh - 11rem));
+	}
+	.reader-index nav :is(.index-chapter-row, .index-children) a,
+	.reader-index nav [data-index-toggle] {
+		min-height: 2.75rem;
+		padding-block: 0.75rem;
+		font-size: 0.9375rem;
+	}
+	.reader-index nav [data-index-toggle] {
+		width: 2.75rem;
+	}
+	[data-reader-structure] .article-composition :is([id], :focus-visible),
+	[data-reader-structure] .article-contents > :not(.reader-index) {
+		scroll-margin-top: 10rem;
 	}
 }
 @media (max-width: 560px) {
@@ -441,43 +486,20 @@
 	}
 }
 
-/* Keep one scroll surface in the outline; the return controls remain stationary. */
+/* The entire rail shares one scroll surface on desktop. Stacking a second
+   scroll area above long record lists can leave only two links in view. */
 @media (min-width: 1001px) {
 	[data-reader-structure] .article-contents {
-		overflow: visible;
-		max-height: none;
+		overscroll-behavior: contain;
+		scroll-padding: 0.5rem;
 	}
 	.reader-outline {
-		max-height: calc(100dvh - 19rem);
+		overflow: visible;
 	}
 }
-.reader-index nav a {
-	margin-left: 0;
-}
-.spring-study {
-	overflow-anchor: none;
-}
-
-.reader-index {
-	position: relative;
-}
+.spring-study,
 [data-reader-structure] .article-contents {
 	overflow-anchor: none;
-}
-@media (max-width: 1000px) {
-	.reader-index.mobile-open .reader-panel {
-		position: absolute;
-		top: 100%;
-		left: 0;
-		right: 0;
-		max-height: none;
-	}
-	.reader-outline {
-		max-height: min(55dvh, calc(100dvh - 15rem));
-	}
-	[data-reader-structure] :is(h2, h3, h4, h5, [data-gallery], [data-workbench]) {
-		scroll-margin-top: 10rem;
-	}
 }
 
 .spring-study :is(h5, h6) {
@@ -487,10 +509,6 @@
 /* Keep the accessible cell text within the horizontally scrolling matrix. */
 .coverage-cell {
 	position: relative;
-}
-
-.reader-outline::-webkit-scrollbar {
-	display: none;
 }
 
 /* Counts retain their own units; these are complementary views of the program. */
