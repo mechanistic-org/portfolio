@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceSelection": "metadata-legacy-2026-11-22",
+  "sourceSelection": "metadata-about-2026-12-23",
   "site": "eriknorris.com",
   "name": "Erik Norris",
   "person": {
@@ -101,7 +101,7 @@
     },
     "bio/first-motorcycle": {
       "name": "The first motorcycle",
-      "blurb": "Erik split wood and sold it by the cord to buy his first motorcycle, a Honda XL175. His dad and uncles collected it in Vancouver. Back at the farm, he rebuilt it and rode it.",
+      "blurb": "Erik split wood and sold it by the cord to buy his first motorcycle, a Honda XL175. His dad and uncles collected it in Vancouver. Back at the farm, he rebuilt the carburetor, replaced the camshaft and rode the bike.",
       "href": "https://moreplay.com/entries/family-and-the-coast/"
     },
     "bio/menlo-park-exxon": {

@@ -128,7 +128,7 @@ const specs = [
 					text: b.querySelector(".company-name").offsetWidth,
 				}));
 			});
-			assert.equal(logos.length, 8);
+			assert.equal(logos.length, 9);
 			for (const mark of logos) {
 				assert.ok(mark.label.startsWith(mark.company + ", " + mark.count + " project"));
 				assert.ok(mark.logo > 0 && mark.text === 0);
@@ -156,7 +156,7 @@ const specs = [
 				return button.innerText;
 			});
 			assert.match(fallback, /NOON/);
-			return "Eight named filters, the six-color cycle, and a readable missing-logo fallback.";
+			return "Nine named filters, the six-color cycle, and a readable missing-logo fallback.";
 		},
 	],
 	[
@@ -191,10 +191,14 @@ const specs = [
 						key,
 					),
 				);
-				assert.equal(result.shown.includes("weemote"), key === "mechanistic");
+				assert(!result.shown.includes("weemote"));
+				assert.equal(result.shown.includes("frantic-frames"), key === "erik_norris");
 				if (key === "mechanistic") {
 					assert.ok(result.chapters.length > 1);
-					const weemote = await page.$eval('.tile[data-id="weemote"]', (li) => {
+					await page.screenshot({ path: path.join(cacheDirectory, "catalogue-mechanistic.png") });
+				}
+				if (key === "erik_norris") {
+					const independent = await page.$eval('.tile[data-id="frantic-frames"]', (li) => {
 						const section = li.closest(".chapter");
 						return [
 							section.querySelector("h2").textContent,
@@ -202,8 +206,7 @@ const specs = [
 							Boolean(section.querySelector(".chapter-role")),
 						];
 					});
-					assert.deepEqual(weemote, ["Mechanistic", "2010", false]);
-					await page.screenshot({ path: path.join(cacheDirectory, "catalogue-mechanistic.png") });
+					assert.deepEqual(independent, ["Independent", "1992–1993", false]);
 				}
 			}
 			assert.deepEqual(seen.sort(), all.shown.sort());
@@ -235,7 +238,7 @@ const specs = [
 			assert((await state(page)).shown.includes("c24"));
 			return (
 				buttons.length +
-				" companies. Weemote has its own Mechanistic entry and shared filters restore on mobile."
+				" companies. Frantic Frames has its own Independent entry and shared filters restore on mobile."
 			);
 		},
 	],
@@ -276,6 +279,7 @@ const specs = [
 			await page.mouse.move(2, 2);
 			await page.focus("#find");
 			await page.keyboard.press("Tab");
+
 			for (const [key, index] of [
 				["Home", 0],
 				["ArrowRight", 1],
@@ -329,9 +333,26 @@ const specs = [
 						if (!el.getClientRects().length) continue;
 						const rect = el.getBoundingClientRect();
 						const parent = el.parentElement.getBoundingClientRect();
+						let clipped = el.scrollHeight > el.clientHeight + 1;
+						if (el.matches(".plate strong") && getComputedStyle(el).overflowY === "visible") {
+							// Fractional line heights can put glyphs below the last line box.
+							// Check every rendered line against the plate that contains it.
+							const text = document.createRange();
+							text.selectNodeContents(el);
+							const lines = [...text.getClientRects()];
+							clipped =
+								!lines.length ||
+								lines.some(
+									(line) =>
+										line.top < parent.top - 1 ||
+										line.bottom > parent.bottom + 1 ||
+										line.left < parent.left - 1 ||
+										line.right > parent.right + 1,
+								);
+						}
 						if (
 							el.scrollWidth > el.clientWidth + 1 ||
-							el.scrollHeight > el.clientHeight + 1 ||
+							clipped ||
 							rect.top < parent.top - 1 ||
 							rect.bottom > parent.bottom + 1
 						)
@@ -498,6 +519,168 @@ const specs = [
 		},
 	],
 	[
+		"How I Work has one consequence and two source links per comparison, with a handoff to All Projects",
+		async (page) => {
+			await page.setViewport({ ...desktop, deviceScaleFactor: 1 });
+			await page.goto(BASE_URL + "/how-i-work/", { waitUntil: "domcontentloaded" });
+			await page.waitForSelector("work-decisions:defined");
+			assert.equal(await page.$("work-decisions .skill-menu, work-decisions .skill-results"), null);
+			const pairs = await page.$$eval(".decisions-pairs section", (sections) =>
+				sections.map((section) => ({
+					id: section.id,
+					sources: [...section.querySelectorAll("article a")].map((a) => a.pathname + a.hash),
+					outcome: section.querySelector(".decision-outcome p")?.textContent.trim(),
+					next: section.querySelector(".related-skill").href,
+				})),
+			);
+			assert(pairs.length >= 12);
+			assert.equal(new Set(pairs.map((pair) => pair.id)).size, pairs.length);
+			assert.equal(await page.$$eval(".decisions-index a", (links) => links.length), pairs.length);
+			assert.deepEqual(
+				pairs[0].sources.map((link) => link.split("#")[0]),
+				["/projects/d-control/", "/projects/ksystem-120/"],
+			);
+			for (const pair of pairs) {
+				assert.equal(pair.sources.length, 2);
+				assert(pair.outcome && pair.sources.every((url) => /^\/projects\/[^/]+\/#.+/.test(url)));
+				assert.match(pair.next, /\/projects\/\?skill=[a-z]+$/);
+				await page.click('.decisions-index a[href="#' + pair.id + '"]');
+				assert.equal(
+					await page.$eval(".decisions-pairs section:not([inert])", (s) => s.id),
+					pair.id,
+				);
+			}
+			await page.keyboard.press("ArrowRight");
+			assert.equal(
+				await page.$eval(".decisions-pairs section:not([inert])", (s) => s.id),
+				pairs[0].id,
+			);
+			await page.click(".decisions-pairs section:not([inert]) .related-skill");
+			await page.waitForSelector("#catalogue.by-skill[data-ready]");
+			assert.equal(page.url(), pairs[0].next);
+			const catalogue = await page.$$eval(".skill-list a", (links) =>
+				links.map((a) => ({
+					url: a.pathname + a.hash,
+					skills: Object.keys(JSON.parse(a.dataset.order)),
+				})),
+			);
+			for (const pair of pairs) {
+				const skill = new URL(pair.next).searchParams.get("skill");
+				for (const source of pair.sources)
+					assert(
+						catalogue.some((item) => item.url === source && item.skills.includes(skill)),
+						pair.id + " missing " + source + " in " + skill,
+					);
+			}
+			const related = await page.$$eval(".related-decisions [data-skill]", (links) =>
+				links.map((a) => [a.hash.slice(1), a.dataset.skill]),
+			);
+			assert.deepEqual(
+				related,
+				pairs.map((pair) => [pair.id, new URL(pair.next).searchParams.get("skill")]),
+			);
+			await page
+				.goto(BASE_URL + "/how-i-work/#skill-architecture", { waitUntil: "domcontentloaded" })
+				.catch((error) => {
+					if (!error.message.includes("net::ERR_ABORTED")) throw error;
+				});
+			await page.waitForSelector(
+				'#catalogue.by-skill[data-ready] .skill-menu [aria-current][data-skill="architecture"]',
+			);
+			await address(page, "?skill=architecture");
+			return pairs.length + " pairs, reciprocal skill links and legacy bookmark";
+		},
+	],
+	[
+		"By skill shows each curated section in order, counts distinct projects and keeps the colophon separate",
+		async (page) => {
+			await open(page);
+			await page.click(".catalogue-views a:last-child");
+			await page.waitForSelector("#catalogue.by-skill[data-ready]");
+			const ids = await page.$$eval(".skill-menu a", (links) => links.map((a) => a.dataset.skill));
+			assert.equal(ids.length, 10);
+			const inventory = await page.$$eval(".skill-list a", (links) =>
+				links.map((a) => ({ url: a.href, order: JSON.parse(a.dataset.order) })),
+			);
+			assert(inventory.length >= 45);
+			assert(inventory.every((item) => Object.keys(item.order).some((id) => ids.includes(id))));
+			for (const id of ids) {
+				await page.click('.skill-menu a[data-skill="' + id + '"]');
+				await address(page, "?skill=" + id);
+				const expected = inventory
+					.filter((item) => id in item.order)
+					.sort((a, b) => a.order[id] - b.order[id])
+					.map((item) => item.url);
+				const found = await page.$$eval(".skill-list a:not([hidden])", (links) =>
+					links.map((a) => a.href),
+				);
+				assert.deepEqual(found, expected, id);
+				assert.equal(
+					await page.$eval(".skill-menu a[aria-current] span", (s) => Number(s.textContent)),
+					found.length,
+				);
+				const projects = new Set(
+					found.map((url) => new URL(url).pathname).filter((path) => path.startsWith("/projects/")),
+				);
+				assert.equal((await state(page)).shown.length, projects.size);
+				assert.match(
+					await page.$eval(".skill-results header span", (s) => s.textContent),
+					new RegExp("^" + found.length + " examples? · " + projects.size + " projects?$"),
+				);
+			}
+			await open(page, "?skill=dfm");
+			await page.click('.related-decisions a[href="/how-i-work/#standards"]');
+			await page.waitForSelector("work-decisions:defined #standards:not([inert])");
+			await page.evaluate(() => document.activeViewTransition?.finished);
+			await page.waitForFunction(
+				() => {
+					const heading = document.querySelector("#standards h2").getBoundingClientRect();
+					return (
+						heading.top >=
+							document.getElementById("universal-hud").getBoundingClientRect().bottom &&
+						heading.bottom < innerHeight
+					);
+				},
+				{ timeout: 4500 },
+			);
+			return (
+				ids.length +
+				" skills, " +
+				inventory.length +
+				" examples and a visible return to the decision"
+			);
+		},
+	],
+	[
+		"Skill searches combine with company, project type and reset on a phone",
+		async (page) => {
+			await open(page, "?skill=dfm&company=kaleidescape&q=NPI", mobile);
+			assert.deepEqual((await state(page)).shown.sort(), ["cinema-one", "ksystem-120"]);
+			assert.equal(
+				await page.$eval(".skill-list a:not([hidden])", (a) => a.hash),
+				"#building-the-first-units-myself",
+			);
+			await page.click('.tier[data-tier="deep"]');
+			assert((await state(page)).empty);
+			await page.click(".empty button");
+			await address(page, "?skill=dfm");
+			assert.equal((await state(page)).shown.length, 8);
+			await page.select(".skill-select select", "testing");
+			await address(page, "?skill=testing");
+			assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+			await page.click(".catalogue-views a:first-child");
+			await page.waitForSelector("#catalogue:not(.by-skill)[data-ready]");
+			await address(page, "");
+			const restored = await state(page);
+			assert.equal(restored.shown.length, restored.total);
+			await page.type("#find", "DFM");
+			await address(page, "?q=DFM");
+			assert(await page.$('.tile[data-id="d-control"] .tile-evidence:not([hidden])'));
+			assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+			return "NPI, DFM, company, project type, shared address and reset";
+		},
+	],
+	[
 		"Project types filter the catalogue and never hide everything",
 		async (page) => {
 			await open(page);
@@ -634,15 +817,15 @@ const specs = [
 				() => document.querySelector(".preview-media img")?.naturalWidth > 0,
 			);
 			await page.screenshot({ path: path.join(cacheDirectory, "catalogue-preview.png") });
-			await page.hover('[data-mark="weemote"]');
+			await page.hover('[data-mark="frantic-frames"]');
 			await page.waitForFunction(
 				() =>
 					!document.querySelector(".map-preview").hidden &&
-					document.querySelector(".map-preview strong").textContent === "Weemote",
+					document.querySelector(".map-preview strong").textContent === "Frantic Frames",
 			);
 			assert.match(
 				await page.$eval(".map-preview p", (el) => el.textContent),
-				/remote for children/,
+				/inline speed skate frames/,
 			);
 			assert.equal(await page.$(".preview-media img"), null);
 			await page.mouse.move(2, 2);
@@ -691,7 +874,8 @@ const specs = [
 				for (const viewport of [desktop, mobile]) {
 					await plain.setViewport({ ...viewport, deviceScaleFactor: 1 });
 					const response = await plain.goto(BASE_URL + "/projects/", {
-						waitUntil: "domcontentloaded",
+						// The mobile fallback is styled by an external stylesheet.
+						waitUntil: "load",
 					});
 					assert.equal(response.status(), 200);
 					const view = await plain.evaluate(() => {

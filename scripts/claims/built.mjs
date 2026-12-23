@@ -24,7 +24,7 @@ function page(route) {
 }
 for(const use of uses) {
 	const claim=resolveClaim(bundle,use);
-	const route=({method:"how-i-work",resume:"resume",colophon:"colophon"})[use.surface]??`projects/${use.project}`;
+	const route=({method:"projects",resume:"resume",colophon:"colophon"})[use.surface]??`projects/${use.project}`;
 	if(!normalize(visible(page(route))).includes(normalize(claim.text))) throw new Error(`Built claim mismatch: ${use.path}`);
 	const url=new URL(claim.href,"https://eriknorris.com");
 	if(!ids(page(url.pathname.replace(/^\/+|\/+$/g,""))).has(url.hash.slice(1))) throw new Error(`Missing built evidence anchor: ${use.path}`);

@@ -4,11 +4,12 @@ import { hasCareerListing } from "@utils/projectListings.mjs";
 import { getCollection } from "astro:content";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import ConstraintField, { type FieldNode } from "@components/DataViz/ConstraintField";
-import { deriveDomains, blendDomainColors, DOMAINS, INTERSECTIONS } from "@config/domains";
+import { deriveDomains, blendDomainColors } from "@config/domains";
 import { BIO_NODES } from "@config/bio_nodes";
 import { currentSite, SITE_CONFIG } from "@config/site_config";
 import { publishedProjectHome } from "@utils/projectDestination";
 
+import { validateSynopsis } from "../lib/project-synopsis.mjs";
 import { projectPeriod } from "../utils/projectDates";
 export const prerender = true;
 
@@ -60,6 +61,11 @@ const projectNodes: FieldNode[] = projects.flatMap((p) => {
 	// Ownership and delivery differ for retained cases; share the SEO decision.
 	const home = publishedProjectHome(slug, p.data.primary_home ?? "main");
 	const external = home !== currentSite;
+
+	// On C|24, use the project's own account of the work alongside the design credits.
+	const role = slug === "c24" && p.data.synopsis
+		? validateSynopsis(p.data.synopsis).paragraphs.find((part: { id: string }) => part.id === "role")
+		: undefined;
 	const href = external
 		? `https://${SITE_CONFIG[home].domain}/projects/${slug}`
 		: `/projects/${slug}`;
@@ -74,7 +80,7 @@ const projectNodes: FieldNode[] = projects.flatMap((p) => {
 			color: blendDomainColors(domains),
 			href,
 			external,
-			blurb: p.data.description,
+			blurb: role?.text ?? p.data.description,
 			employer: p.data.employer,
 			year: knownYear,
 			period: work.context ? work.period + " · " + work.context : work.period,
@@ -125,6 +131,12 @@ import AboutReading from "@components/biography/AboutReading.astro";
 </section>
 </BaseLayout>
 <style is:global>
+	/* Keep deep links below the sticky site navigation, including on phones. */
+	.biography-reading[data-page="about"] .prose :is(h2, p)[id],
+	.about-page #explore-work {
+		scroll-margin-top: 6rem;
+	}
+
 	/* ---- page shell ---- */
 	.about-page {
 		max-width: 78rem;

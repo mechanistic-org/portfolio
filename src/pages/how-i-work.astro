@@ -1,349 +1,236 @@
 ---
-/**
- * /how-i-work — the method pillar.
- *
- * Ruled a NEW PILLAR (operator, 2026-07-29), not a colophon rewrite: domain
- * expertise and areas of experience, rendered with the same constraint-field
- * instrument as /about and populated with how-I-work examples. The colophon
- * remains available as a source and as the "how the site works" surface; it is
- * not this page.
- *
- * The argument this page makes: a competencies list is a set of assertions
- * nobody can check. Here every capability ships with one concrete instance and
- * a link to the page documenting it. Claim and evidence travel together.
- *
- * DRAFT STATUS: prose and node selection are agent-assembled from verified
- * corpus numbers (see the sourcing rule in src/config/method_nodes.ts) and
- * require operator ratification before this is treated as settled copy.
- */
 import BaseLayout from "@layouts/BaseLayout.astro";
-import ConstraintField, { type FieldNode } from "@components/DataViz/ConstraintField";
-import { DOMAINS, blendDomainColors } from "@config/domains";
-import { METHOD_NODES, PRACTICES } from "@config/method_nodes";
+import { getAssetUrl } from "@utils/assets";
+import { skills } from "@/data/skillEvidence";
+import { comparisons } from "@/data/workDecisions";
+import "@/styles/how-i-work.css";
 
 export const prerender = true;
 
-const fieldNodes: FieldNode[] = METHOD_NODES.map((node) => ({
-	id: node.id,
-	name: node.name,
-	kind: "bio",
-	domains: node.domains,
-	value: node.value,
-	color: blendDomainColors(node.domains),
-	href: node.href,
-	blurb: node.blurb,
-}));
-
-const byPractice = PRACTICES.map((practice) => ({
-	...practice,
-	nodes: METHOD_NODES.filter((node) => node.practice === practice.id),
-}));
+const skillNames = new Map(skills.map(({ id, label }) => [id, label]));
+const number = (n: number) => String(n).padStart(2, "0");
 ---
 
 <BaseLayout
-	title="How I Work"
-	description="The method behind thirty years of shipped hardware: domain expertise and areas of experience, each one attached to a documented instance rather than asserted."
+	title="How I work | Erik Norris"
+	description="Compare engineering decisions across products and see how the work changed a drawing, a factory check, a test or the next build."
 >
-	<article class="method-page">
-		<header class="method-hero site-container">
-			<p class="method-eyebrow">/// How I Work</p>
-			<h1>How the engineering decisions get made.</h1>
-			<p class="method-lede">
-				Start with the physical constraint, test the complete assembly, and carry the decision into
-				the drawing, supplier process and service plan. These examples connect that method to the
-				parts, tests and decisions documented in the project accounts.
-			</p>
-		</header>
-
-		<section class="method-field" aria-labelledby="method-field-heading">
-			<h2 id="method-field-heading" class="sr-only">The method field</h2>
-			{
-				/* client:load for the same reason as /about — the island renders with
-			    `display: contents`, so client:visible never fires. */
-			}
-			<ConstraintField client:load nodes={fieldNodes} />
-			<p class="method-field-caption site-container">
-				{METHOD_NODES.length} practices · hover to identify · click to open the evidence
-			</p>
-		</section>
-
-		<section class="method-domains site-container" aria-label="Domains">
-			{
-				DOMAINS.map((domain) => (
-					<div class="method-domain">
-						<span class="method-domain-swatch" style={`--swatch:${domain.color}`} />
-						<div>
-							<h3>{domain.label}</h3>
-							<p class="method-domain-sub">{domain.subtitle}</p>
-							<p class="method-domain-blurb">{domain.blurb}</p>
-						</div>
-					</div>
-				))
-			}
-		</section>
-
-		<section class="method-practices site-container" aria-label="Practices">
-			{
-				byPractice.map((practice) => (
-					<div class="method-practice">
-						<header class="method-practice-head">
-							<h2>{practice.label}</h2>
-							<p class="method-practice-line">{practice.line}</p>
-						</header>
-						<ul class="method-list">
-							{practice.nodes.map((node) => (
-								<li class="method-item">
-									<h3>
-										<a href={node.href}>{node.name}</a>
-									</h3>
-									<p>{node.blurb}</p>
-									<a class="method-evidence" href={node.href}>
-										Evidence: {node.evidence} <span aria-hidden="true">→</span>
-									</a>
-								</li>
-							))}
-						</ul>
-					</div>
-				))
-			}
-		</section>
-
-		<section class="method-close site-container">
-			<h2>The part that is not on the résumé</h2>
-			<p>
-				A useful engineering record lets the next person see what was changed, why it was changed,
-				and what still needs testing. That means keeping the supplier's process, the drawing
-				revision and the inspection decision connected as the hardware evolves.
-			</p>
-			<p>
-				The <a href="/colophon/">colophon</a> documents how I apply that discipline to this site,
-				including the build process and the changes made when a summary outgrows its evidence.
-			</p>
-			<a class="method-cta" href="/contact/"
-				>Tell me what's breaking <span aria-hidden="true">→</span></a
+	<work-decisions>
+		<header class="decisions-head">
+			<h1>How I work</h1>
+			<a class="more-skills" href="/projects/?skill=architecture"
+				>Find work by skill <span aria-hidden="true">→</span></a
 			>
-		</section>
-	</article>
+			<div class="decisions-controls" role="group" aria-label="Browse questions">
+				<button
+					type="button"
+					aria-label="Previous question"
+					title="Previous question (←)"
+					data-step="-1"
+				>
+					<svg aria-hidden="true" viewBox="0 0 20 20"><path d="M18 10H3M9 3l-7 7 7 7"></path></svg>
+				</button>
+				<span class="decisions-count" aria-hidden="true"
+					><b>01</b> / {number(comparisons.length)}</span
+				>
+				<button type="button" aria-label="Next question" title="Next question (→)" data-step="1">
+					<svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 10H17M11 3l7 7-7 7"></path></svg>
+				</button>
+			</div>
+			<span role="status" class="sr-only"></span>
+		</header>
+		<select aria-label="Jump to a question">
+			{
+				comparisons.map(({ id, topic }, i) => (
+					<option value={id}>
+						{number(i + 1)} / {topic}
+					</option>
+				))
+			}
+		</select>
+
+		<div class="decisions-pairs">
+			{
+				comparisons.map(({ id, question, answers, skill, consequence }, i) => (
+					<section id={id} aria-labelledby={`question-${id}`}>
+						<h2 id={`question-${id}`}>{question}</h2>
+						<div class="decisions-answers">
+							{answers.map((answer) => (
+								<article>
+									<figure>
+										<div class="decisions-photo" data-frame={answer.framing}>
+											<img
+												src={getAssetUrl(answer.image)}
+												alt={answer.alt}
+												fetchpriority={i === 0 ? "high" : "low"}
+											/>
+											{answer.framing === "dimensions" && (
+												<div class="hole-heights" aria-hidden="true">
+													<span>Base 1.212″</span>
+													<span>Tray 1.082″</span>
+												</div>
+											)}
+										</div>
+										<figcaption>
+											<b>{answer.project}</b> <span>/</span> {answer.company}
+										</figcaption>
+									</figure>
+									<h3>{answer.title}</h3>
+									<p>{answer.body}</p>
+									<a class="decisions-link" href={answer.href}>
+										{answer.link}
+										<svg aria-hidden="true" viewBox="0 0 20 20">
+											<path d="M2 10H17M11 3l7 7-7 7" />
+										</svg>
+									</a>
+								</article>
+							))}
+						</div>
+						<div class="decision-outcome">
+							<h3>{consequence.title}</h3>
+							<p>
+								{consequence.body}{" "}
+								{consequence.href && (
+									<a href={consequence.href}>
+										{consequence.link} <span aria-hidden="true">→</span>
+									</a>
+								)}
+							</p>
+							<a class="related-skill" href={`/projects/?skill=${skill}`}>
+								<span>Browse by skill</span>
+								{skillNames.get(skill)} <span aria-hidden="true">→</span>
+							</a>
+						</div>
+					</section>
+				))
+			}
+		</div>
+
+		<nav
+			class="decisions-index"
+			style={{ "--rows": Math.ceil(comparisons.length / 2) }}
+			aria-label="All questions"
+		>
+			{
+				comparisons.map(({ id, question }, i) => (
+					<a href={`#${id}`}>
+						<span>{number(i + 1)}</span>
+						{question}
+					</a>
+				))
+			}
+		</nav>
+
+		<div class="decisions-more">
+			<a class="decisions-link" href="/contact/">
+				Tell me what’s breaking
+				<svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 10H17M11 3l7 7-7 7"></path></svg>
+			</a>
+		</div>
+	</work-decisions>
 </BaseLayout>
 
-<style>
-	.method-page {
-		padding-block: clamp(4rem, 12vh, 7rem) 5rem;
-		display: flex;
-		flex-direction: column;
-		gap: clamp(3rem, 8vh, 5rem);
-	}
+<script>
+	class WorkDecisions extends HTMLElement {
+		private events = new AbortController();
 
-	.method-eyebrow {
-		font-family: var(--font-mono);
-		font-size: 0.75rem;
-		letter-spacing: 0.18em;
-		text-transform: uppercase;
-		color: var(--color-primary-500);
-		margin-bottom: 1rem;
-	}
+		connectedCallback() {
+			if (this.events.signal.aborted) this.events = new AbortController();
+			const { signal } = this.events;
+			const pairView = this.querySelector<HTMLElement>(".decisions-pairs")!;
+			const pairs = [...pairView.querySelectorAll<HTMLElement>("section")];
+			const picker = this.querySelector("select")!;
+			const current = this.querySelector(".decisions-count b")!;
+			const status = this.querySelector('[role="status"]')!;
+			const links = this.querySelectorAll<HTMLAnchorElement>(".decisions-index a");
+			let selected = 0;
 
-	.method-hero h1 {
-		font-family: var(--font-header);
-		font-size: clamp(2rem, 5.5vw, 3.75rem);
-		line-height: 1.05;
-		text-transform: uppercase;
-		max-width: 22ch;
-		margin-bottom: 1.5rem;
-	}
+			const show = () => {
+				const id = location.hash.slice(1);
+				// Bookmarks from the earlier skill browser belong in All Projects.
+				if (location.pathname !== "/how-i-work/" && location.pathname !== "/how-i-work") return;
+				if (id === "weights" || id === "skills" || id.startsWith("skill-")) {
+					const skill =
+						id === "weights" ? "testing" : id === "skills" ? "architecture" : id.slice(6);
+					location.replace("/projects/?skill=" + encodeURIComponent(skill));
+					return;
+				}
+				selected = Math.max(
+					0,
+					pairs.findIndex((pair) => pair.id === id),
+				);
+				pairs.forEach((pair, index) => {
+					pair.inert = index !== selected;
+					if (index === selected) links[index].setAttribute("aria-current", "location");
+					else links[index].removeAttribute("aria-current");
+				});
+				current.textContent = String(selected + 1).padStart(2, "0");
+				picker.selectedIndex = selected;
+				status.textContent = `Question ${selected + 1} of ${pairs.length}. ${pairs[selected].querySelector("h2")!.textContent}`;
+			};
+			const choose = (id: string) => {
+				if (location.hash !== "#" + id) {
+					history.pushState(history.state, "", "#" + id);
+					show();
+				}
+				if (this.getBoundingClientRect().top < 0) this.scrollIntoView({ block: "start" });
+			};
+			const step = (offset: number) =>
+				choose(pairs[(selected + offset + pairs.length) % pairs.length].id);
+			this.querySelectorAll<HTMLButtonElement>("button[data-step]").forEach((button) => {
+				button.addEventListener("click", () => step(Number(button.dataset.step)), { signal });
+			});
+			links.forEach((link) => {
+				link.addEventListener(
+					"click",
+					(event) => {
+						if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+						event.preventDefault();
+						choose(link.hash.slice(1));
+					},
+					{ signal },
+				);
+			});
+			picker.addEventListener("change", () => choose(picker.value), { signal });
+			document.addEventListener(
+				"keydown",
+				(event) => {
+					if (
+						event.defaultPrevented ||
+						event.altKey ||
+						event.ctrlKey ||
+						event.metaKey ||
+						event.shiftKey ||
+						(event.key !== "ArrowLeft" && event.key !== "ArrowRight") ||
+						!(event.target instanceof Element) ||
+						(event.target !== document.body && !this.contains(event.target)) ||
+						event.target.closest("input, select, textarea, details, [contenteditable]") ||
+						document.querySelector("dialog[open]") ||
+						pairView.getBoundingClientRect().bottom < 70
+					)
+						return;
+					event.preventDefault();
+					step(event.key === "ArrowLeft" ? -1 : 1);
+				},
+				{ signal },
+			);
+			// During an Astro swap the element connects before the address changes.
+			// On a first visit the browser can follow the fragment before the
+			// stacked sections collapse. Keep the selected question in view.
+			const openQuestion = () => {
+				show();
+				if (location.hash === "#" + pairs[selected].id && pairView.getBoundingClientRect().top < 69)
+					this.scrollIntoView({ block: "start", behavior: "instant" });
+			};
+			document.addEventListener("astro:page-load", openQuestion, { signal });
+			window.addEventListener("hashchange", show, { signal });
+			openQuestion();
+		}
 
-	.method-lede {
-		max-width: 62ch;
-		font-size: clamp(1rem, 1.4vw, 1.125rem);
-		line-height: 1.7;
-		color: var(--color-base-400, #9ca3af);
-	}
-
-	.method-field-caption {
-		margin-top: 1rem;
-		font-family: var(--font-mono);
-		font-size: 0.6875rem;
-		letter-spacing: 0.16em;
-		text-transform: uppercase;
-		color: var(--color-base-600, #4b5563);
-	}
-
-	.method-domains {
-		display: grid;
-		gap: 1.75rem;
-		grid-template-columns: 1fr;
-	}
-
-	@media (min-width: 768px) {
-		.method-domains {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+		disconnectedCallback() {
+			this.events.abort();
 		}
 	}
 
-	.method-domain {
-		display: flex;
-		gap: 0.9rem;
-		align-items: flex-start;
-	}
-
-	.method-domain-swatch {
-		width: 0.75rem;
-		height: 0.75rem;
-		margin-top: 0.35rem;
-		flex: none;
-		border-radius: 2px;
-		background: var(--swatch);
-	}
-
-	.method-domain h3 {
-		font-family: var(--font-header);
-		font-size: 1.125rem;
-		text-transform: uppercase;
-		letter-spacing: 0.04em;
-	}
-
-	.method-domain-sub {
-		font-family: var(--font-mono);
-		font-size: 0.6875rem;
-		letter-spacing: 0.12em;
-		text-transform: uppercase;
-		color: var(--color-base-600, #4b5563);
-		margin-top: 0.15rem;
-	}
-
-	.method-domain-blurb {
-		margin-top: 0.5rem;
-		font-size: 0.875rem;
-		line-height: 1.65;
-		color: var(--color-base-400, #9ca3af);
-	}
-
-	.method-practices {
-		display: flex;
-		flex-direction: column;
-		gap: 3.5rem;
-	}
-
-	.method-practice-head {
-		border-top: 1px solid rgb(255 255 255 / 0.12);
-		padding-top: 1.25rem;
-		margin-bottom: 1.75rem;
-	}
-
-	.method-practice-head h2 {
-		font-family: var(--font-header);
-		font-size: clamp(1.5rem, 3vw, 2.25rem);
-		text-transform: uppercase;
-	}
-
-	.method-practice-line {
-		margin-top: 0.4rem;
-		font-family: var(--font-mono);
-		font-size: 0.8125rem;
-		color: var(--color-primary-500);
-	}
-
-	.method-list {
-		display: grid;
-		gap: 2rem;
-		grid-template-columns: 1fr;
-		list-style: none;
-		padding: 0;
-	}
-
-	@media (min-width: 768px) {
-		.method-list {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-	}
-
-	.method-item h3 {
-		font-size: 1rem;
-		font-weight: 700;
-		margin-bottom: 0.5rem;
-	}
-
-	.method-item h3 a {
-		color: inherit;
-		text-decoration: none;
-	}
-
-	.method-item h3 a:hover,
-	.method-item h3 a:focus-visible {
-		color: var(--color-primary-500);
-	}
-
-	.method-item p {
-		font-size: 0.9375rem;
-		line-height: 1.7;
-		color: var(--color-base-400, #9ca3af);
-	}
-
-	.method-evidence {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.35rem;
-		margin-top: 0.65rem;
-		font-family: var(--font-mono);
-		font-size: 0.6875rem;
-		letter-spacing: 0.12em;
-		text-transform: uppercase;
-		color: var(--color-base-600, #4b5563);
-		text-decoration: none;
-		transition: color 0.2s ease;
-	}
-
-	.method-evidence:hover,
-	.method-evidence:focus-visible {
-		color: var(--color-primary-500);
-	}
-
-	.method-close {
-		border-top: 1px solid rgb(255 255 255 / 0.12);
-		padding-top: 2rem;
-		max-width: 68ch;
-	}
-
-	.method-close h2 {
-		font-family: var(--font-header);
-		font-size: clamp(1.5rem, 3vw, 2.25rem);
-		text-transform: uppercase;
-		margin-bottom: 1rem;
-	}
-
-	.method-close p {
-		font-size: 1rem;
-		line-height: 1.75;
-		color: var(--color-base-400, #9ca3af);
-		margin-bottom: 1.25rem;
-	}
-
-	.method-close a {
-		color: var(--color-primary-500);
-	}
-
-	.method-cta {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.5rem;
-		margin-top: 0.5rem;
-		font-family: var(--font-mono);
-		font-size: 0.8125rem;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
-		text-decoration: none;
-		transition: gap 0.2s ease;
-	}
-
-	.method-cta:hover,
-	.method-cta:focus-visible {
-		gap: 1rem;
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.method-evidence,
-		.method-cta {
-			transition: none;
-		}
-	}
-</style>
+	if (!customElements.get("work-decisions")) customElements.define("work-decisions", WorkDecisions);
+</script>

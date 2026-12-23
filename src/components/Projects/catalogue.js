@@ -25,6 +25,19 @@ function mountCatalogue(root) {
 	const empty = $(".empty");
 	const companyButtons = [...root.querySelectorAll(".companies button")];
 	const company = $(".company-select select");
+	const skill = $(".skill-select select");
+	const [companyView, skillView] = root.querySelectorAll(".catalogue-views a");
+	const menu = $(".skill-menu");
+	const choices = [...menu.querySelectorAll("a")];
+	const results = $(".skill-results");
+	const list = $(".skill-list");
+	const related = [...results.querySelectorAll(".related-decisions [data-skill]")];
+	const examples = [...list.children].map((el) => ({
+		el,
+		tile: tileById.get(el.dataset.project),
+		order: JSON.parse(el.dataset.order),
+		terms: fold(el.dataset.terms),
+	}));
 	const copy = $(".copy-link");
 	const preview = $(".map-preview");
 	const tierButtons = [...root.querySelectorAll(".tier")];
@@ -70,6 +83,33 @@ function mountCatalogue(root) {
 	let query = params.get("q") ?? "";
 	company.value = params.get("company") ?? "";
 	if (company.selectedIndex < 0) company.value = "";
+	skill.value = params.get("skill") ?? "";
+	if (skill.selectedIndex < 0) skill.value = "";
+	const bySkill = Boolean(skill.value);
+	root.classList.toggle("by-skill", bySkill);
+	if (bySkill) companyView.removeAttribute("aria-current");
+	(bySkill ? skillView : companyView).setAttribute("aria-current", "page");
+	menu.hidden = results.hidden = !bySkill;
+	if (bySkill) {
+		list.after(empty);
+		empty.querySelector(".no-match").textContent = "No matching examples";
+		for (const option of company.options) option.textContent = option.dataset.name;
+		for (const button of tierButtons)
+			button.lastElementChild.textContent =
+				button.dataset.tier === "deep" ? "Deep dives" : "Project notes";
+		empty.querySelector("button").textContent = "Clear filters";
+		input.placeholder = "Search";
+	} else {
+		// One source of links. Company searches reveal the same examples inline.
+		for (const { el, tile } of examples) {
+			if (tile) {
+				el.className = "tile-evidence";
+				for (const media of el.querySelectorAll("img,svg,.skill-project,.skill-monogram"))
+					media.remove();
+				tile.append(el);
+			} else empty.before(el);
+		}
+	}
 	const only = params.get("show") ?? params.get("type");
 	const tiers = { deep: only !== "notes" && only !== "note", note: only !== "deep" };
 	input.value = query;
@@ -83,22 +123,70 @@ function mountCatalogue(root) {
 		span.textContent = shown === all ? `${all} ${noun}` : `${shown} of ${all} ${noun}`;
 	}
 
+	function resultsSummary(n, projects) {
+		return `${n} ${n === 1 ? "example" : "examples"} · ${projects} ${projects === 1 ? "project" : "projects"}`;
+	}
 	function apply() {
 		let shown = 0;
 		const words = fold(query).split(/\s+/).filter(Boolean);
+		const includesTile = (tile) =>
+			tiers[tile.dataset.tier] && (!company.value || tile.dataset.company === company.value);
+		const matched = new Set();
+		const counts = new Map();
+		const active = [];
+		// Each word must match this example or its project. Never combine two
+		// different pieces of evidence to manufacture a search result.
+		for (const item of examples) {
+			const { el, tile, terms, order } = item;
+			const eligible = tile ? includesTile(tile) : !company.value && tiers.deep && tiers.note;
+			const found =
+				eligible &&
+				words.every((word) => terms.includes(word) || tile?.dataset.terms.includes(word));
+			if (found) {
+				for (const id of Object.keys(order)) counts.set(id, (counts.get(id) || 0) + 1);
+			}
+			const relevant = bySkill
+				? Object.hasOwn(order, skill.value)
+				: words.some(
+						(word) =>
+							terms.includes(word) &&
+							(word.length >= 3 || (tile && !tile.dataset.terms.includes(word))),
+					);
+			el.hidden = !found || !relevant;
+			if (!el.hidden) {
+				active.push(item);
+				if (tile) matched.add(tile);
+			}
+		}
+		if (bySkill) {
+			active.sort((a, b) => a.order[skill.value] - b.order[skill.value]);
+			list.append(...active.map((item) => item.el));
+			results.querySelector("h2").textContent = skill.selectedOptions[0].textContent;
+			results.querySelector("header span").textContent = resultsSummary(
+				active.length,
+				matched.size,
+			);
+			for (const choice of choices) {
+				const id = choice.dataset.skill;
+				choice.querySelector("span").textContent = counts.get(id) || 0;
+				if (id === skill.value) choice.setAttribute("aria-current", "location");
+				else choice.removeAttribute("aria-current");
+			}
+			for (const link of related) link.hidden = link.dataset.skill !== skill.value;
+		}
 		for (const li of tiles) {
 			const match =
-				tiers[li.dataset.tier] &&
-				(!company.value || li.dataset.company === company.value) &&
-				words.every((word) => li.dataset.terms.includes(word));
+				matched.has(li) ||
+				(!bySkill && includesTile(li) && words.every((word) => li.dataset.terms.includes(word)));
 			li.hidden = !match;
 			pipById.get(li.dataset.id)?.el.classList.toggle("out", !match);
 			if (match) shown++;
 		}
+		root.classList.toggle("evidence-mode", !bySkill && matched.size > 0);
 		for (const chapter of chapters) {
 			const open = [...chapter.querySelectorAll(".tile:not([hidden])")];
 			const deep = open.filter((li) => li.dataset.tier === "deep").length;
-			chapter.hidden = !open.length;
+			chapter.hidden = bySkill || !open.length;
 			count(chapter.querySelector(".count-deep"), deep, "deep dive", "deep dives");
 			count(
 				chapter.querySelector(".count-note"),
@@ -112,28 +200,48 @@ function mountCatalogue(root) {
 		for (const button of companyButtons)
 			button.setAttribute("aria-pressed", String(button.dataset.company === company.value));
 		const searching = Boolean(query.trim());
-		tally.textContent = searching ? `${shown} of ${total}` : "";
-		announce.textContent =
-			shown < total ? `${shown} of ${total} projects shown` : `${total} projects`;
-		empty.hidden = shown > 0;
-		empty.querySelector("span").hidden = !searching;
+		tally.textContent = searching && !bySkill ? `${shown} of ${total}` : "";
+		announce.textContent = bySkill
+			? resultsSummary(active.length, matched.size)
+			: shown < total
+				? `${shown} of ${total} projects shown`
+				: `${total} projects`;
+		empty.hidden = active.length > 0 || shown > 0;
+		empty.querySelector(".empty-query").hidden = !searching;
 		empty.querySelector("q").textContent = query.trim();
 		const url = new URL(location.href);
 		url.searchParams.delete("type");
 		url.searchParams.delete("sort");
 		if (company.value) url.searchParams.set("company", company.value);
 		else url.searchParams.delete("company");
+		if (skill.value) url.searchParams.set("skill", skill.value);
+		else url.searchParams.delete("skill");
 		if (searching) url.searchParams.set("q", query.trim());
 		else url.searchParams.delete("q");
 		const show = tiers.deep && tiers.note ? "" : tiers.deep ? "deep" : "notes";
 		if (show) url.searchParams.set("show", show);
 		else url.searchParams.delete("show");
+		const viewUrl = new URL(url);
+		viewUrl.hash = "";
+		viewUrl.searchParams.delete("skill");
+		companyView.href = viewUrl.href;
+		for (const choice of choices) {
+			viewUrl.searchParams.set("skill", choice.dataset.skill);
+			choice.href = viewUrl.href;
+		}
+		const firstChoice = choices.find((choice) => counts.has(choice.dataset.skill)) ?? choices[0];
+		skillView.href = bySkill ? url.href : firstChoice.href;
 		if (url.href !== location.href) history.replaceState(history.state, "", url);
 		clearHover();
 	}
 
 	// Keep the first result in view when a search shortens the page.
 	function reveal() {
+		if (bySkill) {
+			if (root.getBoundingClientRect().top < 0)
+				root.scrollIntoView({ block: "start", behavior: "instant" });
+			return;
+		}
 		const first = chapters.find((chapter) => !chapter.hidden) ?? empty;
 		const line = parseFloat(getComputedStyle(root).getPropertyValue("--stuck")) || 0;
 		const top = first.getBoundingClientRect().top;
@@ -153,7 +261,7 @@ function mountCatalogue(root) {
 	on(document, "pointerleave", () => (filterPointer = null));
 	on(window, "blur", () => (filterPointer = null));
 	function animate(update) {
-		if (animating || !document.startViewTransition || reduced.matches) return update();
+		if (bySkill || animating || !document.startViewTransition || reduced.matches) return update();
 		const named = [];
 		for (const li of tiles) {
 			if (li.hidden) continue;
@@ -209,10 +317,12 @@ function mountCatalogue(root) {
 			clearTimeout(typingTimer);
 			query = input.value;
 			apply();
-			const first = tiles.find((li) => !li.hidden);
+			const first = bySkill
+				? $(".skill-list a:not([hidden])")
+				: (tiles.find((li) => !li.hidden)?.querySelector("a") ?? $(".skill-example:not([hidden])"));
 			if (!first) return;
 			event.preventDefault();
-			first.querySelector("a").focus({ preventScroll: true });
+			first.focus({ preventScroll: true });
 			first.scrollIntoView({ block: "center", behavior: motion() });
 		}
 	});
@@ -234,16 +344,24 @@ function mountCatalogue(root) {
 			} else tiers[tier] = !tiers[tier];
 			animate(apply);
 		});
-	const filterCompany = () =>
+	const filterSelection = () =>
 		animate(() => {
 			apply();
 			reveal();
 		});
-	on(company, "change", filterCompany);
+	on(company, "change", filterSelection);
+	on(skill, "change", filterSelection);
+	for (const choice of choices)
+		on(choice, "click", (event) => {
+			if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+			event.preventDefault();
+			skill.value = choice.dataset.skill;
+			filterSelection();
+		});
 	for (const button of companyButtons)
 		on(button, "click", () => {
 			company.value = button.dataset.company === company.value ? "" : button.dataset.company;
-			filterCompany();
+			filterSelection();
 		});
 	let copiedTimer = 0;
 	on(copy, "click", async () => {
@@ -272,6 +390,7 @@ function mountCatalogue(root) {
 	let size = 7;
 	let width = 0;
 	function layout() {
+		const keyboardPreview = !preview.hidden && layer.contains(document.activeElement);
 		clearHover();
 		width = map.clientWidth;
 		const height = map.clientHeight;
@@ -317,6 +436,7 @@ function mountCatalogue(root) {
 		}
 		measure();
 		frame();
+		if (keyboardPreview) inspect(pipOf(document.activeElement), true);
 	}
 
 	// The frame on the map spans the projects currently on screen.
@@ -430,7 +550,9 @@ function mountCatalogue(root) {
 			d.deep ? "Deep dive" : "Project note",
 		].join(" · ");
 		preview.querySelector("p").textContent =
-			d.tile.querySelector(".hook, .gist span")?.textContent || "";
+			d.tile.querySelector(".tile-evidence:not([hidden]) strong")?.textContent ||
+			d.tile.querySelector(".hook, .gist span")?.textContent ||
+			"";
 		tip.hidden = true;
 		preview.hidden = false;
 		const half = preview.offsetWidth / 2;
@@ -471,7 +593,9 @@ function mountCatalogue(root) {
 		const next = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: pips.length - 1 }[event.key];
 		if (next === undefined) return;
 		event.preventDefault();
-		pips[next]?.el.focus({ preventScroll: true });
+		const destination = pips[next];
+		if (destination?.el === document.activeElement) inspect(destination, true);
+		else destination?.el.focus({ preventScroll: true });
 	});
 
 	// A chapter's card picks out its projects on the map.
@@ -504,6 +628,10 @@ function mountCatalogue(root) {
 			return;
 		}
 		const frame = img.closest(".frame");
+		if (img.closest(".skill-example,.tile-evidence")) {
+			img.hidden = true;
+			return;
+		}
 		if (!frame) {
 			img.parentElement.hidden = true;
 			img.remove();

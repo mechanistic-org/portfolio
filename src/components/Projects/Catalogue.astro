@@ -1,8 +1,11 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { Icon } from "astro-icon/components";
+import { getAssetUrl } from "@utils/assets";
+import { comparisons } from "@/data/workDecisions";
 import CompanyMark from "../CompanyMark.astro";
 import { catalogue } from "./catalogueModel";
+import { catalogueEvidence, skills } from "@/data/skillEvidence";
 import "../../styles/catalogue.css";
 
 interface Props {
@@ -17,6 +20,10 @@ let eager = 4;
 <div id="catalogue" class="catalogue">
 	<header class="catalogue-head">
 		<h1>All projects</h1>
+		<nav class="catalogue-views" aria-label="Browse projects">
+			<a href="/projects/" aria-current="page">By company</a>
+			<a href={`/projects/?skill=${skills[0].id}`}>By skill</a>
+		</nav>
 		<p class="lede sr-only">
 			{model.total} projects across {model.companies.length} companies. Deep dives are full engineering
 			accounts. Project notes are shorter records.
@@ -62,7 +69,7 @@ let eager = 4;
 	<div class="rail" data-pagefind-ignore>
 		<div class="tools">
 			<label class="find">
-				<span class="sr-only">Search projects</span>
+				<span class="sr-only">Search projects or skills</span>
 				<svg
 					aria-hidden="true"
 					viewBox="0 0 20 20"
@@ -74,7 +81,7 @@ let eager = 4;
 				<input
 					id="find"
 					type="search"
-					placeholder="Search projects"
+					placeholder="Search work or skills"
 					autocomplete="off"
 					spellcheck="false"
 					enterkeyhint="search"
@@ -85,14 +92,21 @@ let eager = 4;
 			</label>
 			<label class="company-select">
 				<select aria-label="Filter by company">
-					<option value="">All companies ({model.total})</option>
+					<option value="" data-name="All companies">All companies ({model.total})</option>
 					{
 						model.companies.map(({ key, name, count }) => (
-							<option value={key}>
+							<option value={key} data-name={name}>
 								{name} ({count})
 							</option>
 						))
 					}
+				</select>
+				<Icon name="tabler:chevron-down" aria-hidden="true" />
+			</label>
+			<label class="skill-select">
+				<select aria-label="Filter by skill">
+					<option value="" disabled hidden>Choose a skill</option>
+					{skills.map(({ id, label }) => <option value={id}>{label}</option>)}
 				</select>
 				<Icon name="tabler:chevron-down" aria-hidden="true" />
 			</label>
@@ -138,8 +152,65 @@ let eager = 4;
 			</div>
 		</div>
 	</div>
+	<nav class="skill-menu" hidden aria-label="Skills" data-pagefind-ignore>
+		<div class="skill-labels"><span>Skill</span><span>Examples</span></div>
+		{
+			skills.map(({ id, label, examples }) => (
+				<a href={`/projects/?skill=${id}`} data-skill={id}>
+					{label}
+					<span>{examples.length}</span>
+				</a>
+			))
+		}
+	</nav>
+	<section class="skill-results" hidden aria-labelledby="skill-heading">
+		<header><h2 id="skill-heading">{skills[0].label}</h2><span></span></header>
+		<div class="skill-list">
+			{
+				catalogueEvidence.map((item) => (
+					<a
+						class="skill-example"
+						href={item.href}
+						data-project={item.id}
+						data-order={JSON.stringify(item.order)}
+						data-terms={item.terms}
+					>
+						{item.image ? (
+							<img src={getAssetUrl(item.image)} alt="" loading="lazy" decoding="async" />
+						) : (
+							<span class="skill-monogram" aria-hidden="true">
+								{item.project}
+							</span>
+						)}
+						<div>
+							<p class="skill-project">
+								{item.project} <span>/</span> {item.company}
+							</p>
+							<strong>{item.finding}</strong>
+							<span class="example-detail">{item.detail}</span>
+						</div>
+						<svg aria-hidden="true" viewBox="0 0 20 20">
+							<path d="M2 10H17M11 3l7 7-7 7" />
+						</svg>
+					</a>
+				))
+			}
+		</div>
+		<nav class="related-decisions" aria-label="Related decisions">
+			<a href="/how-i-work/">How I work <span aria-hidden="true">→</span></a>
+			{
+				comparisons.map(({ skill, question, id }) => (
+					<a href={`/how-i-work/#${id}`} data-skill={skill} hidden>
+						{question} <span aria-hidden="true">→</span>
+					</a>
+				))
+			}
+		</nav>
+	</section>
 	<p class="empty" hidden>
-		No matching projects<span> for <q></q></span>. <button type="button">Show all projects</button>
+		<span class="no-match">No matching projects</span><span class="empty-query"> for <q></q></span>. <button
+			type="button">Show all projects</button
+		>
 	</p>
 	{
 		model.chapters.map((chapter) => (

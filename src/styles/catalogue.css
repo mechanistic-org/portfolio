@@ -17,7 +17,7 @@ body:has(.catalogue) #universal-hud {
 	--pad: clamp(20px, 4vw, 96px);
 	--nav: 69px;
 	--stuck: 132px;
-	--side: clamp(200px, 14vw, 260px);
+	--side: clamp(216px, 15vw, 260px);
 	--gutter: clamp(24px, 3vw, 56px);
 	--gap: clamp(10px, 0.85vw, 16px);
 	--rowgap: clamp(14px, 1.25vw, 22px);
@@ -78,7 +78,7 @@ body:has(.catalogue) #universal-hud {
 	font-size: 15px;
 }
 .copy-link svg,
-.company-select svg {
+:is(.company-select, .skill-select) svg {
 	width: 17px;
 	height: 17px;
 	flex: none;
@@ -128,9 +128,17 @@ body:has(.catalogue) #universal-hud {
 }
 .company-select {
 	display: none;
+}
+.company-select,
+.skill-select {
+	min-width: 0;
 	position: relative;
 }
-.company-select select {
+.skill-select {
+	display: flex;
+	align-items: center;
+}
+:is(.company-select, .skill-select) select {
 	appearance: none;
 	color-scheme: dark;
 	cursor: pointer;
@@ -140,12 +148,33 @@ body:has(.catalogue) #universal-hud {
 	font-size: 15px;
 	background: none;
 	padding-right: 20px;
+	text-overflow: ellipsis;
 }
-.company-select svg {
+:is(.company-select, .skill-select) svg {
 	position: absolute;
 	right: 0;
 	color: var(--silver);
 	pointer-events: none;
+}
+
+.skill-select select {
+	height: 36px;
+	padding-left: 10px;
+	padding-right: 26px;
+	border: 1px solid #ffffff2e;
+	background: #ffffff0a;
+	font-weight: 500;
+}
+.skill-select select:has(option:checked:not([value=""])) {
+	border-color: #a1cfff80;
+	color: var(--ice);
+}
+.skill-select svg {
+	right: 7px;
+}
+.skill-select option {
+	background: #222;
+	color: var(--paper);
 }
 
 /* Rail: search and the career map stay in reach while the work scrolls past. */
@@ -179,7 +208,7 @@ body:has(.catalogue) #universal-hud {
 }
 .tools {
 	display: grid;
-	gap: 9px;
+	gap: 6px;
 	min-width: 0;
 }
 .find {
@@ -899,6 +928,87 @@ body:has(.catalogue) #universal-hud {
 	max-width: 48ch;
 }
 
+/* A skill search can leave just one project in a chapter. Use that space to
+   show the actual decision, with a separate link into the project article. */
+.tile-evidence strong::after {
+	content: " →";
+}
+.tile-evidence strong {
+	color: var(--ice);
+	font-weight: 600;
+}
+.tile-evidence:hover strong {
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+.evidence-mode .chapter {
+	padding-block: clamp(22px, 3svh, 34px);
+}
+.evidence-mode .tiles {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 22px;
+}
+.evidence-mode .tile {
+	--preview: clamp(160px, 23cqi, 280px);
+	grid-area: auto;
+	height: auto;
+	min-height: calc(var(--preview) * 0.67);
+	padding-left: calc(var(--preview) + clamp(18px, 2vw, 36px));
+}
+.evidence-mode .tile a {
+	display: block;
+	height: auto;
+	position: static;
+	padding: 0;
+	border: 0;
+	background: none;
+}
+.evidence-mode .tile .frame {
+	display: block;
+	position: absolute;
+	inset: 0 auto auto 0;
+	width: var(--preview);
+	height: calc(var(--preview) * 0.67);
+}
+.evidence-mode .tile .caption {
+	gap: 5px;
+	height: auto;
+	padding: 0;
+}
+.evidence-mode .tile .meta {
+	order: -1;
+}
+.evidence-mode .tile .name {
+	display: block;
+	font: 600 clamp(21px, 1.65vw, 28px) / 1.15 var(--display);
+	letter-spacing: -0.025em;
+}
+.evidence-mode .tile .gist {
+	position: static;
+	opacity: 1;
+	height: auto;
+	background: none;
+	padding: 0;
+	box-shadow: none;
+}
+.tile:has(.tile-evidence:not([hidden])) :is(.hook, .gist) {
+	display: none;
+}
+.evidence-mode .tile .tile-evidence {
+	max-width: 76ch;
+	margin-top: 9px;
+	font-size: clamp(16px, 1.18vw, 20px);
+	line-height: 1.35;
+	color: #d0d1d4;
+	text-wrap: pretty;
+}
+.tile-evidence strong {
+	display: block;
+	margin-bottom: 3px;
+	font-size: 1.07em;
+}
+
 /* Filtering slides the remaining frames into place. */
 html.catalogue-filtering::view-transition-group(*) {
 	animation-duration: 0.36s;
@@ -943,7 +1053,7 @@ html.catalogue-filtering::view-transition-new(root) {
 	}
 	.tools {
 		grid-template-columns: minmax(0, 1fr) auto;
-		gap: 20px;
+		gap: 14px;
 		align-items: center;
 		padding-bottom: 10px;
 	}
@@ -1027,15 +1137,35 @@ html.catalogue-filtering::view-transition-new(root) {
 		max-width: 8em;
 	}
 	.tools {
-		grid-template-columns: 1fr;
-		gap: 4px;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+		gap: 6px 12px;
 		padding-bottom: 0;
+	}
+	.find {
+		grid-column: 1 / -1;
 	}
 	.find input {
 		height: 42px;
 	}
+	.company-select select,
+	.skill-select select {
+		font-size: 16px;
+		height: 44px;
+	}
 	.company-select {
-		width: max-content;
+		grid-column: 1/-1;
+	}
+	.evidence-mode .tile {
+		--preview: 105px;
+		padding: 0;
+	}
+	.evidence-mode .tile a:first-child {
+		min-height: 72px;
+		padding-left: 120px;
+	}
+	.evidence-mode .tile .caption {
+		justify-content: center;
+		min-height: 70px;
 	}
 	.single-note .tile a {
 		grid-template-columns: 1fr;
@@ -1067,11 +1197,379 @@ html.catalogue-filtering::view-transition-new(root) {
 		-webkit-line-clamp: 3;
 	}
 }
+@media (max-width: 444px) {
+	.tools {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 4px;
+	}
+	.company-select select {
+		padding-left: 10px;
+		border: 1px solid #ffffff2e;
+		background: #ffffff0a;
+	}
+	.company-select svg {
+		right: 7px;
+	}
+}
 @media (prefers-reduced-motion: reduce) {
 	.catalogue *,
 	.catalogue *:before,
 	.catalogue *:after {
 		transition: none !important;
 		animation: none !important;
+	}
+}
+/* Browsing by skill swaps the timeline and company chapters for section links. */
+.catalogue-views {
+	display: flex;
+	align-items: center;
+	gap: clamp(16px, 1.8vw, 32px);
+	margin-right: auto;
+}
+.catalogue-views a {
+	padding: 10px 0 7px;
+	font-size: clamp(17px, 1.35vw, 22px);
+	font-weight: 500;
+	line-height: 1.25;
+	color: var(--silver);
+	border-bottom: 2px solid transparent;
+}
+.catalogue-views a[aria-current],
+.catalogue-views a:hover {
+	color: var(--ice);
+	border-color: currentColor;
+}
+.catalogue.by-skill {
+	display: grid;
+	grid-template-columns: minmax(250px, 25%) minmax(0, 1fr);
+	grid-template-rows: auto auto 1fr;
+	column-gap: clamp(32px, 5vw, 96px);
+	align-items: start;
+}
+.by-skill .catalogue-head {
+	grid-column: 1/-1;
+	border-bottom: 1px solid var(--hair);
+}
+.by-skill :is(.companies, .band),
+.catalogue .skill-select {
+	display: none;
+}
+.by-skill .rail {
+	position: static;
+	display: block;
+	grid-row: 2;
+	grid-column: 1;
+	padding: 20px 0 0;
+}
+.by-skill .rail:before,
+.by-skill .rail:after {
+	content: none;
+}
+.by-skill .company-select {
+	display: flex;
+	grid-column: auto;
+}
+.by-skill .tools {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 4px;
+	padding: 0;
+}
+.skill-menu {
+	grid-row: 3;
+	grid-column: 1;
+}
+.skill-results {
+	grid-column: 2;
+	grid-row: 2/4;
+}
+.skill-results h2 {
+	letter-spacing: -0.035em;
+	font-weight: 600;
+	margin: 0;
+	line-height: 1.13;
+}
+.skill-project {
+	margin: 0;
+}
+.skill-results header span {
+	color: var(--silver);
+	font: 400 clamp(14px, 1.1vw, 18px)/1.25 var(--mono);
+}
+.skill-example strong {
+	display: block;
+	font-weight: 600;
+	line-height: 1.18;
+}
+.skill-example svg {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.5;
+	width: 22px;
+}
+.skill-menu a:hover,
+.skill-example:hover strong {
+	color: var(--ice);
+}
+.related-decisions {
+	display: grid;
+	gap: 12px;
+	margin-top: clamp(20px, 4svh, 48px);
+	justify-items: start;
+}
+.related-decisions a {
+	font-size: clamp(17px, 1.3vw, 21px);
+}
+.related-decisions a:first-child {
+	font-weight: 600;
+}
+.related-decisions :is(a:first-child, span, a:hover) {
+	color: var(--ice);
+}
+.skill-menu {
+	position: sticky;
+	top: 70px;
+}
+.skill-labels,
+.skill-menu a {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 6px;
+	border-bottom: 1px solid var(--hair);
+}
+.skill-labels {
+	min-height: 38px;
+}
+.skill-results header {
+	min-height: clamp(74px, 9svh, 96px);
+}
+.skill-labels,
+.skill-menu a > span,
+.skill-project {
+	color: var(--silver);
+	font: 400 clamp(14px, 1.05vw, 17px) / 1.3 var(--mono);
+}
+.skill-menu a {
+	min-height: clamp(46px, 6svh, 64px);
+	color: #ddd;
+	font-size: clamp(17px, 1.34vw, 22px);
+	line-height: 1.22;
+}
+.skill-menu a[aria-current] {
+	color: var(--ice);
+	font-weight: 600;
+}
+.skill-menu a[aria-current] > span {
+	color: inherit;
+}
+.skill-menu a[aria-current] > span::before {
+	content: "";
+	display: inline-block;
+	width: 7px;
+	height: 7px;
+	margin-right: 10px;
+	background: currentColor;
+	vertical-align: 2px;
+}
+
+.skill-results header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 4px 18px;
+	flex-wrap: wrap;
+	padding-block: 14px;
+	border-bottom: 1px solid #ffffff40;
+}
+.skill-results h2 {
+	font-size: clamp(27px, 2.5vw, 42px);
+}
+
+.skill-example {
+	display: grid;
+	grid-template-columns: clamp(120px, 13vw, 228px) minmax(0, 1fr) 22px;
+	align-items: center;
+	gap: clamp(14px, 1.7vw, 32px);
+	padding-block: clamp(16px, 2.35svh, 32px);
+	border-bottom: 1px solid var(--hair);
+	color: var(--paper);
+}
+.skill-example img,
+.skill-monogram {
+	width: 100%;
+	aspect-ratio: 1.55;
+	object-fit: contain;
+	background: #242527;
+}
+.skill-monogram {
+	display: grid;
+	place-items: center;
+	color: var(--ice);
+	font: 400 clamp(20px, 2vw, 34px) / 1 var(--mono);
+}
+.skill-example strong {
+	margin: 6px 0;
+	font-size: clamp(21px, 1.7vw, 28px);
+	letter-spacing: -0.025em;
+	text-wrap: pretty;
+}
+.skill-example .example-detail {
+	font-size: clamp(16px, 1.21vw, 20px);
+	line-height: 1.36;
+	color: #d0d1d4;
+	text-wrap: pretty;
+}
+.skill-example svg,
+.skill-project {
+	color: var(--ice);
+}
+.skill-project span {
+	color: #92969c;
+	margin-inline: 0.15em;
+}
+
+@media (scripting: none) {
+	.catalogue-views {
+		display: none;
+	}
+}
+@media (max-width: 960px) {
+	.catalogue-head {
+		gap: 14px 24px;
+	}
+	.catalogue-views {
+		margin-right: 0;
+	}
+	.catalogue-head .actions {
+		margin-left: auto;
+	}
+}
+@media (max-width: 800px) {
+	.catalogue.by-skill {
+		display: block;
+	}
+	.by-skill .skill-menu {
+		display: none;
+	}
+	.by-skill .skill-select {
+		display: flex;
+	}
+	.by-skill .tools {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+		gap: 8px 12px;
+	}
+	.by-skill .find {
+		grid-column: 1/-1;
+	}
+	.by-skill .company-select {
+		grid-column: auto;
+	}
+	.by-skill .rail {
+		padding: 12px 0;
+	}
+	.by-skill .company-select select,
+	.by-skill .skill-select select {
+		height: 42px;
+	}
+	.skill-results header {
+		min-height: 0;
+		padding: 10px 0 15px;
+	}
+}
+@media (max-width: 600px) {
+	.catalogue-views {
+		grid-column: 1/-1;
+		gap: 24px;
+	}
+	.catalogue-views a {
+		padding: 2px 0 6px;
+	}
+	.by-skill .rail {
+		padding: 10px 0 4px;
+	}
+	.skill-results header {
+		display: grid;
+		gap: 6px;
+	}
+	.by-skill .tools {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+		gap: 8px;
+	}
+	.by-skill .find {
+		grid-column: 1;
+		grid-row: 1;
+	}
+	.by-skill .company-select {
+		grid-column: 2;
+		grid-row: 1;
+	}
+	.by-skill .company-select select {
+		border: 1px solid #ffffff2e;
+		background: #ffffff0a;
+		padding-left: 10px;
+	}
+	.by-skill .company-select svg {
+		right: 7px;
+	}
+	.by-skill .find input {
+		padding-right: 8px;
+		font-size: 16px;
+	}
+	.by-skill kbd {
+		display: none;
+	}
+	.by-skill .skill-select {
+		grid-column: 1/-1;
+	}
+	.by-skill .skill-select select {
+		font-size: 19px;
+		font-weight: 600;
+	}
+	.by-skill .skill-results h2 {
+		position: absolute;
+		clip-path: inset(50%);
+		height: 1px;
+		width: 1px;
+		overflow: hidden;
+	}
+	.skill-example {
+		grid-template-columns: 84px 1fr;
+		gap: 10px 14px;
+	}
+	.skill-example div {
+		display: contents;
+	}
+	.skill-example img,
+	.skill-monogram {
+		grid-row: 1 / 3;
+		aspect-ratio: 1.18;
+	}
+	.skill-example strong {
+		align-self: start;
+		font-size: 20px;
+		margin: -5px 0 0;
+	}
+	.skill-project {
+		align-self: end;
+	}
+	.skill-example .example-detail {
+		grid-column: 1 / -1;
+	}
+	.skill-example svg {
+		display: none;
+	}
+	.skill-example strong::after {
+		content: " →";
+		color: var(--ice);
+		font-weight: 400;
+	}
+}
+@media (max-width: 365px) {
+	.by-skill .tools {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.by-skill .company-select {
+		grid-column: 1;
+		grid-row: 2;
 	}
 }
