@@ -26,6 +26,7 @@ const { cyberspace, title, description, tier } = entry.data;
 // Deep Dive = Full HUD (Metrics Row)
 import { titleOnly, relatedAccounts } from "../../utils/titleOnly.mjs";
 const related = (relatedAccounts as Record<string,{text: string, href: string}>)[entry.id];
+const jornada = entry.id === "hp-jornada";
 const showHUD = !related;
 import { projectPeriod } from "../../utils/projectDates";
 const visiblePeriod = projectPeriod(entry.id,entry.data).period;
@@ -81,7 +82,13 @@ const swarmlings = Array.from({ length: 50 }).map((_, i) => ({
 	{compact ? (
 		<div id="intro-layer" class="site-container note-intro" data-note-intro>
 			<div id="stage-intro">
-				<ProjectOpening title={title} image={entry.data.heroImage} standalone>
+				{jornada ? (
+                    <article id="jornada-work" class="kiwi-page">
+                        <h1 id="trigger-intro" data-step="intro">{title}</h1>
+                        <Content />
+                    </article>
+                ) : (
+                    <ProjectOpening title={title} image={entry.data.heroImage} standalone>
 					<div slot="product" id="trigger-intro" data-step="intro" class="note-context">
 						{intro.title && (
 							<h2 class:list={["text-xl", { "sr-only": intro.title === title }]}>{intro.title}</h2>
@@ -89,6 +96,37 @@ const swarmlings = Array.from({ length: 50 }).map((_, i) => ({
 						{intro.text && <p set:html={intro.text.replace(/(<strong>YEAR:<\/strong> )[^<]+/, (_: string, label: string) => visiblePeriod === "Year unconfirmed" ? visiblePeriod : label + visiblePeriod)} />}
 					</div>
 				</ProjectOpening>
+                )}
+                {jornada && <style is:inline>
+                .kiwi-page {
+                    margin: 0 auto 3rem; padding-top: 2rem; scroll-margin-top: 5rem;
+                    display: grid; grid-template-columns: 1fr; min-width: 0;
+                    grid-template-areas: "title" "hero" "credit" "detail" "drawing";
+                    gap: 1.5rem; line-height: 1.64; font-size: clamp(1rem, 1.38vw, 1.2rem);
+                    color: #d2d5d9;
+                }
+                .kiwi-page h1, .kiwi-page h2 {color: #fafafa; font-weight: 650; text-wrap: balance; line-height: 1.07; letter-spacing: -.035em;}
+                .kiwi-page h1 { grid-area: title; font-size: clamp(2.85rem,5.7vw,5.45rem); align-self: end; }
+                .kiwi-page .kiwi-credit { grid-area: credit; align-self: start; }
+                .kiwi-page .kiwi-detail { grid-area: detail; align-self: center; }
+                .kiwi-page .kiwi-credit, .kiwi-page .kiwi-detail { max-width: 57ch; }
+                .kiwi-page h2 { font-size: clamp(1.75rem,2.4vw,2.25rem); margin-top: .9rem; scroll-margin-top: 6rem; }
+                .kiwi-page p { margin: 0; text-wrap: pretty; }
+                .kiwi-page p+p, .kiwi-page h2+p {margin-top: 1rem;}
+                .kiwi-page figure {margin: 0; min-width: 0; align-self: center;}
+                .kiwi-page .kiwi-hero { grid-area: hero; }
+                .kiwi-page .kiwi-fax { grid-area: drawing; }
+                .kiwi-page figure a {display: block; cursor: zoom-in; border-radius: 6px;}
+                .kiwi-page figure a:focus-visible { outline: 3px solid #9cc9fa; outline-offset: 4px; }
+                .kiwi-page figure img {display: block; width:100%; height:auto; border-radius:6px; }
+                .kiwi-page figcaption {color:#b9c2ce; margin-top:.75rem; font-size:.9rem; line-height:1.47; }
+                @media (min-width: 57rem){
+                    .kiwi-page {grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+                      grid-template-areas:"title hero" "credit hero" "detail drawing"; column-gap: 5%; row-gap: 1.35rem; padding-top: 2.65rem;}
+                    .kiwi-page .kiwi-detail, .kiwi-page .kiwi-fax { margin-top: 2rem; }
+                    .kiwi-page h2 { margin-top: 0; }
+                }
+                </style>}
 			</div>
 		</div>
 	) : (
@@ -233,13 +271,13 @@ const swarmlings = Array.from({ length: 50 }).map((_, i) => ({
 
 	<!-- MDX CONTENT SLOT (Visible in All Modes) -->
 	{/* "Ready State" / Forensic Report Body Text */}
-	<section class="relative z-10 bg-transparent pb-32">
+	{!jornada && <section class="relative z-10 bg-transparent pb-32">
 		<div class="site-container max-w-4xl">
 			<article class="prose prose-invert prose-lg max-w-none">
 				{related ? <a href={related.href}>{related.text}</a> : titleOnly(entry.id) ? <a href="/projects/">All projects</a> : <Content />}
 			</article>
 		</div>
-	</section>
+	</section>}
 
 	<!-- Scroll Cushion -->
 	{!compact && <div class="h-[25vh] w-full snap-end bg-transparent"></div>}
