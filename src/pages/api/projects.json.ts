@@ -1,6 +1,7 @@
 import { getCollection } from "astro:content";
 import { currentSite, SITE_CONFIG } from "@config/site_config";
 import siteData from "@config/siteData.json";
+import { resumeMaster } from "../../config/resume_master";
 import { projectApiRecord } from "../../lib/project-api.mjs";
 
 // Headless portfolio index for LLM answer engines (issue #31).
@@ -23,7 +24,7 @@ export async function GET() {
 	const payload = {
 		meta: {
 			owner: siteData.author.name,
-			identity: "Principal Mechanical Architect",
+			identity: resumeMaster.header.title,
 			contact: siteData.author.email,
 			site: domain,
 			agent_brief: `${domain}/llms.txt`,
