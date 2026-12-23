@@ -19,7 +19,24 @@ and employment facts remain. The print job-entry gap is now 8px to retain
 the expanded education line on page two; type, line heights, margins and
 screen layout remain unchanged.
 
-## Installed edition
+## Current résumé selection for portfolio #229
+
+The December 22, 2026 résumé (R8, editor revision 14) supersedes the November
+résumé for this build. Its headline is **Staff Mechanical Engineer | Product
+Architecture**. The résumé display titles are **Principal** at Mechanistic and
+**Staff Mechanical Engineer** at Hyphen. Preserve the canonical role IDs, dates
+and LinkedIn fields. The standalone earlier privacy change remains part of this
+edition.
+
+The selected PDF has three Letter pages. Profile and Experience begin on page
+one. Noon Home opens page two and Digidesign Avid opens page three. Education and
+Core competencies finish page three. The web résumé and print layout use this
+order. The editable Markdown lists its final sections in the opposite order.
+The R8 regression test reconstructs that source from the JSON résumé and checks
+its selected digest. Use the edition recorded in the source decision, even
+while a previous PDF remains live.
+
+## Installed source
 
 `resume_master.ts` owns the approved resume copy, identity/contact, capabilities,
 education and canonical PDF URL. `linkedin_master.ts` owns the approved headline,
@@ -54,13 +71,14 @@ from the installed authority. Date precision is retained and unknown dates are o
 from machine schemas. `/resume/pdf/` redirects to the canonical R2 object:
 https://assets.eriknorris.com/resume/Erik_Norris_Resume_Current.pdf
 
+### Historical November publication
+
 The restored layout and grouped Core competencies were approved for publication on
-2026-11-20. The current PDF is SHA-256
+2026-11-20. The November PDF was SHA-256
 2f2a87263dec5a13c0f2549ceb0e9fd5197f534e6410b66fcc6753028b6a7852.
 It uses the existing HTML print renderer and retains all approved hiring copy.
 Core competencies groups the existing terms under Engineering, Manufacturing,
-and Tools & systems. Two pages is a target, not a rule: preserve readable type,
-white space, hierarchy and sensible pagination when the copy changes. The private
+and Tools & systems. Preserve readable type, white space, hierarchy and sensible pagination when the copy changes. The private
 publication receipt binds these PDF bytes to the source and live readback.
 The earlier ReportLab edition remains historical in its original release receipt.
 

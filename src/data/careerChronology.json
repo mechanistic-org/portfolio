@@ -12,14 +12,14 @@
         "end": null
       },
       "channels": {
-        "resumeTitle": "Principal Mechanical Architect",
+        "resumeTitle": "Principal",
         "linkedinTitle": "Principal Mechanical Architect",
         "linkedinCompany": "Mechanistic"
       },
       "evidence": {
         "source": "https://github.com/mechanistic-org/portfolio/commit/1b2cd2f6eaba20544cef087d5e031f1e2dba8bac",
-        "review": "https://github.com/mechanistic-org/moreplay/issues/19",
-        "note": "Channel wording approved by Erik on 2026-11-20. Existing role identity and canonical date precision retained; LinkedIn installation preserves its existing month/year fields and company-page associations."
+        "review": "https://github.com/mechanistic-org/moreplay/blob/main/authoring/biography/reviews/2026-12-23-portfolio-229-resume-r8/selection.json",
+        "note": "Resume channel selected from the December 22, 2026 edition for portfolio #229. Canonical period and role identity retained. LinkedIn fields retain the November 20 selection."
       }
     },
     {
@@ -33,14 +33,14 @@
         "end": "2022"
       },
       "channels": {
-        "resumeTitle": "Staff Mechanical Engineer → Principal Systems Architect",
+        "resumeTitle": "Staff Mechanical Engineer",
         "linkedinTitle": "Staff Mechanical Engineer → Principal Systems Architect",
         "linkedinCompany": "Hyphen"
       },
       "evidence": {
         "source": "https://github.com/mechanistic-org/portfolio/commit/1b2cd2f6eaba20544cef087d5e031f1e2dba8bac",
-        "review": "https://github.com/mechanistic-org/moreplay/issues/19",
-        "note": "Channel wording approved by Erik on 2026-11-20. Existing role identity and canonical date precision retained; LinkedIn installation preserves its existing month/year fields and company-page associations."
+        "review": "https://github.com/mechanistic-org/moreplay/blob/main/authoring/biography/reviews/2026-12-23-portfolio-229-resume-r8/selection.json",
+        "note": "Resume channel selected from the December 22, 2026 edition for portfolio #229. Canonical period and role identity retained. LinkedIn fields retain the November 20 selection."
       }
     },
     {
