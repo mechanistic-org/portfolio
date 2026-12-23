@@ -1,4 +1,5 @@
 import test from "node:test";
+import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { resumeMaster } from "../../src/config/resume_master.ts";
 import { claimFor } from "../../src/config/claim-presentations.ts";
@@ -80,7 +81,7 @@ test("missing and duplicate canonical IDs fail instead of silently selecting an 
 	}
 });
 
-test("approved hiring edition retains exact copy and prior chronology", async () => {
+test("reviewed hiring copy preserves prior chronology with one privacy omission", async () => {
 	const { default: approved } = await import("./fixtures/approved-2026-11-21-education.json", {
 		with: { type: "json" },
 	});
@@ -112,9 +113,16 @@ test("approved hiring edition retains exact copy and prior chronology", async ()
 		.split("\n")
 		.filter((x) => x.startsWith("- "))
 		.map((x) => x.slice(2));
+	// Keep the accepted historical fixture intact. Omit only the reviewed private bullet.
+	const privateBullet = "3feac6ccdbeb7d84a25c1274e6821ae6a7f9aa9b69125503d1acb7d15d5fc482";
+	const expected = paragraphs.filter(
+		(line) => createHash("sha256").update(line).digest("hex") !== privateBullet,
+	);
+	assert.equal(expected.length, paragraphs.length - 1);
+	assert.equal(resume.work[0].highlights.length, 2);
 	assert.deepEqual(
 		resume.work.flatMap((r) => r.highlights),
-		paragraphs,
+		expected,
 	);
 	assert.equal(resume.work.length, 8);
 	assert.equal(resumeMaster.header.title, approved.headline);

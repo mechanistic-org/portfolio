@@ -57,7 +57,6 @@ export const resumeMaster = {
 			bullets: [
 				"Developed a dispenser lid for Hyphen around pan fit, handling, stacking and cleanability. Handed off CAD, materials research and molding requirements, with remaining tooling decisions identified.",
 				"Design, build and operate EN-OS, a local system that keeps engineering sources, decisions and project context usable across AI assistants. Own its architecture, software development, testing and operation.",
-				"Provided thermal and mechanical design consulting to Whipsaw on a compact cooling product, developing an alternative airflow proposal and handing off CAD and technical recommendations.",
 			],
 			displayCompany: "Mechanistic",
 		},

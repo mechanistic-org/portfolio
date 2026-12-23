@@ -5,6 +5,8 @@ import { execFileSync } from "node:child_process";
 import puppeteer from "puppeteer";
 import { startResumeSource } from "../../scripts/resume_source.mjs";
 import { resumeMaster } from "../../src/config/resume_master.ts";
+import metadata from "../../src/data/biography-metadata.json" with { type: "json" };
+import biography from "../../src/data/biography-intros.json" with { type: "json" };
 const root = process.cwd(),
 	revision = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
 const masterPath = path.join(root, "src/config/resume_master.ts"),
@@ -56,21 +58,21 @@ try {
 	const structured = await (await fetch(source.url + "/resume.json")).json();
 	assert.equal(structured.work.length, 8);
 	assert.equal(structured.work[0].startDate, "2022");
+	assert.deepEqual(structured.work[0].highlights, resumeMaster.experience[0].bullets);
+	assert.equal(structured.work[0].highlights.length, 2);
+	for (const key of ["og:image", "og:image:url", "twitter:image"]) {
+		const image = await page.$eval(`meta[property="${key}"],meta[name="${key}"]`, (node) => node.content);
+		assert.equal(image, metadata.pages["/resume/"].image.src);
+	}
 	fs.writeFileSync(path.join(output, "resume.json"), JSON.stringify(structured, null, 2));
 	// Behavioral mutation is confined to this isolated checkout and restored in finally.
 	const revised = original
 		.replaceAll("Erik Norris", "CANONICAL TEST NAME")
 		.replaceAll("erik@eriknorris.com", "canonical@example.com")
-		.replace(
-			"Mechanical Engineering Lead | Complex Physical Systems · Prototype → Production",
-			"CANONICAL TEST TITLE",
-		)
-		.replace("Tolerance / Alignment / Load Paths", "CANONICAL TEST COMPETENCY")
+		.replace(resumeMaster.header.title, "CANONICAL TEST TITLE")
+		.replace(resumeMaster.competencies.engineering[0], "CANONICAL TEST COMPETENCY")
 		.replace("De Anza College", "CANONICAL TEST SCHOOL")
-		.replace(
-			"Patent US20240164588A1: Modular System for Food Assembly (co-inventor)",
-			"CANONICAL TEST RECOGNITION",
-		)
+		.replace("recognition: []", 'recognition: ["CANONICAL TEST RECOGNITION"]')
 		.replace(
 			"https://assets.eriknorris.com/resume/Erik_Norris_Resume_Current.pdf",
 			"https://example.com/canonical-test.pdf",
@@ -96,7 +98,6 @@ try {
 		"CANONICAL TEST TITLE",
 		"CANONICAL TEST COMPETENCY",
 		"CANONICAL TEST SCHOOL",
-		"CANONICAL TEST RECOGNITION",
 		"https://example.com/canonical-test.pdf",
 	])
 		assert.ok(html.includes(value), value);
@@ -105,11 +106,11 @@ try {
 		"https://example.com/canonical-test.pdf",
 	);
 	await page.goto(source.url + "/", { waitUntil: "domcontentloaded", timeout: 120000 });
-	assert.ok((await page.title()).includes("CANONICAL TEST TITLE"));
-	assert.ok(
-		(await page.$eval('meta[name="description"]', (node) => node.content)).includes(
-			"CANONICAL TEST TITLE",
-		),
+	// The homepage and footer biography have their own approved copy.
+	assert.equal(await page.title(), metadata.pages["/"].title);
+	assert.equal(
+		await page.$eval('meta[name="description"]', (node) => node.content),
+		metadata.pages["/"].description,
 	);
 	const schemas = await page.$$eval('script[type="application/ld+json"]', (nodes) =>
 		nodes.map((node) => JSON.parse(node.textContent)),
@@ -121,8 +122,10 @@ try {
 	assert.ok(person.knowsAbout.includes("CANONICAL TEST COMPETENCY"));
 	assert.equal(person.alumniOf[0].name, "CANONICAL TEST SCHOOL");
 	assert.equal(person.award[0], "CANONICAL TEST RECOGNITION");
-	assert.ok(
-		(await page.$eval("footer", (node) => node.textContent)).includes("CANONICAL TEST TITLE"),
+	assert.ok((await page.$eval("footer", (node) => node.textContent)).includes("CANONICAL TEST NAME"));
+	assert.equal(
+		await page.$eval('footer [data-bio-id="bio-one-third"]', (node) => node.textContent.trim()),
+		biography["bio-one-third"],
 	);
 	console.log(
 		"PASS: emitted resume/JSON/Person/footer/download propagation; desktop/mobile no-JS anchors; compatibility route; screenshots in .astro/resume-checks",
