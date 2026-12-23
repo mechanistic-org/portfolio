@@ -130,6 +130,16 @@ employer colors.
 - Base corner radius `--radius: 0.5rem`, with the `--radius-xs…3xl` scale derived
   from it.
 
+### Project reading
+
+Use the [project opening and section index rules](docs/project-openings.md) for
+both short notes and long accounts. The opening leads with the approved title
+and introduction. Keep a complete account readable without opening a gallery,
+expanding an investigation or enabling scripts. Give the section index the same
+hierarchy as the account and keep its current location visible on a phone.
+The [homepage presentation](docs/homepage-presentations.md) has its own words
+and link to the evidence.
+
 ## Current authority and permitted variation
 
 Each row names the source to change for that decision. The rendered catalogue is a

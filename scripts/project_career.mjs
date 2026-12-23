@@ -1,3 +1,4 @@
+import { isWithdrawnProject } from "../src/utils/projectListings.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -83,6 +84,7 @@ for (const id of Object.keys(authority.placements))
 for (const [id, period] of Object.entries(authority.legacyProjectPeriods ?? {})) {
 	if (projects[id])
 		throw new Error(`Remove superseded legacy period now that a project entity exists: ${id}`);
+	if (isWithdrawnProject(id)) continue;
 	const start = iso(period.start);
 	const end = iso(period.end);
 	projects[id] = {
@@ -90,6 +92,23 @@ for (const [id, period] of Object.entries(authority.legacyProjectPeriods ?? {}))
 		end: start && end && end >= start ? end : null,
 		basis: start ? "published-record" : "unresolved",
 	};
+}
+for (const [id, period] of Object.entries(authority.reviewedPeriods ?? {})) {
+	if (!Object.hasOwn(projects,id)) continue;
+	const role = period.roleId ? roles.get(period.roleId) : null;
+	const first = role ? Number(role.period.start) : period.fromYear;
+	const last = role ? Number(role.period.end) : period.toYear;
+	if (![first,last].every(year => Number.isInteger(year) && year >= 1900 && year < 2100) || last < first)
+		throw new Error("Invalid reviewed project period " + id);
+	projects[id] = {
+		start: new Date(Date.UTC(first, 0, 1)).toISOString(),
+		end: last > first ? new Date(Date.UTC(last, 0, 1)).toISOString() : null,
+		basis: period.basis,
+		...(role ? {context: role.company + " period"} : {}),
+	};
+}
+for (const [id, span] of Object.entries(authority.workSpans ?? {})) {
+	if (projects[id] && typeof span === "string" && span.trim()) projects[id].workSpan = span;
 }
 const projection = { schemaVersion: 1, roles: authority.roles, projects };
 validateProjection(projection);

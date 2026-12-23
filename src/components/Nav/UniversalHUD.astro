@@ -3,26 +3,32 @@ interface Props {
 	mode?: "stealth" | "standard" | "fleet" | "tactical" | "archive" | "projects";
 	class?: string;
 	hideLogo?: boolean;
+	inline?: boolean;
 }
 
-const { mode = "standard", class: className, hideLogo = false } = Astro.props;
+const { mode = "standard", class: className, hideLogo = false, inline = false } = Astro.props;
 // import logo from "@assets/branding/EN_logo_white_1024.png";
 ---
 
 <nav
-	id="universal-hud"
+	id={inline ? "project-hud" : "universal-hud"}
+	aria-label={inline ? "Project navigation" : undefined}
 	data-mode={mode}
 	class:list={[
-		"fixed top-0 left-0 z-100 grid w-full grid-cols-[1fr_auto_1fr] items-center px-6 py-4 transition-all duration-500",
+		inline
+			? "site-container relative flex flex-wrap items-center justify-between gap-4 py-4"
+			: "fixed top-0 left-0 z-100 grid w-full grid-cols-[1fr_auto_1fr] items-center px-6 py-4 transition-all duration-500",
 		"border-b border-white/0", // Start transparent
 		className,
 	]}
 >
 	<!-- LEFT SLOT: Identity / Context -->
-	<div class="flex items-center gap-4 justify-self-start">
+	<div class:list={["flex items-center gap-4 justify-self-start", { "max-w-full": inline }]}>
 		<a
 			href="/"
-			class={`group flex items-center gap-2 transition-opacity hover:opacity-80 ${hideLogo ? "pointer-events-none" : ""}`}
+			class:list={["group flex items-center gap-2 transition-opacity hover:opacity-80", {
+				"pointer-events-none": hideLogo, "min-w-0": inline,
+			}]}
 		>
 			{
 				!hideLogo && (
@@ -46,14 +52,15 @@ const { mode = "standard", class: className, hideLogo = false } = Astro.props;
 
 	<!-- CENTER SLOT: Telemetry / Controls / Nav -->
 	<div
-		id="hud-center"
-		class="hidden items-center justify-center justify-self-center transition-all duration-300 md:flex"
+		id={inline ? "project-hud-center" : "hud-center"}
+		class:list={["items-center justify-center justify-self-center transition-all duration-300",
+			inline ? "flex max-w-full" : "hidden md:flex"]}
 	>
 		<slot name="center" />
 	</div>
 
 	<!-- RIGHT SLOT: System / Actions -->
-	<div class="flex items-center gap-4 justify-self-end">
+	<div class:list={["items-center gap-4 justify-self-end", inline ? "hidden" : "flex"]}>
 		<slot name="right" />
 
 		<!-- Mobile toggle: only rendered when a page provides a working one.

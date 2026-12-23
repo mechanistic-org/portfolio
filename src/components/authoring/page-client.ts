@@ -1,6 +1,5 @@
 import { initializeAssemblyView } from "./assembly-view";
 import { initializeDeferredVideos } from "./deferred-video";
-import { initializeReaderNavigation } from "./reader-navigation";
 import { mediaUrl, type AuthoringMediaItem } from "./media-url";
 
 type Item = AuthoringMediaItem & { captionHtml: string };
@@ -299,12 +298,8 @@ export function initializeAuthoringPage() {
 			if (notes) notes.open = true;
 		}),
 	);
-	initializeReaderNavigation(article);
-	const toc = article.querySelectorAll<HTMLAnchorElement>(
-		article.hasAttribute("data-reader-structure")
-			? ".legacy-outline-not-present"
-			: '.article-contents nav a[href^="#"], .project-contents nav a[href^="#"]',
-	);
+	// ReaderIndex owns its listeners, including on articles without galleries.
+	const toc = article.querySelectorAll<HTMLAnchorElement>('.project-contents nav a[href^="#"]');
 	const sections = [...toc]
 		.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))))
 		.filter((section): section is HTMLElement => !!section);
@@ -324,12 +319,14 @@ export function initializeAuthoringPage() {
 	const scheduleLocation = () => {
 		if (!frame) frame = requestAnimationFrame(updateLocation);
 	};
-	window.addEventListener("scroll", scheduleLocation, { passive: true });
-	window.addEventListener("resize", scheduleLocation);
-	window.addEventListener("hashchange", scheduleLocation);
 	const resizeObserver = new ResizeObserver(scheduleLocation);
-	resizeObserver.observe(article);
-	scheduleLocation();
+	if (toc.length) {
+		window.addEventListener("scroll", scheduleLocation, { passive: true });
+		window.addEventListener("resize", scheduleLocation);
+		window.addEventListener("hashchange", scheduleLocation);
+		resizeObserver.observe(article);
+		scheduleLocation();
+	}
 	// Native fragments may land before the progressively enhanced galleries shrink.
 	// Align once after layout/fonts settle, unless the reader has already taken over.
 	let readerMoved = false;

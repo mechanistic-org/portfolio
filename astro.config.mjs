@@ -6,6 +6,7 @@ import { authoringPreview } from "./scripts/authoring/preview.mjs";
 import tailwindcss from "@tailwindcss/vite";
 import path from "path";
 import { fileURLToPath } from "url";
+import { hasProjectListing } from "./src/utils/projectListings.mjs";
 import sitemap from "@astrojs/sitemap";
 import expressiveCode from "astro-expressive-code";
 import mdx from "@astrojs/mdx";
@@ -139,6 +140,8 @@ export default defineConfig({
 			// Other historical colophon routes retain their prior sitemap exclusion.
 			filter: (page) => {
 				const pathname = new URL(page).pathname.replace(/\/$/, "");
+				const project = pathname.match(/^\/projects\/([^/]+)$/);
+				if (project && !hasProjectListing(project[1])) return false;
 				if (
 					pathname.startsWith("/colophon/") &&
 					![

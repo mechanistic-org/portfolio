@@ -16,7 +16,9 @@ const byId = new Map(chronology.events.map((event) => [event.id, event]));
 	<section class="timeline-reference" data-timeline-reference>
 		{
 			referenceHtml ? (
-				<div class="timeline-authored-reference" set:html={referenceHtml} />
+				<div class="timeline-authored-reference"
+     id={["m700","dv700","makeline","dispensers","backsplash"].includes(chronology.project) ? "proposed-development-timeline" : undefined}
+     set:html={referenceHtml} />
 			) : (
 				<>
 					<h2 id="chronology-heading">{chronology.title}</h2>

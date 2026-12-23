@@ -1,4 +1,5 @@
 ---
+import { isWithdrawnProject, hasCareerListing } from "@utils/projectListings.mjs";
 import { getCollection, render } from "astro:content";
 import { getMultiverseData } from "@/utils/getMultiverseData";
 import { currentSite } from "@config/site_config";
@@ -6,6 +7,7 @@ import { routeEligibleProjects, careerRecords } from "@utils/projectRoster";
 import { careerTimelineRecords } from "@utils/contextRibbon";
 import { trialPresentation, careerIdentityAliases } from "@config/projectArticleTrial";
 
+import { projectPeriod } from "../../utils/projectDates";
 export const prerender = true;
 
 // THEME REGISTRY
@@ -28,7 +30,7 @@ export async function getStaticPaths() {
 
 	const paths: any[] = projects.map((entry) => ({
 		params: { slug: entry.id },
-		props: { entry, placeholderData: null, careerNodes },
+		props: { entry, placeholderData: null, careerNodes: hasCareerListing(entry.id) ? careerNodes : [] },
 	}));
 
 	// Auto-generate placeholders for missing Graph Nodes
@@ -37,7 +39,7 @@ export async function getStaticPaths() {
 		const existingIds = new Set(projects.map((p) => p.id));
 		multiverseData.nodes.forEach((node: any) => {
 			if (
-				node.id &&
+				node.id && !isWithdrawnProject(node.id) &&
 				!existingIds.has(node.id) &&
 				node.category !== "CORE" &&
 				node.category !== "REALM"
@@ -171,7 +173,7 @@ const ThemeComponents: Record<string, any> = {
 // #222 / #223 authorize thirteen main-site presentations. Canon/generated themes stay intact.
 const presentation =
 	currentSite === "main" &&
-	(entry?.data.tier === "deep_dive" || (entry?.data.synopsis && ["digi-003", "kserver-2500", "rack-002", "newscorp-stb", "media-nodes", "remote", "mercury-lc", "strato-terra", "strato", "m300", "m500", "jewel", "k-remote"].includes(entry.id)))
+	(entry?.data.tier === "deep_dive" || (entry?.data.synopsis && ["kplayer-5000", "digi-003", "kserver-2500", "rack-002", "newscorp-stb", "media-nodes", "remote", "mercury-lc", "strato-terra", "strato", "m300", "m500", "jewel", "k-remote"].includes(entry.id)))
 		? trialPresentation(entry.id)
 		: undefined;
 const SelectedTheme = presentation ? ProjectArticle : ThemeComponents[theme] || Hyperspace;
@@ -186,7 +188,8 @@ const sidecarData: any = {};
 
 // Construct valid entry for both real and placeholder
 // We merge sidecarData into data so the UI components don't know the difference.
-const finalData = { ...data, ...sidecarData };
+import { catalogueIdentity } from "../../utils/titleOnly.mjs";
+const finalData = catalogueIdentity(entry?.id, { ...data, ...sidecarData });
 
 const finalEntry = entry
 	? { ...entry, data: finalData }
@@ -303,7 +306,7 @@ if (
 	theme === "hyperspace" &&
 	(!finalEntry.data.cyberspace || !finalEntry.data.cyberspace.stickies)
 ) {
-	const year = finalEntry.data.date ? new Date(finalEntry.data.date).getFullYear() : "N/A";
+	const year = projectPeriod(finalEntry.id, finalEntry.data).period;
 	finalEntry.data.cyberspace = {
 		enable: true,
 		stickies: [

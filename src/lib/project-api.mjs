@@ -1,8 +1,10 @@
 import { synopsisText } from "./project-synopsis.mjs";
+import { titleOnly } from "../utils/titleOnly.mjs";
 
 /** Public reader data only: career selectors and private source receipts stay out. */
 export function projectApiRecord(project, domain) {
 	const { id, data } = project;
+ if (titleOnly(id)) return {id, url: `${domain}/projects/${id}/`, title: titleOnly(id)};
 	const synopsis = data.synopsis;
 	const record = {
 		id,

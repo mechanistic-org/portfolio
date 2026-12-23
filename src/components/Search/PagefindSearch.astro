@@ -78,6 +78,7 @@
 						element: "#pagefind-search-container",
 						showSubResults: true,
 						bundlePath: "/pagefind/",
+						processTerm: (term) => (/^ *c *\| *24 *$/i.test(term) ? "C24" : term),
 					});
 					mountedContainer = container;
 				}

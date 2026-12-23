@@ -1,0 +1,35 @@
+---
+interface Section {
+	id: string;
+	text: string;
+	depth: number;
+	workbench?: string;
+	children: Section[];
+}
+interface Props {
+	sections: Section[];
+}
+const { sections } = Astro.props;
+---
+
+<ol role="list">
+	{
+		sections.map((section) => (
+			<li>
+				<a
+					href={`#${encodeURIComponent(section.id)}`}
+					data-outline-workbench={section.workbench || undefined}
+					data-outline-depth={section.depth}
+				>
+					{section.workbench === section.id && (
+						<span class="index-workbench-mark" aria-hidden="true">
+							↳
+						</span>
+					)}
+					{section.text}
+				</a>
+				{section.children.length > 0 && <Astro.self sections={section.children} />}
+			</li>
+		))
+	}
+</ol>

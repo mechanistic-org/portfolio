@@ -70,6 +70,7 @@ const { steps, showLabels = false } = Astro.props;
             navContainer.addEventListener('click', (e) => {
                 const link = (e.target as HTMLElement).closest('.nav-dot');
                 if (!link) return; 
+                if (document.querySelector('[data-note-intro]')) return;
 
                 e.preventDefault();
                 const targetId = link.getAttribute('data-target');

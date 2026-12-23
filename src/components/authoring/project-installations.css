@@ -1,0 +1,336 @@
+.article-prose .installation-name {
+	font-family: Barlow, system-ui, sans-serif;
+	color: #d6d9df;
+	line-height: 1.5;
+	margin: 0;
+	padding: 0;
+}
+.article-prose .installation-name {
+	font-family: "Barlow Condensed", Impact, sans-serif;
+	font-weight: 500;
+	font-size: clamp(1.55rem, 2.2vw, 1.87rem);
+	letter-spacing: -0.015em;
+	color: #f5f6f8;
+	margin: 0.85rem 0;
+}
+.article-composition #media-rooms-kma,
+.article-composition #media-sc48-shop {
+	max-width: 58rem;
+	margin-inline: auto;
+}
+#media-rooms-kma .stage-open img,
+#media-sc48-shop .stage-open img {
+	object-fit: contain;
+	max-height: 72svh;
+}
+.article-composition :is(#media-rooms-span, #media-rooms-work) {
+	max-width: 64rem;
+	margin-inline: auto;
+}
+.article-composition :is(#media-rooms-span, #media-rooms-work) .gallery-grid {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	align-items: start;
+	gap: 1.5rem;
+}
+.article-composition
+	:is(#media-rooms-span, #media-rooms-work)
+	.gallery-grid
+	img {
+	max-width: 100%;
+	height: auto;
+	object-fit: contain;
+	max-height: 550px;
+	aspect-ratio: auto;
+}
+.article-composition
+	:is(#media-rooms-span, #media-rooms-work)
+	.gallery-grid
+	figure {
+	display: block;
+	max-width: 550px;
+	margin-inline: auto;
+}
+.article-composition :is(#media-rooms-span, #media-rooms-work) .stage-open img {
+	width: min(550px, 100%);
+	height: auto;
+	margin-inline: auto;
+	max-width: 550px;
+	object-fit: contain;
+}
+.article-composition
+	:is(#media-rooms-span, #media-rooms-work)
+	.gallery-grid
+	figcaption {
+	display: block;
+	font-size: 1rem;
+	line-height: 1.5;
+	margin-top: 0.75rem;
+	color: #c5ced8;
+}
+.article-composition
+	:is(#media-rooms-span, #media-rooms-work)
+	.gallery-grid
+	figcaption
+	strong {
+	margin-bottom: 0.3rem;
+}
+.article-composition
+	:is(#media-rooms-span, #media-rooms-work)
+	.gallery-grid
+	figcaption
+	a,
+.article-composition
+	:is(#media-rooms-kma, #media-sc48-shop)
+	[data-image-caption]
+	a {
+	color: #b0caff;
+	text-decoration: underline;
+	text-underline-offset: 0.18rem;
+}
+.article-composition
+	:is(#media-rooms-span, #media-rooms-work)
+	.comparison-side
+	img {
+	max-width: min(100%, 550px);
+	object-fit: contain;
+}
+.image-viewer .viewer-image img[src*="/recognition-1221/"] {
+	object-fit: scale-down;
+}
+.image-viewer.is-zoomed .viewer-image img[src*="/recognition-1221/"] {
+	width: auto;
+	max-width: none;
+	margin: auto;
+}
+.image-viewer.is-zoomed .viewer-image:has(img[src*="/recognition-1221/"]) {
+	display: grid;
+	place-items: safe center;
+}
+@media (max-width: 640px) {
+	.article-composition :is(#media-rooms-span, #media-rooms-work) .gallery-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.article-composition
+		:is(#media-rooms-span, #media-rooms-work)
+		.gallery-grid
+		figure {
+		width: 100%;
+	}
+}
+
+.article-composition .media-group[id^="media-rooms-"] .group-kicker {
+	display: none;
+}
+.article-composition :is(#media-rooms-kma, #media-sc48-shop) .stage-open img {
+	height: auto;
+	min-height: 0;
+}
+.article-composition :is(#media-rooms-kma, #media-sc48-shop) .stage-open {
+	min-height: 0;
+	height: auto;
+}
+.article-composition
+	:is(#media-rooms-span, #media-rooms-work)
+	.gallery-grid
+	figcaption
+	> em:last-child,
+.article-composition
+	:is(#media-rooms-span, #media-rooms-work)
+	[data-image-caption]
+	> em:last-child,
+.image-viewer:has(img[src*="/recognition-1221/"])
+	.viewer-caption
+	> em:last-child {
+	display: block;
+	color: #adb7c5;
+	font:
+		400 0.88rem/1.45 Barlow,
+		sans-serif;
+	margin-top: 0.35rem;
+}
+@media (min-width: 960px) {
+	.article-composition #media-rooms-kma {
+		max-width: min(58rem, 102svh);
+	}
+}
+
+:where(.article-prose span[id^="shared-"]:empty) {
+	scroll-margin-top: 8rem;
+}
+
+.article-composition #media-rooms-c24 {
+	max-width: min(801px, 98svh);
+	margin-inline: auto;
+}
+.article-composition #media-rooms-c24 .stage-open,
+.article-composition #media-rooms-c24 .stage-open img {
+	height: auto;
+	min-height: 0;
+	width: 100%;
+	max-height: none;
+	object-fit: contain;
+}
+
+.article-composition #media-rooms-rack-003 {
+	max-width: 62rem;
+	margin-inline: auto;
+}
+.article-composition #media-rooms-rack-003 .gallery-grid {
+	grid-template-columns: minmax(0, 16fr) minmax(0, 9fr);
+	align-items: start;
+	gap: 1.4rem;
+}
+.article-composition #media-rooms-rack-003 .gallery-grid figure,
+.article-composition #media-rooms-rack-003 .gallery-grid a[data-grid-open] {
+	display: block;
+	aspect-ratio: auto;
+	width: 100%;
+	height: auto;
+}
+.article-composition #media-rooms-rack-003 .gallery-grid img {
+	aspect-ratio: auto;
+	width: 100%;
+	height: auto;
+	max-height: none;
+	object-fit: contain;
+}
+.article-composition #media-rooms-rack-003 .gallery-grid figcaption {
+	display: block;
+	margin-top: .8rem;
+	font-size: 1rem;
+	line-height: 1.5;
+}
+.article-composition #media-rooms-rack-003 .gallery-grid figcaption a {
+	color: #b3cdff;
+}
+@media (max-width: 650px) {
+	.article-composition #media-rooms-rack-003 .gallery-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+.article-composition :is(#media-rooms-rack-002, #media-rooms-mbox, #media-rooms-avegant-glyph) {
+ max-width:min(100%,55rem);
+ margin-inline:auto;
+}
+.article-composition :is(#media-rooms-rack-002, #media-rooms-mbox, #media-rooms-avegant-glyph) :is(.stage-open,.stage-open img) {
+ height:auto;
+ min-height:0;
+ max-height:none;
+ object-fit:contain;
+}
+
+.article-composition :is(#media-rooms-xbox, #media-rooms-minimerc, #media-rooms-wall-plates, #media-rooms-dvdo-player) {
+	max-width: min(100%, 936px);
+	margin-inline: auto;
+}
+.article-composition :is(#media-rooms-xbox, #media-rooms-minimerc, #media-rooms-wall-plates, #media-rooms-dvdo-player) .gallery-grid {
+	grid-template-columns: repeat(2,minmax(0,1fr));
+	align-items: start;
+	gap: 1.4rem;
+}
+.article-composition :is(#media-rooms-xbox, #media-rooms-minimerc, #media-rooms-wall-plates, #media-rooms-dvdo-player) .gallery-grid figure,
+.article-composition :is(#media-rooms-xbox, #media-rooms-minimerc, #media-rooms-wall-plates, #media-rooms-dvdo-player) .gallery-grid a[data-grid-open] {
+	display: block;
+	aspect-ratio: auto;
+	width: 100%;
+	height: auto;
+}
+.article-composition :is(#media-rooms-xbox, #media-rooms-minimerc, #media-rooms-wall-plates, #media-rooms-dvdo-player) .gallery-grid img {
+	aspect-ratio: auto;
+	width: 100%;
+	height: auto;
+	max-height: none;
+	object-fit: contain;
+}
+.article-composition :is(#media-rooms-xbox, #media-rooms-minimerc, #media-rooms-wall-plates, #media-rooms-dvdo-player) .gallery-grid figcaption {
+	display: block;
+	margin-top: .8rem;
+	font-size: 1rem;
+	line-height: 1.5;
+}
+.article-composition :is(#media-rooms-xbox, #media-rooms-minimerc, #media-rooms-wall-plates, #media-rooms-dvdo-player) .gallery-grid figcaption a {
+	color: #b3cdff;
+}
+@media (max-width: 650px) {
+	.article-composition :is(#media-rooms-xbox, #media-rooms-minimerc, #media-rooms-wall-plates, #media-rooms-dvdo-player) .gallery-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+
+.article-composition #media-rooms-wall-plates { max-width:min(100%, 694px); }
+.article-composition #media-rooms-extension-switches { max-width:min(100%, 40rem); margin-inline:auto; }
+.article-composition #media-rooms-extension-switches :is(.stage-open,.stage-open img) { height:auto; min-height:0; max-height:none; object-fit:contain; }
+.article-composition #media-rooms-xbox .gallery-grid img { background:#efefec; aspect-ratio:3/2; }
+
+.article-composition :is(#media-rooms-pb-convertible, #media-rooms-bazooka) {
+	max-width: min(100%, 960px);
+	margin-inline: auto;
+}
+.article-composition :is(#media-rooms-pb-convertible, #media-rooms-bazooka) .gallery-grid {
+	grid-template-columns: minmax(0, 1fr) minmax(0, var(--pair-width));
+	align-items: start;
+	gap: 1.4rem;
+}
+.article-composition :is(#media-rooms-pb-convertible, #media-rooms-bazooka) .gallery-grid figure,
+.article-composition :is(#media-rooms-pb-convertible, #media-rooms-bazooka) .gallery-grid a[data-grid-open] {
+	display: block;
+	aspect-ratio: auto;
+	width: 100%;
+	height: auto;
+}
+.article-composition :is(#media-rooms-pb-convertible, #media-rooms-bazooka) .gallery-grid img {
+	aspect-ratio: auto;
+	width: 100%;
+	height: auto;
+	max-height: none;
+	object-fit: contain;
+}
+.article-composition :is(#media-rooms-pb-convertible, #media-rooms-bazooka) .gallery-grid figcaption {
+	display: block;
+	margin-top: .8rem;
+	font-size: 1rem;
+	line-height: 1.5;
+}
+.article-composition :is(#media-rooms-pb-convertible, #media-rooms-bazooka) .gallery-grid figcaption a {
+	color: #b3cdff;
+}
+@media (max-width: 650px) {
+	.article-composition :is(#media-rooms-pb-convertible, #media-rooms-bazooka) .gallery-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+
+.article-composition :is(#media-rooms-webtv-cortez,#media-rooms-dispensers) { max-width:min(100%, 46rem); margin-inline:auto; }
+.article-composition #media-rooms-webtv-cortez { max-width:min(100%, 34rem); }
+.article-composition :is(#media-rooms-webtv-cortez,#media-rooms-dispensers) :is(.stage-open,.stage-open img) { height:auto; min-height:0; max-height:none; object-fit:contain; }
+
+/* Keep uncropped comparisons the same height, including at intermediate widths. */
+#media-rooms-pb-convertible { --pair-width: 1.5664fr; }
+#media-rooms-bazooka { --pair-width: 1.3253fr; }
+.article-composition :is(#media-rooms-pb-convertible, #media-rooms-bazooka, #media-rooms-dispensers, #media-rooms-webtv-cortez) .group-heading {
+    margin-block: 0 0.8rem;
+}
+.article-composition :is(#media-rooms-pb-convertible, #media-rooms-bazooka, #media-rooms-dispensers, #media-rooms-webtv-cortez) .group-heading .group-title {
+    font: 500 clamp(1.3rem, 2vw, 1.55rem)/1.15 "Barlow Condensed", sans-serif;
+}
+.article-composition :is(#media-rooms-pb-convertible, #media-rooms-bazooka) .gallery-grid figcaption strong {
+    margin-bottom: .2rem;
+}
+.article-composition #media-rooms-webtv-cortez { max-width: min(100%, 30rem); }
+.article-composition #media-rooms-dispensers { max-width: min(100%, 43rem); }
+@media (max-width:650px) {
+ .article-composition :is(#media-rooms-pb-convertible,#media-rooms-bazooka) .gallery-grid:not([hidden]) {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,var(--pair-width));
+    column-gap:.72rem;
+ }
+ .article-composition :is(#media-rooms-pb-convertible,#media-rooms-bazooka) .gallery-grid figcaption {
+    font-size:.92rem; line-height:1.38; margin-top:.55rem;
+ }
+ .article-composition :is(#media-rooms-pb-convertible,#media-rooms-bazooka) .gallery-grid strong {
+    display:block;
+ }
+}

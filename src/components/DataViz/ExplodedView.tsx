@@ -199,7 +199,7 @@ const ExplodedView: React.FC<WrapperProps> = ({ data }) => {
 			.enter()
 			.append("g")
 			.attr("class", "node-group")
-			.style("cursor", "pointer") // Indicate interactivity
+			.style("cursor", (d) => d.type === "project" ? "pointer" : "default")
 			.on("click", (event, d) => {
 				event.stopPropagation(); // Prevent background click
 				if (d.type === "project") {
@@ -208,14 +208,6 @@ const ExplodedView: React.FC<WrapperProps> = ({ data }) => {
 					// Handle flat files: acer.mdx -> acer
 					const slug = d.id.replace(/\/index\.mdx$/, "").replace(/\.(mdx|md)$/, "");
 					window.location.href = `/projects/${slug}`;
-				} else if (d.type === "skill") {
-					// Normalize tag to slug (must match logic in [tag].astro)
-					const slug = d.id
-						.replace("skill-", "")
-						.toLowerCase()
-						.replace(/[^a-z0-9]+/g, "-")
-						.replace(/^-|-$/g, "");
-					window.location.href = `/tags/${slug}`;
 				}
 			})
 			.on("mouseenter", (event, d) => {

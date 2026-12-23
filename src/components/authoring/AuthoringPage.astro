@@ -1,4 +1,6 @@
 ---
+import creditStyles from "./project-credits.css?inline";
+import installationStyles from "./project-installations.css?inline";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import VaultArticleLink from "../Projects/VaultArticleLink.astro";
 import { vaultArticle } from "../../features/vault-carousel/entries";
@@ -34,6 +36,7 @@ import ProjectOpening from "../Projects/ProjectOpening.astro";
 import socialImages from "../../config/project-social-images.json";
 import projectOpenings from "../../config/project-openings.json";
 import { selectProjectOpening } from "../../utils/projectOpening.mjs";
+import { projectLead } from "../../utils/projectLead.mjs";
 import { synopsisOpening } from "../../lib/project-synopsis.mjs";
 import { selectAuthoredTimeline } from "../../utils/projectTimeline.mjs";
 import ProjectTimeline from "../Projects/ProjectTimeline.astro";
@@ -60,31 +63,39 @@ const narrativeTimeline = page.headings.find((h: any) =>
 	["development-timeline", "proposed-development-timeline"].includes(h.slug),
 );
 const isPublic = page.public === true;
-const isGlyph = page.project === "avegant-glyph";
 const presentation = projectOpenings[page.project as keyof typeof projectOpenings];
 const canonicalOpening = synopsisOpening(page);
 const legacy = canonicalOpening ? null : selectProjectOpening(page.pieces, presentation?.selection);
-const opening = canonicalOpening ?? legacy?.opening;
-const pieces = canonicalOpening ? page.pieces : legacy!.pieces;
+const lead = canonicalOpening || legacy?.opening ? null : projectLead(page);
+const opening = canonicalOpening ?? legacy?.opening ?? lead;
+const pieces = lead?.pieces ?? legacy?.pieces ?? page.pieces;
 const openingImage =
 	canonicalOpening?.image ??
+	lead?.image ??
 	legacy?.opening?.group.items[0].displaySrc ??
 	legacy?.opening?.group.items[0].src;
 const timeline = selectAuthoredTimeline(pieces, chronology);
 if (vault && timeline.pieces.filter((part: any) => part.group?.id === vault.afterGallery).length !== 1) {
 	throw new Error("Missing or duplicated vault article placement on " + page.project);
 }
-const chapters = page.headings.filter(
-	(h: any) => h.depth === 2 && !(timeline.referenceHtml && h.slug === timeline.referenceId),
+const hasCredits = timeline.pieces.some((piece: any) =>
+	piece.html?.includes('class="project-attribution"'),
 );
-const outline = isGlyph ? readerOutline(timeline.pieces) : [];
-const projectLabel = isGlyph ? "Avegant Glyph" : page.title;
-const firstImageGroup = isGlyph
+const hasInstallations = timeline.pieces.some((piece: any) =>
+	['on-the-desk','inside-the-makeline','patent','design-credits','the-finished-model','the-screen-cover','in-production'].some(key => piece.html?.includes('id="'+key+'"')) || piece.html?.includes('id="in-use"') || piece.html?.includes('id="in-the-collections"') || piece.html?.includes('id="installations"') || piece.group?.kicker === "Installations" || piece.html?.includes('class="installation-name"'),
+);
+const outline = readerOutline(timeline.pieces);
+const structure = outline.length
+	? outline.some((chapter) => chapter.children.length) ? "nested" : "flat"
+	: undefined;
+const projectLabel = page.title;
+// An investigation can contain the first group, outside the top-level pieces.
+const hasInvestigations = pieces.some((piece: any) => piece.workbench);
+const firstImageGroup = hasInvestigations
 	? page.groups?.find((group: any) => group.items.some((item: any) => item.kind === "image"))
 	: pieces.find((piece: any) => piece.group?.items[0]?.kind === "image")?.group;
 const browseImageCount = page.imageCount - (legacy?.opening?.group.items.length ?? 0);
-const hasArticle = pieces.some((piece: any) => piece.group || piece.model || piece.html?.trim());
-const hasRail = chapters.length > 0 || browseImageCount > 0 || cast.length > 0 || hasRecords;
+const hasRail = outline.length > 0 || browseImageCount > 0 || cast.length > 0 || hasRecords;
 ---
 
 <BaseLayout
@@ -97,6 +108,11 @@ const hasRail = chapters.length > 0 || browseImageCount > 0 || cast.length > 0 |
 	noindex={!isPublic}
 	projectNavigation={projectNavigation}
 >
+    <Fragment slot="project-head">
+        {(hasCredits || hasInstallations) && (
+            <style is:inline data-project-credits set:html={hasInstallations ? creditStyles + installationStyles : creditStyles} />
+        )}
+    </Fragment>
 	{
 		!isPublic && (
 			<div class="working-strip">
@@ -114,7 +130,7 @@ const hasRail = chapters.length > 0 || browseImageCount > 0 || cast.length > 0 |
 		class:list={["authoring-page", { "public-authored-page": isPublic }]}
 		data-authoring-project={page.project}
 		data-project-reader="shared"
-		data-reader-structure={isGlyph ? "nested" : undefined}
+		data-reader-structure={structure}
 		data-revision={page.revision}
 		data-project-title={projectLabel}
 		data-project-intro={page.description}
@@ -125,15 +141,16 @@ const hasRail = chapters.length > 0 || browseImageCount > 0 || cast.length > 0 |
 			subtitle={canonicalOpening?.subtitle ?? presentation?.subtitle}
 			meta={presentation?.meta}
 			withMedia={Boolean(openingImage)}
+			separateMedia={Boolean(lead)}
 		>
 			<Fragment slot="product">
 				{opening && <p class="opening-product" set:html={opening.blocks[0]} />}
 			</Fragment>
 			<Fragment slot="context">
 				{
-					opening && (
+					opening && opening.blocks.length > 1 && (
 						<div class="opening-context">
-							{opening.blocks.slice(1).map((block, index) => (
+							{opening.blocks.slice(1).map((block: string) => (
 								<p set:html={block} />
 							))}
 						</div>
@@ -158,29 +175,16 @@ const hasRail = chapters.length > 0 || browseImageCount > 0 || cast.length > 0 |
 		</ProjectOpening>
 		{vault && <VaultArticleLink entry={vault} compact />}
 		<ProjectCareerContext nodes={contextNodes} currentId={page.project} />
-		<div class:list={["authoring-layout", { "synopsis-only": !hasRail && !hasArticle }]}>
+		<div class:list={["authoring-layout", { "synopsis-only": !hasRail }]}>
 			{
 				hasRail && (
 					<aside class="article-contents">
-						{isGlyph && (
+						{hasInvestigations && (
 							<a class="article-all-work" href="/projects/">
 								← All work
 							</a>
 						)}
-						{isGlyph ? (
-							<ReaderIndex chapters={outline} />
-						) : (
-							chapters.length > 0 && (
-								<nav aria-label="On this page">
-									{chapters.map((h: any, i: number) => (
-										<a href={`#${h.slug}`}>
-											<span>{String(i + 1).padStart(2, "0")}</span>
-											{h.text}
-										</a>
-									))}
-								</nav>
-							)
-						)}
+						{outline.length > 0 && <ReaderIndex chapters={outline} />}
 						{page.imageCount > 0 && firstImageGroup && (
 							<a
 								class="browse-project-media"

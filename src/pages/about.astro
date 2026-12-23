@@ -1,5 +1,6 @@
 ---
 /** Reviewed biography projection; source and hashes in the private biography inventory. */
+import { hasCareerListing } from "@utils/projectListings.mjs";
 import { getCollection } from "astro:content";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import ConstraintField, { type FieldNode } from "@components/DataViz/ConstraintField";
@@ -8,6 +9,7 @@ import { BIO_NODES } from "@config/bio_nodes";
 import { currentSite, SITE_CONFIG } from "@config/site_config";
 import { publishedProjectHome } from "@utils/projectDestination";
 
+import { projectPeriod } from "../utils/projectDates";
 export const prerender = true;
 
 const HIDDEN_IDS = [
@@ -25,7 +27,7 @@ const projects = rawProjects
 	.filter(({ data }) => (data.targets || ["main"]).includes(currentSite))
 	.filter(({ data, id }) => {
 		return (
-			!data.draft && (data as any).impact !== "NO_DATA" && !HIDDEN_IDS.includes(data.slug || id)
+			hasCareerListing(id) && !data.draft && (data as any).impact !== "NO_DATA" && !HIDDEN_IDS.includes(data.slug || id)
 		);
 	});
 
@@ -48,13 +50,12 @@ const projectNodes: FieldNode[] = projects.flatMap((p) => {
 		return [];
 	}
 
-	// Mass from duration, matching the homepage swarm's convention.
-	const start = p.data.date ? new Date(p.data.date) : null;
-	const end = p.data.endDate ? new Date(p.data.endDate) : new Date();
-	const years =
-		start && !Number.isNaN(start.getTime())
-			? Math.max(0.5, (end.getTime() - start.getTime()) / (1000 * 3600 * 24 * 365))
-			: 1;
+	// Date uncertainty must not enlarge a project by counting years to today.
+	const work = projectPeriod(slug,p.data);
+	const knownYear = work.start && work.basis !== "employment-period" ? new Date(work.start).getUTCFullYear() : undefined;
+	const years = work.basis === "project-record" && work.start && work.end
+		? Math.max(0.5, (Date.parse(work.end) - Date.parse(work.start)) / (1000 * 3600 * 24 * 365.25))
+		: 1;
 
 	// Ownership and delivery differ for retained cases; share the SEO decision.
 	const home = publishedProjectHome(slug, p.data.primary_home ?? "main");
@@ -75,7 +76,8 @@ const projectNodes: FieldNode[] = projects.flatMap((p) => {
 			external,
 			blurb: p.data.description,
 			employer: p.data.employer,
-			year: start && !Number.isNaN(start.getTime()) ? start.getFullYear() : undefined,
+			year: knownYear,
+			period: work.context ? work.period + " · " + work.context : work.period,
 		},
 	];
 });

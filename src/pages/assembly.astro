@@ -5,7 +5,16 @@ import { getCareerAssembly } from "../utils/mapCareerAssembly";
 
 export const prerender = true;
 
-const assembly = await getCareerAssembly();
+import { isDirectoryRecord } from "../utils/projectListings.mjs";
+const original = await getCareerAssembly();
+const nodes = original.nodes
+ .filter(n => n.type !== "project" || isDirectoryRecord(n.id))
+ .map(({id,type,group,date,period,radius,hasIntelligence}) => ({
+    id, type, group, date, period, radius, hasIntelligence, data: {}
+ }));
+const ids = new Set(nodes.map(n => n.id));
+const links = original.links.filter(link => ids.has(String(link.source)) && ids.has(String(link.target)));
+const assembly = {nodes,links};
 ---
 
 <BaseLayout title="Assembly | Exploded View" description="System Architecture">
