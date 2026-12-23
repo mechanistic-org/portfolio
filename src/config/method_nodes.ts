@@ -179,6 +179,25 @@ export const METHOD_NODES: readonly MethodNode[] = [
  * fails the build on it (scripts/audits/validate_publication_integrity.mjs).
  */
 export const COMPETENCY_COVERAGE: Record<string, string | null> = {
+	// December 22 R8. Match each displayed skill to its closest documented method.
+	"Product architecture and systems integration": "tolerance-integration",
+	"Complex surface modeling": "human-factors",
+	"Mechanism design and electronics packaging": "mechanism-actuation",
+	"Tolerance analysis and GD&T": "tolerance-integration",
+	"Thermal design and analysis": "thermal-architecture",
+	"DFMEA, test planning and failure analysis": "process-forensics",
+	"DFM/DFA, tooling and NPI": "dfa",
+	"Injection molding, castings and sheet metal": "process-forensics",
+	"Supplier coordination and pilot builds": "evidence",
+	"First-article inspection and fixture design": "evidence",
+	"Reliability testing and qualification": "life-test",
+	// The method pages describe engineering decisions. They have no software vendor
+	// catalogue or dedicated product data management example.
+	"Creo / Pro/ENGINEER, Onshape, SolidWorks": null,
+	"Agile, Arena and Windchill": null,
+	"BOM and engineering change control": null,
+	"Engineering software and automation": "instrumentation",
+	"AI-assisted engineering research": "instrumentation",
 	// Approved 2026-11-20 composite resume capability paragraphs span several method
 	// nodes. No single node represents the full paragraph; keep the detailed mappings below.
 	"Mechanical architecture and system integration; mechanisms; tolerance analysis and GD&T; electronics packaging; thermal analysis; experimental planning and failure analysis; DFM/DFA; tooling, supplier coordination and NPI; injection-molded plastics, castings and sheet metal.": null,
