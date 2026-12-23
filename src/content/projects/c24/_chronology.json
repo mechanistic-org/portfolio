@@ -489,7 +489,7 @@
   "verification": {
     "reviewed_on": "2026-09-05",
     "operator_treatment": "T",
-    "prominent_event_count": 8,
+    "prominent_event_count": 13,
     "conflicts": [
       {
         "field": "dcd-count",
