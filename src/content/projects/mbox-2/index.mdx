@@ -1,60 +1,111 @@
 ---
-description: "Digidesign Mbox 2 (2005): pro audio inside USB 1.1's 500 mA power budget — 48V phantom power, dorm-room durability, and the $10,000 studio compressed to $495."
+title: Mbox 2
+slug: mbox-2
+tier: lite
+description: I added a second shot of elastomer to the Digidesign Mbox 2 handle and reworked the EMI shielding. The unit passed its first prescan.
 category: consumer_electronics
 client: []
-cyberspace:
-  enable: true
-  layout: linear
-  stickies:
-    - align: center
-      data: null
-      id: intro
-      text: '<strong>YEAR:</strong> 2005<br/><strong>ROLE:</strong> Digidesign'
-      title: Mbox 2
-      type: media
-date: 2005-09-01T00:00:00.000Z
-documents: []
+date: 2005-09-01 00:00:00+00:00
 draft: false
 employer: digidesign
-endDate: 2005-11-01T00:00:00.000Z
-gallery: []
+endDate: 2005-11-01 00:00:00+00:00
 heroImage: /assets/mbox-2/mbox-2-hero-01-xl.webp
 industry: consumer_electronics
 presentation_mode: standard
 production: production
-productionScale: limited
 tags: []
 theme: hyperspace
-title: Mbox 2
 tools: []
+synopsis:
+  version: 1
+  paragraphs:
+  - id: case
+    text: I closed gaps in the Mbox 2 shielding and added a soft grip to the handle. We passed the first prescan.
+cyberspace:
+  enable: true
+  layout: linear
+  stickies:
+  - align: center
+    data: null
+    id: intro
+    text: <strong>YEAR:</strong> 2005<br/><strong>ROLE:</strong> Digidesign
+    type: media
+    title: Mbox 2
+    deck: []
+  - id: mbox-2-panels
+    type: gallery
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/mbox-2/media-1223/handle.jpg
+        alt: Mbox 2 resting on its open blue handle with the front edge tilted up.
+        caption: The bottom of the loop rests on the desk. The gap under the case shows how far the front edge lifts.
+      - src: /assets/mbox-2/media-1223/panels.jpg
+        alt: Front and rear of the Mbox 2 with a solid blue panel in place of the carrying handle.
+        caption: The solid panel fits below the same five knobs. On the back, the two microphone inputs are at the left and the USB socket is at the right.
+    title: The two front panels
+    deck: []
+  - id: mbox-2-shield
+    type: gallery
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/mbox-2/media-1223/assembly.webp
+        alt: Mbox 2 with the covers, folded liner, circuit boards and front panel pulled apart.
+        caption: The folded liner sits just inside the white case. The handle is missing from this CAD export. The recess below the knobs is where it fits. These Blender views use illustrative colors and spacing.
+      - src: /assets/mbox-2/media-1223/shield.webp
+        alt: The top and sides of the liner above a separate front sheet and small bent strip.
+        caption: One sheet wraps over the top and down both sides. A second sheet fits behind the knobs. Its lower edge folds back into the enclosure.
+      - src: /assets/mbox-2/media-1223/sealer.webp
+        alt: Close view of the small gap sealer pulled away from the stepped edge of the front sheet.
+        caption: Pulled apart. The orange strip spans the step at the end of the shelf. Look for the two holes in each upright flange and the short tab at the bottom.
+      - src: /assets/mbox-2/figures-1223/joint.png
+        alt: The orange gap sealer shown from behind, between two folds in the blue front shield.
+        caption: In place, seen from behind. One flange sits behind the blue sheet on the left. The other sits in front of it on the right. Both pairs of holes line up. The colors identify the parts.
+    title: Behind the front panel
+    deck: []
 ---
 
-## The Challenge
+## Behind the knobs
 
-> **Context:** Before the Mbox, "Pro Tools" meant a $10,000 TDM system in a studio. We wanted to put that power in a backpack for $495.
+I inherited the Mbox 2 design partway through development. The microphone preamps had to pick up a faint signal right next to the digital circuitry. Both sat inside a plastic case. The sheet metal liner inside that case was supposed to form a Faraday cage, but it had big gaps in it.
 
-The Mbox was the hardware key to the Pro Tools kingdom.
+After Digidesign acquired M-Audio, I kept running into the same problem on the designs that came my way. The team was dealing with electromagnetic interference and failures in shock testing. I reworked the liner and stitched up the gaps in the cage. The Mbox 2 passed its first prescan.
 
-- **USB Power:** Dealing with the noisy, limited power budget of USB 1.1 (500mA) while driving 48V phantom power micro-pres was an analog engineering marvel.
-- **Robustness:** These things lived in tour bus bunks and dorm rooms. They had to be practically indestructible.
+Look behind the knobs to see how the pieces fit together. The same assembly holds the circuit board for the controls and the shield. One sheet folds over the top and down both sides. The other runs across the front. Both have formed grounding features.
 
-## Engineering Approach
+Follow the lower edge of the front sheet. It folds back into the case to form a shelf, then steps down. A small piece called the gap sealer bridges that step. Its two flanges bend in opposite directions, with two holes on each side that line up with the front sheet.
 
-I worked on the mechanical design of the Mbox 2, Mini, and Micro.
+<a href="/projects/mbox-2/study/#joint" data-astro-reload="">Look behind the joint ↗</a>
 
-- **The Handle:** The Mbox 2's signature handle wasn't just aesthetic; it acted as a roll-cage, protecting the knobs if the unit was dropped face-down.
-- **EMI:** Housing sensitive pre-amps next to high-speed digital logic in a plastic box required a custom stamped sheet metal "coffin" internally to isolate the noise floor.
+<a href="/projects/mbox-2/study/#shield" data-astro-reload="">Rotate the shield assembly ↗</a>
 
-## Impact
+## A second shot for the grip
 
-It launched the "Bedroom Producer" revolution.
+Digidesign’s product team wanted a softer grip. I modified the handle in Pro/ENGINEER to add a second shot of elastomer. The strip wrapped around the lower bar of the handle and stopped just short of the bend at each end.
 
-- **Legacy:** The design language I established defined the brand for a decade.
+<a href="/projects/mbox-2/study/#handle" data-astro-reload="">Inspect the grip and second shot ↗</a>
 
-### Project Artifacts
+## One screw and two front panels
 
-#### Specs
+Set the Mbox 2 on a desk and the bottom of the carrying handle became the front foot. It tipped the five knobs up toward you. Stand the box on end and the handle ran down the side.
 
-- **Bus:** USB 1.1 / 2.0
-- **Audio:** 24-bit / 48kHz
-- **Preamps:** Focusrite (Gen 1)
+One screw at the right end of the handle let you swap the loop for a solid blue panel. That was the version you could slip into a laptop bag. When Sam Inglis tried it for *Sound On Sound* in 2005, the front still sat a little high.
+
+## Two microphones on USB power
+
+The same USB cable that carried 24-bit audio at up to 48 kHz powered the interface. The Mbox 2 told the computer it could draw up to 500 mA. One switch turned on 48 V phantom power for both microphone inputs.
+
+The <a href="/projects/mbox/" data-astro-reload="">original Mbox</a> had Focusrite preamps. Digidesign changed the preamps for the Mbox 2. In his review, Inglis ran two condenser microphones at once on USB power.
+
+Digidesign released the Mbox 2 in September 2005. The interface and Pro Tools LE software listed for $495.
+
+## In the studio
+
+Partway through recording *The EssenEss Project*, guitarist [Steve Smyth](https://www.guitar9.com/column.php?slug=interview-steve-smyth) switched to a Mac G4 and an Mbox 2. Bassist Steve Hoffman started out on his own system. Later, both musicians recorded on Smyth’s setup.
+
+## Recognition
+
+<dl class="project-attribution"><div class="credit-row"><dt><a href="https://www.mixonline.com/technology/2006-tec-award-winners-announced-382418">2006 TEC Award</a></dt><dd>Digidesign Mbox 2 won for Digital Converter Technology.</dd></div></dl>

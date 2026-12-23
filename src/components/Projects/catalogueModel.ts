@@ -13,31 +13,35 @@ import { homeRoster } from "../Homepage/roster";
 // the gallery summaries. The expanded preview keeps the full description.
 const captions: Record<string, string> = {
 	"ept-1000": "Electronics assembly and production supervision",
-	"frantic-frames": "An early independent build",
+	"frantic-frames": "Inline speed skate frames",
 	"sunbeam-toaster": "Heat, safety and cost in a toaster",
 	"sunbeam-window-toaster": "Sunbeam’s window toaster design",
-	"kavo-dental-unit-2": "Mechanical design for a dental unit",
-	"dvdo-player": "DVD player enclosure",
-	"netscreen-500": "Cooling a 19-inch firewall",
+	"kavo-dental-unit-2": "Height and tilt on the X-Unit dental chair",
+	"dvdo-player": "A compact enclosure for a portable DVD player",
+	"netscreen-500": "Sheet metal for the NetScreen-500",
 	laptv: "A portable television",
 	"webtv-mercury": "WebTV platform concept",
 	node: "Enclosure for a HomeNet device",
 	"usb-box": "USB peripheral enclosure",
 	mbox: "Portable USB audio for Pro Tools",
-	"venue-live-sound": "Digidesign’s first move into live sound",
+	"venue-live-sound": "VENUE Live Sound",
 	profile: "A live mixing console for VENUE",
 	"mbox-2-mini": "Pro Tools on a smaller desk",
-	"rack-003": "Quiet rack-mounted audio",
+	"rack-003": "Digi 003 Rack",
 	"mbox-2-micro": "Thumb-sized USB audio interface",
 	"disc-cartridges": "A magazine for 50 discs",
 	weemote: "A five-button remote for children",
 	"kvault-10": "A 100-disc USB vault",
 	"glyph-2": "Fit and weight in a wearable theater",
 	"bay-wheels": "Two batteries on a shared e-bike",
-	"iot-module": "GPS and cellular inside a bike fender",
+	"iot-module": "E-bike electronics enclosure",
 	"battery-lock": "A lock for removable bike batteries",
 	"pet-scale": "Load cell and firmware review",
 	"acer-aspire": "Acer Aspire",
+	"hp-jornada": "A fax, two edges and a master model",
+	"kavo-dental-unit-1": "Two instrument tables for KaVo",
+	"pb-convertible": "Packard Bell’s PC in desktop and tower form.",
+	"vadem-clio": "Three positions for the Clio display",
 };
 
 // Match stable employer keys, never whichever employer was active that year.
@@ -53,7 +57,7 @@ const employerKey: Record<string, string> = {
 };
 
 export function catalogue(projects: CollectionEntry<"projects">[]) {
-	const home = homeRoster(projects);
+	const home = homeRoster(projects, "catalogue");
 	const records = new Map(
 		careerTimelineRecords(careerRecords(projects, careerIdentityAliases)).map((r) => [r.slug, r]),
 	);
@@ -101,6 +105,7 @@ export function catalogue(projects: CollectionEntry<"projects">[]) {
 			caption,
 			...years,
 			row.company,
+			role?.title.split(" - ")[0],
 			record.period,
 			row.category,
 			row.question,
@@ -127,7 +132,7 @@ export function catalogue(projects: CollectionEntry<"projects">[]) {
 				employer,
 				start: year,
 				end: year,
-				period: String(year),
+				period: employer === "erik_norris" ? record.period : String(year),
 				title: "",
 				location: "",
 			},

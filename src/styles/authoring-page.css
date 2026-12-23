@@ -1346,3 +1346,61 @@ body:has(.media-browser[open], .image-viewer[open]) {
   mask-image: none;
  }
 }
+
+/* Keep the third Frantic Frames photograph at its original scale. */
+[data-authoring-project="frantic-frames"] #media-bont {
+ max-width: 17rem;
+ margin-inline: auto;
+}
+[data-authoring-project="frantic-frames"] #media-bont .gallery-grid img {
+ width: 100%;
+ object-fit: contain;
+}
+
+[data-authoring-project="frantic-frames"] #media-bont .stage-open img {
+ height: auto;
+ aspect-ratio: 1000 / 864;
+}
+[data-authoring-project="frantic-frames"] #media-bont .stage-caption {
+ display: block;
+ padding: .75rem;
+}
+[data-authoring-project="frantic-frames"] #media-bont .stage-caption .counter { display: none; }
+[data-authoring-project="frantic-frames"] #media-bont [data-image-caption] strong { display: block; }
+:is(
+ [data-authoring-project="pb-convertible"],
+ [data-authoring-project="netscreen-500"],
+ [data-authoring-project="vadem-clio"],
+ [data-authoring-project="kavo-dental-unit-1"],
+ [data-authoring-project="kavo-dental-unit-2"],
+ [data-authoring-project="dvdo-player"],
+ [data-authoring-project="frantic-frames"],
+ [data-authoring-project="battery-lock"]
+) .opening-product {
+ max-width: 64ch;
+ font-size: clamp(1.1rem, .97rem + .35vw, 1.28rem);
+ line-height: 1.5;
+ margin: 1rem 0 0;
+ text-wrap: pretty;
+}
+:is(
+ [data-authoring-project="pb-convertible"],
+ [data-authoring-project="netscreen-500"],
+ [data-authoring-project="vadem-clio"],
+ [data-authoring-project="kavo-dental-unit-1"],
+ [data-authoring-project="kavo-dental-unit-2"],
+ [data-authoring-project="dvdo-player"],
+ [data-authoring-project="frantic-frames"],
+ [data-authoring-project="battery-lock"]
+) {
+	padding-bottom: clamp(2rem, 5vw, 4rem);
+	& .article-masthead { padding-block: 1.6rem .5rem; }
+	& .project-career-context { margin-block: 1rem; padding-block: 0; }
+	& .authoring-layout { padding-top: .5rem; }
+	@media (max-width: 58rem) {
+		& .article-masthead { padding-top: 1.25rem; }
+		& .authoring-layout { gap: 1.3rem; padding-top: 0; }
+		& .article-contents { padding-bottom: .6rem; }
+		& .article-contents > .browse-project-media { margin-top: 0; }
+	}
+}

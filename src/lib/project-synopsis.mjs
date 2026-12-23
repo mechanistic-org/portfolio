@@ -102,7 +102,11 @@ export function synopsisOpening(page) {
 	return {
 		title: value.title ?? page.title,
 		subtitle: value.subtitle,
-		blocks: value.paragraphs.map((p) => escape(p.text)),
+		blocks: value.paragraphs.map((p) => {
+			const safe = escape(p.text);
+			if (page.project !== "profile" || p.id !== "handoff") return safe;
+			return safe.replace("Mark Sires", '<a href="https://www.linkedin.com/in/mark-sires-4351524">Mark Sires</a>');
+		}),
 		image: page.image,
 		pieces: page.pieces,
 		removedImageCount: 0,

@@ -16,10 +16,13 @@ export function initializeAuthoringPage() {
 		"[data-authoring-project], [data-project-media]",
 	);
 	if (!article || article.dataset.initialized) return;
+	const dialog = document.querySelector<HTMLDialogElement>(".image-viewer");
+	const browser = document.querySelector<HTMLDialogElement>(".media-browser");
+	if (!dialog || !browser) return;
+	const viewer = dialog;
+	const linkedCredits = ["mbox", "rack-003", "venue-live-sound"].includes(article.dataset.authoringProject ?? "");
 	article.dataset.initialized = "true";
 	const deferVideoPoster = initializeDeferredVideos(article);
-	const viewer = document.querySelector<HTMLDialogElement>(".image-viewer")!;
-	const browser = document.querySelector<HTMLDialogElement>(".media-browser")!;
 	const groups: Group[] = [];
 	let active: Group | undefined;
 	let activeIndex = 0;
@@ -180,7 +183,13 @@ export function initializeAuthoringPage() {
 				const column = comparison.querySelectorAll<HTMLElement>(".comparison-side")[side];
 				const img = column.querySelector("img")!;
 				setImage(img, mediaUrl(item, "display", 1000), item.alt);
-				column.querySelector("p")!.textContent = strip(item.captionHtml);
+				const caption = column.querySelector("p")!;
+				// Keep linked credits available in the side-by-side view.
+				if (linkedCredits) {
+					caption.innerHTML = item.captionHtml;
+				} else {
+					caption.textContent = strip(item.captionHtml);
+				}
 				column.querySelector("select")!.value = String(index);
 			});
 		}

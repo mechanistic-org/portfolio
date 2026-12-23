@@ -1,59 +1,50 @@
 ---
-description: "Electromechanical battery lock ('Halfdome') for a shared micromobility fleet (2019): theft- and pry-resistant retention that survives potholes at 20 mph yet lets authorized swap teams exchange packs in seconds."
+title: Battery Lock
+slug: battery-lock
+tier: lite
 category: module_subsystem
 client: []
+employer: mechanistic
+industry: consumer_electronics
+tags: []
+tools: []
+description: I drew a battery lock assembly, designed its cables and worked with the supplier on the motor leads.
+draft: false
+theme: article
+date: '2019-01-01 00:00:00+00:00'
+endDate: '2019-04-15 00:00:00+00:00'
+duration: '2019'
+synopsis:
+  version: 1
+  paragraphs:
+  - id: work
+    text: I updated the gear reduction stack in a motorized lock for a removable e-bike battery. I created the assembly drawing and designed the power and communication cables.
 cyberspace:
   enable: true
   layout: linear
   stickies:
-    - align: center
-      data: null
-      id: intro
-      text: >-
-        <strong>YEAR:</strong> 2018<br/><strong>ROLE:</strong> Mechanistic
-        (Consulting)
-      title: battery lock
-      type: media
-date: 2019-01-01T00:00:00.000Z
-documents: []
-draft: false
-employer: mechanistic
-endDate: 2019-04-15T00:00:00.000Z
-gallery: []
-industry: consumer_electronics
-presentation_mode: standard
-production: production
-productionScale: one_off
-tags: []
-theme: hyperspace
-title: battery lock
-tools: []
+  - id: detail
+    type: gallery
+    data:
+      columns: 1
+      layout: masonry
+      images:
+      - src: /assets/battery-lock/note-d9aa1bddea.webp
+        alt: The assembled lock at upper left and an exploded view showing the motor, circuit board, housing and mounting rail.
+        caption: The lock assembly and its mounting rail.
+    title: Battery lock assembly
+    deck: []
+  - id: leads
+    type: gallery
+    data:
+      columns: 1
+      layout: masonry
+      images:
+      - src: /assets/battery-lock/motor-leads.png
+        alt: The red and black leads from the small motor plug into the board next to the two gray cables.
+        caption: The gearbox drawing specified both the gear ratio and the length of the motor leads.
+    title: Motor leads
+    deck: []
 ---
 
-## The Challenge
-> **Context:** A micromobility fleet needed a way to secure high-value battery packs against theft while allowing authorized "Swap Teams" to replace them in seconds.
-
-The "Halfdome" project was an electromechanical battery lock designed for severe abuse:
-*   **Vibration:** It had to stay locked while bouncing down potholes at 20mph.
-*   **Security:** It needed to resist pry attacks and picking.
-*   **Environment:** It lived outside, exposed to rain, salt spray, and road grime.
-
-## Engineering Approach
-We designed a custom motorized locking dog mechanism rather than a simple solenoid (which can vibrate open).
-
-*   **Gearbox Design:** I engineered a high-reduction spur gear train driven by a small DC motor. This provided massive holding torque to the locking pin without requiring continuous power to stay locked (bi-stable design).
-*   **Sealing:** The entire mechanism was housed in a glass-filled nylon enclosure with an ultrasonic weld path, achieving IP67 ingress protection.
-*   **Feedback:** Integrated Hall Effect sensors provided closed-loop confirmation of "Locked" and "Unlocked" states to the main vehicle controller.
-
-## Impact
-This mechanism became the standard retention system for the fleet.
-*   **Reliability:** >10,000 cycle life tested under vibration load.
-*   **Security:** The non-backdrivable gear train made forced entry nearly impossible without destroying the latch.
-
-### Project Artifacts
-#### Specs
-
-*   **Actuation:** DC Motor + Gearbox
-*   **IP Rating:** IP67
-*   **Cycle Life:** 10k Cycles
-*   **Lock Force:** >500N
+The motor had its own pair of wires. The supplier asked for longer leads with less insulation stripped from the ends. I approved the revised drawing.

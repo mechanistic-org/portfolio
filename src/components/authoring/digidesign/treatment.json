@@ -1,0 +1,47 @@
+{
+  "kvault-10": {
+    "alt": "A Blu-ray disc partway out of the Dacal vault beside the front keypad.",
+    "css": "[data-authoring-project=\"kvault-10\"] .opening-visual img{object-fit:contain;mask-image:none}\n[data-authoring-project=\"kvault-10\"] .opening-visual{mask-image:none}\n#product-record,#evidence-boundary,#guiding-the-top-edge{display:block;scroll-margin-top:11rem}\n#media-juno-section{max-width:57rem;margin-inline:auto}\n#media-juno-guide{max-width:66rem;margin-inline:auto}\n#media-juno-guide .gallery-grid:not([hidden]){display:grid;gap:1.25rem;grid-template-columns:repeat(2,minmax(0,1fr))}\n#media-juno-guide .gallery-grid figure{margin:0}\n#media-juno-guide .gallery-grid img{width:100%;height:auto;aspect-ratio:1.46;object-fit:cover}\n@media(max-width:680px){#media-juno-guide .gallery-grid:not([hidden]){grid-template-columns:1fr}}\n",
+    "assets": ""
+  },
+  "profile": {
+    "alt": "Blender view of the D-Show Profile console with a row of faders along the front edge.",
+    "css": "@media (width > 58rem) {\n  [data-authoring-project=\"profile\"] .project-opening-with-media .opening-visual {\n    left: 51%;\n    right: 0;\n    mask-image: none;\n  }\n  [data-authoring-project=\"profile\"] .project-opening-with-media .opening-product {\n    text-wrap: pretty;\n  }\n}\n@media (width <= 32rem) {\n  [data-authoring-project=\"profile\"] .project-opening-with-media .opening-visual {\n    height: auto;\n    max-height: none;\n    width: 100%;\n  }\n  [data-authoring-project=\"profile\"] .project-opening-with-media .opening-visual img {\n    width: 100%; height: auto; max-height: 19rem;\n  }\n}\n",
+    "assets": ""
+  },
+  "d-show": {
+    "alt": "",
+    "css": "\n@media (width > 58rem) {\n  [data-authoring-project=\"d-show\"] .project-opening-with-media .opening-visual {\n    left: 51%;\n    right: 0;\n    mask-image: none;\n  }\n  [data-authoring-project=\"d-show\"] .project-opening-with-media .opening-product {\n    text-wrap: pretty;\n  }\n}\n",
+    "assets": "/assets/digidesign-figures/"
+  },
+  "rack-003": {
+    "alt": "Digi 003 Rack with the gain controls on the left and the headphone jacks on the right.",
+    "css": "@media (width > 58rem) {\n  [data-authoring-project=\"rack-003\"] .project-opening-with-media .opening-visual {\n    left: 51%;\n    right: 0;\n    mask-image: none;\n  }\n  [data-authoring-project=\"rack-003\"] .project-opening-with-media .opening-product {\n    text-wrap: pretty;\n  }\n}\n@media (width <= 32rem) {\n  [data-authoring-project=\"rack-003\"] .project-opening-with-media .opening-visual {\n    height: auto;\n    max-height: none;\n    width: 100%;\n  }\n  [data-authoring-project=\"rack-003\"] .project-opening-with-media .opening-visual img {\n    width: 100%; height: auto; max-height: 19rem;\n  }\n}\n",
+    "assets": ""
+  },
+  "venue-live-sound": {
+    "alt": "A Digidesign VENUE Profile console and screen on a pair of wheeled road cases.",
+    "css": "@media (width > 58rem) {\n  [data-authoring-project=\"venue-live-sound\"] .project-opening-with-media .opening-visual {\n    left: 51%;\n    right: 0;\n    mask-image: none;\n  }\n  [data-authoring-project=\"venue-live-sound\"] .project-opening-with-media .opening-product {\n    text-wrap: pretty;\n  }\n}\n@media (width <= 32rem) {\n  [data-authoring-project=\"venue-live-sound\"] .project-opening-with-media .opening-visual {\n    height: auto;\n    max-height: none;\n    width: 100%;\n  }\n  [data-authoring-project=\"venue-live-sound\"] .project-opening-with-media .opening-visual img {\n    width: 100%; height: auto; max-height: 19rem;\n  }\n}\n\n[data-authoring-project=\"venue-live-sound\"] .project-opening-with-media .opening-visual img { object-fit: contain; object-position:center; max-height: 29rem; }\n[data-authoring-project=\"venue-live-sound\"] .venue-print { margin: 1.65rem 0 2.5rem; max-width: 27rem; }\n[data-authoring-project=\"venue-live-sound\"] .venue-print a { cursor:zoom-in; display: block; border-bottom: 0; }\n[data-authoring-project=\"venue-live-sound\"] .venue-print img { display:block; width:100%; height:auto; border-radius:2px; }\n[data-authoring-project=\"venue-live-sound\"] .venue-print figcaption { font: 500 .96rem/1.46 system-ui, sans-serif; color:#ccc; margin:.85rem 0 0; }\n@media (width <= 58rem) {\n  [data-authoring-project=\"venue-live-sound\"] .project-opening-with-media .opening-visual img {max-height: min(68vw, 21rem);}\n}\n\n",
+    "assets": "/assets/digidesign-figures/"
+  },
+  "mbox-2": {
+    "alt": "",
+    "css": "\n@media (width > 58rem) {\n  [data-authoring-project=\"mbox-2\"] .project-opening-with-media .opening-visual {\n    left: 51%;\n    right: 0;\n    mask-image: none;\n  }\n  [data-authoring-project=\"mbox-2\"] .project-opening-with-media .opening-product {\n    text-wrap: pretty;\n  }\n}\n",
+    "assets": "/assets/mbox-2/figures-1223/"
+  },
+  "mbox-2-micro": {
+    "alt": "",
+    "css": "\n@media (width > 58rem) {\n  [data-authoring-project=\"mbox-2-micro\"] .project-opening-with-media .opening-visual {\n    left: 51%;\n    right: 0;\n    mask-image: none;\n  }\n  [data-authoring-project=\"mbox-2-micro\"] .project-opening-with-media .opening-product {\n    text-wrap: pretty;\n  }\n}\n",
+    "assets": ""
+  },
+  "mbox-2-mini": {
+    "alt": "",
+    "css": "\n@media (width > 58rem) {\n  [data-authoring-project=\"mbox-2-mini\"] .project-opening-with-media .opening-visual {\n    left: 51%;\n    right: 0;\n    mask-image: none;\n  }\n  [data-authoring-project=\"mbox-2-mini\"] .project-opening-with-media .opening-product {\n    text-wrap: pretty;\n  }\n}\n",
+    "assets": "/assets/digidesign-figures/"
+  },
+  "mbox-2-pro": {
+    "alt": "",
+    "css": "\n@media (width > 58rem) {\n  [data-authoring-project=\"mbox-2-pro\"] .project-opening-with-media .opening-visual {\n    left: 51%;\n    right: 0;\n    mask-image: none;\n  }\n  [data-authoring-project=\"mbox-2-pro\"] .project-opening-with-media .opening-product {\n    text-wrap: pretty;\n  }\n}\n",
+    "assets": "/assets/digidesign-figures/"
+  }
+}

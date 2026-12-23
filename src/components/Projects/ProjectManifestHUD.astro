@@ -222,11 +222,11 @@ const displayDuration = data.duration;
 		<div class="absolute left-full ml-8 hidden items-center gap-6 whitespace-nowrap md:flex">
 			<div class="flex items-center gap-4 font-mono text-xs">
 				<div class="flex items-center gap-2">
-					<span class="text-[10px] text-neutral-600 uppercase">{isoDate === "Year unconfirmed" ? "" : "DATE"}</span>
-					<span class="font-bold text-white">{isoDate}</span>
+					<span class="text-[10px] text-neutral-600 uppercase">{data.id === "hp-jornada" ? "Client" : isoDate === "Year unconfirmed" ? "" : "DATE"}</span>
+					<span class="font-bold text-white">{data.id === "hp-jornada" ? "Fitch" : isoDate}</span>
 				</div>
 				{
-					displayDuration && (
+					data.id !== "hp-jornada" && displayDuration && (
 						<div class="flex items-center gap-2 border-l border-white/10 pl-4 text-emerald-500">
 							<div class="text-[8px] leading-none font-bold tracking-wider uppercase">DUR</div>
 							<div class="text-xs leading-none font-bold whitespace-nowrap text-white">

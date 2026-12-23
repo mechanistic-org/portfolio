@@ -111,6 +111,22 @@
       "sourceSha256": "422167698e794a6a8825af81517048ba3f374f062541c528b7ed6e6255ad911b"
     },
     {
+      "slug": "battery-lock",
+      "title": "Battery Lock",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "paragraphs": [
+          {
+            "id": "work",
+            "text": "I updated the gear reduction stack in a motorized lock for a removable e-bike battery. I created the assembly drawing and designed the power and communication cables."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "6a87c2f6926a179af189e870629cc0bd21f40cb9a60038aac6bdbcca24044318"
+    },
+    {
       "slug": "bay-wheels",
       "title": "Shared e-bike",
       "roleId": null,
@@ -235,6 +251,27 @@
       "sourceSha256": "4c82c0b8b45a97ee43a5295848b9fb307e229768dd0e057306d4b35b106fb4b6"
     },
     {
+      "slug": "d-show",
+      "title": "D-Show",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "subtitle": "Where the metal met the molded ends",
+        "paragraphs": [
+          {
+            "id": "layout",
+            "text": "I did much of the layout and detailed part design for Digidesign’s D-Show live sound console. That included all the surfacing for the plastic sidecaps."
+          },
+          {
+            "id": "brief",
+            "text": "By the time I came in, the requirements were written and most of the internal signoffs were in. The work had slowed down. I was asked to help get it moving again."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "9ea49863fc512e307291afe07116579081d4dc02d4fca191477da378351e3772"
+    },
+    {
       "slug": "digi-003",
       "title": "Digi 003",
       "roleId": null,
@@ -274,6 +311,22 @@
       },
       "linkedinProjects": [],
       "sourceSha256": "645c18ff8eb08e672062c1cbcc283b507f9f86bac312e344e8421f1a9bf7b5ce"
+    },
+    {
+      "slug": "dvdo-player",
+      "title": "DVDO DVD2GO",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "paragraphs": [
+          {
+            "id": "work",
+            "text": "At Mechanistic, I worked on the top and bottom enclosure models for DVD2GO, DVDO’s portable DVD player."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "30cdfff68422d26b757eeb0e064e418f45615e0becb31e12b6640e0e7e5f7c0d"
     },
     {
       "slug": "ept-1000",
@@ -343,6 +396,38 @@
       "sourceSha256": "712297a40cc664fcbfc1f5b1085f166e0f961150af78b18fb7dc21c7401f3b72"
     },
     {
+      "slug": "frantic-frames",
+      "title": "Frantic Frames",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "paragraphs": [
+          {
+            "id": "work",
+            "text": "I designed a set of inline speed skate frames and sent the files to Mass Precision. They laser-cut and CNC-formed the frames from 6061-T6 aluminum."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "c1855722cc1ca43e9f93d8da1dcca6e62be507027b54d3eb46e97ddc6f0be80b"
+    },
+    {
+      "slug": "iot-module",
+      "title": "Inside the rear fender",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "paragraphs": [
+          {
+            "id": "work",
+            "text": "I was given the frame and rear fender and asked to house the electronics. I designed both halves of the enclosure to follow the curve of the fender."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "b73d23bbe63abcb101cc4bc07440b63c7e1f9804f0a8ccc734b6dd121ff70f17"
+    },
+    {
       "slug": "jewel",
       "title": "Jewel",
       "roleId": null,
@@ -383,6 +468,38 @@
       },
       "linkedinProjects": [],
       "sourceSha256": "489640fb733cc8d4f4deaf1af55dd6cf489272a40bb31d461eae634d87fb911a"
+    },
+    {
+      "slug": "kavo-dental-unit-1",
+      "title": "KaVo Edeca",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "paragraphs": [
+          {
+            "id": "work",
+            "text": "I was a mechanical designer on the team that developed the instrument tables for KaVo’s Edeca dental unit. The two main variants were the S-table and the T-table."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "ecc0f9cda13d1aa70ccba9b9cc174150f05dff019c0cc6a605a8fb51a5ec3c8f"
+    },
+    {
+      "slug": "kavo-dental-unit-2",
+      "title": "KaVo X-Unit",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "paragraphs": [
+          {
+            "id": "work",
+            "text": "At Frog Design, I worked as a mechanical designer on KaVo’s X-Unit dental system."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "5057a0ced7766312b86e7d0ca577c634b24069395d0508486111be6e419fac2b"
     },
     {
       "slug": "kplayer-300",
@@ -533,6 +650,27 @@
       "sourceSha256": "04dd844ab4b6b58c82ff67e222f2c829bbe2fdfde02d5a46d5b6c3c2643ed65b"
     },
     {
+      "slug": "kvault-10",
+      "title": "KVAULT-10",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "subtitle": "Modular Disc Vault",
+        "paragraphs": [
+          {
+            "id": "brief",
+            "text": "We were winding down the Speed Reader, and the M700 wasn’t ready yet. How could an installer load a whole shelf of Blu-rays in the meantime?"
+          },
+          {
+            "id": "role",
+            "text": "Our stopgap was a 100-disc machine from Dacal. We called it Juno. I modeled two disc guides and a ramp to fit inside it."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "f6dcb9190ef9753cea00147a34e7f3ee1bc45dd586fbfccdd5ed460934c88bf7"
+    },
+    {
       "slug": "m300",
       "title": "M300",
       "roleId": null,
@@ -573,6 +711,90 @@
       },
       "linkedinProjects": [],
       "sourceSha256": "43aa5e1067e2aa79159e9bf97e7e006e056b1b6ac42744681dcee2fd4c175645"
+    },
+    {
+      "slug": "mbox",
+      "title": "Mbox",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "paragraphs": [
+          {
+            "id": "product",
+            "text": "The original Mbox stood on end beside a computer. The two gain knobs were stacked one above the other, with the headphone jack at the bottom."
+          },
+          {
+            "id": "role",
+            "text": "I did EMI validation on the original Mbox. The team was having trouble with the shielding coating."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "8238c5aa0166a08203b9098db34655502126c67d60c776296968a003920b33ce"
+    },
+    {
+      "slug": "mbox-2",
+      "title": "Mbox 2",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "paragraphs": [
+          {
+            "id": "case",
+            "text": "I closed gaps in the Mbox 2 shielding and added a soft grip to the handle. We passed the first prescan."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "a35bd348cab05d13e2ad957b00749d969529589beb79c21fe6ae1a71493dcfcf"
+    },
+    {
+      "slug": "mbox-2-micro",
+      "title": "Mbox 2 Micro",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "paragraphs": [
+          {
+            "id": "product",
+            "text": "The Mbox 2 Micro plugged straight into a laptop. Pull off the blue cap and the USB plug was underneath."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "99bbf2b5189cd6cd4e454db7accce4743c7eee8d7ff37d7f2f768b7f011293bc"
+    },
+    {
+      "slug": "mbox-2-mini",
+      "title": "Mbox 2 Mini",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "paragraphs": [
+          {
+            "id": "product",
+            "text": "Four knobs lined the front of the Mbox 2 Mini. Two set the input levels. One mixed the live input with playback. The knob beside the headphone jack controlled both the headphones and the speakers."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "673290b2695ac15a6efb2e0747f9c141fc2c36d65153c12b94143647f35c32ae"
+    },
+    {
+      "slug": "mbox-2-pro",
+      "title": "Mbox 2 Pro",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "paragraphs": [
+          {
+            "id": "product",
+            "text": "A singer and an engineer could listen to the same take at different levels on the Mbox 2 Pro. Each headphone jack had its own volume knob."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "7dc33aab6ff05cdd8cb169b5cce5b98a61303e38e61a75f7d34749a12b97ec32"
     },
     {
       "slug": "media-nodes",
@@ -684,6 +906,22 @@
       "sourceSha256": "1e53fdabab591ce3cffc42dd5389dbe6f63477e992dab0b141cdfbd7dae8c69f"
     },
     {
+      "slug": "netscreen-500",
+      "title": "NetScreen-500",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "paragraphs": [
+          {
+            "id": "work",
+            "text": "At Mechanistic, I built the master model for the NetScreen-500’s cast handles and front bezel. The industrial designer and I started with rough sketches and worked out the curves together in Pro/ENGINEER."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "a5e5d8e44dda33ee415d734f254d9fdc7f509467c2fb9d0239725c29d603b053"
+    },
+    {
       "slug": "newscorp-stb",
       "title": "Newscorp STB",
       "roleId": null,
@@ -703,6 +941,22 @@
       },
       "linkedinProjects": [],
       "sourceSha256": "d622d53db9a47335c464366880c5db3f43dba1c9b867486cdb02b6b6f20565c8"
+    },
+    {
+      "slug": "pb-convertible",
+      "title": "PB Convertible",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "paragraphs": [
+          {
+            "id": "work",
+            "text": "In 1996 I worked as a mechanical designer on Packard Bell’s Convertible PC."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "263262afea46a15fc0ebe55262a0b6fed76ba69f7dfd2c9922df536fc9697808"
     },
     {
       "slug": "pet-scale",
@@ -746,6 +1000,36 @@
       "sourceSha256": "998dc3cb10a540e904b4450e0cbf8e8e6bc61a9d61af5e165f368ed3d020ca4e"
     },
     {
+      "slug": "profile",
+      "title": "Profile",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "title": "VENUE Profile",
+        "subtitle": "Two rows of panels, two different splits",
+        "paragraphs": [
+          {
+            "id": "model",
+            "text": "I built the master model for Profile from the artwork we had at the time. It controlled all the parts in the assembly."
+          },
+          {
+            "id": "handoff",
+            "text": "I also modeled the material thickness, basic features and draft angles on a number of the parts. I handed the model off to Mark Sires."
+          },
+          {
+            "id": "layout",
+            "text": "On D-Show you could add a Sidecar. Profile had to fit all 33 faders across one desk."
+          },
+          {
+            "id": "split",
+            "text": "From the operator’s side it looks like one continuous row. Take the controls off and you can see where the sheet metal divides."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "0e64c7db2fb445ef021602babf314231a943e9af9e094b80b210c94181d994f5"
+    },
+    {
       "slug": "rack-002",
       "title": "Digi 002 Rack",
       "roleId": null,
@@ -765,6 +1049,23 @@
       },
       "linkedinProjects": [],
       "sourceSha256": "189269b305f5ab94af25acf198fa1abf212d6b0a83c3ff37bac78db282888aae"
+    },
+    {
+      "slug": "rack-003",
+      "title": "Digi 003 Rack",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "title": "Digi 003 Rack",
+        "paragraphs": [
+          {
+            "id": "two-designs",
+            "text": "I worked on the desktop Digi 003 and the 003 Rack in parallel, taking both through detailed part design."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "b563bcd59e2ef6abb723f95ba1dcacb8a14e4d019a9d765d891cfca25cff9ebe"
     },
     {
       "slug": "remote",
@@ -913,6 +1214,44 @@
       },
       "linkedinProjects": [],
       "sourceSha256": "7770d174b0d260080d14efd094465eb86362c2bee09bc2261c6edf1e70f0b958"
+    },
+    {
+      "slug": "vadem-clio",
+      "title": "Vadem Clio",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "paragraphs": [
+          {
+            "id": "work",
+            "text": "At Frog Design, I worked as a mechanical designer on the Vadem Clio. Two arms held the screen above the keyboard for typing. The screen could also lie flat over the keys for use as a pen tablet or stand up for presentations."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "84541cd3c83f1c224aba5a80a0b93566a233c8b904f1f8f4a216923acedc1933"
+    },
+    {
+      "slug": "venue-live-sound",
+      "title": "VENUE Live Sound",
+      "roleId": null,
+      "synopsis": {
+        "version": 1,
+        "title": "VENUE Live Sound",
+        "subtitle": "From the control surface to the chassis",
+        "paragraphs": [
+          {
+            "id": "design",
+            "text": "For several years I did most of the mechanical design for Digidesign’s live sound consoles. I worked on D-Show, Profile and SC48."
+          },
+          {
+            "id": "layout",
+            "text": "The starting point was the artwork for the control surface. I had to turn it into a set of parts that would fit together."
+          }
+        ]
+      },
+      "linkedinProjects": [],
+      "sourceSha256": "9d09ceab59e8c5afa1d09c5a1f0e10e31924f91d7dc8dd4d705e1efefa8902ad"
     },
     {
       "slug": "wall-plates",

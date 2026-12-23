@@ -25,6 +25,10 @@ import FisslerDrive from "./FisslerDrive.astro";
 import BazookaCapacity from "./BazookaCapacity.astro";
 import MediaGroup from "./MediaGroup.astro";
 import illustrationCss from "./illustration.css?inline";
+import chairCss from "./chair.css?inline";
+import EnclosureView from "./EnclosureView.astro";
+import EnclosureStory from "./EnclosureStory.astro";
+import { presentation as projectTreatment, inlineFigures, galleryPresentation } from "./digidesign";
 import CartridgeSection from "./CartridgeSection.astro";
 import WaldoFit from "./WaldoFit.astro";
 import WaldoRetention from "./WaldoRetention.astro";
@@ -70,7 +74,11 @@ const legacy = canonicalOpening ? null : selectProjectOpening(page.pieces, prese
 const lead = canonicalOpening || legacy?.opening ? null : projectLead(page);
 const opening = canonicalOpening ?? legacy?.opening ?? lead;
 const pieces = lead?.pieces ?? legacy?.pieces ?? page.pieces;
-const illustratedPair = ["pet-scale", "bay-wheels"].includes(page.project) && Boolean(opening);
+const compact = ["battery-lock", "pet-scale", "bay-wheels"].includes(page.project) && Boolean(opening);
+const chair = page.project === "kavo-dental-unit-1";
+const enclosure = page.project === "iot-module";
+const venueModel = ["venue-live-sound", "d-show", "profile"].includes(page.project);
+const projectStyle = projectTreatment(page.project);
 const openingImage =
 	canonicalOpening?.image ??
 	lead?.image ??
@@ -80,10 +88,15 @@ const timeline = selectAuthoredTimeline(pieces, chronology);
 if (vault && timeline.pieces.filter((part: any) => part.group?.id === vault.afterGallery).length !== 1) {
 	throw new Error("Missing or duplicated vault article placement on " + page.project);
 }
-const hasCredits = timeline.pieces.some((piece: any) =>
+const studyPieces = timeline.pieces.map((piece: any) => {
+	if (piece.group) return { ...piece, group: { ...piece.group, ...galleryPresentation(piece.group.id, page.project) } };
+	if (!piece.html || (!piece.html.includes("/study/") && !piece.html.includes('class="venue-print"'))) return piece;
+	return { ...piece, html: inlineFigures(page.project, piece.html) };
+});
+const hasCredits = studyPieces.some((piece: any) =>
 	piece.html?.includes('class="project-attribution"'),
 );
-const hasInstallations = timeline.pieces.some((piece: any) =>
+const hasInstallations = studyPieces.some((piece: any) =>
 	['on-the-desk','inside-the-makeline','patent','design-credits','the-finished-model','the-screen-cover','in-production'].some(key => piece.html?.includes('id="'+key+'"')) || piece.html?.includes('id="in-use"') || piece.html?.includes('id="in-the-collections"') || piece.html?.includes('id="installations"') || piece.group?.kicker === "Installations" || piece.html?.includes('class="installation-name"'),
 );
 const outline = readerOutline(timeline.pieces);
@@ -97,6 +110,7 @@ const firstImageGroup = hasInvestigations
 	? page.groups?.find((group: any) => group.items.some((item: any) => item.kind === "image"))
 	: pieces.find((piece: any) => piece.group?.items[0]?.kind === "image")?.group;
 const browseImageCount = page.imageCount - (legacy?.opening?.group.items.length ?? 0);
+const browseGroups = studyPieces.flatMap((piece: any) => piece.group ? [piece.group] : []);
 const hasRail = outline.length > 0 || browseImageCount > 0 || cast.length > 0 || hasRecords;
 ---
 
@@ -110,12 +124,29 @@ const hasRail = outline.length > 0 || browseImageCount > 0 || cast.length > 0 ||
 	noindex={!isPublic}
 	projectNavigation={projectNavigation}
 >
-    <Fragment slot="project-head">
-        {illustratedPair && <style is:inline set:html={illustrationCss} />}
-        {(hasCredits || hasInstallations) && (
-            <style is:inline data-project-credits set:html={hasInstallations ? creditStyles + installationStyles : creditStyles} />
-        )}
-    </Fragment>
+	<Fragment slot="project-head">
+		{compact && <style is:inline set:html={illustrationCss} />}
+		{chair && <style is:inline set:html={chairCss} />}
+		{enclosure && <>
+			<link rel="stylesheet" href="/assets/iot-module/enclosure/viewer.css" />
+			<script is:inline defer src="/assets/iot-module/enclosure/three.js"></script>
+			<script is:inline defer src="/assets/iot-module/enclosure/models.js"></script>
+			<script is:inline defer src="/assets/iot-module/enclosure/renderer.js"></script>
+			<script is:inline defer src="/assets/iot-module/enclosure/enclosure.js"></script>
+		</>}
+		{venueModel && <>
+			<link rel="stylesheet" href="/assets/venue-cad/reader.css" />
+			<script is:inline type="module" src="/assets/venue-cad/reader.js"></script>
+		</>}
+		{projectStyle.css && <style is:inline set:html={projectStyle.css} />}
+		{(hasCredits || hasInstallations) && (
+			<style is:inline data-project-credits set:html={hasInstallations ? creditStyles + installationStyles : creditStyles} />
+		)}
+		{projectStyle.assets && <>
+			<link rel="stylesheet" href={projectStyle.assets + "reader.css"} />
+			<script is:inline type="module" src={projectStyle.assets + "reader.js"}></script>
+		</>}
+	</Fragment>
 	{
 		!isPublic && (
 			<div class="working-strip">
@@ -139,15 +170,21 @@ const hasRail = outline.length > 0 || browseImageCount > 0 || cast.length > 0 ||
 		data-project-intro={page.description}
 		data-pagefind-meta="title[data-project-title], project[data-authoring-project], intro[data-project-intro]"
 	>
-		{illustratedPair && opening ? (
-			<div class="article-illustrated landscape">
-				<div class="project-text">
+		{(compact || chair) && opening ? (
+			<div class={chair ? "chair-opening" : "article-illustrated " + (page.project === "battery-lock" ? "portrait" : "landscape")}>
+				{chair ? (
 					<ProjectOpening title={canonicalOpening?.title ?? page.title}>
-					    <p slot="product" class="opening-product" set:html={opening.blocks[0]} />
+						<p slot="product" class="opening-product" set:html={opening.blocks[0]} />
 					</ProjectOpening>
-					{timeline.pieces.filter((p:any) => p.html).map((p:any) => <div class="article-prose" set:html={p.html} />)}
-				</div>
-				{timeline.pieces.map((piece: any) => piece.group && <MediaGroup group={piece.group} illustrated />)}
+				) : (
+					<div class="project-text">
+						<ProjectOpening title={canonicalOpening?.title ?? page.title}>
+							<p slot="product" class="opening-product" set:html={opening.blocks[0]} />
+						</ProjectOpening>
+						{studyPieces.filter((p:any) => p.html).map((p:any) => <div class="article-prose" set:html={p.html} />)}
+					</div>
+				)}
+				{browseGroups.filter((g:any) => !chair || g.id === "chair").map((group:any) => <MediaGroup group={group} illustrated />)}
 			</div>
 		) : (<ProjectOpening
 			title={canonicalOpening?.title ?? presentation?.title ?? page.title}
@@ -176,8 +213,8 @@ const hasRail = outline.length > 0 || browseImageCount > 0 || cast.length > 0 ||
 						<div class="opening-visual">
 							<img
 								src={openingImage}
-								alt=""
-								aria-hidden="true"
+								alt={projectStyle.alt}
+								aria-hidden={projectStyle.alt ? undefined : "true"}
 								fetchpriority="high"
 								decoding="async"
 							/>
@@ -186,9 +223,11 @@ const hasRail = outline.length > 0 || browseImageCount > 0 || cast.length > 0 ||
 				}
 			</Fragment>
 		</ProjectOpening>)}
+		{chair && <MediaGroup group={browseGroups.find((g:any) => g.id === "tables")} />}
+		{enclosure && <EnclosureView />}
 		{vault && <VaultArticleLink entry={vault} compact />}
 		<ProjectCareerContext nodes={contextNodes} currentId={page.project} />
-		{!illustratedPair && <div class:list={["authoring-layout", { "synopsis-only": !hasRail }]}>
+		{!compact && <div class:list={["authoring-layout", { "synopsis-only": !hasRail }]}>
 			{
 				hasRail && (
 					<aside class="article-contents">
@@ -204,7 +243,7 @@ const hasRail = outline.length > 0 || browseImageCount > 0 || cast.length > 0 ||
 								href={`#media-${firstImageGroup.id}`}
 								data-browse-media
 							>
-								Browse {browseImageCount} images
+								Browse {browseImageCount} {page.project === "mbox" && browseImageCount === 1 ? "image" : "images"}
 							</a>
 						)}
 						<ProjectRecords
@@ -233,8 +272,11 @@ const hasRail = outline.length > 0 || browseImageCount > 0 || cast.length > 0 ||
 			<div class="article-composition">
 				<slot name="lead" />
 				{
-					timeline.pieces.map((piece: any) =>
-						piece.timeline ? null : piece.study === "galaxy-vents" ? (
+					studyPieces.map((piece: any) =>
+						piece.timeline || (chair && ["chair", "tables"].includes(piece.group?.id)) ? null :
+						enclosure && piece.html ? (
+							<EnclosureStory prose={piece.html} />
+						) : piece.study === "galaxy-vents" ? (
 							<GalaxyVents />
 						) : piece.study === "cartridge-section" ? (
 							<CartridgeSection />
@@ -349,8 +391,13 @@ const hasRail = outline.length > 0 || browseImageCount > 0 || cast.length > 0 ||
 				}
 			</div>
 		</div>}
+		{(page.project === "mbox-2" || venueModel) && (
+			<p data-pagefind-ignore class="site-container" style="font-size: .875rem; margin-block: 1.5rem;">
+				<a data-astro-reload href={page.project === "mbox-2" ? "/assets/mbox-2/figures-1223/LICENSE" : "/assets/venue-cad/THREE-LICENSE.txt"}>Three.js license</a>
+			</p>
+		)}
 	</article>
-	{page.groups?.length > 0 && <MediaExperience projectLabel={projectLabel} isPublic={isPublic} />}
+	{page.groups?.length > 0 && <MediaExperience withModels={page.project === "mbox-2"} projectLabel={projectLabel} isPublic={isPublic} />}
 </BaseLayout>
 
 <style>

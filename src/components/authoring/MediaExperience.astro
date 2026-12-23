@@ -7,7 +7,7 @@ const { projectLabel, isPublic = true } = Astro.props;
 	<header>
 		<div>
 			<span class="group-kicker">{projectLabel}</span><h2 id="media-browser-title">
-				Photographs from the work
+				{Astro.props.withModels ? "Photographs and model views" : "Photographs from the work"}
 			</h2>
 		</div><button type="button" data-close-browser aria-label="Close image browser">Close ×</button>
 	</header><div class="media-browser-groups"></div>

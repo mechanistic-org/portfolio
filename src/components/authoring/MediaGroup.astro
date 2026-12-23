@@ -20,6 +20,17 @@ const data = items.map((item: any) => ({
 }));
 ---
 
+{ group.frontBezel && <style is:inline data-front-bezel>
+ .article-composition #media-front-bezel {max-width:min(100%,58rem);margin:1.5rem auto 2.6rem;scroll-margin-top:6.5rem}
+ .article-composition #media-front-bezel .gallery-grid {grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:1.35rem}
+ .article-composition #media-front-bezel .gallery-grid figure {display:block;width:100%;height:auto;aspect-ratio:auto;margin:0}
+ .article-composition #media-front-bezel .gallery-grid [data-grid-open] {display:block;aspect-ratio:1488 / 692;width:100%;height:auto;overflow:hidden}
+ .article-composition #media-front-bezel .gallery-grid img {display:block;object-fit:contain;width:100%;height:100%;max-height:none}
+ .article-composition #media-front-bezel .gallery-grid [data-grid-open="1"] img {object-fit:cover;object-position:50% 50%}
+ .article-composition #media-front-bezel .gallery-grid figcaption {display:block;margin-top:.74rem;font-size:1rem;line-height:1.5}
+ .article-composition #media-front-bezel .stage-open img {object-fit:contain}
+ @media(max-width:650px){.article-composition #media-front-bezel .gallery-grid {grid-template-columns:minmax(0,1fr);gap:1.2rem}}
+</style> }
 <section
 	class:list={["media-group", { "single-figure": single }]}
 	id={`media-${id}`}
@@ -55,12 +66,13 @@ const data = items.map((item: any) => ({
 				</div>
 				{!single && (
 					<span class="group-total">
-						{items.length} {group.countLabel ?? (mixed ? "views" : isVideo ? "clips" : id === "motorola-sections" ? "drawings" : id === "pin-short" ? "frames" : id === "special-tests" || id === "shroud-note" || !photoSet ? "images" : "photographs")}
+						{group.viewCount ?? items.length} {group.countLabel ?? (mixed ? "views" : isVideo ? "clips" : id === "motorola-sections" ? "drawings" : id === "pin-short" ? "frames" : id === "special-tests" || id === "shroud-note" || !photoSet ? "images" : "photographs")}
 					</span>
 				)}
 			</header>
 		)
 	}
+	{group.assemblyMarkup && <Fragment set:html={group.assemblyMarkup} />}
 	{summary && <p class="group-summary">{summary}</p>}
 	{
 		sequenceVideo && (

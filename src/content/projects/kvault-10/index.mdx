@@ -5,21 +5,80 @@ tier: lite
 category: module_subsystem
 client: []
 date: 2010-12-13
-description: Product record for Kaleidescape's 100-disc KVAULT-10 Modular Disc Vault, a USB-connected companion to an M-Class player.
+description: I modeled the disc guides and a ramp for Juno, the 100-disc vault we adapted from Dacal while the M700 was in development.
 draft: false
 employer: kaleidescape
 industry: consumer_electronics
 production: production
 tags: []
-theme: hyperspace
+theme: article
+heroImage: /assets/kvault-10/juno/dacal-f5943e5612cb.webp
+synopsis:
+  version: 1
+  subtitle: Modular Disc Vault
+  paragraphs:
+  - id: brief
+    text: We were winding down the Speed Reader, and the M700 wasn’t ready yet. How could an installer load a whole shelf of Blu-rays in the meantime?
+  - id: role
+    text: Our stopgap was a 100-disc machine from Dacal. We called it Juno. I modeled two disc guides and a ramp to fit inside it.
+cyberspace:
+  enable: true
+  layout: linear
+  stickies:
+  - id: juno-section
+    type: gallery
+    title: Inside Juno
+    data:
+      columns: 1
+      layout: masonry
+      images:
+      - src: /assets/kvault-10/juno/cutaway-b69cffb68d85.jpg
+        alt: Section through Juno with the carousel on the left and an upright disc in the drive on the right.
+        caption: The carousel holds the discs on edge. A pair of rollers moves one disc at a time into the drive.
+        aspectRatio: 1.4089
+  - id: juno-guide
+    type: gallery
+    title: The upper guide
+    data:
+      columns: 2
+      layout: masonry
+      images:
+      - src: /assets/kvault-10/juno/upper-guide-959acdf83bfa.jpg
+        alt: The upper guide fitted under the cover, with its ribs pointing down beside the rollers.
+        caption: '**In the assembly** The guide fits under the lid, just above the rollers.'
+        aspectRatio: 1.4199
+      - src: /assets/kvault-10/juno/guide-3731b60b313b.webp
+        alt: The underside of the black guide, with two rows of tapered ribs and a fork at one end.
+        caption: '**On the bench** Turn the guide over and you can see the channel between the two rows of ribs.'
+        aspectRatio: 1.5101
 ---
 
-## Product record
+## Why keep the disc?
 
-The KVAULT-10 Modular Disc Vault imported and housed as many as 100 Blu-ray Discs. It connected by USB to an M300 or M500 player, kept each physical disc present for authorization, and left playback to the copy stored on the Kaleidescape server. Multiple vaults could be added, with each vault connected to its own M-Class player.
+<span id="product-record"></span>
 
-The product used a third-party carousel with Kaleidescape firmware and other modifications.
+The [Speed Reader](/projects/speed-reader/) took a stack of CDs or DVDs and fed them through two drives. Blu-ray gave us another problem. Even after the server had copied a movie, you still had to have the disc in the system to watch it.
 
-## Evidence boundary
+We put our firmware on Dacal’s machine and connected it to an M300 or M500 player over USB. Once you’d loaded Juno, the discs could stay put. The player read the movie from the server.
 
-The reviewed archive does not contain project-specific correspondence that attributes this product to Erik. The former 320-disc capacity and M700-carousel lineage claims were also unsupported and have been removed.
+## The Dejaminator
+
+<span id="guiding-the-top-edge"></span>
+
+<span id="evidence-boundary"></span>
+
+A disc could stall between the reader and its slot in the carousel. Several things could contribute to a jam, so I focused on keeping the disc upright as it passed through the rollers.
+
+The slot already held the bottom edge. To steady the top edge, I tucked a ribbed guide under the lid. I called it the Dejaminator, after the Jaminator guitar toy.
+
+On September 29, 2010, I got a prototype quote for two copies of each part. Two weeks later I was pricing twenty copies of the upper guide alone.
+
+It worked. That little guide got us through to the M700 launch.
+
+## In use
+
+We started selling Juno as the [KVAULT-10 Modular Disc Vault](https://www.kaleidescape.com/pdfs/DS_Modular_Disc_Vault.pdf) in December 2010. Each vault needed its own player.
+
+[John Sciacca](https://www.residentialsystems.com/technology/kaleidescape-modular-bluray-disc-vault) loaded 40 Blu-rays for his *Residential Systems* review. At one point the vault and an M500 were both importing discs while the M500 and an M300 played two different movies.
+
+In July 2011 the [M700](/projects/m700/) put the player and a new 320-disc carousel in one box.

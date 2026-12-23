@@ -12,7 +12,7 @@ const logoFiles = (key: string) =>
 
 <span class="company-mark" data-brand={brand} hidden={hidden} aria-hidden="true">
 	{
-		logoFiles(brand).map((file, index) => (
+		brand === "erik_norris" ? <span>EN</span> : logoFiles(brand).map((file, index) => (
 			<img
 				src={`/assets/branding/catalogue-v1/${file}.webp`}
 				alt=""

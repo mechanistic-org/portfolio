@@ -1,0 +1,209 @@
+<profile-fader-study id="fader-study" role="region" aria-label="VENUE Profile assembly" style="display:block;margin:1.7rem auto 2.9rem;scroll-margin-top:98px;width:100%"><template><style>*{box-sizing:border-box}
+:host{--mute:#b4c3d1;--ink:#f0f5f8;--rule:#344551;--mint:#7de5da;--gold:#ffc369;--red:#ff836e;--mono:"Cascadia Mono",Consolas,monospace;display:block;color-scheme:dark;container-type:inline-size;background:#0e171f;color:var(--ink);font:16px/1.45 "Segoe UI",system-ui,sans-serif;letter-spacing:0;text-align:left}
+[hidden]{display:none!important}
+h2,p,figure,figcaption,header,footer{margin:0}
+button,a,input{cursor:pointer;font:inherit;color:inherit}
+button{border:0;padding:0;background:transparent}
+a{text-decoration-color:#7193ab;text-underline-offset:4px}
+button:hover,a:hover{color:var(--mint)}
+:focus-visible{outline:2px solid #f4f6f9;outline-offset:3px}
+.shell{border:1px solid var(--rule);border-radius:5px;padding:clamp(13px,2.25cqw,32px)}
+header,.tabs,.status,.legends,.position,.keys,.play,.expand,.label,.dialogBar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--rule);padding-bottom:13px;color:#c2d3de}
+header a,.expand a{color:#c5e3fa}
+header a{font-size:14px}
+.tag{font:12px/1.5 var(--mono);letter-spacing:.07em;text-transform:uppercase}
+h2{font-size:clamp(22px,2.15cqw,32px);font-weight:560;line-height:1.23;letter-spacing:-.02em;margin:0}
+.tabs{justify-content:flex-start;gap:clamp(14px,2.9cqw,38px);border-bottom:1px solid var(--rule)}
+.tabs button{min-height:52px;padding-top:4px;font-weight:570;color:var(--mute);border-bottom:2px solid transparent}
+.tabs button[aria-pressed=true]{color:var(--mint);border-color:var(--mint)}
+.status{margin:18px 0 13px;min-height:38px;flex-wrap:wrap}
+#toggle,#play,.dialogBar button{min-height:36px;font-size:14px;padding:6px 12px;border:1px solid #526574;border-radius:4px;white-space:nowrap;color:#ddf0ff}
+#toggle:hover,#play:hover,.dialogBar button:hover{border-color:var(--mint)}
+.plate{position:relative;margin:0 auto;overflow:hidden;line-height:0;max-width:100%;background:#111e29}
+.plate[data-role="select"]{touch-action:pan-y;cursor:crosshair}
+.plate[data-role="detail"]{cursor:zoom-in}
+#image{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+#pin{position:absolute;pointer-events:none;top:var(--fy);left:var(--fx);height:var(--fh);width:2.08%;transform:translate(-50%,-50%);border:2px solid white;box-shadow:0 0 0 1.3px #031221a6,0 0 12px #0009;border-radius:4px}
+#pin:before{position:absolute;content:'';left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);border-style:solid;border-width:7px 5px 0;border-color:#fff transparent transparent}
+.legends,.expand{color:var(--mute);font-size:14px}
+.legends{justify-content:flex-start;gap:18px;flex-wrap:wrap}
+.legends span{display:flex;align-items:center;gap:7px}
+.legends span:before{content:'';width:10px;height:10px;border-radius:2px;background:var(--c)}
+.position,.play{margin:15px 0 3px;gap:18px}
+.position .label{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:baseline;gap:4px 14px;width:clamp(228px,31cqw,330px)}
+#which{font-weight:630;font-size:20px;color:var(--mint);min-width:86px}
+#number,#fraction{font:14px var(--mono);color:#d2dce6;white-space:nowrap}
+.keys{flex:1}
+.keys button{width:36px;height:36px;flex-shrink:0;border-radius:50%;border:1px solid #455562;text-align:center;color:#deedf3;font-size:21px;line-height:28px}
+.keys button:hover{border-color:var(--mint)}
+.keys button:disabled{opacity:.3;cursor:default}
+input{accent-color:var(--mint);width:100%;min-width:70px;height:32px;margin:0}
+.play button{min-width:113px}
+#fraction{min-width:42px;text-align:right}
+figcaption{margin:12px 0 17px;color:#dbe6ee;line-height:1.45;font-size:clamp(15px,1.45cqw,18px)}
+.expand{border-top:1px solid var(--rule);padding-top:13px;margin-top:12px;flex-wrap:wrap}
+.expand button{text-decoration:underline;text-decoration-color:#7796a9;text-underline-offset:4px;color:#c5e3fa}
+#native{white-space:nowrap}
+.letter{color:#9eb0be}
+dialog{background:#0d131b;color:#f5f7fa;max-width:98vw;max-height:97dvh;border:1px solid var(--rule);border-radius:4px;padding:14px}
+dialog::backdrop{background:#050a10eb}
+#zoom{display:block;max-width:93vw;max-height:79dvh;width:auto;margin:auto;object-fit:contain}
+.dialogBar{padding-bottom:10px}
+.dialogBar strong{flex:1}
+@container(max-width:720px){
+ header{font-size:14px}header a{font-size:13px}header .tag{font-size:11px;letter-spacing:.035em}
+ .tabs{justify-content:space-between;gap:6px}.tabs button{font-size:14px;min-height:46px}
+ .status{gap:9px;margin:12px 0}.status h2{font-size:20px}
+ .legends,.expand{font-size:13px}
+ .position{flex-wrap:wrap;gap:7px;margin-top:12px}
+ .position .label{width:100%;justify-content:space-between}
+ .keys{gap:8px}
+ #which{font-size:18px}
+ #number{font-size:13px}
+ .play{gap:10px}.play button{min-width:84px}
+ #toggle,#play{font-size:13px;padding:5px 9px}
+ .legends{gap:12px}
+ #pin{border-width:1.6px;width:max(2.1%,7px)}
+ #pin:before{bottom:calc(100% + 4px);border-width:5px 4px 0}
+ .dialogBar{font-size:13px;gap:9px}
+}
+@container(max-width:470px){
+ header{flex-wrap:wrap;gap:6px}header .tag{font-size:10px;letter-spacing:0}
+ .tabs button{font-size:13px}.tabs{gap:4px}
+ .status h2{font-size:17px}#toggle{font-size:12px;padding:4px 7px}
+ .expand{row-gap:11px}.legends{gap:10px}.legends span{gap:5px}
+ .letter{font-size:12px}
+ figcaption{font-size:14px}.plate[data-image="row"] #pin{height:76%}
+}
+@container(max-width:352px){
+ .shell{padding:10px}.tabs button{font-size:12px}.status{gap:6px}.status h2{font-size:16px}.tabs{gap:2px}
+ .play{gap:7px}#toggle{font-size:12px}.legends{gap:7px}
+}
+header .enlarge-view{color:#c0def7;font:inherit;min-height:44px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#80b2d9}
+
+#zoom{max-width:min(93vw,calc(98vw - 32px))}
+.dialogBar{flex-wrap:wrap}
+.dialogBar strong{min-width:8rem}
+.dialogBar a{white-space:nowrap}
+</style><div class="shell">
+<header><span class="tag">Blender · 9100-55498-00</span><button id="large-view" class="enlarge-view" type="button" aria-haspopup="dialog">Enlarge view</button></header>
+<nav aria-label="Profile assembly views" class="tabs">
+<button data-view="row" aria-pressed="true">Faders</button>
+<button data-view="banks" aria-pressed="false">Panels</button>
+<button data-view="detail" aria-pressed="false">Detail</button>
+<button data-view="controls" aria-pressed="false">Controls</button>
+<button data-view="motion" aria-pressed="false">Exploded</button>
+</nav>
+<figure>
+<div class="status"><h2 id="heading">The fader row</h2><button id="toggle">Whole console</button></div>
+<div class="plate" data-role="select" data-image="row"><img draggable="false" id="image" src="/assets/profile/figures-1223/row.webp" alt="The row of 33 faders on the VENUE Profile control surface."><span id="pin" aria-hidden="true"></span></div>
+<div class="position">
+<div class="label" aria-live="polite"><output id="which" for="fader">Input 17</output><span id="number">Position 26 of 33</span></div>
+<div class="keys"><button type="button" id="prev" aria-label="Previous fader">‹</button><input id="fader" aria-label="Fader position from left" type="range" min="1" max="33" value="26" step="1"><button type="button" id="next" aria-label="Next fader">›</button></div>
+</div>
+<div class="play" hidden><button id="play">Replay</button><input id="stage" aria-label="Separate the console layers" type="range" min="0" max="16" value="16" step="1"><output id="fraction" for="stage">100%</output></div>
+<figcaption id="caption"></figcaption>
+</figure>
+<div class="expand"><div class="legends"><span style="--c:var(--mint)">Inputs</span><span style="--c:var(--gold)">Outputs</span><span style="--c:var(--red)">Mains</span></div><span class="letter" hidden>Illustrative Blender view</span><button id="enlarge">Enlarge ↗</button></div>
+<dialog aria-labelledby="largeName"><div class="dialogBar"><strong id="largeName"></strong><a id="native" target="_blank" rel="noopener" href="/assets/profile/figures-1223/row.webp">Full size ↗</a><button id="dismiss" type="button" autofocus>Close</button></div><img id="zoom" alt=""></dialog>
+</div>
+</template><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem"><a href="/assets/profile/figures-1223/row.webp" data-astro-reload style="display:block;min-width:0"><img loading="lazy" decoding="async" src="/assets/profile/figures-1223/row.webp" alt="The row of 33 faders on the VENUE Profile control surface." width="2600" height="762" style="display:block;max-width:100%;height:auto"><span>Fader row at full size</span></a><a href="/assets/profile/figures-1223/exploded.webp" data-astro-reload style="display:block;min-width:0"><img loading="lazy" decoding="async" src="/assets/profile/figures-1223/exploded.webp" alt="The complete VENUE Profile assembly, separated into layers in Blender." width="2380" height="1890" style="display:block;max-width:100%;height:auto"><span>Exploded view at full size</span></a></div><p>The spacing illustrates how the parts fit together.</p></profile-fader-study><script>if(!customElements.get("profile-fader-study")){
+ customElements.define("profile-fader-study",class extends HTMLElement{
+ connectedCallback(){
+  if(this.shadowRoot)return
+  const root=this.attachShadow({mode:'open'})
+  root.append(this.querySelector('template').content.cloneNode(true))
+  const q=s=>root.querySelector(s),all=s=>[...root.querySelectorAll(s)]
+  const image=q('#image'),plate=q('.plate'),fader=q('#fader'),stage=q('#stage'),play=q('#play'),modal=q('dialog'),pin=q('#pin'),toggle=q('#toggle')
+  const xs=[-473.900779, -445.960774, -418.020769, -390.080764, -362.140759, -334.200754, -306.260749, -278.320773, -224.21877, -196.278765, -168.33876, -140.398755, -112.45875, -84.518774, -56.578769, -28.638764, 43.24323, 71.183236, 99.123241, 127.063246, 155.003236, 182.943226, 210.883238, 238.823236, 286.067234, 334.200238, 362.140236, 390.080235, 418.020236, 445.960236, 473.900236, 501.840237, 529.780236]
+  const path='/assets/profile/figures-1223/'
+  const shots={
+    row:['The fader row','Pick a fader in the image or move the slider. The first 16 inputs share the left panel. Input 17 is just to the right of the mains fader.','The console’s row of 33 faders. The inputs are turquoise, the outputs amber and the mains fader red.',2600,762],
+    map:['The control surface','Follow the two groups of turquoise input faders up to their rotary encoders. The colors mark the functions of the faders in this view.','Top view of the D-Show Profile with the first two groups of eight inputs on the left and the third group at the far right.',2480,1770],
+    banks:['Two slotted panels','From top to bottom you can see the caps, the slotted panels, the faders and the four boards that drive the motors. The colors show which faders go together.','Exploded front assembly with two slotted panels separating the caps from 33 motorized faders, above four green circuit boards.',2590,1140],
+    rails:['Two slotted panels','The left panel covers 16 input faders. The right panel covers the other eight inputs, all eight outputs and the mains fader.','An angled view of both panels with the fader mechanisms underneath.',2550,1300],
+    detail:['Beside the mains fader','The red cap belongs to the mains fader. The turquoise cap immediately to its right is the seventeenth input. The slots for both faders are in the right panel.','The red mains fader cap and adjacent turquoise input caps lifted above the slots in the right panel.',1935,1690],
+    controls:['At the surface','Each input strip had its own Select, Mute and Solo switches. The rotary encoder above the fader could adjust gain, pan or an auxiliary send.','Fader caps, slots, switches and the row of rotary encoders on the console.',2100,1410],
+    motion:['Inside the console','Move the slider to separate the panels, faders and chassis. The spacing and movement illustrate how the parts fit together.','The complete VENUE Profile assembly, separated into layers in Blender.',2380,1890]
+  }
+  let mode='row',timer=null,frames=[],last
+  const full=this.hasAttribute('expanded')
+  function choose(n){
+   n=Math.max(1,Math.min(33,Number(n)))
+   const label=n<=16?'Input '+n:n<=24?'Output '+(n-16):n===25?'Mains':'Input '+(n-9)
+   fader.value=n
+   q('#number').textContent='Position '+n+' of 33'
+   q('#which').textContent=label
+   q('#which').style.color=n<=16||n>25?'var(--mint)':n===25?'var(--red)':'var(--gold)'
+   fader.setAttribute('aria-valuetext',label+', position '+n+' of 33')
+   q('#prev').disabled=n===1;q('#next').disabled=n===33
+   const map=mode==='map'
+   pin.style.setProperty('--fx',(100*(.5+(xs[n-1]-(map?0:7))/(map?1240:1180)))+'%')
+   pin.style.setProperty('--fy',map?'75.5%':'50.8%')
+   pin.style.setProperty('--fh',map?'17%':'43%')
+  }
+  function stop(){clearInterval(timer);timer=null;play.textContent=Number(stage.value)===16?'Replay':'Play'}
+  function paint(v){
+   stage.value=v
+   const pct=Math.round(v*100/16)
+   q('#fraction').textContent=pct+'%'
+   stage.setAttribute('aria-valuetext',v==0?'Assembled':v==16?'Exploded':pct+' percent separated')
+   image.src=path+(v==16?'exploded':'motion-'+String(v).padStart(2,'0'))+'.webp'
+   image.alt=v==0?'Assembled Profile control surface.':v==16?shots.motion[2]:'Profile with the console layers partly separated.'
+  }
+  function prime(){
+   if(frames.length)return
+   for(let i=0;i<=16;i++){
+    let img=new Image();img.src=path+'motion-'+String(i).padStart(2,'0')+'.webp';frames.push(img)
+   }
+  }
+  function run(){
+   if(timer){stop();return}
+   prime()
+   if(Number(stage.value)===16)paint(0)
+   play.textContent='Pause'
+   timer=setInterval(()=>{paint(Number(stage.value)+1);if(Number(stage.value)>=16)stop()},140)
+  }
+  function draw(k){
+   stop();mode=k
+   const a=shots[k],select=k==='row'||k==='map',key=select?'row':k==='rails'?'banks':k
+   all('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===key)))
+   q('#heading').textContent=a[0];q('#caption').textContent=a[1]
+   image.alt=a[2];image.width=a[3];image.height=a[4]
+   plate.style.width='min(100%, '+(a[3]/a[4]*(full?62:57))+'vh)';plate.dataset.role=select?'select':'detail';plate.dataset.image=k
+   plate.style.aspectRatio=a[3]+' / '+a[4]
+   q('.position').hidden=pin.hidden=!select;q('.play').hidden=k!=='motion'
+   q('.legends').hidden=k==='motion'||k==='controls';q('.letter').hidden=!q('.legends').hidden
+   toggle.hidden=key!=='row'&&key!=='banks'
+   toggle.textContent=select?(k==='row'?'Whole console':'Fader row'):(k==='banks'?'Change angle':'Front view')
+   if(select)choose(fader.value)
+   if(k==='motion'){paint(16);prime();stop()}else image.src=path+k+'.webp'
+  }
+  function locate(e){
+   const bx=image.getBoundingClientRect(),map=mode==='map'
+   const pt=((e.clientX-bx.left)/bx.width-.5)*(map?1240:1180)+(map?0:7)
+   let best=0;xs.forEach((x,i)=>{if(Math.abs(x-pt)<Math.abs(xs[best]-pt))best=i})
+   choose(best+1)
+  }
+  function zoom(){
+   stop();last=root.activeElement
+   q('#largeName').textContent=q('#heading').textContent
+   q('#native').href=q('#zoom').src=image.src;q('#zoom').alt=image.alt;modal.showModal()
+  }
+  all('[data-view]').forEach(b=>b.onclick=()=>draw(b.dataset.view))
+  toggle.onclick=()=>draw(({map:'row',row:'map',banks:'rails',rails:'banks'})[mode])
+  fader.oninput=()=>choose(fader.value)
+  q('#next').onclick=()=>choose(+fader.value+1);q('#prev').onclick=()=>choose(+fader.value-1)
+  plate.onclick=e=>plate.dataset.role==='select'?locate(e):zoom()
+  plate.onpointermove=e=>{if(e.buttons===1&&plate.dataset.role==='select')locate(e)}
+  stage.oninput=()=>{paint(stage.value);stop()};play.onclick=run
+  q('#large-view').onclick=q('#enlarge').onclick=zoom;q('#dismiss').onclick=()=>modal.close()
+  modal.onclose=()=>{if(last)last.focus({preventScroll:true})}
+  this.clear=stop
+  draw('row')
+ }
+ disconnectedCallback(){this.clear?.()}
+ })
+}
+</script>

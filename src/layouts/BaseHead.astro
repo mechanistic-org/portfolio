@@ -92,4 +92,4 @@ import JetBrainsMono from "@fontsource-variable/jetbrains-mono/files/jetbrains-m
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
 <!-- no fallback as I saw issues with firefox fallback -->
-{siteData.useViewTransitions && <ClientRouter fallback="none" />}
+{siteData.useViewTransitions && Astro.url.pathname.replace(/\/$/, "") !== "/projects/iot-module" && <ClientRouter fallback="none" />}
