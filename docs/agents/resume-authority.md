@@ -84,6 +84,12 @@ The earlier ReportLab edition remains historical in its original release receipt
 
 ## Workflow
 
+Check the generated three-page R8 PDF before publication with
+`uv run tests/resume/pdf_extraction.py <candidate.pdf>`. This pins a reader
+that splits letters when Chromium wraps the text in scaled PDF forms. The PDF
+generator removes the decorative texture in its own print tab. Check the
+rendered pages and links separately.
+
 Run `npm run test:resume`, `npm run export:linkedin`, canonical career/claim parity,
 the standard site checks and build, then inspect desktop/mobile output. Export remains
 a local candidate operation; it is not publication approval. Validate the exact outbound

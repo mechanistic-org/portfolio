@@ -50,6 +50,9 @@ async function generatePDF({ root, output, revision, port = 43919, allowDirty = 
 		// Keep the PDF title tied to the selected headline, independent of the website's tab title.
 		await page.evaluate((title) => {
 			document.title = title;
+			// The blended texture wraps body text in scaled PDF forms. Older readers
+			// infer a space between each glyph. Remove it only in this print tab.
+			document.querySelector(".noise-overlay")?.remove();
 		}, resumeMaster.header.name + " | " + headline);
 		await page.evaluate(() => document.fonts.ready);
 		await verifySource(source.url, source.identity);
