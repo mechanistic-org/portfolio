@@ -39,15 +39,58 @@ This project follows the **"Law of Asset Sovereignty"**:
 
 > Superseded 2026-07: an earlier NotebookLM → `_intelligence.md` bolus → hydration flow. `hydrate_content.py` was deleted for destructively rewriting curated frontmatter; NotebookLM is now one input among several, not the system of record.
 
-### 🚀 Quick Start (Local Dev)
+### Review and resume
+
+Inspect an existing review first. For compatible edits, keep one owned checkout,
+install and preview process. Reuse the install when Node, npm, platform and lockfile
+match. Only run `npm ci` in a clean, exclusively owned checkout with no existing
+`node_modules` or incoming links. Isolate conflicting writers or incompatible
+inputs. Share downloads, never writable packages.
 
 ```bash
-# 1. Install dependencies
-npm ci
-
-# 2. Start the dev server
-npm run dev
+npm run dev -- --host 127.0.0.1
 ```
+
+Save successive edits and reload the same route. Check desktop and phone.
+Use `npm run build` for the selected static candidate or earlier when the question
+depends on built output. Keep the publication checks and release procedure below.
+A review never authorizes publication.
+
+Keep a restart recipe in the private assignment. Pin the source commit, lockfile,
+toolchain, unique inputs and hashes, route and restart command. Reference the
+current version, comparisons, rollback and their dependencies directly. Keep
+original evidence, accepted source and publication history. Skip per-edit site
+copies and never nest earlier previews inside the next one.
+
+**Only when retiring a saved static preview**, use an independent rebuild from
+those pins in a fresh location. Check the route and interactions at both widths.
+Reuse that proof for identical copies. No extra command is needed on each edit.
+Run this read-only check against the existing private closeout assignment.
+
+```bash
+node scripts/check-review.mjs "$assignment" "$superseded"
+```
+
+Use absolute paths. In the private JSON, keep the existing `resources` array
+and set `recipe` as follows.
+
+| Field | Value |
+| --- | --- |
+| `revision`, `toolchain`, `restart`, `route` | Full commit ID, version string, command and directory route such as `/how-i-work/` |
+| `inputs` | Map of preserved files, including the lockfile and private inputs, to SHA-256 digests |
+| `current`, `comparisons`, `rollback` | Current source or output path and two arrays of required paths, even when empty |
+| `rebuild` | Object with the independent output `path` and actual build `exitCode` |
+
+The check reads declared references and compares every file. It cannot discover
+unlisted consumers, run the recorded command or delete anything. Confirm ownership,
+incoming links and inactivity separately. Keep a referenced copy until its consumers
+are retired or moved to verified replacements. A failed rebuild, changed input,
+missing reference or differing file means keep the affected output. Preserve
+unproven private bytes even if the page looks identical.
+
+Stop the preview and dedicated helpers when review ends. Release verified disposable
+copies, including test restores. Record compact results and any holds with owner,
+reason, dependencies and release condition in the same assignment.
 
 ### Deployment and rollback
 

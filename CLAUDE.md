@@ -23,7 +23,7 @@ static output.
 
 | Task | Command |
 |---|---|
-| Dev server (static output, port 4321) | `npm run dev` |
+| [Review and resume](README.md#review-and-resume) (static, port 4321) | `npm run dev` |
 | Project CI parity / pre-push validation | `npm run check:ci` (frontmatter audit → `astro check`) |
 | Static site build | `npm run build` (public projection/history checks → project checks → publication integrity/readiness → Astro → Pagefind) |
 | Production Worker candidate | `npm run build:worker` (runs the static build with the required `CF_PAGES=1` compatibility signal) |
