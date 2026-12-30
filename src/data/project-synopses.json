@@ -98,7 +98,7 @@
             {
               "heading": "Taking the load off the nose",
               "anchor": "taking-the-load-off-the-nose",
-              "text": "I couldn't wear Glyph for more than a few minutes without pain. We kept hearing that people's ears hurt, and the silicone nosepads left deep, angry marks on many test subjects that took a long time to disappear.\n\nRadius Product Development supported the headstrap work.\n\nThe headstrap was a late addition. I proposed it, got it approved, tested it and brought it into production relatively quickly. Radius developed support concepts and mockups during that work. I added receiver features to the earcans for quick-release buckles, so the strap could be removed and Glyph could still be used without it.\n\nWith the strap attached to both earcans and adjusted over the crown, it took almost all the load off the nosepiece. The nosepiece then mainly located the unit, while the top of the head carried the weight. The strap also added another contact that helped keep the display in place.\n\nIt was a hold-your-nose solution. The strap was big and bulky, caught in people's hair and was tricky to adjust correctly the first time. It basically turned the headphones into a hat. We accepted it reluctantly, late in a long and frustrating engineering effort under pressure to deliver the overdue Kickstarter product. Once people got the hang of it, though, it became essential for longer use. It was the comfort fix I felt had the most impact.\n\nKeeping it optional left another constraint in place: the earcups still had to grip hard enough to hold Glyph without the strap. I reduced the clamp as far as I could while preserving that use. Even then, it was too much for me to wear comfortably for long, with or without the strap. Taking weight off the nose made a substantial difference; the ear pressure remained.\n\nTuning the pivot feel\n\nI also specified a damping grease for the headstrap pivot to get the feel and resistance right. I wanted something like the controlled movement of an expensive volume knob. Pivot torque testing was part of that work."
+              "text": "I couldn’t wear Glyph for more than a few minutes without pain. The whole headset weighed just under a pound. When you pulled the display down over your eyes, a good deal of that weight rested on two little silicone nose pads like the ones on a pair of glasses. They left deep divots in a hurry. We kept hearing about sore ears, too.\n\nWe were already late delivering the Kickstarter product when we added a removable headstrap. Radius Product Development helped with concepts and mockups. I designed and tested the strap and brought it into production. I added receivers for the quick-release buckles to the earcups so you could still use Glyph without it.\n\nOnce you adjusted the strap, the top of your head carried almost all the weight. The nose pads mostly kept the display lined up with your eyes.\n\nThe strap was bulky, caught in people’s hair and was a pain to adjust the first time. I think it was the best thing we did for comfort.\n\nKeeping it optional left another constraint in place: the earcups still had to grip hard enough to hold Glyph without the strap. I reduced the clamp as far as I could while preserving that use. Even then, it was too much for me to wear comfortably for long, with or without the strap. Taking weight off the nose made a substantial difference; the ear pressure remained.\n\nTuning the pivot feel\n\nI also specified a damping grease for the headstrap pivot to get the feel and resistance right. I wanted something like the controlled movement of an expensive volume knob. Pivot torque testing was part of that work."
             },
             {
               "heading": "Developing the earpads",
@@ -108,7 +108,7 @@
           ]
         }
       ],
-      "sourceSha256": "422167698e794a6a8825af81517048ba3f374f062541c528b7ed6e6255ad911b"
+      "sourceSha256": "23702ade6f8bf320e6143bbc4112c62a912f665012f4778d68f8a08d1c848daf"
     },
     {
       "slug": "battery-lock",
@@ -184,7 +184,7 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "0642486c143bc72858954d5a452fc321318f03b0fc9e0c5ac460400fd45cbdde"
+      "sourceSha256": "2591c87ccdaf7852a65c82db58614134edb912abe9cb21184bf00606f9a97d39"
     },
     {
       "slug": "cinema-one",
@@ -227,7 +227,7 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "606a2d1d58cd9d3d37846d71313b64d9614529c6031091ca46295535d55b554e"
+      "sourceSha256": "107a3de37a453f11286707210a74fcce8c15bf6aef9cc771c5ec33d09c50b2fb"
     },
     {
       "slug": "d-control",
@@ -1129,7 +1129,7 @@
         ]
       },
       "linkedinProjects": [],
-      "sourceSha256": "43bf0c00d5e3e713b55f70f51b9f80e3847fd05e3d4609e5e5a7b4338b73154b"
+      "sourceSha256": "047f205fdfe577d38e81c48b6b0f0541d2f0c57c03f83128fd92e4f110dac35e"
     },
     {
       "slug": "speed-reader",

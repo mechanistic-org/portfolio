@@ -89,7 +89,7 @@
       "href": "/projects/c24/#shared-c24-service",
       "id": "c24-service",
       "project": "c24",
-      "revision": 1,
+      "revision": 2,
       "status": "active",
       "variants": {
         "colophon": {
@@ -259,7 +259,7 @@
       "href": "/projects/avegant-glyph/#shared-glyph-headstrap",
       "id": "glyph-headstrap",
       "project": "avegant-glyph",
-      "revision": 2,
+      "revision": 3,
       "status": "active",
       "variants": {
         "colophon": {
@@ -332,7 +332,7 @@
       "href": "/projects/avegant-glyph/#shared-glyph-resume-comfort",
       "id": "glyph-resume-comfort",
       "project": "avegant-glyph",
-      "revision": 1,
+      "revision": 2,
       "status": "active",
       "variants": {
         "resume": {
