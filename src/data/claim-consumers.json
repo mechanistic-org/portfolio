@@ -66,14 +66,14 @@
     "id": "c24-service",
     "path": "method:serviceability",
     "project": "c24",
-    "revision": 1,
+    "revision": 2,
     "surface": "method"
   },
   {
     "id": "c24-service",
     "path": "colophon:c24-service",
     "project": "c24",
-    "revision": 1,
+    "revision": 2,
     "surface": "colophon"
   },
   {
@@ -101,14 +101,14 @@
     "id": "glyph-headstrap",
     "path": "method:human-factors",
     "project": "avegant-glyph",
-    "revision": 2,
+    "revision": 3,
     "surface": "method"
   },
   {
     "id": "glyph-headstrap",
     "path": "colophon:glyph-headstrap",
     "project": "avegant-glyph",
-    "revision": 2,
+    "revision": 3,
     "surface": "colophon"
   },
   {
