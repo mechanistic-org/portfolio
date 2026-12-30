@@ -676,6 +676,7 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
     "sections": {
       "span": "how-the-stand-held-the-console",
       "configurations": "the-stand-in-seven-configurations",
+      "joint": "the-line-down-the-leg",
       "heel": "where-the-shelf-load-went",
       "plastic": "six-and-a-half-hours-for-a-tenth-of-an-inch",
       "align": "leave-the-screws-loose",
@@ -691,7 +692,7 @@ export const projectCurationPresentations: Record<string, ProjectPresentation> =
     "inlineGalleries": [
       {
         "galleryId": "console-stand",
-        "before": "heel",
+        "before": "joint",
         "countLabel": "drawings"
       },
       {

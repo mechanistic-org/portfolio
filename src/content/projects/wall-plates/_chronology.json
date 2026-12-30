@@ -56,12 +56,13 @@
       "date": "2017-02-27",
       "date_label": "Feb 27, 2017",
       "title": "Prototype cover order",
-      "summary": "Locoroll ordered laser-sintered nylon 12 plates for prototyping.",
+      "summary": "On Friday, February 24, Will Lark exported the cover model. On Monday, Locoroll ordered five copies in laser-sintered nylon 12.",
       "phase": "main",
       "category": "documented",
       "prominence": "prominent",
       "source_ids": [
-        "EV-52617b8f7680"
+        "EV-52617b8f7680",
+        "EV-c9ccf60c6f05"
       ],
       "date_basis": "day",
       "anchor": "stamping-the-hooks",
