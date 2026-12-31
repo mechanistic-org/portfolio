@@ -136,8 +136,8 @@ Scoped retrieval rule (supersedes a blanket "never scan directories"):
 
 ## Conventions
 
-- Persona, working style, and session rituals (`/session_open`, `/session_close`)
-  are configured globally by the operator's agent setup — not in this repo.
+- Work in the current project folder with one writer at a time. Use separate
+  checkouts for conflicts or on request. EN-OS session rituals are retired.
 - Platform: Windows / PowerShell (`$null`, `$env:VAR`, backtick continuation).
 - GitHub ops via the `gh` CLI.
 - Single-operator project: absolute local paths in tooling are expected, not a smell.
